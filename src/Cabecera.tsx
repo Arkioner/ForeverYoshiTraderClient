@@ -42,13 +42,11 @@ export default function Cabecera({ pagina, datos, ahora, cargando, onRecargar }:
           ))}
         </nav>
         <span className="usuario">
-          {sesion ? (
+          {sesion && (
             <>
               <span className="muted" title="Sesión iniciada">{sesion.user.email}</span>
               <button onClick={salir}>Salir</button>
             </>
-          ) : (
-            <a className="boton" href="#ordenes">Entrar</a>
           )}
         </span>
       </div>

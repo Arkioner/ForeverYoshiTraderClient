@@ -1,53 +1,9 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useSesion } from './contexto';
 import { supabase, type Datos } from './datos';
 import ClaveAddon from './ClaveAddon';
 import { NombreObjeto, Precio, duracion, num } from './formato';
 import { CASAS, type Orden } from './tipos';
-
-function Entrar({ errorEnlace }: { errorEnlace: string | null }) {
-  const [email, setEmail] = useState('');
-  const [estado, setEstado] = useState<'libre' | 'enviando' | 'enviado'>('libre');
-  const [error, setError] = useState<string | null>(null);
-
-  const enviar = async (e: FormEvent) => {
-    e.preventDefault();
-    setError(null);
-    setEstado('enviando');
-    const { error: err } = await supabase.auth.signInWithOtp({
-      email: email.trim(),
-      options: { shouldCreateUser: false, emailRedirectTo: window.location.origin + import.meta.env.BASE_URL },
-    });
-    if (!err) { setEstado('enviado'); return; }
-    setEstado('libre');
-    const m = err.message.toLowerCase();
-    if (m.includes('signups not allowed') || m.includes('not allowed for otp') || (err as { code?: string }).code === 'otp_disabled')
-      setError('Ese email no tiene acceso.');
-    else setError(`No se pudo enviar el enlace: ${err.message}`);
-  };
-
-  return (
-    <div className="tarjeta">
-      <h3>Entrar</h3>
-      {errorEnlace && <div className="error">El enlace no ha funcionado: {errorEnlace} Pide uno nuevo.</div>}
-      <p>Para dejar órdenes de compra y venta tienes que entrar. Te enviamos un enlace para entrar a tu email; solo pueden entrar quienes ya tienen cuenta.</p>
-      {estado === 'enviado' ? (
-        <div className="ok-msg">Te hemos enviado un enlace a <b>{email}</b>. Ábrelo en este mismo navegador para entrar. Si no llega en unos minutos, mira en spam.</div>
-      ) : (
-        <form className="formulario" onSubmit={enviar}>
-          <label>Email
-            <input type="text" inputMode="email" autoComplete="email" placeholder="tu@email.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-          </label>
-          <div><button className="primario" type="submit" disabled={estado === 'enviando' || !/^\S+@\S+\.\S+$/.test(email.trim())}>
-            {estado === 'enviando' ? 'Enviando...' : 'Enviar enlace'}
-          </button></div>
-          <span className="muted">Te enviamos un enlace para entrar.</span>
-        </form>
-      )}
-      {error && <div className="error" role="alert">{error}</div>}
-    </div>
-  );
-}
 
 function Ahora({ o, datos }: { o: Orden; datos: Datos | null }) {
   const p = datos?.porCasa.get(o.casa)?.get(o.item)?.precio_min;
@@ -121,7 +77,7 @@ function Tabla({ ordenes, datos, ahora, activas, onCambio, onEditar }: TablaProp
 }
 
 export default function Ordenes({ datos, ahora }: { datos: Datos | null; ahora: number }) {
-  const { sesion, listo, errorEnlace, version, editarOrden } = useSesion();
+  const { sesion, version, editarOrden } = useSesion();
   const [ordenes, setOrdenes] = useState<Orden[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const uid = sesion?.user.id;
@@ -141,8 +97,7 @@ export default function Ordenes({ datos, ahora }: { datos: Datos | null; ahora: 
     if (e) setError(e.message); else void cargar();
   };
 
-  if (!listo) return <div className="cargando">Comprobando sesión...</div>;
-  if (!sesion) return <section><h2>Órdenes</h2><Entrar errorEnlace={errorEnlace} /></section>;
+  if (!sesion) return null;
 
   const activas = (ordenes ?? []).filter((o) => o.estado === 'activa' && new Date(o.caduca).getTime() >= ahora);
   const terminadas = (ordenes ?? []).filter((o) => !activas.includes(o));

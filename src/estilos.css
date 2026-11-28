@@ -137,3 +137,6 @@ details.terminadas summary { cursor: pointer; margin-bottom: 8px; font-weight: 6
   .banda { padding: 6px 10px 8px; }
   th, td { padding: 6px 7px; }
 }
+
+.entrada { max-width: 420px; margin: 12vh auto 0; padding: 0 16px; }
+.entrada h2 { margin-top: 0; }

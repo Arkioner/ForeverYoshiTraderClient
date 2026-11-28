@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
-import { cargarDatos, supabase, HASH_INICIAL, type Datos } from './datos';
+import { cargarDatos, supabase, ErrorPermisos, HASH_INICIAL, type Datos } from './datos';
 import { DatosCtx, SesionCtx } from './contexto';
 import type { Orden, ParamsOrden } from './tipos';
 import Ordenes from './Ordenes';
@@ -10,6 +10,7 @@ import Mercado from './Mercado';
 import Oportunidades from './Oportunidades';
 import PaginaObjeto from './PaginaObjeto';
 import Guia from './Guia';
+import Entrar from './Entrar';
 
 type Ruta = { pagina: 'mercado' | 'oportunidades' | 'ordenes' | 'guia' } | { pagina: 'objeto'; id: number };
 
@@ -25,7 +26,8 @@ export default function App() {
   const [ruta, setRuta] = useState<Ruta>(leerRuta);
   const [datos, setDatos] = useState<Datos | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [cargando, setCargando] = useState(true);
+  const [cargando, setCargando] = useState(false);
+  const [aviso, setAviso] = useState<string | null>(null);
   const [ahora, setAhora] = useState(Date.now());
   const [sesion, setSesion] = useState<Session | null>(null);
   const [listo, setListo] = useState(false);
@@ -42,25 +44,25 @@ export default function App() {
     return () => window.removeEventListener('hashchange', f);
   }, []);
 
-  // Sesión: supabase-js procesa primero el hash del enlace mágico; después lo limpiamos y volvemos a #ordenes.
+  // Sesión: supabase-js procesa primero el hash del enlace mágico; después lo limpiamos y vamos a #mercado.
   useEffect(() => {
     const parametros = new URLSearchParams(HASH_INICIAL.replace(/^#/, ''));
     const trajoSesion = parametros.has('access_token');
     const trajoError = parametros.has('error') || parametros.has('error_description');
-    const irAOrdenes = () => {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search + '#ordenes');
+    const irAMercado = (hash: string) => {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search + hash);
       setRuta(leerRuta());
     };
     if (trajoError) {
       setErrorEnlace(parametros.get('error_description')?.replace(/\+/g, ' ') ?? 'El enlace no es válido.');
-      irAOrdenes();
+      irAMercado('');
     }
     let limpiado = false;
     const { data } = supabase.auth.onAuthStateChange((evento, s) => {
       setSesion(s);
       if (trajoSesion && !limpiado && s && (evento === 'SIGNED_IN' || evento === 'INITIAL_SESSION')) {
         limpiado = true;
-        irAOrdenes();
+        irAMercado('#mercado');
       }
     });
     supabase.auth.getSession().then(({ data: d }) => {
@@ -83,11 +85,27 @@ export default function App() {
         setDatos(d);
         setAhora(Date.now());
       })
-      .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)))
+      .catch((e: unknown) => {
+        if (e instanceof ErrorPermisos) {
+          setAviso('Tu sesión ha caducado, vuelve a entrar.');
+          void supabase.auth.signOut({ scope: 'local' });
+        } else setError(e instanceof Error ? e.message : String(e));
+      })
       .finally(() => setCargando(false));
   }, []);
 
-  useEffect(recargar, [recargar]);
+  const uid = sesion?.user.id;
+  useEffect(() => {
+    if (uid) {
+      setAviso(null);
+      recargar();
+    } else {
+      setDatos(null);
+      setError(null);
+      setCargando(false);
+      setForm(null);
+    }
+  }, [uid, recargar]);
 
   const ctx = datos ? { datos, ahora } : null;
   const ctxSesion = {
@@ -99,6 +117,22 @@ export default function App() {
     editarOrden: (o: Orden) => setForm({ editar: o }),
     salir: () => { void supabase.auth.signOut(); },
   };
+
+  if (!listo) return <div className="cargando">Comprobando sesión...</div>;
+  if (!sesion) {
+    return (
+      <main className="entrada">
+        {ruta.pagina === 'guia' ? (
+          <>
+            <p><a href="#mercado">Volver a la entrada</a></p>
+            <Guia />
+          </>
+        ) : (
+          <Entrar errorEnlace={errorEnlace} aviso={aviso} />
+        )}
+      </main>
+    );
+  }
 
   return (
     <SesionCtx.Provider value={ctxSesion}>
