@@ -87,3 +87,29 @@ export interface HistorialFila {
   mediana: number | null;
   profundidad: number;
 }
+
+export type Lado = 'comprar' | 'vender';
+export type EstadoOrden = 'activa' | 'hecha' | 'cancelada';
+
+export interface Orden {
+  id: number;
+  creada: string;
+  item: number;
+  casa: CasaId;
+  lado: Lado;
+  precio: number;
+  cantidad: number;
+  oro_max: number | null;
+  caduca: string;
+  estado: EstadoOrden;
+  hecha: number;
+  nota: string | null;
+  precio_ref: number | null;
+  t_ref: string | null;
+}
+
+export interface ParamsOrden {
+  item: number;
+  casa: CasaId;
+  lado: Lado;
+}

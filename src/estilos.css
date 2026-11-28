@@ -100,6 +100,37 @@ dl.metricas dd { margin: 0; text-align: right; font-variant-numeric: tabular-num
 .guia dt { font-weight: 600; margin-top: .6em; }
 .guia dd { margin: 0 0 0 0; color: #cfd3da; }
 
+.usuario { margin-left: auto; display: inline-flex; gap: 10px; align-items: center; }
+a.boton { color: var(--texto); background: var(--tarjeta2); border: 1px solid var(--borde); border-radius: 6px; padding: 4px 10px; text-decoration: none; }
+a.boton:hover { border-color: var(--acento); }
+button.primario { background: var(--acento); color: #111; font-weight: 600; border-color: var(--acento); }
+button.peligro:hover:not(:disabled) { border-color: var(--mal); }
+.acciones { display: flex; gap: 6px; justify-content: flex-end; }
+.ambar { color: var(--aviso); font-weight: 600; } .verde { color: var(--ok); font-weight: 600; }
+.resumen-ordenes { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-bottom: 12px; }
+.formulario { display: flex; flex-direction: column; gap: 10px; max-width: 420px; }
+.formulario label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--suave); }
+.ok-msg { background: #12261a; border: 1px solid #2c6b3a; color: #b6e8c2; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+.clave { font-family: ui-monospace, Consolas, monospace; background: #000; border: 1px solid var(--borde); border-radius: 6px; padding: 8px 10px; word-break: break-all; user-select: all; }
+details.terminadas { margin-top: 18px; }
+details.terminadas summary { cursor: pointer; margin-bottom: 8px; font-weight: 600; }
+.fondo-modal { position: fixed; inset: 0; background: #000a; z-index: 50; display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 24px 12px; }
+.modal { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 16px 18px; width: 100%; max-width: 560px; }
+.modal h2 { color: var(--acento); }
+.campo { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--suave); margin-bottom: 10px; }
+.campo.fila, .fila { flex-direction: row; }
+.precio-input { display: flex; gap: 6px; align-items: center; }
+.precio-input input { width: 76px; }
+.modal .campo input[type=number] { width: 150px; }
+.modal .precio-input input { width: 76px; }
+.precio-input span { font-size: 12px; }
+.fila-campos { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.avisos { background: #2d1416; border: 1px solid #6d2428; color: #ffb3b0; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+.avisos ul { margin: 6px 0 8px; padding-left: 20px; }
+.avisos label { flex-direction: row; display: flex; align-items: center; gap: 6px; color: var(--texto); font-size: 13px; }
+.modal-pie { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.modal textarea, .modal input[type=text] { width: 100%; }
+
 @media (max-width: 640px) {
   main { padding: 12px 10px; }
   .cabecera-fila { padding: 8px 10px 0; }

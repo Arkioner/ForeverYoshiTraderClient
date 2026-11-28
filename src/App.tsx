@@ -1,18 +1,22 @@
 import { useCallback, useEffect, useState } from 'react';
-import { cargarDatos, type Datos } from './datos';
-import { DatosCtx } from './contexto';
+import type { Session } from '@supabase/supabase-js';
+import { cargarDatos, supabase, HASH_INICIAL, type Datos } from './datos';
+import { DatosCtx, SesionCtx } from './contexto';
+import type { Orden, ParamsOrden } from './tipos';
+import Ordenes from './Ordenes';
+import FormOrden from './FormOrden';
 import Cabecera from './Cabecera';
 import Mercado from './Mercado';
 import Oportunidades from './Oportunidades';
 import PaginaObjeto from './PaginaObjeto';
 import Guia from './Guia';
 
-type Ruta = { pagina: 'mercado' | 'oportunidades' | 'guia' } | { pagina: 'objeto'; id: number };
+type Ruta = { pagina: 'mercado' | 'oportunidades' | 'ordenes' | 'guia' } | { pagina: 'objeto'; id: number };
 
 function leerRuta(): Ruta {
   const h = window.location.hash.replace(/^#\/?/, '');
   const [a, b] = h.split('/');
-  if (a === 'oportunidades' || a === 'guia') return { pagina: a };
+  if (a === 'oportunidades' || a === 'ordenes' || a === 'guia') return { pagina: a };
   if (a === 'objeto' && /^\d+$/.test(b ?? '')) return { pagina: 'objeto', id: Number(b) };
   return { pagina: 'mercado' };
 }
@@ -23,6 +27,11 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [cargando, setCargando] = useState(true);
   const [ahora, setAhora] = useState(Date.now());
+  const [sesion, setSesion] = useState<Session | null>(null);
+  const [listo, setListo] = useState(false);
+  const [errorEnlace, setErrorEnlace] = useState<string | null>(null);
+  const [version, setVersion] = useState(0);
+  const [form, setForm] = useState<{ params?: ParamsOrden; editar?: Orden } | null>(null);
 
   useEffect(() => {
     const f = () => {
@@ -31,6 +40,34 @@ export default function App() {
     };
     window.addEventListener('hashchange', f);
     return () => window.removeEventListener('hashchange', f);
+  }, []);
+
+  // Sesión: supabase-js procesa primero el hash del enlace mágico; después lo limpiamos y volvemos a #ordenes.
+  useEffect(() => {
+    const parametros = new URLSearchParams(HASH_INICIAL.replace(/^#/, ''));
+    const trajoSesion = parametros.has('access_token');
+    const trajoError = parametros.has('error') || parametros.has('error_description');
+    const irAOrdenes = () => {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search + '#ordenes');
+      setRuta(leerRuta());
+    };
+    if (trajoError) {
+      setErrorEnlace(parametros.get('error_description')?.replace(/\+/g, ' ') ?? 'El enlace no es válido.');
+      irAOrdenes();
+    }
+    let limpiado = false;
+    const { data } = supabase.auth.onAuthStateChange((evento, s) => {
+      setSesion(s);
+      if (trajoSesion && !limpiado && s && (evento === 'SIGNED_IN' || evento === 'INITIAL_SESSION')) {
+        limpiado = true;
+        irAOrdenes();
+      }
+    });
+    supabase.auth.getSession().then(({ data: d }) => {
+      setSesion(d.session);
+      setListo(true);
+    }).catch(() => setListo(true));
+    return () => data.subscription.unsubscribe();
   }, []);
 
   useEffect(() => {
@@ -53,9 +90,18 @@ export default function App() {
   useEffect(recargar, [recargar]);
 
   const ctx = datos ? { datos, ahora } : null;
+  const ctxSesion = {
+    sesion,
+    listo,
+    errorEnlace,
+    version,
+    abrirOrden: (p: ParamsOrden) => setForm({ params: p }),
+    editarOrden: (o: Orden) => setForm({ editar: o }),
+    salir: () => { void supabase.auth.signOut(); },
+  };
 
   return (
-    <>
+    <SesionCtx.Provider value={ctxSesion}>
       <Cabecera pagina={ruta.pagina} datos={datos} ahora={ahora} cargando={cargando} onRecargar={recargar} />
       <main>
         {error && (
@@ -72,8 +118,24 @@ export default function App() {
             {ruta.pagina === 'objeto' && <PaginaObjeto id={ruta.id} />}
           </DatosCtx.Provider>
         )}
+        {ruta.pagina === 'ordenes' && <Ordenes datos={datos} ahora={ahora} />}
         {ruta.pagina === 'guia' && <Guia />}
       </main>
-    </>
+      {form && datos && (
+        <FormOrden
+          datos={datos}
+          ahora={ahora}
+          params={form.params}
+          editar={form.editar}
+          onCerrar={() => setForm(null)}
+          onGuardada={() => {
+            const eraNueva = !!form.params;
+            setForm(null);
+            setVersion((v) => v + 1);
+            if (eraNueva) window.location.hash = '#ordenes';
+          }}
+        />
+      )}
+    </SesionCtx.Provider>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useDatosCtx } from './contexto';
+import { useDatosCtx, useSesion } from './contexto';
 import { arbitraje, correoUnidad, edadMs, oroDia, precioMaximoCompra, precioVentaMedio, tasaVenta, ventasDia, fiabilidad, type Arbitraje } from './calculos';
 import { cargarHistorial } from './datos';
 import Grafico from './Grafico';
@@ -8,6 +8,7 @@ import { CASAS, CASA_IDS, type CasaId, type HistorialFila } from './tipos';
 
 export default function PaginaObjeto({ id }: { id: number }) {
   const { datos, ahora } = useDatosCtx();
+  const { abrirOrden } = useSesion();
   const obj = datos.objetos.get(id);
   const filas = { 113: datos.porCasa.get(113)?.get(id), 116: datos.porCasa.get(116)?.get(id) };
   const [hist, setHist] = useState<HistorialFila[] | null>(null);
@@ -45,6 +46,11 @@ export default function PaginaObjeto({ id }: { id: number }) {
         <span className="muted">{[obj?.clase, obj?.subclase].filter(Boolean).join(' / ') || 'Clase desconocida'}</span>
         <span>Vendedor: <Precio v={obj?.vendedor} /></span>
         <a href={enlaceWowhead(id)} target="_blank" rel="noreferrer">Ver en Wowhead</a>
+        <button className="primario" onClick={() => {
+          const p113 = filas[113]?.precio_min ?? Infinity;
+          const p116 = filas[116]?.precio_min ?? Infinity;
+          abrirOrden({ item: id, casa: p116 < p113 ? 116 : 113, lado: 'comprar' });
+        }}>Crear orden</button>
       </div>
 
       <div className="casas">
@@ -53,6 +59,7 @@ export default function PaginaObjeto({ id }: { id: number }) {
           return (
             <div className="tarjeta" key={c}>
               <h3>{CASAS[c].nombre} <span className="muted" style={{ fontWeight: 400 }}>(comisión {pct(CASAS[c].comision)})</span></h3>
+              <p><button onClick={() => abrirOrden({ item: id, casa: c, lado: 'comprar' })}>Crear orden</button></p>
               {!r ? <p className="muted">Sin datos de este objeto en esta casa.</p> : (
                 <dl className="metricas">
                   <dt>Precio mín</dt><dd><Precio v={r.precio_min} /></dd>

@@ -2,7 +2,10 @@ import { createClient } from '@supabase/supabase-js';
 import { SUPABASE_KEY, SUPABASE_URL } from './config';
 import type { EstadoFila, HistorialFila, Objeto, Resumen } from './tipos';
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
+/** Hash con el que se cargó la página (antes de que supabase-js lo procese): puede traer la sesión del enlace mágico. */
+export const HASH_INICIAL = window.location.hash;
+
+export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, detectSessionInUrl: true } });
 
 const PAGINA = 1000;
 

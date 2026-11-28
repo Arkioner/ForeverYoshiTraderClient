@@ -11,6 +11,16 @@ export default function Guia() {
         </ol>
       </div>
       <div className="tarjeta">
+        <h3>Órdenes</h3>
+        <ol>
+          <li><b>Analiza en la web.</b> Mira el mercado, las oportunidades o la ficha de un objeto.</li>
+          <li><b>Crea una orden</b> (botón "Crear orden") con un <b>precio límite</b> (máximo para comprar, mínimo para vender), la cantidad y un <b>tope de oro</b>. La web te avisa si el precio es arriesgado, el dato es viejo o poco fiable, y pide confirmación.</li>
+          <li><b>El PC baja las órdenes.</b> El addon no tiene internet: el programa descargar.ps1 de tu PC baja tus órdenes con tu clave (sección "Conectar con el addon" de la pestaña Órdenes).</li>
+          <li><b>En el juego, el addon te dice qué comprar o vender</b> y nunca por encima del precio límite ni del tope de oro.</li>
+        </ol>
+        <p>En la pestaña Órdenes, el precio actual sale en <span className="ambar">ámbar</span> cuando el mercado se ha movido fuera de tu límite (en compras, más caro que tu máximo; en ventas, más barato que tu mínimo). Las órdenes caducan solas; puedes cancelarlas, marcarlas como hechas o editarlas cuando quieras.</p>
+      </div>
+      <div className="tarjeta">
         <h3>Qué significa cada columna</h3>
         <dl>
           <dt>Precio mín</dt><dd>El precio por unidad más barato que hay ahora en la subasta.</dd>

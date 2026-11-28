@@ -1,10 +1,12 @@
 import type { Datos } from './datos';
+import { useSesion } from './contexto';
 import { CASAS, CASA_IDS } from './tipos';
 import { duracion } from './formato';
 
 const PESTANAS = [
   ['mercado', 'Mercado'],
   ['oportunidades', 'Oportunidades'],
+  ['ordenes', 'Órdenes'],
   ['guia', 'Guía'],
 ] as const;
 
@@ -17,6 +19,7 @@ interface Props {
 }
 
 export default function Cabecera({ pagina, datos, ahora, cargando, onRecargar }: Props) {
+  const { sesion, salir } = useSesion();
   let historicoH: number | null = null;
   const fotos: { id: number; ms: number }[] = [];
   if (datos && datos.estado.length) {
@@ -38,6 +41,16 @@ export default function Cabecera({ pagina, datos, ahora, cargando, onRecargar }:
             </a>
           ))}
         </nav>
+        <span className="usuario">
+          {sesion ? (
+            <>
+              <span className="muted" title="Sesión iniciada">{sesion.user.email}</span>
+              <button onClick={salir}>Salir</button>
+            </>
+          ) : (
+            <a className="boton" href="#ordenes">Entrar</a>
+          )}
+        </span>
       </div>
       <div className="banda">
         {fotos.map((f) => {

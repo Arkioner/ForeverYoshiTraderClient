@@ -1,0 +1,230 @@
+import { useMemo, useState } from 'react';
+import { arbitraje, edadMs, fiabilidad, precioMaximoCompra, precioVentaMedio } from './calculos';
+import { useSesion } from './contexto';
+import { supabase, type Datos } from './datos';
+import { NombreObjeto, partesPrecio, precioTexto } from './formato';
+import { CASAS, CASA_IDS, type CasaId, type Lado, type Orden, type ParamsOrden } from './tipos';
+
+const TOPE_ORO_AVISO = 10_000_000; // 1000 oro en cobre
+const HORAS = [
+  [12, '12 horas'],
+  [24, '24 horas'],
+  [48, '2 días'],
+  [168, '7 días'],
+] as const;
+
+function otraCasa(c: CasaId): CasaId {
+  return c === 113 ? 116 : 113;
+}
+
+/** Precio y cantidad por defecto para una casa y un lado. */
+function defectos(datos: Datos, item: number, casa: CasaId, lado: Lado): { precio: number; cantidad: number } {
+  const filas = { 113: datos.porCasa.get(113)?.get(item), 116: datos.porCasa.get(116)?.get(item) };
+  const r = filas[casa];
+  const apilable = datos.objetos.get(item)?.apilable ?? (filas[113]?.tipo === 'c' || filas[116]?.tipo === 'c');
+  if (lado === 'comprar') {
+    const max = precioMaximoCompra(filas, !!apilable);
+    const cands = [max ? Math.floor(max.precio) : null, r?.precio_min ?? null].filter((x): x is number => x !== null && x > 0);
+    const precio = cands.length ? Math.min(...cands) : 0;
+    const arb = arbitraje(r, filas[otraCasa(casa)], !!apilable);
+    const sugeridas = arb && arb.unidades >= 1 ? arb.unidades : 1;
+    return { precio, cantidad: Math.max(1, Math.min(sugeridas, apilable ? 200 : 5)) };
+  }
+  const medio = r ? precioVentaMedio(r) : null;
+  const precio = Math.max(medio ?? 0, r?.precio_min ?? 0);
+  return { precio: Math.round(precio), cantidad: 1 };
+}
+
+interface Props {
+  datos: Datos;
+  ahora: number;
+  params?: ParamsOrden;
+  editar?: Orden;
+  onCerrar: () => void;
+  onGuardada: () => void;
+}
+
+export default function FormOrden({ datos, ahora, params, editar, onCerrar, onGuardada }: Props) {
+  const { sesion } = useSesion();
+  const item = editar?.item ?? params!.item;
+  const [casa, setCasa] = useState<CasaId>(editar?.casa ?? params!.casa);
+  const [lado, setLado] = useState<Lado>(editar?.lado ?? params!.lado);
+  const ini = editar ? { precio: editar.precio, cantidad: editar.cantidad } : defectos(datos, item, casa, lado);
+  const [oro, setOro] = useState(String(partesPrecio(ini.precio).o));
+  const [plata, setPlata] = useState(String(partesPrecio(ini.precio).p));
+  const [cobre, setCobre] = useState(String(partesPrecio(ini.precio).c));
+  const [cantidad, setCantidad] = useState(String(ini.cantidad));
+  const [tope, setTope] = useState<string>(editar?.oro_max ? String(editar.oro_max / 10000) : '');
+  const [topeManual, setTopeManual] = useState(!!editar);
+  const [horas, setHoras] = useState(editar ? 0 : 48);
+  const [nota, setNota] = useState(editar?.nota ?? '');
+  const [riesgoDe, setRiesgoDe] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [guardando, setGuardando] = useState(false);
+
+  const obj = datos.objetos.get(item);
+  const filas = { 113: datos.porCasa.get(113)?.get(item), 116: datos.porCasa.get(116)?.get(item) };
+  const r = filas[casa];
+  const apilable = obj?.apilable ?? (filas[113]?.tipo === 'c' || filas[116]?.tipo === 'c');
+
+  const precio = (Number(oro) || 0) * 10000 + (Number(plata) || 0) * 100 + (Number(cobre) || 0);
+  const cant = Math.floor(Number(cantidad) || 0);
+  const topeAuto = Number(((precio * cant) / 10000).toFixed(4));
+  const topeTxt = topeManual ? tope : lado === 'comprar' && topeAuto > 0 ? String(topeAuto) : '';
+  const topeCobre = lado === 'comprar' && topeTxt ? Math.round(Number(topeTxt) * 10000) : null;
+
+  /** Cambia casa o lado: vuelve a calcular precio, cantidad y tope. */
+  const aplicarDefectos = (c: CasaId, l: Lado) => {
+    const d = defectos(datos, item, c, l);
+    const p = partesPrecio(d.precio);
+    setOro(String(p.o));
+    setPlata(String(p.p));
+    setCobre(String(p.c));
+    setCantidad(String(d.cantidad));
+    setTopeManual(false);
+    setTope('');
+  };
+
+  const avisos = useMemo(() => {
+    const a: string[] = [];
+    if (precio <= 0) return a;
+    if (lado === 'comprar') {
+      const max = precioMaximoCompra(filas, !!apilable);
+      if (max && precio > 1.1 * max.precio)
+        a.push(`El precio límite (${precioTexto(precio)}) supera en más de un 10 % el precio máximo de compra recomendado (${precioTexto(Math.floor(max.precio))}). Podrías comprar sin margen.`);
+      if (r?.precio_min && precio > 1.5 * r.precio_min)
+        a.push(`El precio límite (${precioTexto(precio)}) es más de 1,5 veces el precio mínimo actual (${precioTexto(r.precio_min)}): estás dispuesto a pagar mucho más de lo que cuesta ahora.`);
+    }
+    if (!r) a.push(`No hay datos de este objeto en ${CASAS[casa].nombre}.`);
+    else if (edadMs(r, ahora) > 3 * 3600000)
+      a.push(`El dato de ${CASAS[casa].nombre} tiene más de 3 horas (${Math.round(edadMs(r, ahora) / 3600000)} h): el precio puede haber cambiado.`);
+    if (lado === 'comprar') {
+      const dest = filas[otraCasa(casa)];
+      if (!dest) a.push(`No hay datos de este objeto en ${CASAS[otraCasa(casa)].nombre}, donde se pensaría vender.`);
+      else if (fiabilidad(dest).nivel === 'baja')
+        a.push(`La fiabilidad de los datos en ${CASAS[otraCasa(casa)].nombre} (donde venderías) es baja.`);
+    } else if (r && fiabilidad(r).nivel === 'baja') {
+      a.push(`La fiabilidad de los datos en ${CASAS[casa].nombre} (donde vendes) es baja.`);
+    }
+    if (topeCobre !== null && topeCobre > TOPE_ORO_AVISO)
+      a.push(`El tope de oro (${precioTexto(topeCobre)}) supera los 1000 oro.`);
+    if (lado === 'vender' && r) {
+      const medio = precioVentaMedio(r);
+      if (medio !== null && precio < 0.8 * medio)
+        a.push(`El precio mínimo de venta (${precioTexto(precio)}) es menos del 80 % del precio de venta medio (${precioTexto(Math.round(medio))}): venderías muy barato.`);
+    }
+    return a;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [precio, lado, casa, topeCobre, r, ahora, datos]);
+
+  const clave = avisos.join('|');
+  const confirmado = avisos.length === 0 || riesgoDe === clave;
+  const minCantidad = Math.max(1, editar?.hecha ?? 1);
+  const valido = precio > 0 && cant >= minCantidad && cant <= 100000 && (topeCobre === null || topeCobre > 0) && nota.length <= 200;
+
+  const guardar = async () => {
+    if (!sesion) {
+      onCerrar();
+      window.location.hash = '#ordenes';
+      return;
+    }
+    setError(null);
+    setGuardando(true);
+    const caduca = horas ? new Date(Date.now() + horas * 3600000).toISOString() : undefined;
+    const comun = { precio, cantidad: cant, oro_max: topeCobre, nota: nota.trim() || null, ...(caduca ? { caduca } : {}) };
+    const res = editar
+      ? await supabase.from('orden').update(comun).eq('id', editar.id)
+      : await supabase.from('orden').insert({
+          ...comun,
+          item,
+          casa,
+          lado,
+          precio_ref: r?.precio_min ?? null,
+          t_ref: r?.t_foto ?? null,
+        });
+    setGuardando(false);
+    if (res.error) setError(res.error.message);
+    else onGuardada();
+  };
+
+  return (
+    <div className="fondo-modal" onMouseDown={(e) => { if (e.target === e.currentTarget) onCerrar(); }}>
+      <div className="modal" role="dialog" aria-label={editar ? 'Editar orden' : 'Crear orden'}>
+        <h2>{editar ? 'Editar orden' : 'Crear orden'}</h2>
+        <p><NombreObjeto id={item} objeto={obj} /></p>
+
+        <div className="fila-campos">
+          <label className="campo">Casa
+            <select value={casa} disabled={!!editar} onChange={(e) => { const c = Number(e.target.value) as CasaId; setCasa(c); aplicarDefectos(c, lado); }}>
+              {CASA_IDS.map((c) => <option key={c} value={c}>{CASAS[c].nombre}</option>)}
+            </select>
+          </label>
+          <label className="campo">Operación
+            <select value={lado} disabled={!!editar} onChange={(e) => { const l = e.target.value as Lado; setLado(l); aplicarDefectos(casa, l); }}>
+              <option value="comprar">Compro</option>
+              <option value="vender">Vendo</option>
+            </select>
+          </label>
+          <label className="campo">Cantidad
+            <input type="number" min={minCantidad} max={100000} value={cantidad} onChange={(e) => setCantidad(e.target.value)} />
+          </label>
+        </div>
+
+        <div className="campo">
+          {lado === 'comprar' ? 'Precio límite (máximo por unidad)' : 'Precio límite (mínimo por unidad)'}
+          <div className="precio-input">
+            <input type="number" min={0} aria-label="Oro" value={oro} onChange={(e) => setOro(e.target.value)} /><span className="oro">oro</span>
+            <input type="number" min={0} max={99} aria-label="Plata" value={plata} onChange={(e) => setPlata(e.target.value)} /><span className="plata">plata</span>
+            <input type="number" min={0} max={99} aria-label="Cobre" value={cobre} onChange={(e) => setCobre(e.target.value)} /><span className="cobre">cobre</span>
+          </div>
+          <span className="muted">
+            Ahora en {CASAS[casa].nombre}: mínimo {precioTexto(r?.precio_min)}
+            {r && precioVentaMedio(r) !== null ? `, venta media ${precioTexto(Math.round(precioVentaMedio(r)!))}` : ''}
+          </span>
+        </div>
+
+        {lado === 'comprar' && (
+          <label className="campo">Tope de oro (gasto total máximo, en oro)
+            <input type="number" min={0} step="any" value={topeTxt} onChange={(e) => { setTope(e.target.value); setTopeManual(true); }} />
+            {topeCobre !== null && topeCobre < precio * cant && (
+              <span className="muted">El tope es menor que precio × cantidad: el addon comprará menos unidades.</span>
+            )}
+          </label>
+        )}
+
+        <label className="campo">Caduca en
+          <select value={horas} onChange={(e) => setHoras(Number(e.target.value))}>
+            {editar && <option value={0}>Dejar como está</option>}
+            {HORAS.map(([h, t]) => <option key={h} value={h}>{t}</option>)}
+          </select>
+        </label>
+
+        {!editar && (
+          <label className="campo">Nota (opcional)
+            <input type="text" maxLength={200} value={nota} onChange={(e) => setNota(e.target.value)} />
+          </label>
+        )}
+
+        {avisos.length > 0 && (
+          <div className="avisos" role="alert">
+            <b>Ojo, revisa esto antes de guardar:</b>
+            <ul>{avisos.map((a) => <li key={a}>{a}</li>)}</ul>
+            <label>
+              <input type="checkbox" checked={riesgoDe === clave} onChange={(e) => setRiesgoDe(e.target.checked ? clave : null)} />
+              Entiendo el riesgo
+            </label>
+          </div>
+        )}
+        {error && <div className="error">No se pudo guardar: {error}</div>}
+        {!sesion && <p className="muted">Para guardar la orden tienes que entrar con tu email.</p>}
+
+        <div className="modal-pie">
+          <button onClick={onCerrar}>Cancelar</button>
+          <button className="primario" onClick={guardar} disabled={guardando || (!!sesion && (!valido || !confirmado))}>
+            {guardando ? 'Guardando...' : sesion ? 'Guardar' : 'Guardar (entrar primero)'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

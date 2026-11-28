@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useDatosCtx } from './contexto';
+import { useDatosCtx, useSesion } from './contexto';
 import { arbitraje, edadMs, fiabilidad, ventasDia, type Arbitraje } from './calculos';
 import { Fiabilidad, NombreObjeto, Precio, duracion, num, pct } from './formato';
 import { CASAS } from './tipos';
@@ -8,6 +8,7 @@ const POR_PAGINA = 100;
 
 export default function Oportunidades() {
   const { datos, ahora } = useDatosCtx();
+  const { abrirOrden } = useSesion();
   const [margenMin, setMargenMin] = useState(20);
   const [ventasMin, setVentasMin] = useState(2);
   const [soloFiable, setSoloFiable] = useState(true);
@@ -83,6 +84,7 @@ export default function Oportunidades() {
               <th title={tip.unid}>Unidades sugeridas</th>
               <th title={tip.benef}>Beneficio estimado</th>
               <th title={tip.fiab}>Fiabilidad destino</th>
+              <th title="Deja una orden de compra en la casa donde está más barato.">Orden</th>
             </tr>
           </thead>
           <tbody>
@@ -100,11 +102,12 @@ export default function Oportunidades() {
                   <td>{num(x.unidades)}</td>
                   <td><Precio v={Math.round(x.beneficio)} /></td>
                   <td><Fiabilidad r={x.destino} /></td>
+                  <td><button onClick={(e) => { e.stopPropagation(); abrirOrden({ item: x.item, casa: x.origen.casa, lado: 'comprar' }); }}>Crear orden</button></td>
                 </tr>
               );
             })}
             {visibles.length === 0 && (
-              <tr><td colSpan={10} className="izq muted">No hay oportunidades con estos filtros.</td></tr>
+              <tr><td colSpan={11} className="izq muted">No hay oportunidades con estos filtros.</td></tr>
             )}
           </tbody>
         </table>
