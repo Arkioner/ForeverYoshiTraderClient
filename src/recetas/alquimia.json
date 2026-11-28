@@ -1,0 +1,4589 @@
+{
+ "recetas": [
+  {
+   "hechizo": 22430,
+   "skill": 0,
+   "producto": 17967,
+   "cantidad": 1,
+   "mats": [
+    [
+     15410,
+     1
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 330,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 7183,
+   "skill": 1,
+   "producto": 5997,
+   "cantidad": 1,
+   "mats": [
+    [
+     765,
+     1
+    ],
+    [
+     2447,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 95,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1245246,
+   "skill": 1,
+   "producto": 247754,
+   "cantidad": 1,
+   "mats": [
+    [
+     2447,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 10,
+   "gris": 15,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1245250,
+   "skill": 1,
+   "producto": 247755,
+   "cantidad": 1,
+   "mats": [
+    [
+     765,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 10,
+   "gris": 15,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 2329,
+   "skill": 15,
+   "producto": 2454,
+   "cantidad": 1,
+   "mats": [
+    [
+     2449,
+     1
+    ],
+    [
+     765,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 95,
+   "objetoReceta": false,
+   "costeInstructor": 50,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 3170,
+   "skill": 15,
+   "producto": 3382,
+   "cantidad": 1,
+   "mats": [
+    [
+     2447,
+     1
+    ],
+    [
+     2449,
+     2
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 100,
+   "objetoReceta": false,
+   "costeInstructor": 50,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250793,
+   "skill": 15,
+   "producto": 250344,
+   "cantidad": 1,
+   "mats": [
+    [
+     2449,
+     2
+    ],
+    [
+     2447,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 20,
+   "gris": 25,
+   "objetoReceta": 250380,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1230564,
+   "skill": 20,
+   "producto": 279956,
+   "cantidad": 1,
+   "mats": [
+    [
+     2447,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 20,
+   "gris": 20,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 2331,
+   "skill": 25,
+   "producto": 2455,
+   "cantidad": 1,
+   "mats": [
+    [
+     785,
+     1
+    ],
+    [
+     2447,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 105,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250788,
+   "skill": 25,
+   "producto": 250339,
+   "cantidad": 1,
+   "mats": [
+    [
+     785,
+     2
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 30,
+   "gris": 35,
+   "objetoReceta": 250375,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251741,
+   "skill": 30,
+   "producto": 250944,
+   "cantidad": 1,
+   "mats": [
+    [
+     785,
+     2
+    ],
+    [
+     2453,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 35,
+   "gris": 40,
+   "objetoReceta": 250988,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251729,
+   "skill": 35,
+   "producto": 250932,
+   "cantidad": 1,
+   "mats": [
+    [
+     765,
+     1
+    ],
+    [
+     2447,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 40,
+   "gris": 45,
+   "objetoReceta": 250976,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 2332,
+   "skill": 40,
+   "producto": 2456,
+   "cantidad": 1,
+   "mats": [
+    [
+     785,
+     2
+    ],
+    [
+     2447,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 70,
+   "gris": 110,
+   "objetoReceta": false,
+   "costeInstructor": 150,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1249630,
+   "skill": 40,
+   "producto": 249409,
+   "cantidad": 1,
+   "mats": [
+    [
+     249399,
+     2
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 90,
+   "objetoReceta": false,
+   "costeInstructor": 150,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1249633,
+   "skill": 40,
+   "producto": 249410,
+   "cantidad": 1,
+   "mats": [
+    [
+     249391,
+     2
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 90,
+   "objetoReceta": false,
+   "costeInstructor": 150,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251735,
+   "skill": 40,
+   "producto": 250938,
+   "cantidad": 1,
+   "mats": [
+    [
+     2449,
+     1
+    ],
+    [
+     765,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 45,
+   "gris": 50,
+   "objetoReceta": 250982,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250779,
+   "skill": 45,
+   "producto": 250330,
+   "cantidad": 1,
+   "mats": [
+    [
+     785,
+     2
+    ],
+    [
+     2453,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 55,
+   "objetoReceta": 250366,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 2334,
+   "skill": 50,
+   "producto": 2458,
+   "cantidad": 1,
+   "mats": [
+    [
+     2449,
+     2
+    ],
+    [
+     2447,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 120,
+   "objetoReceta": 2554,
+   "costeInstructor": 250,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 3230,
+   "skill": 50,
+   "producto": 2457,
+   "cantidad": 1,
+   "mats": [
+    [
+     2452,
+     1
+    ],
+    [
+     765,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 120,
+   "objetoReceta": 2553,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 4508,
+   "skill": 50,
+   "producto": 4596,
+   "cantidad": 1,
+   "mats": [
+    [
+     3371,
+     1
+    ],
+    [
+     2447,
+     1
+    ],
+    [
+     730,
+     1
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 95,
+   "objetoReceta": 4597,
+   "costeInstructor": 10,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 2335,
+   "skill": 60,
+   "producto": 2459,
+   "cantidad": 1,
+   "mats": [
+    [
+     2452,
+     1
+    ],
+    [
+     2450,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 130,
+   "objetoReceta": 2555,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 6617,
+   "skill": 60,
+   "producto": 5631,
+   "cantidad": 1,
+   "mats": [
+    [
+     5635,
+     1
+    ],
+    [
+     2450,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 130,
+   "objetoReceta": 5640,
+   "costeInstructor": false,
+   "costeVendedor": 100,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250794,
+   "skill": 65,
+   "producto": 250345,
+   "cantidad": 1,
+   "mats": [
+    [
+     3355,
+     2
+    ],
+    [
+     785,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 70,
+   "gris": 75,
+   "objetoReceta": 250381,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1250789,
+   "skill": 75,
+   "producto": 250340,
+   "cantidad": 1,
+   "mats": [
+    [
+     3356,
+     3
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 85,
+   "objetoReceta": 250376,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 7836,
+   "skill": 80,
+   "producto": 6370,
+   "cantidad": 1,
+   "mats": [
+    [
+     6358,
+     2
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 100,
+   "objetoReceta": false,
+   "costeInstructor": 225,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251742,
+   "skill": 80,
+   "producto": 250945,
+   "cantidad": 1,
+   "mats": [
+    [
+     3356,
+     2
+    ],
+    [
+     3357,
+     2
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 90,
+   "objetoReceta": 250989,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1244645,
+   "skill": 85,
+   "producto": 247239,
+   "cantidad": 1,
+   "mats": [
+    [
+     3371,
+     1
+    ],
+    [
+     2450,
+     1
+    ],
+    [
+     730,
+     1
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 125,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251730,
+   "skill": 85,
+   "producto": 250933,
+   "cantidad": 1,
+   "mats": [
+    [
+     785,
+     1
+    ],
+    [
+     765,
+     2
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 95,
+   "objetoReceta": 250977,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 3171,
+   "skill": 90,
+   "producto": 3383,
+   "cantidad": 1,
+   "mats": [
+    [
+     785,
+     1
+    ],
+    [
+     2450,
+     2
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 160,
+   "objetoReceta": false,
+   "costeInstructor": 450,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 7179,
+   "skill": 90,
+   "producto": 5996,
+   "cantidad": 1,
+   "mats": [
+    [
+     3820,
+     1
+    ],
+    [
+     6370,
+     2
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 160,
+   "objetoReceta": false,
+   "costeInstructor": 405,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 8240,
+   "skill": 90,
+   "producto": 6662,
+   "cantidad": 1,
+   "mats": [
+    [
+     6522,
+     1
+    ],
+    [
+     2449,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 160,
+   "objetoReceta": 6663,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251736,
+   "skill": 90,
+   "producto": 250939,
+   "cantidad": 1,
+   "mats": [
+    [
+     2450,
+     1
+    ],
+    [
+     2449,
+     2
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 95,
+   "gris": 100,
+   "objetoReceta": 250983,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250780,
+   "skill": 95,
+   "producto": 250331,
+   "cantidad": 1,
+   "mats": [
+    [
+     3356,
+     2
+    ],
+    [
+     3357,
+     2
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 105,
+   "objetoReceta": 250367,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1250801,
+   "skill": 95,
+   "producto": 250353,
+   "cantidad": 1,
+   "mats": [
+    [
+     3356,
+     3
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 105,
+   "objetoReceta": 250388,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 2365,
+   "skill": 100,
+   "producto": 2460,
+   "cantidad": 1,
+   "mats": [
+    [
+     2449,
+     2
+    ],
+    [
+     785,
+     2
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 140,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 7255,
+   "skill": 100,
+   "producto": 6051,
+   "cantidad": 1,
+   "mats": [
+    [
+     2453,
+     1
+    ],
+    [
+     2452,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 170,
+   "objetoReceta": 6053,
+   "costeInstructor": false,
+   "costeVendedor": 800,
+   "seLiga": true
+  },
+  {
+   "hechizo": 7841,
+   "skill": 100,
+   "producto": 6372,
+   "cantidad": 1,
+   "mats": [
+    [
+     2452,
+     1
+    ],
+    [
+     6370,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 170,
+   "objetoReceta": false,
+   "costeInstructor": 900,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 3172,
+   "skill": 110,
+   "producto": 3384,
+   "cantidad": 1,
+   "mats": [
+    [
+     785,
+     3
+    ],
+    [
+     3355,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 175,
+   "objetoReceta": 3393,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250795,
+   "skill": 115,
+   "producto": 250346,
+   "cantidad": 1,
+   "mats": [
+    [
+     3358,
+     3
+    ],
+    [
+     3356,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 125,
+   "objetoReceta": 250382,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 3173,
+   "skill": 120,
+   "producto": 3385,
+   "cantidad": 1,
+   "mats": [
+    [
+     785,
+     1
+    ],
+    [
+     3820,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 185,
+   "objetoReceta": false,
+   "costeInstructor": 1350,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 3174,
+   "skill": 120,
+   "producto": 3386,
+   "cantidad": 1,
+   "mats": [
+    [
+     1288,
+     1
+    ],
+    [
+     2453,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 185,
+   "objetoReceta": 3394,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1249631,
+   "skill": 120,
+   "producto": 249430,
+   "cantidad": 1,
+   "mats": [
+    [
+     249424,
+     2
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 155,
+   "objetoReceta": false,
+   "costeInstructor": 1500,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250791,
+   "skill": 120,
+   "producto": 250342,
+   "cantidad": 1,
+   "mats": [
+    [
+     3356,
+     4
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 130,
+   "objetoReceta": 250378,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 3176,
+   "skill": 125,
+   "producto": 3388,
+   "cantidad": 1,
+   "mats": [
+    [
+     2453,
+     2
+    ],
+    [
+     2450,
+     2
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 190,
+   "objetoReceta": false,
+   "costeInstructor": 1350,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 3177,
+   "skill": 130,
+   "producto": 3389,
+   "cantidad": 1,
+   "mats": [
+    [
+     3355,
+     1
+    ],
+    [
+     3820,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 195,
+   "objetoReceta": false,
+   "costeInstructor": 1800,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 7837,
+   "skill": 130,
+   "producto": 6371,
+   "cantidad": 2,
+   "mats": [
+    [
+     6359,
+     2
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 170,
+   "objetoReceta": false,
+   "costeInstructor": 900,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251743,
+   "skill": 130,
+   "producto": 250946,
+   "cantidad": 1,
+   "mats": [
+    [
+     3819,
+     2
+    ],
+    [
+     4625,
+     2
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 140,
+   "objetoReceta": 250990,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 7256,
+   "skill": 135,
+   "producto": 6048,
+   "cantidad": 1,
+   "mats": [
+    [
+     3369,
+     1
+    ],
+    [
+     3356,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 200,
+   "objetoReceta": 6054,
+   "costeInstructor": false,
+   "costeVendedor": 900,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1244646,
+   "skill": 135,
+   "producto": 247240,
+   "cantidad": 1,
+   "mats": [
+    [
+     3372,
+     1
+    ],
+    [
+     2453,
+     1
+    ],
+    [
+     730,
+     1
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 175,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250802,
+   "skill": 135,
+   "producto": 250354,
+   "cantidad": 1,
+   "mats": [
+    [
+     3358,
+     3
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 145,
+   "objetoReceta": 250389,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251731,
+   "skill": 135,
+   "producto": 250934,
+   "cantidad": 1,
+   "mats": [
+    [
+     3355,
+     1
+    ],
+    [
+     3369,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 145,
+   "objetoReceta": 250978,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 2333,
+   "skill": 140,
+   "producto": 3390,
+   "cantidad": 1,
+   "mats": [
+    [
+     3355,
+     1
+    ],
+    [
+     2452,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 205,
+   "objetoReceta": 3396,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 7845,
+   "skill": 140,
+   "producto": 6373,
+   "cantidad": 1,
+   "mats": [
+    [
+     6371,
+     2
+    ],
+    [
+     3356,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 205,
+   "objetoReceta": false,
+   "costeInstructor": 2700,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251737,
+   "skill": 140,
+   "producto": 250940,
+   "cantidad": 1,
+   "mats": [
+    [
+     3818,
+     2
+    ],
+    [
+     2450,
+     2
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 150,
+   "objetoReceta": 250984,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1263005,
+   "skill": 140,
+   "producto": 279970,
+   "cantidad": 1,
+   "mats": [
+    [
+     3372,
+     1
+    ],
+    [
+     3356,
+     1
+    ],
+    [
+     2452,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 140,
+   "objetoReceta": 273085,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250781,
+   "skill": 145,
+   "producto": 250332,
+   "cantidad": 1,
+   "mats": [
+    [
+     3819,
+     2
+    ],
+    [
+     4625,
+     2
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 155,
+   "objetoReceta": 250368,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 3188,
+   "skill": 150,
+   "producto": 3391,
+   "cantidad": 1,
+   "mats": [
+    [
+     2449,
+     1
+    ],
+    [
+     3356,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 215,
+   "objetoReceta": 6211,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 6624,
+   "skill": 150,
+   "producto": 5634,
+   "cantidad": 1,
+   "mats": [
+    [
+     6370,
+     2
+    ],
+    [
+     3820,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 215,
+   "objetoReceta": 5642,
+   "costeInstructor": false,
+   "costeVendedor": 1800,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250783,
+   "skill": 150,
+   "producto": 250334,
+   "cantidad": 1,
+   "mats": [
+    [
+     3821,
+     4
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 160,
+   "objetoReceta": 250370,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250798,
+   "skill": 150,
+   "producto": 250349,
+   "cantidad": 1,
+   "mats": [
+    [
+     3355,
+     3
+    ],
+    [
+     3821,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 160,
+   "objetoReceta": 250385,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 3452,
+   "skill": 160,
+   "producto": 3827,
+   "cantidad": 1,
+   "mats": [
+    [
+     3820,
+     1
+    ],
+    [
+     3356,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 220,
+   "objetoReceta": false,
+   "costeInstructor": 5000,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 3448,
+   "skill": 165,
+   "producto": 3823,
+   "cantidad": 1,
+   "mats": [
+    [
+     3818,
+     1
+    ],
+    [
+     3355,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 225,
+   "objetoReceta": false,
+   "costeInstructor": 5000,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 3449,
+   "skill": 165,
+   "producto": 3824,
+   "cantidad": 2,
+   "mats": [
+    [
+     3818,
+     4
+    ],
+    [
+     3369,
+     4
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 230,
+   "objetoReceta": 6068,
+   "costeInstructor": false,
+   "costeVendedor": 1500,
+   "seLiga": true
+  },
+  {
+   "hechizo": 7257,
+   "skill": 165,
+   "producto": 6049,
+   "cantidad": 1,
+   "mats": [
+    [
+     4402,
+     1
+    ],
+    [
+     6371,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 250,
+   "objetoReceta": 6055,
+   "costeInstructor": false,
+   "costeVendedor": 1500,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1250796,
+   "skill": 165,
+   "producto": 250347,
+   "cantidad": 1,
+   "mats": [
+    [
+     8836,
+     3
+    ],
+    [
+     8831,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 175,
+   "objetoReceta": 250383,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 3450,
+   "skill": 175,
+   "producto": 3825,
+   "cantidad": 1,
+   "mats": [
+    [
+     3355,
+     1
+    ],
+    [
+     3821,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 235,
+   "objetoReceta": 3830,
+   "costeInstructor": 6000,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 6618,
+   "skill": 175,
+   "producto": 5633,
+   "cantidad": 1,
+   "mats": [
+    [
+     5637,
+     1
+    ],
+    [
+     3356,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 235,
+   "objetoReceta": 5643,
+   "costeInstructor": false,
+   "costeVendedor": 2000,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1244647,
+   "skill": 175,
+   "producto": 247241,
+   "cantidad": 1,
+   "mats": [
+    [
+     3372,
+     1
+    ],
+    [
+     3356,
+     1
+    ],
+    [
+     730,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 215,
+   "objetoReceta": false,
+   "costeInstructor": 1500,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250790,
+   "skill": 175,
+   "producto": 250341,
+   "cantidad": 1,
+   "mats": [
+    [
+     8839,
+     3
+    ],
+    [
+     8836,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 185,
+   "objetoReceta": 250377,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 3451,
+   "skill": 180,
+   "producto": 3826,
+   "cantidad": 1,
+   "mats": [
+    [
+     3357,
+     1
+    ],
+    [
+     2453,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 240,
+   "objetoReceta": 3831,
+   "costeInstructor": 2880,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11447,
+   "skill": 180,
+   "producto": 8827,
+   "cantidad": 1,
+   "mats": [
+    [
+     6370,
+     1
+    ],
+    [
+     3357,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 230,
+   "objetoReceta": 288206,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251744,
+   "skill": 180,
+   "producto": 250947,
+   "cantidad": 1,
+   "mats": [
+    [
+     8836,
+     2
+    ],
+    [
+     8831,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 190,
+   "objetoReceta": 250991,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 11449,
+   "skill": 185,
+   "producto": 8949,
+   "cantidad": 1,
+   "mats": [
+    [
+     3820,
+     1
+    ],
+    [
+     3821,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 245,
+   "objetoReceta": false,
+   "costeInstructor": 6500,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251732,
+   "skill": 185,
+   "producto": 250935,
+   "cantidad": 1,
+   "mats": [
+    [
+     3356,
+     2
+    ],
+    [
+     3818,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 195,
+   "objetoReceta": 250979,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 7258,
+   "skill": 190,
+   "producto": 6050,
+   "cantidad": 1,
+   "mats": [
+    [
+     3819,
+     1
+    ],
+    [
+     3821,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 245,
+   "objetoReceta": 6056,
+   "costeInstructor": false,
+   "costeVendedor": 2000,
+   "seLiga": true
+  },
+  {
+   "hechizo": 7259,
+   "skill": 190,
+   "producto": 6052,
+   "cantidad": 1,
+   "mats": [
+    [
+     3357,
+     1
+    ],
+    [
+     3820,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 250,
+   "objetoReceta": 6057,
+   "costeInstructor": false,
+   "costeVendedor": 2000,
+   "seLiga": true
+  },
+  {
+   "hechizo": 21923,
+   "skill": 190,
+   "producto": 17708,
+   "cantidad": 1,
+   "mats": [
+    [
+     3819,
+     2
+    ],
+    [
+     3358,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 250,
+   "objetoReceta": 17709,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251738,
+   "skill": 190,
+   "producto": 250941,
+   "cantidad": 1,
+   "mats": [
+    [
+     4625,
+     3
+    ],
+    [
+     3818,
+     2
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 200,
+   "objetoReceta": 250985,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 3453,
+   "skill": 195,
+   "producto": 3828,
+   "cantidad": 1,
+   "mats": [
+    [
+     3358,
+     1
+    ],
+    [
+     3818,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": 3832,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11450,
+   "skill": 195,
+   "producto": 8951,
+   "cantidad": 1,
+   "mats": [
+    [
+     3355,
+     1
+    ],
+    [
+     3821,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": false,
+   "costeInstructor": 7500,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250776,
+   "skill": 195,
+   "producto": 250327,
+   "cantidad": 1,
+   "mats": [
+    [
+     3818,
+     2
+    ],
+    [
+     3821,
+     2
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 205,
+   "objetoReceta": 250363,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250782,
+   "skill": 195,
+   "producto": 250333,
+   "cantidad": 1,
+   "mats": [
+    [
+     8836,
+     3
+    ],
+    [
+     8831,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 205,
+   "objetoReceta": 250369,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 3454,
+   "skill": 200,
+   "producto": 3829,
+   "cantidad": 2,
+   "mats": [
+    [
+     3358,
+     4
+    ],
+    [
+     3819,
+     2
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 260,
+   "objetoReceta": 14634,
+   "costeInstructor": false,
+   "costeVendedor": 2500,
+   "seLiga": true
+  },
+  {
+   "hechizo": 12609,
+   "skill": 200,
+   "producto": 10592,
+   "cantidad": 1,
+   "mats": [
+    [
+     3821,
+     1
+    ],
+    [
+     3818,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": 8000,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250784,
+   "skill": 200,
+   "producto": 250335,
+   "cantidad": 1,
+   "mats": [
+    [
+     8838,
+     4
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 210,
+   "objetoReceta": 250371,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 11448,
+   "skill": 205,
+   "producto": 6149,
+   "cantidad": 1,
+   "mats": [
+    [
+     3358,
+     1
+    ],
+    [
+     3821,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": 9000,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11451,
+   "skill": 205,
+   "producto": 8956,
+   "cantidad": 1,
+   "mats": [
+    [
+     4625,
+     1
+    ],
+    [
+     3821,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": 8000,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250775,
+   "skill": 205,
+   "producto": 250326,
+   "cantidad": 1,
+   "mats": [
+    [
+     3818,
+     3
+    ],
+    [
+     3358,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 210,
+   "objetoReceta": 250362,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11453,
+   "skill": 210,
+   "producto": 9036,
+   "cantidad": 1,
+   "mats": [
+    [
+     3358,
+     1
+    ],
+    [
+     8831,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 9293,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11456,
+   "skill": 210,
+   "producto": 9061,
+   "cantidad": 2,
+   "mats": [
+    [
+     4625,
+     1
+    ],
+    [
+     9260,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 10644,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 4942,
+   "skill": 215,
+   "producto": 4623,
+   "cantidad": 1,
+   "mats": [
+    [
+     3858,
+     1
+    ],
+    [
+     3821,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 270,
+   "objetoReceta": 4624,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 22808,
+   "skill": 215,
+   "producto": 18294,
+   "cantidad": 1,
+   "mats": [
+    [
+     7972,
+     1
+    ],
+    [
+     8831,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 270,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1249632,
+   "skill": 215,
+   "producto": 249431,
+   "cantidad": 1,
+   "mats": [
+    [
+     249274,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 270,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11452,
+   "skill": 225,
+   "producto": 9030,
+   "cantidad": 1,
+   "mats": [
+    [
+     7067,
+     1
+    ],
+    [
+     3821,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11458,
+   "skill": 225,
+   "producto": 9144,
+   "cantidad": 1,
+   "mats": [
+    [
+     8153,
+     1
+    ],
+    [
+     8831,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 250,
+   "objetoReceta": 9294,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11459,
+   "skill": 225,
+   "producto": 9149,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     4
+    ],
+    [
+     9262,
+     1
+    ],
+    [
+     8831,
+     4
+    ],
+    [
+     4625,
+     4
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 280,
+   "objetoReceta": 9303,
+   "costeInstructor": false,
+   "costeVendedor": 8000,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11479,
+   "skill": 225,
+   "producto": 3577,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 280,
+   "objetoReceta": 9304,
+   "costeInstructor": false,
+   "costeVendedor": 8000,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11480,
+   "skill": 225,
+   "producto": 6037,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 280,
+   "objetoReceta": 9305,
+   "costeInstructor": false,
+   "costeVendedor": 8000,
+   "seLiga": true
+  },
+  {
+   "hechizo": 11460,
+   "skill": 230,
+   "producto": 9154,
+   "cantidad": 1,
+   "mats": [
+    [
+     8836,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 285,
+   "objetoReceta": false,
+   "costeInstructor": 5000,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 15833,
+   "skill": 230,
+   "producto": 12190,
+   "cantidad": 1,
+   "mats": [
+    [
+     8831,
+     3
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 285,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1244648,
+   "skill": 230,
+   "producto": 247242,
+   "cantidad": 1,
+   "mats": [
+    [
+     8925,
+     1
+    ],
+    [
+     8838,
+     1
+    ],
+    [
+     730,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 270,
+   "objetoReceta": false,
+   "costeInstructor": 5000,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251745,
+   "skill": 230,
+   "producto": 250948,
+   "cantidad": 1,
+   "mats": [
+    [
+     8838,
+     2
+    ],
+    [
+     8836,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 235,
+   "gris": 240,
+   "objetoReceta": 250992,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11461,
+   "skill": 235,
+   "producto": 9155,
+   "cantidad": 1,
+   "mats": [
+    [
+     8839,
+     1
+    ],
+    [
+     3821,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 290,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11464,
+   "skill": 235,
+   "producto": 9172,
+   "cantidad": 1,
+   "mats": [
+    [
+     8845,
+     1
+    ],
+    [
+     8838,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 290,
+   "objetoReceta": 9295,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11465,
+   "skill": 235,
+   "producto": 9179,
+   "cantidad": 1,
+   "mats": [
+    [
+     8839,
+     1
+    ],
+    [
+     3358,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 290,
+   "objetoReceta": false,
+   "costeInstructor": 12000,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251733,
+   "skill": 235,
+   "producto": 250936,
+   "cantidad": 1,
+   "mats": [
+    [
+     3819,
+     2
+    ],
+    [
+     3358,
+     2
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 245,
+   "objetoReceta": 250980,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11466,
+   "skill": 240,
+   "producto": 9088,
+   "cantidad": 1,
+   "mats": [
+    [
+     8836,
+     1
+    ],
+    [
+     8839,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 295,
+   "objetoReceta": 9296,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11467,
+   "skill": 240,
+   "producto": 9187,
+   "cantidad": 1,
+   "mats": [
+    [
+     8838,
+     1
+    ],
+    [
+     3821,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 295,
+   "objetoReceta": false,
+   "costeInstructor": 12000,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11468,
+   "skill": 240,
+   "producto": 9197,
+   "cantidad": 1,
+   "mats": [
+    [
+     8831,
+     3
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 295,
+   "objetoReceta": 9297,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251739,
+   "skill": 240,
+   "producto": 250942,
+   "cantidad": 1,
+   "mats": [
+    [
+     8839,
+     3
+    ],
+    [
+     4625,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 250,
+   "objetoReceta": 250986,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11472,
+   "skill": 245,
+   "producto": 9206,
+   "cantidad": 1,
+   "mats": [
+    [
+     8838,
+     1
+    ],
+    [
+     8846,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 300,
+   "objetoReceta": 9298,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11473,
+   "skill": 245,
+   "producto": 9210,
+   "cantidad": 2,
+   "mats": [
+    [
+     8845,
+     2
+    ],
+    [
+     4342,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 300,
+   "objetoReceta": 9302,
+   "costeInstructor": false,
+   "costeVendedor": 9000,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1251751,
+   "skill": 245,
+   "producto": 250953,
+   "cantidad": 1,
+   "mats": [
+    [
+     13465,
+     2
+    ],
+    [
+     4625,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 255,
+   "objetoReceta": 250997,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 3175,
+   "skill": 250,
+   "producto": 3387,
+   "cantidad": 1,
+   "mats": [
+    [
+     8839,
+     2
+    ],
+    [
+     8845,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 315,
+   "objetoReceta": 3395,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11476,
+   "skill": 250,
+   "producto": 9264,
+   "cantidad": 1,
+   "mats": [
+    [
+     8845,
+     3
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 305,
+   "objetoReceta": 9301,
+   "costeInstructor": false,
+   "costeVendedor": 9411,
+   "seLiga": false
+  },
+  {
+   "hechizo": 11477,
+   "skill": 250,
+   "producto": 9224,
+   "cantidad": 1,
+   "mats": [
+    [
+     8846,
+     1
+    ],
+    [
+     8845,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 305,
+   "objetoReceta": 9300,
+   "costeInstructor": false,
+   "costeVendedor": 10000,
+   "seLiga": true
+  },
+  {
+   "hechizo": 11478,
+   "skill": 250,
+   "producto": 9233,
+   "cantidad": 1,
+   "mats": [
+    [
+     8846,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 305,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17551,
+   "skill": 250,
+   "producto": 13423,
+   "cantidad": 2,
+   "mats": [
+    [
+     13422,
+     1
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": 15000,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 26277,
+   "skill": 250,
+   "producto": 21546,
+   "cantidad": 1,
+   "mats": [
+    [
+     6371,
+     3
+    ],
+    [
+     4625,
+     3
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 305,
+   "objetoReceta": 21547,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1231583,
+   "skill": 250,
+   "producto": 241650,
+   "cantidad": 1,
+   "mats": [
+    [
+     8925,
+     1
+    ],
+    [
+     13466,
+     1
+    ],
+    [
+     730,
+     1
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 330,
+   "objetoReceta": 241651,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1244421,
+   "skill": 250,
+   "producto": 246948,
+   "cantidad": 1,
+   "mats": [
+    [
+     3819,
+     4
+    ],
+    [
+     8846,
+     2
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 270,
+   "objetoReceta": 236754,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1250778,
+   "skill": 250,
+   "producto": 250329,
+   "cantidad": 1,
+   "mats": [
+    [
+     13464,
+     2
+    ],
+    [
+     8838,
+     4
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 260,
+   "objetoReceta": 250365,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 17552,
+   "skill": 255,
+   "producto": 13442,
+   "cantidad": 1,
+   "mats": [
+    [
+     8846,
+     3
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 310,
+   "objetoReceta": 13476,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17553,
+   "skill": 260,
+   "producto": 13443,
+   "cantidad": 1,
+   "mats": [
+    [
+     8838,
+     2
+    ],
+    [
+     8839,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 315,
+   "objetoReceta": 13477,
+   "costeInstructor": false,
+   "costeVendedor": 12631,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17554,
+   "skill": 265,
+   "producto": 13445,
+   "cantidad": 1,
+   "mats": [
+    [
+     13423,
+     2
+    ],
+    [
+     8838,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 320,
+   "objetoReceta": 13478,
+   "costeInstructor": false,
+   "costeVendedor": 13000,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1251749,
+   "skill": 265,
+   "producto": 250951,
+   "cantidad": 1,
+   "mats": [
+    [
+     8845,
+     2
+    ],
+    [
+     3369,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 275,
+   "objetoReceta": 250995,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 17555,
+   "skill": 270,
+   "producto": 13447,
+   "cantidad": 1,
+   "mats": [
+    [
+     13463,
+     1
+    ],
+    [
+     13466,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 325,
+   "objetoReceta": 13479,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17187,
+   "skill": 275,
+   "producto": 12360,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     1
+    ],
+    [
+     12363,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 290,
+   "objetoReceta": 12958,
+   "costeInstructor": false,
+   "costeVendedor": 50000,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17557,
+   "skill": 275,
+   "producto": 13453,
+   "cantidad": 1,
+   "mats": [
+    [
+     8846,
+     2
+    ],
+    [
+     13466,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 330,
+   "objetoReceta": 13481,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17559,
+   "skill": 275,
+   "producto": 7078,
+   "cantidad": 1,
+   "mats": [
+    [
+     7082,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 290,
+   "objetoReceta": 13482,
+   "costeInstructor": false,
+   "costeVendedor": 15000,
+   "seLiga": true
+  },
+  {
+   "hechizo": 17560,
+   "skill": 275,
+   "producto": 7076,
+   "cantidad": 1,
+   "mats": [
+    [
+     7078,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 290,
+   "objetoReceta": 13483,
+   "costeInstructor": false,
+   "costeVendedor": 15000,
+   "seLiga": true
+  },
+  {
+   "hechizo": 17561,
+   "skill": 275,
+   "producto": 7080,
+   "cantidad": 1,
+   "mats": [
+    [
+     7076,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 290,
+   "objetoReceta": 13484,
+   "costeInstructor": false,
+   "costeVendedor": 15000,
+   "seLiga": true
+  },
+  {
+   "hechizo": 17562,
+   "skill": 275,
+   "producto": 7082,
+   "cantidad": 1,
+   "mats": [
+    [
+     7080,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 290,
+   "objetoReceta": 13485,
+   "costeInstructor": false,
+   "costeVendedor": 15000,
+   "seLiga": true
+  },
+  {
+   "hechizo": 17563,
+   "skill": 275,
+   "producto": 7080,
+   "cantidad": 1,
+   "mats": [
+    [
+     12808,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 290,
+   "objetoReceta": 13486,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17564,
+   "skill": 275,
+   "producto": 12808,
+   "cantidad": 1,
+   "mats": [
+    [
+     7080,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 290,
+   "objetoReceta": 13487,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17565,
+   "skill": 275,
+   "producto": 7076,
+   "cantidad": 1,
+   "mats": [
+    [
+     12803,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 290,
+   "objetoReceta": 13488,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17566,
+   "skill": 275,
+   "producto": 12803,
+   "cantidad": 1,
+   "mats": [
+    [
+     7076,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 290,
+   "objetoReceta": 13489,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17632,
+   "skill": 275,
+   "producto": 13503,
+   "cantidad": 1,
+   "mats": [
+    [
+     7078,
+     8
+    ],
+    [
+     7076,
+     8
+    ],
+    [
+     7082,
+     8
+    ],
+    [
+     7080,
+     8
+    ],
+    [
+     12803,
+     8
+    ],
+    [
+     9262,
+     2
+    ],
+    [
+     13468,
+     4
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 330,
+   "objetoReceta": 13517,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 24365,
+   "skill": 275,
+   "producto": 20007,
+   "cantidad": 1,
+   "mats": [
+    [
+     13463,
+     1
+    ],
+    [
+     13466,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 330,
+   "objetoReceta": 20011,
+   "costeInstructor": false,
+   "costeVendedor": 56250,
+   "seLiga": true
+  },
+  {
+   "hechizo": 24366,
+   "skill": 275,
+   "producto": 20002,
+   "cantidad": 1,
+   "mats": [
+    [
+     13463,
+     2
+    ],
+    [
+     13464,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 330,
+   "objetoReceta": 20012,
+   "costeInstructor": false,
+   "costeVendedor": 56250,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1250777,
+   "skill": 275,
+   "producto": 250328,
+   "cantidad": 1,
+   "mats": [
+    [
+     13463,
+     3
+    ],
+    [
+     8846,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 285,
+   "objetoReceta": 250364,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1250787,
+   "skill": 275,
+   "producto": 250338,
+   "cantidad": 1,
+   "mats": [
+    [
+     13463,
+     4
+    ],
+    [
+     13464,
+     2
+    ],
+    [
+     18256,
+     1
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 285,
+   "objetoReceta": 250374,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1250797,
+   "skill": 275,
+   "producto": 250348,
+   "cantidad": 1,
+   "mats": [
+    [
+     13463,
+     3
+    ],
+    [
+     8846,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 285,
+   "objetoReceta": 250384,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1250799,
+   "skill": 275,
+   "producto": 250350,
+   "cantidad": 1,
+   "mats": [
+    [
+     8846,
+     3
+    ],
+    [
+     8845,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 285,
+   "objetoReceta": 250386,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1251748,
+   "skill": 275,
+   "producto": 250950,
+   "cantidad": 1,
+   "mats": [
+    [
+     8846,
+     3
+    ],
+    [
+     13466,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 285,
+   "objetoReceta": 250994,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1317279,
+   "skill": 275,
+   "producto": 251290,
+   "cantidad": 1,
+   "mats": [
+    [
+     251291,
+     1
+    ],
+    [
+     248819,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 290,
+   "objetoReceta": 284871,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17570,
+   "skill": 280,
+   "producto": 13455,
+   "cantidad": 1,
+   "mats": [
+    [
+     13423,
+     3
+    ],
+    [
+     10620,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 335,
+   "objetoReceta": 13490,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17571,
+   "skill": 280,
+   "producto": 13452,
+   "cantidad": 1,
+   "mats": [
+    [
+     13465,
+     2
+    ],
+    [
+     13466,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 335,
+   "objetoReceta": 13491,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1250786,
+   "skill": 280,
+   "producto": 250337,
+   "cantidad": 1,
+   "mats": [
+    [
+     13463,
+     4
+    ],
+    [
+     13465,
+     2
+    ],
+    [
+     18256,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 290,
+   "objetoReceta": 250373,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1251747,
+   "skill": 280,
+   "producto": 250949,
+   "cantidad": 1,
+   "mats": [
+    [
+     13463,
+     3
+    ],
+    [
+     8838,
+     1
+    ],
+    [
+     18256,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 290,
+   "objetoReceta": 250993,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1251752,
+   "skill": 280,
+   "producto": 250954,
+   "cantidad": 1,
+   "mats": [
+    [
+     4625,
+     2
+    ],
+    [
+     3819,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 290,
+   "objetoReceta": 250998,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1251753,
+   "skill": 280,
+   "producto": 250955,
+   "cantidad": 1,
+   "mats": [
+    [
+     8846,
+     2
+    ],
+    [
+     13466,
+     2
+    ],
+    [
+     18256,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 290,
+   "objetoReceta": 250999,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 17572,
+   "skill": 285,
+   "producto": 13462,
+   "cantidad": 1,
+   "mats": [
+    [
+     13467,
+     2
+    ],
+    [
+     13466,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 340,
+   "objetoReceta": 13492,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17573,
+   "skill": 285,
+   "producto": 13454,
+   "cantidad": 1,
+   "mats": [
+    [
+     13463,
+     3
+    ],
+    [
+     13465,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 340,
+   "objetoReceta": 13493,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 24367,
+   "skill": 285,
+   "producto": 20008,
+   "cantidad": 1,
+   "mats": [
+    [
+     13467,
+     2
+    ],
+    [
+     13465,
+     2
+    ],
+    [
+     10286,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 340,
+   "objetoReceta": 20013,
+   "costeInstructor": false,
+   "costeVendedor": 56250,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1250785,
+   "skill": 285,
+   "producto": 250336,
+   "cantidad": 1,
+   "mats": [
+    [
+     13464,
+     3
+    ],
+    [
+     13463,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 295,
+   "objetoReceta": 250372,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1250792,
+   "skill": 285,
+   "producto": 250343,
+   "cantidad": 1,
+   "mats": [
+    [
+     13464,
+     4
+    ],
+    [
+     8838,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 295,
+   "objetoReceta": 250379,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1251734,
+   "skill": 285,
+   "producto": 250937,
+   "cantidad": 1,
+   "mats": [
+    [
+     13463,
+     2
+    ],
+    [
+     13465,
+     1
+    ],
+    [
+     18256,
+     1
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 295,
+   "objetoReceta": 250981,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 17574,
+   "skill": 290,
+   "producto": 13457,
+   "cantidad": 1,
+   "mats": [
+    [
+     7068,
+     1
+    ],
+    [
+     13463,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 345,
+   "objetoReceta": 13494,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17575,
+   "skill": 290,
+   "producto": 13456,
+   "cantidad": 1,
+   "mats": [
+    [
+     7070,
+     1
+    ],
+    [
+     13463,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 345,
+   "objetoReceta": 13495,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17576,
+   "skill": 290,
+   "producto": 13458,
+   "cantidad": 1,
+   "mats": [
+    [
+     7067,
+     1
+    ],
+    [
+     13463,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 345,
+   "objetoReceta": 13496,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17577,
+   "skill": 290,
+   "producto": 13461,
+   "cantidad": 1,
+   "mats": [
+    [
+     11176,
+     1
+    ],
+    [
+     13463,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 345,
+   "objetoReceta": 13497,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17578,
+   "skill": 290,
+   "producto": 13459,
+   "cantidad": 1,
+   "mats": [
+    [
+     3824,
+     1
+    ],
+    [
+     13463,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 345,
+   "objetoReceta": 13499,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17579,
+   "skill": 290,
+   "producto": 13460,
+   "cantidad": 1,
+   "mats": [
+    [
+     7069,
+     1
+    ],
+    [
+     13463,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 345,
+   "objetoReceta": 13500,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 24368,
+   "skill": 290,
+   "producto": 20004,
+   "cantidad": 1,
+   "mats": [
+    [
+     8846,
+     1
+    ],
+    [
+     13466,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 345,
+   "objetoReceta": 20014,
+   "costeInstructor": false,
+   "costeVendedor": 52941,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1251740,
+   "skill": 290,
+   "producto": 250943,
+   "cantidad": 1,
+   "mats": [
+    [
+     13466,
+     3
+    ],
+    [
+     8839,
+     2
+    ],
+    [
+     18256,
+     1
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 300,
+   "objetoReceta": 250987,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 17580,
+   "skill": 295,
+   "producto": 13444,
+   "cantidad": 1,
+   "mats": [
+    [
+     13463,
+     3
+    ],
+    [
+     13467,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 350,
+   "objetoReceta": 13501,
+   "costeInstructor": false,
+   "costeVendedor": 30000,
+   "seLiga": true
+  },
+  {
+   "hechizo": 17634,
+   "skill": 300,
+   "producto": 13506,
+   "cantidad": 1,
+   "mats": [
+    [
+     13423,
+     30
+    ],
+    [
+     13465,
+     10
+    ],
+    [
+     13468,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 330,
+   "objetoReceta": 13518,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17635,
+   "skill": 300,
+   "producto": 13510,
+   "cantidad": 1,
+   "mats": [
+    [
+     8846,
+     30
+    ],
+    [
+     13423,
+     10
+    ],
+    [
+     13468,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 330,
+   "objetoReceta": 13519,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17636,
+   "skill": 300,
+   "producto": 13511,
+   "cantidad": 1,
+   "mats": [
+    [
+     13463,
+     30
+    ],
+    [
+     13467,
+     10
+    ],
+    [
+     13468,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 330,
+   "objetoReceta": 13520,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17637,
+   "skill": 300,
+   "producto": 13512,
+   "cantidad": 1,
+   "mats": [
+    [
+     13463,
+     30
+    ],
+    [
+     13465,
+     10
+    ],
+    [
+     13468,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 330,
+   "objetoReceta": 13521,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 17638,
+   "skill": 300,
+   "producto": 13513,
+   "cantidad": 1,
+   "mats": [
+    [
+     13467,
+     30
+    ],
+    [
+     13465,
+     10
+    ],
+    [
+     13468,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 330,
+   "objetoReceta": 13522,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 22732,
+   "skill": 300,
+   "producto": 18253,
+   "cantidad": 1,
+   "mats": [
+    [
+     10286,
+     1
+    ],
+    [
+     13464,
+     4
+    ],
+    [
+     13463,
+     4
+    ],
+    [
+     18256,
+     1
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 330,
+   "objetoReceta": 18257,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 25146,
+   "skill": 300,
+   "producto": 7068,
+   "cantidad": 3,
+   "mats": [
+    [
+     7077,
+     1
+    ]
+   ],
+   "amarillo": 301,
+   "gris": 310,
+   "objetoReceta": 20761,
+   "costeInstructor": false,
+   "costeVendedor": 127058,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1250800,
+   "skill": 300,
+   "producto": 250351,
+   "cantidad": 1,
+   "mats": [
+    [
+     8846,
+     3
+    ],
+    [
+     8839,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 310,
+   "objetoReceta": 250387,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1263078,
+   "skill": 300,
+   "producto": 279990,
+   "cantidad": 1,
+   "mats": [
+    [
+     273125,
+     1
+    ],
+    [
+     8925,
+     1
+    ],
+    [
+     13463,
+     2
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 300,
+   "objetoReceta": 273112,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  },
+  {
+   "hechizo": 1293559,
+   "skill": 300,
+   "producto": 274273,
+   "cantidad": 1,
+   "mats": [
+    [
+     248822,
+     1
+    ],
+    [
+     248821,
+     12
+    ],
+    [
+     13464,
+     9
+    ],
+    [
+     18256,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274277,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1293560,
+   "skill": 300,
+   "producto": 274274,
+   "cantidad": 1,
+   "mats": [
+    [
+     248822,
+     1
+    ],
+    [
+     248821,
+     18
+    ],
+    [
+     13465,
+     6
+    ],
+    [
+     18256,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274278,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1293561,
+   "skill": 300,
+   "producto": 274275,
+   "cantidad": 1,
+   "mats": [
+    [
+     248822,
+     1
+    ],
+    [
+     248823,
+     12
+    ],
+    [
+     13463,
+     9
+    ],
+    [
+     18256,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274279,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 1293562,
+   "skill": 300,
+   "producto": 274276,
+   "cantidad": 1,
+   "mats": [
+    [
+     248822,
+     1
+    ],
+    [
+     248823,
+     18
+    ],
+    [
+     13467,
+     6
+    ],
+    [
+     18256,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274280,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true
+  },
+  {
+   "hechizo": 24266,
+   "skill": 315,
+   "producto": 19931,
+   "cantidad": 3,
+   "mats": [
+    [
+     12938,
+     1
+    ],
+    [
+     19943,
+     1
+    ],
+    [
+     12804,
+     6
+    ],
+    [
+     13468,
+     1
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 330,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false
+  }
+ ],
+ "vendedor": {
+  "3371": 20,
+  "3372": 200,
+  "4342": 2500,
+  "8925": 2500,
+  "18256": 30000
+ }
+}
