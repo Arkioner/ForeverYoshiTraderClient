@@ -3,6 +3,10 @@ import { useDatosCtx } from './contexto';
 import { edadMs, fiabilidad, normalizar, oroDia, precioVentaMedio, tasaVenta, ventasDia } from './calculos';
 import { Fiabilidad, NombreObjeto, Precio, PrecioMin, duracion, nombreObjeto, num, pct } from './formato';
 import { CASAS, type CasaId, type Objeto, type Resumen } from './tipos';
+import { Chispa, useChispas, type FilaChispa } from './Chispa';
+import Estrella from './Estrella';
+import { DetalleMovil, SelectorOrden, TarjetaMovil, useEsMovil } from './movil';
+import { useSesion } from './contexto';
 
 interface Col {
   k: string;
@@ -11,16 +15,20 @@ interface Col {
   extra?: boolean;
   izq?: boolean;
   valor: (r: Resumen, o: Objeto | undefined, ahora: number) => number | string | null;
-  ver: (r: Resumen, o: Objeto | undefined, ahora: number) => ReactNode;
+  ver: (r: Resumen, o: Objeto | undefined, ahora: number, chispa: FilaChispa | null | undefined) => ReactNode;
+  /** no se puede ordenar por esta columna */
+  sinOrden?: boolean;
 }
 
 const NIVEL = { alta: 3, media: 2, baja: 1 };
 
 const COLS: Col[] = [
   { k: 'objeto', titulo: 'Objeto', izq: true, tip: 'Nombre del objeto. Si aún no lo conocemos aparece como "Objeto #número".',
-    valor: (r, o) => normalizar(nombreObjeto(r.item, o)), ver: (r, o) => <NombreObjeto id={r.item} objeto={o} /> },
+    valor: (r, o) => normalizar(nombreObjeto(r.item, o)), ver: (r, o) => <><Estrella item={r.item} /><NombreObjeto id={r.item} objeto={o} /></> },
   { k: 'precio_min', titulo: 'Precio mín', tip: 'El precio por unidad más barato que hay ahora en la subasta.',
     valor: (r) => r.precio_min, ver: (r) => <PrecioMin r={r} /> },
+  { k: 'chispa', titulo: '24 h', sinOrden: true, tip: 'Precio mínimo de las últimas 24 horas. El punto es el precio de ahora: verde si está en el tercio bajo del rango, rojo si en el alto, gris si en medio.',
+    valor: () => null, ver: (r, _o, a, ch) => <Chispa fila={ch} actual={r.precio_min} ahora={a} /> },
   { k: 'mediana', titulo: 'Mediana', tip: 'El precio "normal" ahora: la mitad de las unidades en venta cuestan menos y la otra mitad más.',
     valor: (r) => r.mediana, ver: (r) => <Precio v={r.mediana} /> },
   { k: 'listadas', titulo: 'En venta', tip: 'Unidades que hay a la venta ahora mismo.',
@@ -58,13 +66,16 @@ const COLS: Col[] = [
 
 const POR_PAGINA = 100;
 
-export default function Mercado() {
+export default function Mercado({ activo }: { activo: boolean }) {
   const { datos, ahora } = useDatosCtx();
   const [casa, setCasa] = useState<CasaId>(113);
   const [busca, setBusca] = useState('');
   const [clase, setClase] = useState('');
   const [minVentas, setMinVentas] = useState(0);
   const [soloFiable, setSoloFiable] = useState(true);
+  const [soloFavoritos, setSoloFavoritos] = useState(false);
+  const movil = useEsMovil();
+  const { vigilados } = useSesion();
   const [sinBasura, setSinBasura] = useState(false);
   const [orden, setOrden] = useState<{ k: string; desc: boolean }>({ k: 'oroDia', desc: true });
   const [pagina, setPagina] = useState(0);
@@ -83,7 +94,9 @@ export default function Mercado() {
 
   const filtradas = useMemo(() => {
     const q = normalizar(busca.trim());
+    const favs = new Set(vigilados.map((v) => v.item));
     return filasCasa.filter((r) => {
+      if (soloFavoritos && !favs.has(r.item)) return false;
       const o = datos.objetos.get(r.item);
       if (q && !normalizar(nombreObjeto(r.item, o)).includes(q) && !String(r.item).includes(q)) return false;
       if (clase && o?.clase !== clase) return false;
@@ -92,7 +105,7 @@ export default function Mercado() {
       if (soloFiable && fiabilidad(r).nivel === 'baja') return false;
       return true;
     });
-  }, [filasCasa, datos, busca, clase, minVentas, soloFiable, sinBasura]);
+  }, [filasCasa, datos, busca, clase, minVentas, soloFiable, sinBasura, soloFavoritos, vigilados]);
 
   const colsVisibles = COLS.filter((c) => !c.extra || extrasOn[c.k]);
   const colOrden = COLS.find((c) => c.k === orden.k) ?? COLS[0];
@@ -115,8 +128,12 @@ export default function Mercado() {
   const pag = Math.min(pagina, paginas - 1);
   const visibles = ordenadas.slice(pag * POR_PAGINA, (pag + 1) * POR_PAGINA);
 
+  const idsVisibles = useMemo(() => visibles.map((r) => r.item), [visibles]);
+  const chispaDe = useChispas(casa, idsVisibles, activo);
+
   const cambia = <T,>(set: (v: T) => void) => (v: T) => { set(v); setPagina(0); };
   const clicOrden = (k: string) => {
+    if (COLS.find((c) => c.k === k)?.sinOrden) return;
     setOrden((o) => (o.k === k ? { k, desc: !o.desc } : { k, desc: k !== 'objeto' }));
     setPagina(0);
   };
@@ -154,6 +171,10 @@ export default function Mercado() {
           <input type="checkbox" checked={sinBasura} onChange={(e) => cambia(setSinBasura)(e.target.checked)} />
           Ocultar basura (calidad POOR)
         </label>
+        <label className="check">
+          <input type="checkbox" checked={soloFavoritos} onChange={(e) => cambia(setSoloFavoritos)(e.target.checked)} />
+          Solo favoritos
+        </label>
         <button onClick={() => setVerExtras((v) => !v)}>Columnas {verExtras ? '▲' : '▼'}</button>
       </div>
       {verExtras && (
@@ -169,12 +190,39 @@ export default function Mercado() {
       <div className="pie-tabla">
         <span>{num(ordenadas.length)} objetos</span>
       </div>
+      {movil && (
+        <SelectorOrden opciones={colsVisibles.filter((c) => !c.sinOrden)} k={orden.k} desc={orden.desc}
+          onCambio={(k) => { setOrden({ k, desc: k !== 'objeto' }); setPagina(0); }}
+          onDir={() => { setOrden((o) => ({ ...o, desc: !o.desc })); setPagina(0); }} />
+      )}
+      {movil ? (
+        <div>
+          {visibles.map((r) => {
+            const o = datos.objetos.get(r.item);
+            const ver = (k: string) => COLS.find((c) => c.k === k)!.ver(r, o, ahora, chispaDe(r.item));
+            const ya = ['objeto', 'precio_min', 'chispa', 'ventasDia', 'oroDia', 'fiab'];
+            return (
+              <TarjetaMovil key={r.item}
+                titulo={<><Estrella item={r.item} /><a href={`#objeto/${r.item}`} className="enlace-objeto"><NombreObjeto id={r.item} objeto={o} /></a></>}
+                cifras={[
+                  { etiqueta: 'Precio mín', valor: ver('precio_min') },
+                  { etiqueta: 'Ventas/día', valor: ver('ventasDia') },
+                  { etiqueta: 'Oro/día', valor: ver('oroDia') },
+                ]}
+                extra={<>{ver('chispa')} {ver('fiab')}</>}
+                detalle={<DetalleMovil filas={colsVisibles.filter((c) => !ya.includes(c.k)).map((c) => ({ etiqueta: c.titulo, valor: c.ver(r, o, ahora, undefined) }))} />}
+              />
+            );
+          })}
+          {visibles.length === 0 && <p className="muted">Ningún objeto cumple los filtros. Prueba a quitar "Solo fiabilidad media o alta".</p>}
+        </div>
+      ) : (
       <div className="tabla-caja">
         <table>
           <thead>
             <tr>
               {colsVisibles.map((c) => (
-                <th key={c.k} title={c.tip} className={`orden ${c.izq ? 'izq' : ''} ${orden.k === c.k ? 'activa' : ''}`} onClick={() => clicOrden(c.k)}>
+                <th key={c.k} title={c.tip} className={`${c.sinOrden ? '' : 'orden'} ${c.izq ? 'izq' : ''} ${orden.k === c.k ? 'activa' : ''}`} onClick={() => clicOrden(c.k)}>
                   {c.titulo}{orden.k === c.k ? (orden.desc ? ' ▼' : ' ▲') : ''}
                 </th>
               ))}
@@ -185,7 +233,7 @@ export default function Mercado() {
               const o = datos.objetos.get(r.item);
               return (
                 <tr key={r.item} onClick={() => { window.location.hash = `#objeto/${r.item}`; }}>
-                  {colsVisibles.map((c) => <td key={c.k} className={c.izq ? 'izq' : ''}>{c.ver(r, o, ahora)}</td>)}
+                  {colsVisibles.map((c) => <td key={c.k} className={c.izq ? 'izq' : ''}>{c.ver(r, o, ahora, chispaDe(r.item))}</td>)}
                 </tr>
               );
             })}
@@ -195,6 +243,7 @@ export default function Mercado() {
           </tbody>
         </table>
       </div>
+      )}
       <div className="pie-tabla">
         <span>Página {pag + 1} de {paginas}</span>
         <span>

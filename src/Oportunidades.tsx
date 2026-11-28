@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
 import { useDatosCtx, useSesion } from './contexto';
-import { arbitraje, comprasAlVendedor, edadMs, fiabilidad, normalizar, ventasAlVendedor, ventasDia, type Arbitraje } from './calculos';
+import { arbitrajesEntreCasas, comprasAlVendedor, type Arbitraje, type CompraAlVendedor, type VentaAlVendedor, edadMs, filtrarArbitrajes, normalizar, ventasAlVendedor } from './calculos';
 import { RECETAS_ALQUIMIA } from './fabricar';
 import { Fiabilidad, NombreObjeto, Precio, duracion, num, partesPrecio, pct } from './formato';
 import { supabase } from './datos';
 import { CASAS, type Objeto, type VendedorItem } from './tipos';
+import Estrella from './Estrella';
+import { DetalleMovil, TarjetaMovil, useEsMovil, useOrden } from './movil';
 
 const POR_PAGINA = 100;
 
@@ -16,28 +18,17 @@ function EntreCasas() {
   const [soloFiable, setSoloFiable] = useState(true);
   const [pagina, setPagina] = useState(0);
 
-  const todas = useMemo(() => {
-    const out: Arbitraje[] = [];
-    const h = datos.porCasa.get(113);
-    const a = datos.porCasa.get(116);
-    if (!h || !a) return out;
-    for (const [item, rh] of h) {
-      const ra = a.get(item);
-      if (!ra) continue;
-      const apil = datos.objetos.get(item)?.apilable ?? rh.tipo === 'c';
-      for (const x of [arbitraje(rh, ra, apil), arbitraje(ra, rh, apil)]) if (x) out.push(x);
-    }
-    return out;
-  }, [datos]);
+  const todas = useMemo(() => arbitrajesEntreCasas(datos.porCasa, datos.objetos), [datos]);
 
-  const filas = useMemo(
-    () =>
-      todas
-        .filter((x) => x.neto > 0 && x.unidades >= 1 && x.margen * 100 >= margenMin && ventasDia(x.destino) >= ventasMin &&
-          (!soloFiable || fiabilidad(x.destino).nivel !== 'baja'))
-        .sort((p, q) => q.beneficio - p.beneficio),
-    [todas, margenMin, ventasMin, soloFiable],
-  );
+  const filtradas = useMemo(() => filtrarArbitrajes(todas, margenMin, ventasMin, soloFiable), [todas, margenMin, ventasMin, soloFiable]);
+  const movil = useEsMovil();
+  const { ordenados: filas, selector } = useOrden(filtradas, [
+    { k: 'beneficio', titulo: 'Beneficio estimado', valor: (x: Arbitraje) => x.beneficio },
+    { k: 'margen', titulo: 'Margen', valor: (x: Arbitraje) => x.margen },
+    { k: 'neto', titulo: 'Neto por unidad', valor: (x: Arbitraje) => x.neto },
+    { k: 'unidades', titulo: 'Unidades sugeridas', valor: (x: Arbitraje) => x.unidades },
+    { k: 'compra', titulo: 'Precio de compra', valor: (x: Arbitraje) => x.compra, desc: false },
+  ], 'beneficio');
 
   const paginas = Math.max(1, Math.ceil(filas.length / POR_PAGINA));
   const pag = Math.min(pagina, paginas - 1);
@@ -71,6 +62,31 @@ function EntreCasas() {
         </label>
       </div>
       <div className="pie-tabla"><span>{num(filas.length)} oportunidades</span></div>
+      {movil && selector}
+      {movil ? (
+        <div>
+          {visibles.map((x) => (
+            <TarjetaMovil key={`${x.item}-${x.origen.casa}`}
+              titulo={<><Estrella item={x.item} /><a href={`#objeto/${x.item}`} className="enlace-objeto"><NombreObjeto id={x.item} objeto={datos.objetos.get(x.item)} /></a></>}
+              cifras={[
+                { etiqueta: 'Comprar en → vender en', valor: <span className="texto-cifra">{CASAS[x.origen.casa].nombre} → {CASAS[x.destino.casa].nombre}</span> },
+                { etiqueta: 'Margen', valor: pct(x.margen) },
+                { etiqueta: 'Beneficio', valor: <Precio v={Math.round(x.beneficio)} /> },
+              ]}
+              acciones={<button onClick={() => abrirOrden({ item: x.item, casa: x.origen.casa, lado: 'comprar' })}>Crear orden</button>}
+              detalle={<DetalleMovil filas={[
+                { etiqueta: 'Precio compra', valor: <Precio v={x.compra} /> },
+                { etiqueta: 'Venta esperada', valor: <><Precio v={Math.round(x.venta)} />{x.ventaPorMediana ? '*' : ''}</> },
+                { etiqueta: 'Neto/u', valor: <Precio v={Math.round(x.neto)} /> },
+                { etiqueta: 'Unidades sugeridas', valor: num(x.unidades) },
+                { etiqueta: 'Fiabilidad destino', valor: <Fiabilidad r={x.destino} /> },
+                { etiqueta: 'Dato de compra', valor: <span className={edadMs(x.origen, ahora) > 3 * 3600000 ? 'neg' : ''}>hace {duracion(edadMs(x.origen, ahora))}</span> },
+              ]} />}
+            />
+          ))}
+          {visibles.length === 0 && <p className="muted">No hay oportunidades con estos filtros.</p>}
+        </div>
+      ) : (
       <div className="tabla-caja">
         <table>
           <thead>
@@ -93,7 +109,7 @@ function EntreCasas() {
               const cm = edadMs(x.origen, ahora);
               return (
                 <tr key={`${x.item}-${x.origen.casa}`} onClick={() => { window.location.hash = `#objeto/${x.item}`; }}>
-                  <td className="izq"><NombreObjeto id={x.item} objeto={datos.objetos.get(x.item)} /></td>
+                  <td className="izq"><Estrella item={x.item} /><NombreObjeto id={x.item} objeto={datos.objetos.get(x.item)} /></td>
                   <td className="izq">{CASAS[x.origen.casa].nombre} <span className={cm > 3 * 3600000 ? 'neg' : 'muted'}>(hace {duracion(cm)})</span></td>
                   <td><Precio v={x.compra} /></td>
                   <td className="izq">{CASAS[x.destino.casa].nombre}</td>
@@ -113,6 +129,7 @@ function EntreCasas() {
           </tbody>
         </table>
       </div>
+      )}
       <div className="pie-tabla">
         <span>Página {pag + 1} de {paginas} · * = sin ventas registradas, se usa la mediana</span>
         <span>
@@ -128,7 +145,14 @@ function VenderAlVendedor() {
   const { datos, ahora } = useDatosCtx();
   const { abrirOrden } = useSesion();
   const [minPlata, setMinPlata] = useState(10);
-  const filas = useMemo(() => ventasAlVendedor(datos.resumen, datos.objetos, minPlata * 100).slice(0, 300), [datos, minPlata]);
+  const filtradas = useMemo(() => ventasAlVendedor(datos.resumen, datos.objetos, minPlata * 100).slice(0, 300), [datos, minPlata]);
+  const movil = useEsMovil();
+  const { ordenados: filas, selector } = useOrden(filtradas, [
+    { k: 'total', titulo: 'Beneficio total', valor: (x: VentaAlVendedor) => x.beneficioTotal },
+    { k: 'unidad', titulo: 'Beneficio por unidad', valor: (x: VentaAlVendedor) => x.beneficioUnidad },
+    { k: 'unidades', titulo: 'Unidades', valor: (x: VentaAlVendedor) => x.unidades },
+    { k: 'precio', titulo: 'Precio de subasta', valor: (x: VentaAlVendedor) => x.precioSubasta, desc: false },
+  ], 'total');
   return (
     <div>
       <div className="nota"><b>Compra solo mientras el precio de subasta siga por debajo de lo que paga el vendedor.</b></div>
@@ -138,6 +162,29 @@ function VenderAlVendedor() {
         </label>
       </div>
       <div className="pie-tabla"><span>{num(filas.length)} oportunidades (máx. 300)</span></div>
+      {movil && selector}
+      {movil ? (
+        <div>
+          {filas.map((x) => (
+            <TarjetaMovil key={`${x.r.casa}-${x.r.item}`}
+              titulo={<><Estrella item={x.r.item} /><a href={`#objeto/${x.r.item}`} className="enlace-objeto"><NombreObjeto id={x.r.item} objeto={datos.objetos.get(x.r.item)} /></a></>}
+              cifras={[
+                { etiqueta: 'Precio subasta', valor: <Precio v={x.precioSubasta} /> },
+                { etiqueta: 'Paga el vendedor', valor: <Precio v={x.paga} /> },
+                { etiqueta: 'Beneficio total', valor: <Precio v={Math.round(x.beneficioTotal)} /> },
+              ]}
+              acciones={<button onClick={() => abrirOrden({ item: x.r.item, casa: x.r.casa, lado: 'comprar', precio: x.paga - 1 })}>Crear orden</button>}
+              detalle={<DetalleMovil filas={[
+                { etiqueta: 'Casa', valor: CASAS[x.r.casa].nombre },
+                { etiqueta: 'Beneficio/u', valor: <Precio v={x.beneficioUnidad} /> },
+                { etiqueta: 'Unidades', valor: num(x.unidades) },
+                { etiqueta: 'Edad del dato', valor: <span className={edadMs(x.r, ahora) > 3 * 3600000 ? 'neg' : ''}>{duracion(edadMs(x.r, ahora))}</span> },
+              ]} />}
+            />
+          ))}
+          {filas.length === 0 && <p className="muted">No hay oportunidades con este filtro.</p>}
+        </div>
+      ) : (
       <div className="tabla-caja">
         <table>
           <thead>
@@ -158,7 +205,7 @@ function VenderAlVendedor() {
               const ed = edadMs(x.r, ahora);
               return (
                 <tr key={`${x.r.casa}-${x.r.item}`} onClick={() => { window.location.hash = `#objeto/${x.r.item}`; }}>
-                  <td className="izq"><NombreObjeto id={x.r.item} objeto={datos.objetos.get(x.r.item)} /></td>
+                  <td className="izq"><Estrella item={x.r.item} /><NombreObjeto id={x.r.item} objeto={datos.objetos.get(x.r.item)} /></td>
                   <td className="izq">{CASAS[x.r.casa].nombre}</td>
                   <td><Precio v={x.precioSubasta} /></td>
                   <td><Precio v={x.paga} /></td>
@@ -174,6 +221,7 @@ function VenderAlVendedor() {
           </tbody>
         </table>
       </div>
+      )}
     </div>
   );
 }
@@ -241,6 +289,7 @@ function FormVendedor({ ini, onCerrar, onGuardado }: { ini: BorradorVendedor; on
 function ComprarAlVendedor() {
   const { datos } = useDatosCtx();
   const { abrirOrden } = useSesion();
+  const { ahora } = useDatosCtx();
   const [soloFiable, setSoloFiable] = useState(true);
   const [candidatos, setCandidatos] = useState(false);
   const [items, setItems] = useState<Map<number, VendedorItem>>(datos.vendedorItems);
@@ -266,10 +315,17 @@ function ComprarAlVendedor() {
     for (const v of items.values()) m.set(v.item, { precio: v.precio, limitado: v.limitado });
     return m;
   }, [items]);
-  const filas = useMemo(
+  const filtradas = useMemo(
     () => comprasAlVendedor(datos.resumen, datos.objetos, soloFiable, confirmados, candidatos).slice(0, 300),
     [datos, soloFiable, confirmados, candidatos],
   );
+  const movil = useEsMovil();
+  const { ordenados: filas, selector } = useOrden(filtradas, [
+    { k: 'oroDia', titulo: 'Oro/día', valor: (x: CompraAlVendedor) => x.oroDia },
+    { k: 'margen', titulo: 'Margen', valor: (x: CompraAlVendedor) => x.margen },
+    { k: 'neto', titulo: 'Neto por unidad', valor: (x: CompraAlVendedor) => x.neto },
+    { k: 'ventas', titulo: 'Ventas/día', valor: (x: CompraAlVendedor) => x.ventasDia },
+  ], 'oroDia');
   const encontrados = useMemo(() => {
     const q = normalizar(busca.trim());
     if (q.length < 2) return [];
@@ -325,6 +381,41 @@ function ComprarAlVendedor() {
       )}
       {error && <div className="error" role="alert">{error}</div>}
       <div className="pie-tabla"><span>{num(filas.length)} oportunidades (máx. 300)</span></div>
+      {movil && selector}
+      {movil ? (
+        <div>
+          {filas.map((x) => (
+            <TarjetaMovil key={`${x.r.casa}-${x.r.item}`}
+              titulo={<>
+                <Estrella item={x.r.item} /><a href={`#objeto/${x.r.item}`} className="enlace-objeto"><NombreObjeto id={x.r.item} objeto={datos.objetos.get(x.r.item)} /></a>
+                {x.confirmado ? <span className="verde"> · confirmado</span> : <span className="ambar"> · sin confirmar</span>}
+                {x.limitado && <span className="ambar"> · limitado</span>}
+              </>}
+              cifras={[
+                { etiqueta: 'Cuesta al vendedor', valor: <Precio v={x.compra} /> },
+                { etiqueta: 'Margen', valor: pct(x.margen) },
+                { etiqueta: 'Oro/día', valor: <Precio v={Math.round(x.oroDia)} /> },
+              ]}
+              acciones={<>
+                {x.confirmado
+                  ? items.has(x.r.item) && <button className="peligro" onClick={() => void quitar(x.r.item)}>Quitar</button>
+                  : <button onClick={() => abrirForm(x.r.item)}>Lo vende un vendedor</button>}
+                <button onClick={() => abrirOrden({ item: x.r.item, casa: x.r.casa, lado: 'vender', precio: Math.round(x.ventaMedia * 0.9) })}>Crear orden</button>
+              </>}
+              detalle={<DetalleMovil filas={[
+                { etiqueta: 'Casa', valor: CASAS[x.r.casa].nombre },
+                { etiqueta: 'Se vende a (medio)', valor: <Precio v={Math.round(x.ventaMedia)} /> },
+                { etiqueta: 'Precio mín ahora', valor: <Precio v={x.r.precio_min} /> },
+                { etiqueta: 'Neto/u', valor: <Precio v={Math.round(x.neto)} /> },
+                { etiqueta: 'Ventas/día', valor: num(x.ventasDia, 1) },
+                { etiqueta: 'Unidades sugeridas', valor: num(x.unidades) },
+                { etiqueta: 'Edad del dato', valor: duracion(edadMs(x.r, ahora)) },
+              ]} />}
+            />
+          ))}
+          {filas.length === 0 && <p className="muted">No hay oportunidades con estos filtros.</p>}
+        </div>
+      ) : (
       <div className="tabla-caja">
         <table className="sinclic">
           <thead>
@@ -347,7 +438,7 @@ function ComprarAlVendedor() {
             {filas.map((x) => (
               <tr key={`${x.r.casa}-${x.r.item}`}>
                 <td className="izq">
-                  <NombreObjeto id={x.r.item} objeto={datos.objetos.get(x.r.item)} />
+                  <Estrella item={x.r.item} /><NombreObjeto id={x.r.item} objeto={datos.objetos.get(x.r.item)} />
                   {x.confirmado ? <span className="verde" title="Confirmado: un vendedor lo vende."> · confirmado</span> : <span className="ambar" title="Solo el precio de Blizzard: no se sabe si lo vende alguien."> · sin confirmar</span>}
                   {x.limitado && <span className="ambar"> · existencias limitadas</span>}
                 </td>
@@ -372,6 +463,7 @@ function ComprarAlVendedor() {
           </tbody>
         </table>
       </div>
+      )}
       {form && <FormVendedor ini={form} onCerrar={() => setForm(null)} onGuardado={() => { setForm(null); void recargarItems(); }} />}
     </div>
   );

@@ -290,3 +290,28 @@ export function construirOrdenes(filas: FilaPlan[], nombre: (id: number) => stri
   }
   return { ordenes, alVendedor: [...vend.values()] };
 }
+
+/** Precio de vendedor por id: el de las recetas más lo confirmado a mano. */
+export function vendedorConfirmado(items: Iterable<{ item: number; precio: number }>): Record<string, number> {
+  const vendedor: Record<string, number> = { ...RECETAS_ALQUIMIA.vendedor };
+  for (const v of items) vendedor[String(v.item)] = v.precio;
+  return vendedor;
+}
+
+/** Recetas rentables que el usuario puede fabricar (nivel, "la tengo", fiabilidad y margen), de más a menos oro/día. */
+export function seleccionarCandidatas(
+  resultados: ResultadoReceta[],
+  nivel: number,
+  tengo: (r: Receta) => boolean,
+  soloFiable: boolean,
+  margenMin: number,
+): { receta: Receta; opcion: OpcionVenta; otra: OpcionVenta | undefined }[] {
+  const out: { receta: Receta; opcion: OpcionVenta; otra: OpcionVenta | undefined }[] = [];
+  for (const r of resultados) {
+    if (r.receta.skill > nivel || !tengo(r.receta)) continue;
+    const opcion = mejorOpcion(r.opciones, soloFiable);
+    if (!opcion || opcion.beneficioUnidad <= 0 || opcion.margen * 100 < margenMin) continue;
+    out.push({ receta: r.receta, opcion, otra: r.opciones.find((o) => o.casa !== opcion.casa) });
+  }
+  return out.sort((a, b) => b.opcion.oroDia - a.opcion.oroDia);
+}

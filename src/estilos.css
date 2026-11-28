@@ -144,7 +144,7 @@ details.terminadas summary { cursor: pointer; margin-bottom: 8px; font-weight: 6
 @media (max-width: 640px) {
   main { padding: 12px 10px; }
   .cabecera-fila { padding: 8px 10px 0; }
-  .banda { padding: 6px 10px 8px; }
+  .banda { padding: 4px 10px 6px; gap: 4px 10px; font-size: 12px; }
   .fuentes-raiz { position: static; }
   .fuentes-pop { left: 16px; right: 16px; width: auto; }
   th, td { padding: 6px 7px; }
@@ -181,3 +181,63 @@ button.estrella { background: none; border-color: transparent; font-size: 1.1rem
 details.plegable { margin: 14px 0; }
 details.plegable > summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
 textarea.nota-in { width: 100%; }
+
+.inicio { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.inicio .tarjeta { margin: 0; display: flex; flex-direction: column; }
+.inicio-cuerpo { flex: 1; min-width: 0; }
+.inicio-cuerpo h4 { margin: 10px 0 4px; font-size: .95rem; color: var(--suave); }
+.inicio-cuerpo h4:first-child { margin-top: 0; }
+.inicio-cuerpo p { margin: 4px 0; }
+.inicio-pie { margin: 10px 0 0; }
+.lista-simple { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+ol.lista-simple { counter-reset: n; }
+.lista-simple li { overflow-wrap: anywhere; }
+@media (min-width: 800px) { .inicio { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .inicio { grid-template-columns: repeat(3, 1fr); } }
+
+.chispa { display: inline-block; width: 80px; height: 22px; vertical-align: middle; }
+.chispa svg { display: block; }
+
+.solo-estrecho { display: none; }
+.fila-dl { display: contents; }
+.estrella-raiz { display: inline-flex; align-items: center; flex-wrap: wrap; margin-right: 2px; }
+.estrella-conf { font-size: 12px; margin-left: 4px; }
+.estrella-conf button { padding: 1px 6px; font-size: 12px; }
+.ordenar-movil { display: flex; gap: 8px; align-items: flex-end; margin-bottom: 10px; }
+.ordenar-movil label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--suave); flex: 1; min-width: 0; }
+.ordenar-movil select { width: 100%; }
+.tarjeta-movil { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+.tarjeta-movil.desplegable { cursor: pointer; }
+.tm-titulo { font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; overflow-wrap: anywhere; }
+.tm-cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px; margin: 8px 0 4px; }
+.tm-cifra { min-width: 0; }
+.tm-et { font-size: 11px; color: var(--suave); }
+.tm-val { font-size: 1.02rem; font-weight: 700; overflow-wrap: anywhere; }
+.tm-val .texto-cifra { font-size: .85rem; }
+.tm-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 6px; }
+.tm-acciones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+.tm-mas { margin-top: 8px; font-size: 12px; padding: 2px 8px; }
+.tm-detalle { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--borde); cursor: default; min-width: 0; }
+.tm-detalle dl.metricas dd { overflow-wrap: anywhere; }
+.check-mini { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; }
+
+@media (max-width: 639.98px) {
+  .solo-ancho { display: none; }
+  .solo-estrecho { display: inline; }
+  .cabecera-fila { gap: 4px 10px; }
+  .banda { gap: 2px 3px; font-size: 11.5px; }
+  .banda > button { padding: 2px 7px; }
+  .banda .estado-boton { padding: 2px 3px; }
+  .titulo { font-size: 1rem; }
+  .usuario { gap: 6px; min-width: 0; max-width: 60%; }
+  .usuario .muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 28vw; }
+  .pestanas { order: 3; flex: 1 1 100%; min-width: 0; margin: 0 -10px; padding: 0 10px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .pestanas::-webkit-scrollbar { display: none; }
+  .pestanas a { flex: none; padding: 6px 10px; }
+  .filtros { gap: 8px 10px; }
+  .filtros input[type=search] { width: 100%; }
+  .filtros label { min-width: 0; }
+  .modal .campo input[type=number] { width: 100%; max-width: 150px; }
+  .fila-campos { gap: 0 10px; }
+  .campana-pop { right: -8px; }
+}

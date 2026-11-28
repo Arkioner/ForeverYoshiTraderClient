@@ -7,6 +7,7 @@ import Ordenes from './Ordenes';
 import FormOrden from './FormOrden';
 import Cabecera from './Cabecera';
 import Mercado from './Mercado';
+import Inicio from './Inicio';
 import Oportunidades from './Oportunidades';
 import Fabricar from './PantallaFabricar';
 import PaginaObjeto from './PaginaObjeto';
@@ -14,16 +15,18 @@ import Guia from './Guia';
 import Resultados from './Resultados';
 import Vigilados from './Vigilados';
 import Actividad from './Actividad';
+import Cuentas from './Cuentas';
 import Entrar from './Entrar';
 
-type Ruta = { pagina: 'mercado' | 'fabricar' | 'oportunidades' | 'ordenes' | 'resultados' | 'vigilados' | 'guia' | 'actividad' } | { pagina: 'objeto'; id: number };
+type Ruta = { pagina: 'inicio' | 'mercado' | 'fabricar' | 'oportunidades' | 'ordenes' | 'resultados' | 'vigilados' | 'guia' | 'actividad' | 'cuentas' } | { pagina: 'objeto'; id: number };
 
 function leerRuta(): Ruta {
   const h = window.location.hash.replace(/^#\/?/, '');
   const [a, b] = h.split('/');
-  if (a === 'fabricar' || a === 'oportunidades' || a === 'ordenes' || a === 'resultados' || a === 'vigilados' || a === 'guia' || a === 'actividad') return { pagina: a };
+  if (a === 'fabricar' || a === 'oportunidades' || a === 'ordenes' || a === 'resultados' || a === 'vigilados' || a === 'guia' || a === 'actividad' || a === 'cuentas') return { pagina: a };
   if (a === 'objeto' && /^\d+$/.test(b ?? '')) return { pagina: 'objeto', id: Number(b) };
-  return { pagina: 'mercado' };
+  if (a === 'mercado') return { pagina: 'mercado' };
+  return { pagina: 'inicio' };
 }
 
 export default function App() {
@@ -55,20 +58,20 @@ export default function App() {
     const parametros = new URLSearchParams(HASH_INICIAL.replace(/^#/, ''));
     const trajoSesion = parametros.has('access_token');
     const trajoError = parametros.has('error') || parametros.has('error_description');
-    const irAMercado = (hash: string) => {
+    const irAInicio = (hash: string) => {
       window.history.replaceState(null, '', window.location.pathname + window.location.search + hash);
       setRuta(leerRuta());
     };
     if (trajoError) {
       setErrorEnlace(parametros.get('error_description')?.replace(/\+/g, ' ') ?? 'El enlace no es válido.');
-      irAMercado('');
+      irAInicio('');
     }
     let limpiado = false;
     const { data } = supabase.auth.onAuthStateChange((evento, s) => {
       setSesion(s);
       if (trajoSesion && !limpiado && s && (evento === 'SIGNED_IN' || evento === 'INITIAL_SESSION')) {
         limpiado = true;
-        irAMercado('#mercado');
+        irAInicio('#inicio');
       }
     });
     supabase.auth.getSession().then(({ data: d }) => {
@@ -138,6 +141,7 @@ export default function App() {
     editarOrden: (o: Orden) => setForm({ editar: o }),
     vigilados,
     recargarVigilados,
+    setVigilados,
     salir: () => { void supabase.auth.signOut(); },
   };
 
@@ -147,7 +151,7 @@ export default function App() {
       <main className="entrada">
         {ruta.pagina === 'guia' ? (
           <>
-            <p><a href="#mercado">Volver a la entrada</a></p>
+            <p><a href="#inicio">Volver a la entrada</a></p>
             <Guia />
           </>
         ) : (
@@ -170,7 +174,8 @@ export default function App() {
         {!datos && cargando && <div className="cargando">Cargando datos del mercado...</div>}
         {ctx && (
           <DatosCtx.Provider value={ctx}>
-            <div hidden={ruta.pagina !== 'mercado'}><Mercado /></div>
+            {ruta.pagina === 'inicio' && <Inicio />}
+            <div hidden={ruta.pagina !== 'mercado'}><Mercado activo={ruta.pagina === 'mercado'} /></div>
             <div hidden={ruta.pagina !== 'fabricar'}><Fabricar /></div>
             <div hidden={ruta.pagina !== 'oportunidades'}><Oportunidades /></div>
             {ruta.pagina === 'vigilados' && <Vigilados />}
@@ -181,6 +186,7 @@ export default function App() {
         {ruta.pagina === 'resultados' && <Resultados datos={datos} ahora={ahora} />}
         {ruta.pagina === 'guia' && <Guia />}
         {ruta.pagina === 'actividad' && admin && <Actividad ahora={ahora} />}
+        {ruta.pagina === 'cuentas' && admin && <Cuentas ahora={ahora} />}
       </main>
       {form && datos && (
         <FormOrden

@@ -213,3 +213,90 @@ export function estadoVigilado(v: Vigilado, porCasa: Map<number, Map<number, Res
 export function alertasQueSaltan(vigilados: Vigilado[], porCasa: Map<number, Map<number, Resumen>>): EstadoVigilado[] {
   return vigilados.map((v) => estadoVigilado(v, porCasa)).filter((e) => e.salta);
 }
+
+/** Color de la frescura de un dato: ok < 90 min, aviso < 3 h, mal más viejo. */
+export function claseEdad(ms: number): 'ok' | 'aviso' | 'mal' {
+  return ms < 90 * 60000 ? 'ok' : ms < 3 * 3600000 ? 'aviso' : 'mal';
+}
+
+/** Antigüedad de la última foto de cada casa y horas de histórico guardado (null si no hay estado). */
+export function estadoDatos(
+  estado: { casa: CasaId; ultima_foto: string; desde: string }[],
+  ahora: number,
+): { fotos: { id: CasaId; ms: number }[]; historicoH: number | null } {
+  const fotos: { id: CasaId; ms: number }[] = [];
+  if (!estado.length) return { fotos, historicoH: null };
+  const desde = Math.min(...estado.map((e) => new Date(e.desde).getTime()));
+  for (const id of CASA_IDS) {
+    const filas = estado.filter((e) => e.casa === id);
+    if (filas.length) fotos.push({ id, ms: ahora - Math.min(...filas.map((e) => new Date(e.ultima_foto).getTime())) });
+  }
+  return { fotos, historicoH: (ahora - desde) / 3600000 };
+}
+
+/** Todas las oportunidades de arbitraje entre las dos casas (sin filtrar). */
+export function arbitrajesEntreCasas(porCasa: Map<number, Map<number, Resumen>>, objetos: Map<number, Objeto>): Arbitraje[] {
+  const out: Arbitraje[] = [];
+  const h = porCasa.get(113);
+  const a = porCasa.get(116);
+  if (!h || !a) return out;
+  for (const [item, rh] of h) {
+    const ra = a.get(item);
+    if (!ra) continue;
+    const apil = objetos.get(item)?.apilable ?? rh.tipo === 'c';
+    for (const x of [arbitraje(rh, ra, apil), arbitraje(ra, rh, apil)]) if (x) out.push(x);
+  }
+  return out;
+}
+
+/** Filtros por defecto de Oportunidades: margen mínimo (%), ventas/día mínimas en destino y fiabilidad; de más a menos beneficio. */
+export function filtrarArbitrajes(todas: Arbitraje[], margenMin = 20, ventasMin = 2, soloFiable = true): Arbitraje[] {
+  return todas
+    .filter((x) => x.neto > 0 && x.unidades >= 1 && x.margen * 100 >= margenMin && ventasDia(x.destino) >= ventasMin &&
+      (!soloFiable || fiabilidad(x.destino).nivel !== 'baja'))
+    .sort((p, q) => q.beneficio - p.beneficio);
+}
+
+export interface OrdenMinima {
+  casa: CasaId;
+  item: number;
+  lado: 'comprar' | 'vender';
+  precio: number;
+  cantidad: number;
+  hecha: number;
+  oro_max: number | null;
+  caduca: string;
+  estado: string;
+}
+
+export function ordenEstaActiva(o: { estado: string; caduca: string }, ahora: number): boolean {
+  return o.estado === 'activa' && new Date(o.caduca).getTime() >= ahora;
+}
+
+/** Oro que dejan comprometido las compras activas (limitado por su tope de oro). */
+export function oroComprometido(activas: OrdenMinima[]): number {
+  return activas
+    .filter((o) => o.lado === 'comprar')
+    .reduce((s, o) => s + Math.min(o.precio * Math.max(0, o.cantidad - o.hecha), o.oro_max ?? Infinity), 0);
+}
+
+export interface ResumenOrdenes {
+  activas: number;
+  comprometido: number;
+  /** compras cuyo precio actual está por encima del límite */
+  imposibles: number;
+  /** activas que caducan en menos de 6 h */
+  caducanPronto: number;
+}
+
+export function resumenOrdenes(ordenes: OrdenMinima[], porCasa: Map<number, Map<number, Resumen>>, ahora: number): ResumenOrdenes {
+  const activas = ordenes.filter((o) => ordenEstaActiva(o, ahora));
+  let imposibles = 0;
+  let caducanPronto = 0;
+  for (const o of activas) {
+    const p = porCasa.get(o.casa)?.get(o.item)?.precio_min;
+    if (o.lado === 'comprar' && typeof p === 'number' && p > o.precio) imposibles++;
+    if (new Date(o.caduca).getTime() - ahora < 6 * 3600000) caducanPronto++;
+  }
+  return { activas: activas.length, comprometido: oroComprometido(activas), imposibles, caducanPronto };
+}

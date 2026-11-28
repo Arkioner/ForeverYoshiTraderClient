@@ -2,26 +2,14 @@ import { Fragment, useMemo, useState } from 'react';
 import { useDatosCtx, useSesion } from './contexto';
 import { supabase, type Datos } from './datos';
 import {
-  FACTOR_VENTA_MIN, INVERSION_AVISO, RECETAS_ALQUIMIA, calcularRecetas, construirOrdenes, desgloseCompra, materialesNecesarios, mejorOpcion, planificar,
+  FACTOR_VENTA_MIN, INVERSION_AVISO, calcularRecetas, construirOrdenes, desgloseCompra, materialesNecesarios, mejorOpcion, planificar, seleccionarCandidatas, vendedorConfirmado,
   type FilaPlan, type OpcionVenta, type OrigenMat, type Receta,
 } from './fabricar';
 import { Fiabilidad, NombreObjeto, Precio, PrecioMin, nombreObjeto, num, pct, precioTexto } from './formato';
 import { CASAS, CASA_IDS, type CasaId, type Objeto } from './tipos';
-
-function leerLS(clave: string, defecto: string): string {
-  try {
-    return window.localStorage.getItem(clave) ?? defecto;
-  } catch {
-    return defecto;
-  }
-}
-function guardarLS(clave: string, valor: string) {
-  try {
-    window.localStorage.setItem(clave, valor);
-  } catch {
-    /* sin almacenamiento: no pasa nada */
-  }
-}
+import { guardarLS, leerPrefsFabricar } from './almacen';
+import Estrella from './Estrella';
+import { DetalleMovil, TarjetaMovil, useEsMovil, useOrden } from './movil';
 
 const nombreOrigen = (o: OrigenMat) => (o === 'vendedor' ? 'Vendedor' : CASAS[o].nombre);
 
@@ -50,25 +38,17 @@ interface FilaTabla {
 export default function Fabricar() {
   const { datos, ahora } = useDatosCtx();
   const { sesion, abrirOrden } = useSesion();
-  const [tengoOvr, setTengoOvr] = useState<Record<number, boolean>>(() => {
-    const o: Record<number, boolean> = {};
-    for (const r of RECETAS_ALQUIMIA.recetas) {
-      const v = leerLS(`fyt.fab.tengo.${r.hechizo}`, '');
-      if (v === '1' || v === '0') o[r.hechizo] = v === '1';
-    }
-    return o;
-  });
-  const [nivel, setNivel] = useState(() => Number(leerLS('fyt.fab.nivel', '300')) || 300);
-  const [presupuesto, setPresupuesto] = useState(() => leerLS('fyt.fab.presupuesto', ''));
+  const [prefs] = useState(leerPrefsFabricar);
+  const [tengoOvr, setTengoOvr] = useState<Record<number, boolean>>(prefs.tengoOvr);
+  const [nivel, setNivel] = useState(prefs.nivel);
+  const [presupuesto, setPresupuesto] = useState(prefs.presupuesto);
   const [soloFiable, setSoloFiable] = useState(true);
   const [margenMin, setMargenMin] = useState(15);
   const [abiertas, setAbiertas] = useState<Set<number>>(new Set());
   const [confirmar, setConfirmar] = useState<FilaPlan[] | null>(null);
 
   const resultados = useMemo(() => {
-    const vendedor: Record<string, number> = { ...RECETAS_ALQUIMIA.vendedor };
-    for (const v of datos.vendedorItems.values()) vendedor[String(v.item)] = v.precio;
-    return calcularRecetas(datos, ahora, vendedor);
+    return calcularRecetas(datos, ahora, vendedorConfirmado(datos.vendedorItems.values()));
   }, [datos, ahora]);
   const presCobre = presupuesto.trim() !== '' && Number(presupuesto) > 0 ? Math.round(Number(presupuesto) * 10000) : null;
 
@@ -79,14 +59,7 @@ export default function Fabricar() {
   };
 
   const candidatas = useMemo(() => {
-    const out: { receta: Receta; opcion: OpcionVenta; otra: OpcionVenta | undefined }[] = [];
-    for (const r of resultados) {
-      if (r.receta.skill > nivel || !tengo(r.receta)) continue;
-      const opcion = mejorOpcion(r.opciones, soloFiable);
-      if (!opcion || opcion.beneficioUnidad <= 0 || opcion.margen * 100 < margenMin) continue;
-      out.push({ receta: r.receta, opcion, otra: r.opciones.find((o) => o.casa !== opcion.casa) });
-    }
-    return out.sort((a, b) => b.opcion.oroDia - a.opcion.oroDia);
+    return seleccionarCandidatas(resultados, nivel, tengo, soloFiable, margenMin);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resultados, nivel, soloFiable, margenMin, tengoOvr]);
 
@@ -108,10 +81,17 @@ export default function Fabricar() {
   const plan = useMemo(() => planificar(candidatas, presCobre ?? Infinity), [candidatas, presCobre]);
   const desglose = useMemo(() => desgloseCompra(plan.filas), [plan]);
 
-  const filas: FilaTabla[] = candidatas.map((c) => ({
+  const filasBase: FilaTabla[] = useMemo(() => candidatas.map((c) => ({
     ...c,
     unidades: presCobre ? (plan.filas.find((f) => f.receta.hechizo === c.receta.hechizo)?.unidades ?? 0) : c.opcion.unidades,
-  }));
+  })), [candidatas, presCobre, plan]);
+  const movil = useEsMovil();
+  const { ordenados: filas, selector } = useOrden(filasBase, [
+    { k: 'oroDia', titulo: 'Oro/día', valor: (f: FilaTabla) => f.opcion.oroDia },
+    { k: 'beneficio', titulo: 'Beneficio por unidad', valor: (f: FilaTabla) => f.opcion.beneficioUnidad },
+    { k: 'margen', titulo: 'Margen', valor: (f: FilaTabla) => f.opcion.margen },
+    { k: 'unidades', titulo: 'Unidades a fabricar', valor: (f: FilaTabla) => f.unidades },
+  ], 'oroDia');
 
   const sinDatos = resultados.filter((r) => r.motivo !== null && r.receta.skill <= nivel);
 
@@ -244,6 +224,45 @@ export default function Fabricar() {
       </div>
 
       <div className="pie-tabla"><span>{num(filas.length)} recetas rentables</span></div>
+      {movil && selector}
+      {movil ? (
+        <div>
+          {filas.map((f) => {
+            const o = f.opcion;
+            return (
+              <TarjetaMovil key={f.receta.hechizo}
+                titulo={<>
+                  <Estrella item={f.receta.producto} /><EnlaceObjeto id={f.receta.producto} objeto={datos.objetos.get(f.receta.producto)} />
+                  {o.viejo && <span className="neg" title="Algún dato tiene más de 3 horas."> · dato viejo</span>}
+                </>}
+                cifras={[
+                  { etiqueta: 'Beneficio/u', valor: <Precio v={Math.round(o.beneficioUnidad)} /> },
+                  { etiqueta: 'Fabricar', valor: num(f.unidades) },
+                  { etiqueta: 'Oro/día', valor: <Precio v={Math.round(o.beneficioUnidad * f.unidades)} /> },
+                ]}
+                extra={<Fiabilidad r={o.producto} />}
+                acciones={<>
+                  <button disabled={f.unidades <= 0} onClick={() => setConfirmar([filaPlan(f)])}>Crear órdenes</button>
+                  <label className="check-mini"><input type="checkbox" checked aria-label="La tengo" onChange={() => marcarTengo(f.receta, false)} /> la tengo</label>
+                </>}
+                detalle={<>
+                  <DetalleMovil filas={[
+                    { etiqueta: 'Nivel', valor: f.receta.skill },
+                    { etiqueta: 'Vender en', valor: CASAS[o.casa].nombre },
+                    { etiqueta: 'Coste/u', valor: <Precio v={Math.round(o.costeUnidad)} /> },
+                    { etiqueta: 'Venta neta/u', valor: <Precio v={Math.round(o.ventaNeta)} /> },
+                    { etiqueta: 'Margen', valor: pct(o.margen) },
+                    { etiqueta: 'Ventas/día', valor: num(o.ventasDia, 1) },
+                    { etiqueta: 'Inversión', valor: <Precio v={Math.round(o.costeUnidad * f.unidades)} /> },
+                  ]} />
+                  <Detalle f={f} nombre={nombre} datos={datos} />
+                </>}
+              />
+            );
+          })}
+          {filas.length === 0 && <p className="muted">No hay recetas rentables con estos filtros.</p>}
+        </div>
+      ) : (
       <div className="tabla-caja">
         <table>
           <thead>
@@ -274,6 +293,7 @@ export default function Fabricar() {
                   <tr onClick={() => alternar(f.receta.hechizo)} style={f.unidades === 0 ? { opacity: 0.6 } : undefined}>
                     <td className="izq">
                       {abierta ? '▾ ' : '▸ '}
+                      <Estrella item={f.receta.producto} />
                       <NombreObjeto id={f.receta.producto} objeto={datos.objetos.get(f.receta.producto)} />
                       {f.receta.objetoReceta !== false && (
                         <span className="muted" title={tip.pocion}> · requiere receta{pr !== null ? ` (${precioTexto(pr)})` : ''}</span>
@@ -315,6 +335,7 @@ export default function Fabricar() {
           </tbody>
         </table>
       </div>
+      )}
 
       <details className="tarjeta plegable">
         <summary>Qué receta aprender ({num(aprender.length)})</summary>
@@ -448,6 +469,7 @@ function Detalle({ f, nombre, datos }: { f: FilaTabla; nombre: (id: number) => s
         Para {num(u)} unidades ({num(Math.ceil(u / f.receta.cantidad))} fabricaciones de {f.receta.cantidad} unidad{f.receta.cantidad > 1 ? 'es' : ''}).
         Tope por mercado: {num(o.maxDia)}/día (25 % de las ventas). Tope por materiales: {Number.isFinite(o.topeMat) ? num(o.topeMat) : 'sin límite'}.
       </p>
+      <div className="tabla-caja">
       <table className="sinclic">
         <thead>
           <tr><th className="izq">Material</th><th>Por receta</th><th className="izq">Comprar en</th><th>Precio</th><th>Disponible</th><th>Total a comprar</th></tr>
@@ -465,6 +487,7 @@ function Detalle({ f, nombre, datos }: { f: FilaTabla; nombre: (id: number) => s
           ))}
         </tbody>
       </table>
+      </div>
       <p>
         Vender en <b>{CASAS[o.casa].nombre}</b>: venta neta <Precio v={Math.round(o.ventaNeta)} />, beneficio <Precio v={Math.round(o.beneficioUnidad)} /> por unidad.{' '}
         {f.otra ? (

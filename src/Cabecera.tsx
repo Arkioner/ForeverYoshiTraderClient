@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Datos } from './datos';
 import { useSesion } from './contexto';
-import { CASAS, CASA_IDS } from './tipos';
+import { CASAS } from './tipos';
 import { Precio, duracion, nombreObjeto, num } from './formato';
-import { alertasQueSaltan } from './calculos';
+import { alertasQueSaltan, claseEdad, estadoDatos } from './calculos';
 
 const PESTANAS = [
+  ['inicio', 'Inicio'],
   ['mercado', 'Mercado'],
   ['fabricar', 'Fabricar'],
   ['oportunidades', 'Oportunidades'],
@@ -22,10 +23,6 @@ interface Props {
   ahora: number;
   cargando: boolean;
   onRecargar: () => void;
-}
-
-function claseEdad(ms: number) {
-  return ms < 90 * 60000 ? 'ok' : ms < 3 * 3600000 ? 'aviso' : 'mal';
 }
 
 function Campana({ datos, ahora }: { datos: Datos; ahora: number }) {
@@ -109,7 +106,7 @@ function CasaFuentes({ id, ms, datos, ahora }: { id: number; ms: number; datos: 
         title="Cuándo se tomó la última foto de la casa. Si es vieja, los precios pueden haber cambiado. Pulsa para ver las fuentes de datos."
       >
         <span className={`punto ${claseEdad(ms)}`} />
-        {CASAS[id as 113 | 116].nombre}: última foto hace {duracion(ms)} <span aria-hidden="true">▾</span>
+        {CASAS[id as 113 | 116].nombre}: <span className="solo-ancho">última foto hace </span>{duracion(ms)} <span className="solo-ancho" aria-hidden="true">▾</span>
       </button>
       {abierto && (
         <div className="fuentes-pop" role="region" aria-label={`Fuentes de datos de ${CASAS[id as 113 | 116].nombre}`}>
@@ -151,22 +148,20 @@ function CasaFuentes({ id, ms, datos, ahora }: { id: number; ms: number; datos: 
 
 export default function Cabecera({ admin, pagina, datos, ahora, cargando, onRecargar }: Props) {
   const { sesion, salir } = useSesion();
-  let historicoH: number | null = null;
-  const fotos: { id: number; ms: number }[] = [];
-  if (datos && datos.estado.length) {
-    const desde = Math.min(...datos.estado.map((e) => new Date(e.desde).getTime()));
-    historicoH = (ahora - desde) / 3600000;
-    for (const id of CASA_IDS) {
-      const filas = datos.estado.filter((e) => e.casa === id);
-      if (filas.length) fotos.push({ id, ms: ahora - Math.min(...filas.map((e) => new Date(e.ultima_foto).getTime())) });
-    }
-  }
+  const { fotos, historicoH } = estadoDatos(datos?.estado ?? [], ahora);
+  const nav = useRef<HTMLElement>(null);
+  // La pestaña activa siempre visible dentro de la fila con scroll propio (móvil).
+  useEffect(() => {
+    const a = nav.current?.querySelector<HTMLElement>('a.activa');
+    if (!a || !nav.current) return;
+    a.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [pagina, admin]);
   return (
     <header className="cabecera">
       <div className="cabecera-fila">
         <h1 className="titulo">Forever Yoshi Trader</h1>
-        <nav className="pestanas">
-          {(admin ? [...PESTANAS, ['actividad', 'Actividad'] as const] : PESTANAS).map(([k, t]) => (
+        <nav className="pestanas" ref={nav}>
+          {(admin ? [...PESTANAS, ['actividad', 'Actividad'] as const, ['cuentas', 'Cuentas'] as const] : PESTANAS).map(([k, t]) => (
             <a key={k} href={`#${k}`} className={pagina === k || (k === 'mercado' && pagina === 'objeto') ? 'activa' : ''}>
               {t}
             </a>
@@ -185,12 +180,14 @@ export default function Cabecera({ admin, pagina, datos, ahora, cargando, onReca
         {datos && fotos.map((f) => <CasaFuentes key={f.id} id={f.id} ms={f.ms} datos={datos} ahora={ahora} />)}
         {datos && <Campana datos={datos} ahora={ahora} />}
         {historicoH !== null && (
-          <span title="Cuánto tiempo llevamos guardando datos.">Histórico: {Math.round(historicoH)} h</span>
+          <span title="Cuánto tiempo llevamos guardando datos."><span className="solo-ancho">Histórico</span><span className="solo-estrecho">Hist.</span><span className="solo-ancho">:</span> {Math.round(historicoH)} h</span>
         )}
         {historicoH !== null && historicoH < 72 && (
-          <span className="aviso">Hay pocos datos todavía: las cifras por día pueden variar mucho</span>
+          <span className="aviso" title="Hay pocos datos todavía: las cifras por día pueden variar mucho"><span className="solo-ancho">Hay pocos datos todavía: las cifras por día pueden variar mucho</span><span className="solo-estrecho">⚠ pocos datos</span></span>
         )}
-        <button onClick={onRecargar} disabled={cargando}>{cargando ? 'Cargando...' : 'Recargar'}</button>
+        <button onClick={onRecargar} disabled={cargando} aria-label="Recargar datos" title="Recargar datos">
+          <span className="solo-ancho">{cargando ? 'Cargando...' : 'Recargar'}</span><span className="solo-estrecho" aria-hidden="true">{cargando ? '…' : '↻'}</span>
+        </button>
       </div>
     </header>
   );

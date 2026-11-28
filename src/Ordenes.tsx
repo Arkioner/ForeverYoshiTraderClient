@@ -5,6 +5,8 @@ import ClaveAddon from './ClaveAddon';
 import EntradaPrecio from './EntradaPrecio';
 import { NombreObjeto, Precio, PrecioMin, duracion, num, precioTexto } from './formato';
 import { CASAS, type Orden } from './tipos';
+import { oroComprometido } from './calculos';
+import { DetalleMovil, TarjetaMovil, useEsMovil, useOrden } from './movil';
 
 function Ahora({ o, datos }: { o: Orden; datos: Datos | null }) {
   const r = datos?.porCasa.get(o.casa)?.get(o.item);
@@ -31,7 +33,49 @@ interface TablaProps {
   onApuntar: (o: Orden, parte: boolean) => void;
 }
 
-function Tabla({ ordenes, datos, ahora, activas, onCambio, onEditar, onApuntar }: TablaProps) {
+function Tabla({ ordenes: lista, datos, ahora, activas, onCambio, onEditar, onApuntar }: TablaProps) {
+  const movil = useEsMovil();
+  const { ordenados: ordenes, selector } = useOrden(lista, [
+    { k: 'creada', titulo: 'Más recientes', valor: (o: Orden) => new Date(o.creada).getTime() },
+    { k: 'caduca', titulo: 'Caducan antes', valor: (o: Orden) => new Date(o.caduca).getTime(), desc: false },
+    { k: 'precio', titulo: 'Precio límite', valor: (o: Orden) => o.precio },
+    { k: 'pendiente', titulo: 'Unidades pendientes', valor: (o: Orden) => o.cantidad - o.hecha },
+    { k: 'objeto', titulo: 'Nombre', valor: (o: Orden) => (datos?.objetos.get(o.item)?.nombre ?? `Objeto #${o.item}`).toLowerCase(), desc: false },
+  ], 'creada');
+  if (movil) {
+    return (
+      <div>
+        {selector}
+        {ordenes.map((o) => {
+          const ms = new Date(o.caduca).getTime() - ahora;
+          return (
+            <TarjetaMovil key={o.id}
+              titulo={<><a href={`#objeto/${o.item}`} className="enlace-objeto"><NombreObjeto id={o.item} objeto={datos?.objetos.get(o.item)} /></a> <span className="muted">· {o.lado === 'comprar' ? 'compro' : 'vendo'} en {CASAS[o.casa].nombre}</span></>}
+              cifras={[
+                { etiqueta: o.lado === 'comprar' ? 'Límite (máx.)' : 'Límite (mín.)', valor: <Precio v={o.precio} /> },
+                { etiqueta: activas ? 'Ahora' : 'Estado', valor: activas ? <Ahora o={o} datos={datos} /> : o.estado === 'activa' ? 'Caducada' : o.estado === 'hecha' ? 'Hecha' : 'Cancelada' },
+                { etiqueta: 'Pendiente', valor: `${num(Math.max(0, o.cantidad - o.hecha))}/${num(o.cantidad)}` },
+              ]}
+              acciones={activas ? (
+                <>
+                  <button onClick={() => onEditar(o)}>Editar</button>
+                  <button onClick={() => onApuntar(o, false)}>Marcar hecha</button>
+                  <button onClick={() => onApuntar(o, true)}>Apuntar parte</button>
+                  <button className="peligro" onClick={() => onCambio(o.id, { estado: 'cancelada' })}>Cancelar</button>
+                </>
+              ) : undefined}
+              detalle={<DetalleMovil filas={[
+                { etiqueta: 'Hechas', valor: `${num(o.hecha)}/${num(o.cantidad)}` },
+                { etiqueta: 'Tope de oro', valor: o.oro_max ? <Precio v={o.oro_max} /> : <span className="muted">-</span> },
+                { etiqueta: 'Caduca', valor: ms >= 0 ? `en ${duracion(ms)}` : `hace ${duracion(-ms)}` },
+                ...(o.nota ? [{ etiqueta: 'Nota', valor: o.nota }] : []),
+              ]} />}
+            />
+          );
+        })}
+      </div>
+    );
+  }
   return (
     <div className="tabla-caja">
       <table className="sinclic">
@@ -106,9 +150,7 @@ export default function Ordenes({ datos, ahora }: { datos: Datos | null; ahora: 
 
   const activas = (ordenes ?? []).filter((o) => o.estado === 'activa' && new Date(o.caduca).getTime() >= ahora);
   const terminadas = (ordenes ?? []).filter((o) => !activas.includes(o));
-  const comprometido = activas
-    .filter((o) => o.lado === 'comprar')
-    .reduce((s, o) => s + Math.min(o.precio * Math.max(0, o.cantidad - o.hecha), o.oro_max ?? Infinity), 0);
+  const comprometido = oroComprometido(activas);
 
   return (
     <section>

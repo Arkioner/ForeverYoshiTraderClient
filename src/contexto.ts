@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import { createContext, useContext, type Dispatch, type SetStateAction } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import type { Datos } from './datos';
 import type { Orden, ParamsOrden, Vigilado } from './tipos';
@@ -27,6 +27,8 @@ export interface SesionCtxTipo {
   /** objetos vigilados del usuario (favoritos y alertas) */
   vigilados: Vigilado[];
   recargarVigilados: () => void;
+  /** para cambios optimistas de la lista (estrella de favoritos) */
+  setVigilados: Dispatch<SetStateAction<Vigilado[]>>;
   salir: () => void;
 }
 export const SesionCtx = createContext<SesionCtxTipo | null>(null);
