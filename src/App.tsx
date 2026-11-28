@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
-import { cargarDatos, supabase, ErrorPermisos, HASH_INICIAL, type Datos } from './datos';
+import { alCambiarOcupada, cargarDatos, supabase, ErrorPermisos, HASH_INICIAL, type Datos } from './datos';
 import { DatosCtx, SesionCtx } from './contexto';
 import type { Orden, ParamsOrden, Vigilado } from './tipos';
 import Ordenes from './Ordenes';
@@ -34,6 +34,8 @@ export default function App() {
   const [datos, setDatos] = useState<Datos | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [cargando, setCargando] = useState(false);
+  const [ocupada, setOcupada] = useState(false);
+  const cargandoRef = useRef(false);
   const [aviso, setAviso] = useState<string | null>(null);
   const [ahora, setAhora] = useState(Date.now());
   const [sesion, setSesion] = useState<Session | null>(null);
@@ -86,7 +88,14 @@ export default function App() {
     return () => clearInterval(t);
   }, []);
 
+  useEffect(() => {
+    alCambiarOcupada(setOcupada);
+    return () => alCambiarOcupada(null);
+  }, []);
+
   const recargar = useCallback(() => {
+    if (cargandoRef.current) return;
+    cargandoRef.current = true;
     setCargando(true);
     setError(null);
     cargarDatos()
@@ -100,7 +109,11 @@ export default function App() {
           void supabase.auth.signOut({ scope: 'local' });
         } else setError(e instanceof Error ? e.message : String(e));
       })
-      .finally(() => setCargando(false));
+      .finally(() => {
+        cargandoRef.current = false;
+        setCargando(false);
+        setOcupada(false);
+      });
   }, []);
 
   const uid = sesion?.user.id;
@@ -171,7 +184,8 @@ export default function App() {
             <button onClick={recargar}>Reintentar</button>
           </div>
         )}
-        {!datos && cargando && <div className="cargando">Cargando datos del mercado...</div>}
+        {!datos && cargando && <div className="cargando">{ocupada ? 'La base de datos está ocupada, reintentando…' : 'Cargando datos del mercado...'}</div>}
+        {datos && cargando && ocupada && <div className="nota">La base de datos está ocupada, reintentando…</div>}
         {ctx && (
           <DatosCtx.Provider value={ctx}>
             {ruta.pagina === 'inicio' && <Inicio />}

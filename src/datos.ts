@@ -8,34 +8,99 @@ export const HASH_INICIAL = window.location.hash;
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, detectSessionInUrl: true } });
 
 const PAGINA = 1000;
+const TANDA = 4;
+const MAX_CONCURRENTES = 4;
+const ESPERAS_MS = [1000, 3000, 6000];
 
 /** La petición fue rechazada por falta de permisos (sesión caducada o sin sesión). */
 export class ErrorPermisos extends Error {}
 
+function esPermisos(r: { status: number; error: { code?: string } | null }): boolean {
+  return r.status === 401 || r.status === 403 || r.error?.code === '42501' || r.error?.code === 'PGRST301';
+}
+
 function comprobar(tabla: string, r: { status: number; error: { code?: string; message: string } | null }) {
   if (!r.error) return;
   const m = `${tabla}: ${r.error.message}`;
-  if (r.status === 401 || r.status === 403 || r.error.code === '42501' || r.error.code === 'PGRST301') throw new ErrorPermisos(m);
+  if (esPermisos(r)) throw new ErrorPermisos(m);
   throw new Error(m);
 }
 
+/** Timeout de la base (57014), red, 5xx o error de conexión de PostgREST; nunca permisos. */
+function esTransitorio(r: { status: number; error: { code?: string; message: string } | null }): boolean {
+  if (!r.error || esPermisos(r)) return false;
+  const c = r.error.code ?? '';
+  return c === '57014' || r.status === 0 || r.status >= 500 || /^PGRST00[0-3]$/.test(c) || /statement timeout|failed to fetch|networkerror|network request failed|load failed/i.test(r.error.message);
+}
+
+// Cola con como mucho MAX_CONCURRENTES peticiones a la vez en total.
+let activas = 0;
+const cola: (() => void)[] = [];
+function adquirir(): Promise<void> {
+  if (activas < MAX_CONCURRENTES) {
+    activas++;
+    return Promise.resolve();
+  }
+  return new Promise((res) => cola.push(res));
+}
+function liberar() {
+  const sig = cola.shift();
+  if (sig) sig();
+  else activas--;
+}
+
+let enEspera = 0;
+let alReintentar: ((ocupada: boolean) => void) | null = null;
+/** Avisa (true/false) mientras alguna petición espera para reintentar. */
+export function alCambiarOcupada(f: ((ocupada: boolean) => void) | null) {
+  alReintentar = f;
+}
+
+/** Ejecuta una petición de lectura con cola de concurrencia y hasta 3 reintentos (1 s, 3 s, 6 s). */
+async function pedir<R extends { status: number; error: { code?: string; message: string } | null }>(fn: () => PromiseLike<R>): Promise<R> {
+  for (let i = 0; ; i++) {
+    await adquirir();
+    let r: R;
+    try {
+      r = await fn();
+    } catch (e) {
+      r = { status: 0, error: { message: e instanceof Error ? e.message : String(e) } } as R;
+    } finally {
+      liberar();
+    }
+    if (!esTransitorio(r) || i >= ESPERAS_MS.length) return r;
+    if (enEspera++ === 0) alReintentar?.(true);
+    await new Promise((res) => setTimeout(res, ESPERAS_MS[i]));
+    if (--enEspera === 0) alReintentar?.(false);
+  }
+}
+
+/** Páginas de 1000 por rangos, en tandas de 4 en paralelo, hasta que una venga con menos de 1000 filas (sin conteo previo). */
 async function cargarTabla<T>(tabla: string, orden: string[]): Promise<T[]> {
-  const c = await supabase.from(tabla).select('*', { count: 'exact', head: true });
-  comprobar(tabla, c);
-  const total = c.count ?? 0;
-  const peticiones: Promise<T[]>[] = [];
-  for (let a = 0; a < total; a += PAGINA) {
-    peticiones.push(
-      (async () => {
-        let q = supabase.from(tabla).select('*');
-        for (const o of orden) q = q.order(o, { ascending: true });
-        const r = await q.range(a, a + PAGINA - 1);
+  const out: T[] = [];
+  for (let tanda = 0; ; tanda++) {
+    const paginas = await Promise.all(
+      Array.from({ length: TANDA }, async (_, j) => {
+        const a = (tanda * TANDA + j) * PAGINA;
+        const r = await pedir(() => {
+          let q = supabase.from(tabla).select('*');
+          for (const o of orden) q = q.order(o, { ascending: true });
+          return q.range(a, a + PAGINA - 1);
+        });
         comprobar(tabla, r);
         return (r.data ?? []) as T[];
-      })(),
+      }),
     );
+    let fin = false;
+    for (const p of paginas) {
+      out.push(...p);
+      if (p.length < PAGINA) {
+        fin = true;
+        break;
+      }
+    }
+    if (fin) return out;
   }
-  return (await Promise.all(peticiones)).flat();
 }
 
 export interface Datos {
@@ -84,8 +149,8 @@ export async function cargarDatos(): Promise<Datos> {
       if (e instanceof ErrorPermisos) throw e;
       return [] as PrecioJuego[];
     }),
-    supabase.rpc('web_estado'),
-    supabase.rpc('web_fuentes').then((r) => r, () => null),
+    pedir(() => supabase.rpc('web_estado')),
+    pedir(() => supabase.rpc('web_fuentes')).then((r) => r, () => null),
   ]);
   comprobar('web_estado', estadoRes);
   const resumen = aplicarPrecioJuego(resumenApi, juego);
@@ -101,7 +166,7 @@ export async function cargarDatos(): Promise<Datos> {
 }
 
 export async function cargarHistorial(item: number, dias = 30): Promise<HistorialFila[]> {
-  const { data, error } = await supabase.rpc('web_historial', { p_item: item, p_dias: dias });
-  if (error) throw new Error(`web_historial: ${error.message}`);
-  return (data ?? []) as HistorialFila[];
+  const r = await pedir(() => supabase.rpc('web_historial', { p_item: item, p_dias: dias }));
+  if (r.error) throw new Error(`web_historial: ${r.error.message}`);
+  return (r.data ?? []) as HistorialFila[];
 }
