@@ -2,7 +2,7 @@ import { Fragment, useMemo, useState } from 'react';
 import { useDatosCtx, useSesion } from './contexto';
 import { supabase } from './datos';
 import {
-  INVERSION_AVISO, calcularRecetas, construirOrdenes, materialesNecesarios, mejorOpcion, planificar,
+  INVERSION_AVISO, RECETAS_ALQUIMIA, calcularRecetas, construirOrdenes, materialesNecesarios, mejorOpcion, planificar,
   type FilaPlan, type OpcionVenta, type OrigenMat, type Receta,
 } from './fabricar';
 import { Fiabilidad, NombreObjeto, Precio, nombreObjeto, num, pct, precioTexto } from './formato';
@@ -57,7 +57,11 @@ export default function Fabricar() {
   const [abiertas, setAbiertas] = useState<Set<number>>(new Set());
   const [confirmar, setConfirmar] = useState<FilaPlan[] | null>(null);
 
-  const resultados = useMemo(() => calcularRecetas(datos, ahora), [datos, ahora]);
+  const resultados = useMemo(() => {
+    const vendedor: Record<string, number> = { ...RECETAS_ALQUIMIA.vendedor };
+    for (const v of datos.vendedorItems.values()) vendedor[String(v.item)] = v.precio;
+    return calcularRecetas(datos, ahora, vendedor);
+  }, [datos, ahora]);
   const presCobre = presupuesto.trim() !== '' && Number(presupuesto) > 0 ? Math.round(Number(presupuesto) * 10000) : null;
 
   const candidatas = useMemo(() => {

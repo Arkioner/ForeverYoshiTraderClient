@@ -117,3 +117,10 @@ export interface ParamsOrden {
   /** precio límite inicial (cobre); si falta, se calcula */
   precio?: number;
 }
+
+export interface VendedorItem {
+  item: number;
+  precio: number;
+  limitado: boolean;
+  nota: string | null;
+}

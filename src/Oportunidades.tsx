@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { useDatosCtx, useSesion } from './contexto';
-import { arbitraje, comprasAlVendedor, edadMs, fiabilidad, ventasAlVendedor, ventasDia, type Arbitraje } from './calculos';
+import { arbitraje, comprasAlVendedor, edadMs, fiabilidad, normalizar, ventasAlVendedor, ventasDia, type Arbitraje } from './calculos';
 import { RECETAS_ALQUIMIA } from './fabricar';
-import { Fiabilidad, NombreObjeto, Precio, duracion, num, pct } from './formato';
-import { CASAS } from './tipos';
+import { Fiabilidad, NombreObjeto, Precio, duracion, num, partesPrecio, pct } from './formato';
+import { supabase } from './datos';
+import { CASAS, type Objeto, type VendedorItem } from './tipos';
 
 const POR_PAGINA = 100;
 
@@ -177,26 +178,155 @@ function VenderAlVendedor() {
   );
 }
 
+interface BorradorVendedor {
+  item: number;
+  precio: number;
+  limitado: boolean;
+  nota: string;
+}
+
+function FormVendedor({ ini, onCerrar, onGuardado }: { ini: BorradorVendedor; onCerrar: () => void; onGuardado: () => void }) {
+  const { datos } = useDatosCtx();
+  const { sesion } = useSesion();
+  const p0 = partesPrecio(ini.precio);
+  const [oro, setOro] = useState(String(p0.o));
+  const [plata, setPlata] = useState(String(p0.p));
+  const [cobre, setCobre] = useState(String(p0.c));
+  const [limitado, setLimitado] = useState(ini.limitado);
+  const [nota, setNota] = useState(ini.nota);
+  const [error, setError] = useState<string | null>(null);
+  const [guardando, setGuardando] = useState(false);
+  const precio = (Number(oro) || 0) * 10000 + (Number(plata) || 0) * 100 + (Number(cobre) || 0);
+  const guardar = async () => {
+    if (!sesion) return;
+    setError(null);
+    setGuardando(true);
+    const r = await supabase.from('vendedor_item').upsert(
+      { item: ini.item, precio, limitado, nota: nota.trim() || null, usuario: sesion.user.id },
+      { onConflict: 'item' },
+    );
+    setGuardando(false);
+    if (r.error) setError(r.error.message);
+    else onGuardado();
+  };
+  return (
+    <div className="fondo-modal" onMouseDown={(e) => { if (e.target === e.currentTarget) onCerrar(); }}>
+      <div className="modal" role="dialog" aria-label="Objeto que vende un vendedor">
+        <h2>Lo vende un vendedor</h2>
+        <p><NombreObjeto id={ini.item} objeto={datos.objetos.get(ini.item)} /></p>
+        <div className="campo">
+          Precio al que lo vende el vendedor (por unidad)
+          <div className="precio-input">
+            <input type="number" min={0} aria-label="Oro" value={oro} onChange={(e) => setOro(e.target.value)} /><span className="oro">oro</span>
+            <input type="number" min={0} max={99} aria-label="Plata" value={plata} onChange={(e) => setPlata(e.target.value)} /><span className="plata">plata</span>
+            <input type="number" min={0} max={99} aria-label="Cobre" value={cobre} onChange={(e) => setCobre(e.target.value)} /><span className="cobre">cobre</span>
+          </div>
+        </div>
+        <label className="campo check">
+          <input type="checkbox" checked={limitado} onChange={(e) => setLimitado(e.target.checked)} /> Existencias limitadas
+        </label>
+        <label className="campo">Nota (opcional)
+          <input type="text" maxLength={200} value={nota} onChange={(e) => setNota(e.target.value)} />
+        </label>
+        {error && <div className="error">No se pudo guardar: {error}</div>}
+        <div className="modal-pie">
+          <button onClick={onCerrar}>Cancelar</button>
+          <button className="primario" disabled={guardando || precio <= 0 || !sesion} onClick={guardar}>{guardando ? 'Guardando...' : 'Guardar'}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ComprarAlVendedor() {
   const { datos } = useDatosCtx();
   const { abrirOrden } = useSesion();
   const [soloFiable, setSoloFiable] = useState(true);
-  const confirmados = useMemo(() => new Set(Object.keys(RECETAS_ALQUIMIA.vendedor).map(Number)), []);
-  const filas = useMemo(() => comprasAlVendedor(datos.resumen, datos.objetos, soloFiable).slice(0, 300), [datos, soloFiable]);
+  const [candidatos, setCandidatos] = useState(false);
+  const [items, setItems] = useState<Map<number, VendedorItem>>(datos.vendedorItems);
+  const [busca, setBusca] = useState('');
+  const [form, setForm] = useState<BorradorVendedor | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const recargarItems = async () => {
+    const r = await supabase.from('vendedor_item').select('*');
+    if (r.error) setError(r.error.message);
+    else setItems(new Map((r.data as VendedorItem[]).map((v) => [v.item, v])));
+  };
+  const quitar = async (item: number) => {
+    setError(null);
+    const r = await supabase.from('vendedor_item').delete().eq('item', item);
+    if (r.error) setError(r.error.message);
+    else await recargarItems();
+  };
+
+  const confirmados = useMemo(() => {
+    const m = new Map<number, { precio: number; limitado: boolean }>();
+    for (const [id, p] of Object.entries(RECETAS_ALQUIMIA.vendedor)) m.set(Number(id), { precio: p, limitado: false });
+    for (const v of items.values()) m.set(v.item, { precio: v.precio, limitado: v.limitado });
+    return m;
+  }, [items]);
+  const filas = useMemo(
+    () => comprasAlVendedor(datos.resumen, datos.objetos, soloFiable, confirmados, candidatos).slice(0, 300),
+    [datos, soloFiable, confirmados, candidatos],
+  );
+  const encontrados = useMemo(() => {
+    const q = normalizar(busca.trim());
+    if (q.length < 2) return [];
+    const out: Objeto[] = [];
+    for (const o of datos.objetos.values()) {
+      if (String(o.id) === q || (o.nombre && normalizar(o.nombre).includes(q))) {
+        out.push(o);
+        if (out.length >= 8) break;
+      }
+    }
+    return out;
+  }, [busca, datos]);
+
+  const abrirForm = (item: number) => {
+    const o = datos.objetos.get(item);
+    const v = items.get(item);
+    setForm({ item, precio: v?.precio ?? (o?.compra && o.compra > 1 ? o.compra : 0), limitado: v?.limitado ?? false, nota: v?.nota ?? '' });
+  };
+
   return (
     <div>
-      <div className="avisos" role="alert">
-        <b>Ojo: Blizzard da un precio de vendedor para casi todos los objetos, aunque ningún vendedor los venda. Comprueba en el juego que un vendedor lo vende de verdad (y si tiene existencias limitadas) antes de fiarte.</b>
+      <div className="nota">
+        Solo se muestran objetos <b>confirmados</b> como vendidos por un vendedor (los añadidos a mano y los de las recetas de alquimia), con su precio real.
       </div>
       <div className="filtros">
+        <label>Añadir objeto que vende un vendedor
+          <input type="search" value={busca} placeholder="Nombre o id" onChange={(e) => setBusca(e.target.value)} />
+        </label>
         <label className="check">
           <input type="checkbox" checked={soloFiable} onChange={(e) => setSoloFiable(e.target.checked)} />
           Solo fiabilidad media o alta
         </label>
+        <label className="check">
+          <input type="checkbox" checked={candidatos} onChange={(e) => setCandidatos(e.target.checked)} />
+          Ver candidatos sin confirmar
+        </label>
       </div>
+      {encontrados.length > 0 && (
+        <div className="tarjeta">
+          {encontrados.map((o) => (
+            <div key={o.id} style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 4 }}>
+              <NombreObjeto id={o.id} objeto={o} />
+              <span className="muted">#{o.id}</span>
+              <button onClick={() => { abrirForm(o.id); setBusca(''); }}>Elegir</button>
+            </div>
+          ))}
+        </div>
+      )}
+      {candidatos && (
+        <div className="avisos" role="alert">
+          <b>Ojo: Blizzard da un precio de vendedor para casi todos los objetos, aunque ningún vendedor los venda. Comprueba en el juego que un vendedor lo vende de verdad (y si tiene existencias limitadas) antes de fiarte.</b>
+        </div>
+      )}
+      {error && <div className="error" role="alert">{error}</div>}
       <div className="pie-tabla"><span>{num(filas.length)} oportunidades (máx. 300)</span></div>
       <div className="tabla-caja">
-        <table>
+        <table className="sinclic">
           <thead>
             <tr>
               <th className="izq">Objeto</th>
@@ -209,15 +339,17 @@ function ComprarAlVendedor() {
               <th title="Unidades que se venden de media cada día.">Ventas/día</th>
               <th title="El 25 % de las ventas diarias.">Unidades sugeridas</th>
               <th title="Neto por unidad × unidades sugeridas.">Oro/día</th>
+              <th>Vendedor</th>
               <th>Orden</th>
             </tr>
           </thead>
           <tbody>
             {filas.map((x) => (
-              <tr key={`${x.r.casa}-${x.r.item}`} onClick={() => { window.location.hash = `#objeto/${x.r.item}`; }}>
+              <tr key={`${x.r.casa}-${x.r.item}`}>
                 <td className="izq">
                   <NombreObjeto id={x.r.item} objeto={datos.objetos.get(x.r.item)} />
-                  {confirmados.has(x.r.item) && <span className="verde" title="Sabemos por el addon que un vendedor lo vende."> · confirmado</span>}
+                  {x.confirmado ? <span className="verde" title="Confirmado: un vendedor lo vende."> · confirmado</span> : <span className="ambar" title="Solo el precio de Blizzard: no se sabe si lo vende alguien."> · sin confirmar</span>}
+                  {x.limitado && <span className="ambar"> · existencias limitadas</span>}
                 </td>
                 <td className="izq">{CASAS[x.r.casa].nombre}</td>
                 <td><Precio v={x.compra} /></td>
@@ -228,13 +360,19 @@ function ComprarAlVendedor() {
                 <td>{num(x.ventasDia, 1)}</td>
                 <td>{num(x.unidades)}</td>
                 <td><Precio v={Math.round(x.oroDia)} /></td>
-                <td><button onClick={(e) => { e.stopPropagation(); abrirOrden({ item: x.r.item, casa: x.r.casa, lado: 'vender', precio: Math.round(x.ventaMedia * 0.9) }); }}>Crear orden</button></td>
+                <td>
+                  {x.confirmado
+                    ? items.has(x.r.item) && <button className="peligro" onClick={() => void quitar(x.r.item)}>Quitar</button>
+                    : <button onClick={() => abrirForm(x.r.item)}>Lo vende un vendedor</button>}
+                </td>
+                <td><button onClick={() => abrirOrden({ item: x.r.item, casa: x.r.casa, lado: 'vender', precio: Math.round(x.ventaMedia * 0.9) })}>Crear orden</button></td>
               </tr>
             ))}
-            {filas.length === 0 && <tr><td colSpan={11} className="izq muted">No hay oportunidades con estos filtros.</td></tr>}
+            {filas.length === 0 && <tr><td colSpan={12} className="izq muted">No hay oportunidades con estos filtros.</td></tr>}
           </tbody>
         </table>
       </div>
+      {form && <FormVendedor ini={form} onCerrar={() => setForm(null)} onGuardado={() => { setForm(null); void recargarItems(); }} />}
     </div>
   );
 }

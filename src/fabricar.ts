@@ -127,8 +127,9 @@ export function calcularReceta(receta: Receta, m: Mercado, ahora: number, vended
   return { receta, opciones, motivo: opciones.length ? null : 'sin-ventas', faltan: [] };
 }
 
-export function calcularRecetas(m: Mercado, ahora: number): ResultadoReceta[] {
-  return RECETAS_ALQUIMIA.recetas.map((r) => calcularReceta(r, m, ahora));
+/** `vendedor`: precio de vendedor por id (recetas + confirmados a mano). */
+export function calcularRecetas(m: Mercado, ahora: number, vendedor: Record<string, number> = RECETAS_ALQUIMIA.vendedor): ResultadoReceta[] {
+  return RECETAS_ALQUIMIA.recetas.map((r) => calcularReceta(r, m, ahora, vendedor));
 }
 
 /** La mejor casa de venta (mayor oro/día; a igualdad, mayor beneficio por unidad). */

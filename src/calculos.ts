@@ -137,6 +137,9 @@ export function ventasAlVendedor(resumenes: Resumen[], objetos: Map<number, Obje
 export interface CompraAlVendedor {
   r: Resumen;
   compra: number;
+  /** confirmado a mano o por el addon; si no, es solo un candidato por el precio de Blizzard */
+  confirmado: boolean;
+  limitado: boolean;
   ventaMedia: number;
   neto: number;
   margen: number;
@@ -145,11 +148,25 @@ export interface CompraAlVendedor {
   oroDia: number;
 }
 
-/** Objetos que un vendedor vende y que en subasta se venden bien por encima de su precio. */
-export function comprasAlVendedor(resumenes: Resumen[], objetos: Map<number, Objeto>, soloFiable: boolean): CompraAlVendedor[] {
+/**
+ * Objetos que un vendedor vende y que en subasta se venden bien por encima de su precio.
+ * `confirmados`: precio real de vendedor por objeto. Con `candidatos`, añade los que solo tienen `objeto.compra`
+ * (más de 100 cobre y calidad menor que RARE).
+ */
+export function comprasAlVendedor(
+  resumenes: Resumen[],
+  objetos: Map<number, Objeto>,
+  soloFiable: boolean,
+  confirmados: Map<number, { precio: number; limitado: boolean }>,
+  candidatos: boolean,
+): CompraAlVendedor[] {
   const out: CompraAlVendedor[] = [];
   for (const r of resumenes) {
-    const compra = objetos.get(r.item)?.compra;
+    const conf = confirmados.get(r.item);
+    const o = objetos.get(r.item);
+    let compra: number | null | undefined;
+    if (conf) compra = conf.precio;
+    else if (candidatos && o?.compra && o.compra > 100 && o.calidad !== 'RARE' && o.calidad !== 'EPIC' && o.calidad !== 'LEGENDARY') compra = o.compra;
     if (!compra || compra <= 0) continue;
     const vm = precioVentaMedio(r);
     if (vm === null) continue;
@@ -162,7 +179,7 @@ export function comprasAlVendedor(resumenes: Resumen[], objetos: Map<number, Obj
     const neto = base * com - compra;
     if (neto <= 0) continue;
     const unidades = Math.floor(vd * 0.25);
-    out.push({ r, compra, ventaMedia: vm, neto, margen: neto / compra, ventasDia: vd, unidades, oroDia: neto * unidades });
+    out.push({ r, compra, confirmado: !!conf, limitado: !!conf?.limitado, ventaMedia: vm, neto, margen: neto / compra, ventasDia: vd, unidades, oroDia: neto * unidades });
   }
   return out.sort((a, b) => b.oroDia - a.oroDia);
 }

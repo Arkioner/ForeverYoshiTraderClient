@@ -61,7 +61,7 @@ export default function Guia() {
       <div className="tarjeta">
         <h3>Oportunidades con el vendedor</h3>
         <p><b>Vender al vendedor:</b> objetos que en subasta cuestan menos de lo que paga el vendedor del juego. Es oro casi seguro, pero solo mientras el precio de subasta siga por debajo; las unidades son las más baratas y al comprar el precio sube.</p>
-        <p><b>Comprar al vendedor:</b> objetos que un vendedor vende y que en subasta se venden bien por más. Blizzard da precio de vendedor a casi todo, aunque nadie lo venda: comprueba en el juego que existe y que no tiene existencias limitadas. Los marcados "confirmado" los conocemos por el addon.</p>
+        <p><b>Comprar al vendedor:</b> objetos que un vendedor vende y que en subasta se venden bien por más. Blizzard da precio de vendedor a casi todo, aunque nadie lo venda, así que por defecto solo salen los <b>confirmados</b>: los que has añadido tú (o cualquier usuario) con "Añadir objeto que vende un vendedor", con su precio real, y los materiales de las recetas de alquimia. Si el vendedor tiene existencias limitadas se avisa. "Ver candidatos sin confirmar" muestra además los que solo tienen precio de Blizzard: compruébalos en el juego y, si de verdad los vende alguien, pulsa "Lo vende un vendedor". Los materiales confirmados también se usan en Fabricar.</p>
       </div>
       <div className="tarjeta">
         <h3>Cómo se calcula una oportunidad</h3>
