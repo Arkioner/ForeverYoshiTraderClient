@@ -2,11 +2,11 @@ import { Fragment, useMemo, useState } from 'react';
 import { useDatosCtx, useSesion } from './contexto';
 import { supabase } from './datos';
 import {
-  INVERSION_AVISO, RECETAS_ALQUIMIA, calcularRecetas, construirOrdenes, materialesNecesarios, mejorOpcion, planificar,
+  FACTOR_VENTA_MIN, INVERSION_AVISO, RECETAS_ALQUIMIA, calcularRecetas, construirOrdenes, desgloseCompra, materialesNecesarios, mejorOpcion, planificar,
   type FilaPlan, type OpcionVenta, type OrigenMat, type Receta,
 } from './fabricar';
 import { Fiabilidad, NombreObjeto, Precio, nombreObjeto, num, pct, precioTexto } from './formato';
-import { CASAS } from './tipos';
+import { CASAS, type Objeto } from './tipos';
 
 function leerLS(clave: string, defecto: string): string {
   try {
@@ -75,11 +75,12 @@ export default function Fabricar() {
     return out.sort((a, b) => b.opcion.oroDia - a.opcion.oroDia);
   }, [resultados, nivel, soloFiable, margenMin]);
 
-  const plan = useMemo(() => (presCobre ? planificar(candidatas, presCobre) : null), [candidatas, presCobre]);
+  const plan = useMemo(() => planificar(candidatas, presCobre ?? Infinity), [candidatas, presCobre]);
+  const desglose = useMemo(() => desgloseCompra(plan.filas), [plan]);
 
   const filas: FilaTabla[] = candidatas.map((c) => ({
     ...c,
-    unidades: plan ? (plan.filas.find((f) => f.receta.hechizo === c.receta.hechizo)?.unidades ?? 0) : c.opcion.unidades,
+    unidades: presCobre ? (plan.filas.find((f) => f.receta.hechizo === c.receta.hechizo)?.unidades ?? 0) : c.opcion.unidades,
   }));
 
   const sinDatos = resultados.filter((r) => r.motivo !== null && r.receta.skill <= nivel);
@@ -124,45 +125,93 @@ export default function Fabricar() {
         </label>
       </div>
 
-      {plan && (
-        <div className="tarjeta">
-          <h3>Plan de hoy</h3>
-          {plan.filas.length === 0 ? (
-            <p className="muted">Con este presupuesto y estos filtros no sale ninguna fabricación.</p>
-          ) : (
-            <>
-              <div className="resumen-ordenes">
-                <span>Inversión: <b><Precio v={Math.round(plan.inversion)} /></b></span>
-                <span>Beneficio esperado: <b><Precio v={Math.round(plan.beneficio)} /></b></span>
-                <span>{num(plan.filas.length)} pociones distintas</span>
-              </div>
-              <div className="tabla-caja">
-                <table className="sinclic">
-                  <thead>
-                    <tr>
-                      <th className="izq">Comprar</th>
-                      <th className="izq">Dónde</th>
-                      <th>Cantidad</th>
-                      <th title="Precio máximo por unidad: el precio visto + 5 %. Si está más caro, no compres.">Precio máximo</th>
+      <div className="tarjeta plan">
+        <h3>Plan de hoy</h3>
+        {plan.filas.length === 0 ? (
+          <p className="muted">Con este presupuesto y estos filtros no sale ninguna fabricación.</p>
+        ) : (
+          <>
+            <p className="plan-resumen">
+              Inviertes <b><Precio v={Math.round(plan.inversion)} /></b>, fabricas <b>{num(plan.filas.reduce((s, f) => s + f.unidades, 0))}</b> pociones
+              de <b>{num(plan.filas.length)}</b> {plan.filas.length === 1 ? 'tipo' : 'tipos'} y esperas ganar <b><Precio v={Math.round(plan.beneficio)} /></b>{' '}
+              (si se vende todo al precio medio).
+            </p>
+
+            <h4 className="paso"><span className="num-paso">1</span> Comprar</h4>
+            <div className="tabla-caja">
+              <table className="sinclic">
+                <thead>
+                  <tr>
+                    <th className="izq">Material</th>
+                    <th className="izq">Dónde</th>
+                    <th>Cantidad</th>
+                    <th title="Precio máximo por unidad: el precio visto + 5 %. Si está más caro, no compres.">Precio máximo</th>
+                    <th>Coste total</th>
+                    <th className="izq">Para</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {plan.compra.map((l) => (
+                    <tr key={`${l.id}-${l.origen}`}>
+                      <td className="izq"><EnlaceObjeto id={l.id} objeto={datos.objetos.get(l.id)} /></td>
+                      <td className="izq">{nombreOrigen(l.origen)}</td>
+                      <td>{num(l.cantidad)}</td>
+                      <td><Precio v={l.precioMax} /></td>
+                      <td><Precio v={l.precioMax * l.cantidad} /></td>
+                      <td className="izq muted">
+                        {(desglose.get(`${l.id}:${l.origen}`) ?? []).map((d, i) => (
+                          <Fragment key={d.producto}>{i > 0 && ', '}{num(d.cantidad)} × {nombre(d.producto)}</Fragment>
+                        ))}
+                      </td>
                     </tr>
-                  </thead>
-                  <tbody>
-                    {plan.compra.map((l) => (
-                      <tr key={`${l.id}-${l.origen}`}>
-                        <td className="izq"><NombreObjeto id={l.id} objeto={datos.objetos.get(l.id)} /></td>
-                        <td className="izq">{nombreOrigen(l.origen)}</td>
-                        <td>{num(l.cantidad)}</td>
-                        <td><Precio v={l.precioMax} /></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p><button className="primario" onClick={() => setConfirmar(plan.filas)}>Crear órdenes del plan</button></p>
-            </>
-          )}
-        </div>
-      )}
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <h4 className="paso"><span className="num-paso">2</span> Fabricar</h4>
+            <div className="recetas-plan">
+              {plan.filas.map((f) => {
+                const o = f.opcion;
+                const crafts = Math.ceil(f.unidades / f.receta.cantidad);
+                return (
+                  <div className="receta-plan" key={f.receta.hechizo}>
+                    <FormulaReceta receta={f.receta} opcion={o} objetos={datos.objetos} />
+                    <p>
+                      Repite <b>{num(crafts)}</b> {crafts === 1 ? 'vez' : 'veces'} → obtienes <b>{num(f.unidades)}</b> pociones.
+                      <span className="muted"> Alquimia {f.receta.skill}{f.receta.transmutacion ? ' · Transmutación (1 al día)' : ''}.</span>
+                    </p>
+                    <p className="muted">
+                      Coste <Precio v={Math.round(o.costeUnidad)} /> → venta neta <Precio v={Math.round(o.ventaNeta)} /> → beneficio <b><Precio v={Math.round(o.beneficioUnidad)} /></b> por unidad.
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <h4 className="paso"><span className="num-paso">3</span> Vender</h4>
+            <div className="recetas-plan">
+              {plan.filas.map((f) => {
+                const o = f.opcion;
+                return (
+                  <div className="receta-plan" key={f.receta.hechizo}>
+                    <p>
+                      <b>{num(f.unidades)}</b> × <EnlaceObjeto id={f.receta.producto} objeto={datos.objetos.get(f.receta.producto)} /> en <b>{CASAS[o.casa].nombre}</b>.
+                      Ponlas a <Precio v={Math.round(o.precioVenta)} /> (precio medio de venta); no aceptes menos de <Precio v={Math.max(1, Math.round(o.precioVenta * FACTOR_VENTA_MIN))} />.
+                    </p>
+                    <p className="muted">
+                      Se venden {num(o.ventasDia, 1)} al día en {CASAS[o.casa].nombre}: tus {num(f.unidades)} son el {pct(o.ventasDia > 0 ? f.unidades / o.ventasDia : 0)} de las ventas diarias.
+                      Ingreso neto esperado: <Precio v={Math.round(o.ventaNeta * f.unidades)} />.
+                      {o.casa === 116 && ' Se envía por correo al alt.'}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+            <p><button className="primario" onClick={() => setConfirmar(plan.filas)}>Crear órdenes del plan</button></p>
+          </>
+        )}
+      </div>
 
       <div className="pie-tabla"><span>{num(filas.length)} recetas rentables</span></div>
       <div className="tabla-caja">
@@ -259,12 +308,33 @@ export default function Fabricar() {
   );
 }
 
+function EnlaceObjeto({ id, objeto }: { id: number; objeto?: Objeto }) {
+  return <a href={`#objeto/${id}`} className="enlace-objeto"><NombreObjeto id={id} objeto={objeto} /></a>;
+}
+
+/** `2 × A + 1 × B → 1 × Poción`, con iconos; parte en líneas en pantallas estrechas. */
+function FormulaReceta({ receta, opcion, objetos }: { receta: Receta; opcion: OpcionVenta; objetos: Map<number, Objeto> }) {
+  return (
+    <div className="formula">
+      {opcion.mats.map((m, i) => (
+        <Fragment key={m.id}>
+          {i > 0 && <span className="op">+</span>}
+          <span className="term">{m.n} × <EnlaceObjeto id={m.id} objeto={objetos.get(m.id)} /></span>
+        </Fragment>
+      ))}
+      <span className="op">→</span>
+      <span className="term">{receta.cantidad} × <EnlaceObjeto id={receta.producto} objeto={objetos.get(receta.producto)} /></span>
+    </div>
+  );
+}
+
 function Detalle({ f, nombre, datos }: { f: FilaTabla; nombre: (id: number) => string; datos: ReturnType<typeof useDatosCtx>['datos'] }) {
   const o = f.opcion;
   const u = f.unidades || o.unidades;
   const lista = materialesNecesarios(f.receta, o, u);
   return (
     <div>
+      <FormulaReceta receta={f.receta} opcion={o} objetos={datos.objetos} />
       <p className="muted">
         Para {num(u)} unidades ({num(Math.ceil(u / f.receta.cantidad))} fabricaciones de {f.receta.cantidad} unidad{f.receta.cantidad > 1 ? 'es' : ''}).
         Tope por mercado: {num(o.maxDia)}/día (25 % de las ventas). Tope por materiales: {Number.isFinite(o.topeMat) ? num(o.topeMat) : 'sin límite'}.

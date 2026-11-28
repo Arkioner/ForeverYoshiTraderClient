@@ -162,6 +162,22 @@ export interface LineaCompra {
   precioMax: number;
 }
 
+/** Para cada material (clave `id:origen`), cuántas unidades consume cada receta del plan. */
+export function desgloseCompra(filas: FilaPlan[]): Map<string, { producto: number; cantidad: number }[]> {
+  const mapa = new Map<string, { producto: number; cantidad: number }[]>();
+  for (const f of filas) {
+    for (const { mat, cantidad } of materialesNecesarios(f.receta, f.opcion, f.unidades)) {
+      const k = `${mat.id}:${mat.origen}`;
+      const l = mapa.get(k) ?? [];
+      const e = l.find((x) => x.producto === f.receta.producto);
+      if (e) e.cantidad += cantidad;
+      else l.push({ producto: f.receta.producto, cantidad });
+      mapa.set(k, l);
+    }
+  }
+  return mapa;
+}
+
 export interface Plan {
   filas: FilaPlan[];
   inversion: number;
