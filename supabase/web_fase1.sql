@@ -95,6 +95,7 @@ create or replace function fyt.refrescar_resumen(forzar boolean default false) r
 language plpgsql security definer set search_path = public as $$
 declare tf timestamptz; tp timestamptz;
 begin
+  begin perform fyt.refrescar_fuentes(); exception when others then null; end;  -- fuentes de la cabecera (web_fuentes.sql)
   select max(t) into tf from fyt.fuente where casa in (113, 116);
   select expira into tp from fyt.cache where clave = 'resumen_web';
   if not forzar and tp is not null and tp >= tf then return 'sin cambios'; end if;
