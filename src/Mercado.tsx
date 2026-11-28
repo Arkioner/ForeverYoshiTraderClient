@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { useDatosCtx } from './contexto';
 import { edadMs, fiabilidad, normalizar, oroDia, precioVentaMedio, tasaVenta, ventasDia } from './calculos';
-import { Fiabilidad, NombreObjeto, Precio, duracion, nombreObjeto, num, pct } from './formato';
+import { Fiabilidad, NombreObjeto, Precio, PrecioMin, duracion, nombreObjeto, num, pct } from './formato';
 import { CASAS, type CasaId, type Objeto, type Resumen } from './tipos';
 
 interface Col {
@@ -20,7 +20,7 @@ const COLS: Col[] = [
   { k: 'objeto', titulo: 'Objeto', izq: true, tip: 'Nombre del objeto. Si aún no lo conocemos aparece como "Objeto #número".',
     valor: (r, o) => normalizar(nombreObjeto(r.item, o)), ver: (r, o) => <NombreObjeto id={r.item} objeto={o} /> },
   { k: 'precio_min', titulo: 'Precio mín', tip: 'El precio por unidad más barato que hay ahora en la subasta.',
-    valor: (r) => r.precio_min, ver: (r) => <Precio v={r.precio_min} /> },
+    valor: (r) => r.precio_min, ver: (r) => <PrecioMin r={r} /> },
   { k: 'mediana', titulo: 'Mediana', tip: 'El precio "normal" ahora: la mitad de las unidades en venta cuestan menos y la otra mitad más.',
     valor: (r) => r.mediana, ver: (r) => <Precio v={r.mediana} /> },
   { k: 'listadas', titulo: 'En venta', tip: 'Unidades que hay a la venta ahora mismo.',

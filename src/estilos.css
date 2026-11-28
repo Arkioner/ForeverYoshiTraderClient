@@ -164,3 +164,20 @@ details.terminadas summary { cursor: pointer; margin-bottom: 8px; font-weight: 6
 .formula .term { display: inline-flex; align-items: center; gap: 4px; }
 a.enlace-objeto { text-decoration: none; }
 a.enlace-objeto:hover { text-decoration: underline; }
+
+.resultados-busca { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-width: 360px; }
+.resultados-busca button { width: 100%; text-align: left; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.tarjetas .tarjeta { margin: 0; }
+.tarjetas .valor { font-size: 1.3rem; font-weight: 700; }
+.barras-caja svg { display: block; width: 100%; height: auto; }
+.barras-caja text { fill: var(--suave); font-size: 11px; }
+.barras-caja .pos-b { fill: var(--ok); } .barras-caja .neg-b { fill: var(--mal); }
+.campana-raiz { position: relative; display: inline-block; }
+.campana-pop { position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; width: max-content; max-width: min(520px, calc(100vw - 32px)); background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 8px; padding: 10px 12px; box-shadow: 0 6px 20px rgba(0,0,0,.4); color: var(--texto); }
+.campana-pop ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.insignia { background: var(--mal); color: #fff; border-radius: 9px; font-size: 11px; padding: 0 5px; margin-left: 3px; }
+button.estrella { background: none; border-color: transparent; font-size: 1.1rem; padding: 2px 6px; }
+details.plegable { margin: 14px 0; }
+details.plegable > summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+textarea.nota-in { width: 100%; }

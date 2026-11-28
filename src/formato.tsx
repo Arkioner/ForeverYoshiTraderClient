@@ -99,3 +99,16 @@ export const soloHoraMadrid = new Intl.DateTimeFormat('es-ES', {
   hour: '2-digit',
   minute: '2-digit',
 });
+
+/** Precio mínimo con una etiqueta "juego" si viene de un escaneo del juego más reciente que la API. */
+export function PrecioMin({ r }: { r: Resumen | null | undefined }) {
+  if (!r) return <span className="muted">-</span>;
+  if (r.fuentePrecio !== 'juego') return <Precio v={r.precio_min} />;
+  const hace = duracion(Date.now() - new Date(r.t_foto).getTime());
+  const titulo = `Escaneo de ${r.quienPrecio ?? 'un jugador'}, hace ${hace}. La API decía ${precioTexto(r.precioApi)}`;
+  return (
+    <span title={titulo}>
+      <Precio v={r.precio_min} /> <span className="etiqueta-origen juego">juego</span>
+    </span>
+  );
+}

@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react';
+import FormVigilar from './FormVigilar';
 import { useDatosCtx, useSesion } from './contexto';
 import { arbitraje, correoUnidad, edadMs, oroDia, precioMaximoCompra, precioVentaMedio, tasaVenta, ventasDia, fiabilidad, type Arbitraje } from './calculos';
 import { cargarHistorial } from './datos';
 import Grafico from './Grafico';
-import { Fiabilidad, Precio, duracion, enlaceWowhead, COLOR_CALIDAD, nombreObjeto, num, pct } from './formato';
+import { Fiabilidad, Precio, PrecioMin, duracion, enlaceWowhead, COLOR_CALIDAD, nombreObjeto, num, pct } from './formato';
 import { CASAS, CASA_IDS, type CasaId, type HistorialFila } from './tipos';
 
 export default function PaginaObjeto({ id }: { id: number }) {
   const { datos, ahora } = useDatosCtx();
-  const { abrirOrden } = useSesion();
+  const { abrirOrden, vigilados } = useSesion();
+  const [vigilar, setVigilar] = useState(false);
+  const vigilado = vigilados.find((v) => v.item === id);
   const obj = datos.objetos.get(id);
   const filas = { 113: datos.porCasa.get(113)?.get(id), 116: datos.porCasa.get(116)?.get(id) };
   const [hist, setHist] = useState<HistorialFila[] | null>(null);
@@ -51,7 +54,11 @@ export default function PaginaObjeto({ id }: { id: number }) {
           const p116 = filas[116]?.precio_min ?? Infinity;
           abrirOrden({ item: id, casa: p116 < p113 ? 116 : 113, lado: 'comprar' });
         }}>Crear orden</button>
+        <button onClick={() => setVigilar(true)} title={vigilado ? 'Editar o quitar la vigilancia' : 'Vigilar este objeto: favorito o alerta de precio'}>
+          <span className={vigilado ? 'ambar' : ''}>{vigilado ? '★' : '☆'}</span> {vigilado ? 'Vigilado' : 'Vigilar'}
+        </button>
       </div>
+      {vigilar && <FormVigilar datos={datos} item={id} existente={vigilado} onCerrar={() => setVigilar(false)} />}
 
       <div className="casas">
         {CASA_IDS.map((c) => {
@@ -62,7 +69,7 @@ export default function PaginaObjeto({ id }: { id: number }) {
               <p><button onClick={() => abrirOrden({ item: id, casa: c, lado: 'comprar' })}>Crear orden</button></p>
               {!r ? <p className="muted">Sin datos de este objeto en esta casa.</p> : (
                 <dl className="metricas">
-                  <dt>Precio mín</dt><dd><Precio v={r.precio_min} /></dd>
+                  <dt>Precio mín</dt><dd><PrecioMin r={r} /></dd>
                   <dt>Mediana</dt><dd><Precio v={r.mediana} /></dd>
                   <dt>En venta</dt><dd>{num(r.listadas)} ({num(r.ofertas)} subastas)</dd>
                   <dt>Profundidad</dt><dd>{num(r.profundidad)}</dd>

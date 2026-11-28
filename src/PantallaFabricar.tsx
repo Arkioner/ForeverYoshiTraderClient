@@ -1,12 +1,12 @@
 import { Fragment, useMemo, useState } from 'react';
 import { useDatosCtx, useSesion } from './contexto';
-import { supabase } from './datos';
+import { supabase, type Datos } from './datos';
 import {
   FACTOR_VENTA_MIN, INVERSION_AVISO, RECETAS_ALQUIMIA, calcularRecetas, construirOrdenes, desgloseCompra, materialesNecesarios, mejorOpcion, planificar,
   type FilaPlan, type OpcionVenta, type OrigenMat, type Receta,
 } from './fabricar';
-import { Fiabilidad, NombreObjeto, Precio, nombreObjeto, num, pct, precioTexto } from './formato';
-import { CASAS, type Objeto } from './tipos';
+import { Fiabilidad, NombreObjeto, Precio, PrecioMin, nombreObjeto, num, pct, precioTexto } from './formato';
+import { CASAS, CASA_IDS, type CasaId, type Objeto } from './tipos';
 
 function leerLS(clave: string, defecto: string): string {
   try {
@@ -49,7 +49,15 @@ interface FilaTabla {
 
 export default function Fabricar() {
   const { datos, ahora } = useDatosCtx();
-  const { sesion } = useSesion();
+  const { sesion, abrirOrden } = useSesion();
+  const [tengoOvr, setTengoOvr] = useState<Record<number, boolean>>(() => {
+    const o: Record<number, boolean> = {};
+    for (const r of RECETAS_ALQUIMIA.recetas) {
+      const v = leerLS(`fyt.fab.tengo.${r.hechizo}`, '');
+      if (v === '1' || v === '0') o[r.hechizo] = v === '1';
+    }
+    return o;
+  });
   const [nivel, setNivel] = useState(() => Number(leerLS('fyt.fab.nivel', '300')) || 300);
   const [presupuesto, setPresupuesto] = useState(() => leerLS('fyt.fab.presupuesto', ''));
   const [soloFiable, setSoloFiable] = useState(true);
@@ -64,16 +72,38 @@ export default function Fabricar() {
   }, [datos, ahora]);
   const presCobre = presupuesto.trim() !== '' && Number(presupuesto) > 0 ? Math.round(Number(presupuesto) * 10000) : null;
 
+  const tengo = (r: Receta) => tengoOvr[r.hechizo] ?? r.objetoReceta === false;
+  const marcarTengo = (r: Receta, v: boolean) => {
+    guardarLS(`fyt.fab.tengo.${r.hechizo}`, v ? '1' : '0');
+    setTengoOvr((o) => ({ ...o, [r.hechizo]: v }));
+  };
+
   const candidatas = useMemo(() => {
     const out: { receta: Receta; opcion: OpcionVenta; otra: OpcionVenta | undefined }[] = [];
     for (const r of resultados) {
-      if (r.receta.skill > nivel) continue;
+      if (r.receta.skill > nivel || !tengo(r.receta)) continue;
       const opcion = mejorOpcion(r.opciones, soloFiable);
       if (!opcion || opcion.beneficioUnidad <= 0 || opcion.margen * 100 < margenMin) continue;
       out.push({ receta: r.receta, opcion, otra: r.opciones.find((o) => o.casa !== opcion.casa) });
     }
     return out.sort((a, b) => b.opcion.oroDia - a.opcion.oroDia);
-  }, [resultados, nivel, soloFiable, margenMin]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resultados, nivel, soloFiable, margenMin, tengoOvr]);
+
+  /** Recetas que no tengo, con lo que ganaría si las tuviera y lo que cuesta aprenderlas. */
+  const aprender = useMemo(() => {
+    const out: FilaAprender[] = [];
+    for (const r of resultados) {
+      if (r.receta.skill > nivel + 25 || tengo(r.receta)) continue;
+      const opcion = mejorOpcion(r.opciones, soloFiable);
+      if (!opcion || opcion.beneficioUnidad <= 0 || opcion.margen * 100 < margenMin) continue;
+      const coste = costeAprender(r.receta, datos);
+      const oro = opcion.oroDia;
+      out.push({ receta: r.receta, opcion, coste, dias: coste && oro > 0 ? coste.precio / oro : null });
+    }
+    return out.sort((a, b) => (a.dias ?? Infinity) - (b.dias ?? Infinity) || b.opcion.oroDia - a.opcion.oroDia);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resultados, nivel, soloFiable, margenMin, tengoOvr, datos]);
 
   const plan = useMemo(() => planificar(candidatas, presCobre ?? Infinity), [candidatas, presCobre]);
   const desglose = useMemo(() => desgloseCompra(plan.filas), [plan]);
@@ -231,6 +261,7 @@ export default function Fabricar() {
               <th title={tip.orodia}>Oro/día</th>
               <th title={tip.fiab}>Fiabilidad</th>
               <th>Orden</th>
+              <th title="Desmarca si NO tienes aprendida esta receta: saldrá del plan y pasará a 'Qué receta aprender'.">La tengo</th>
             </tr>
           </thead>
           <tbody>
@@ -266,10 +297,13 @@ export default function Fabricar() {
                     <td>
                       <button disabled={f.unidades <= 0} onClick={(e) => { e.stopPropagation(); setConfirmar([filaPlan(f)]); }}>Crear órdenes</button>
                     </td>
+                    <td onClick={(e) => e.stopPropagation()}>
+                      <input type="checkbox" checked aria-label="La tengo" onChange={() => marcarTengo(f.receta, false)} />
+                    </td>
                   </tr>
                   {abierta && (
                     <tr className="detalle">
-                      <td colSpan={13} className="izq">
+                      <td colSpan={14} className="izq">
                         <Detalle f={f} nombre={nombre} datos={datos} />
                       </td>
                     </tr>
@@ -277,16 +311,68 @@ export default function Fabricar() {
                 </Fragment>
               );
             })}
-            {filas.length === 0 && <tr><td colSpan={13} className="izq muted">No hay recetas rentables con estos filtros.</td></tr>}
+            {filas.length === 0 && <tr><td colSpan={14} className="izq muted">No hay recetas rentables con estos filtros.</td></tr>}
           </tbody>
         </table>
       </div>
+
+      <details className="tarjeta plegable">
+        <summary>Qué receta aprender ({num(aprender.length)})</summary>
+        <p className="muted">
+          Recetas que marcas como "no la tengo" (por defecto, las que se aprenden con un objeto). Se muestra lo que ganarías si las tuvieras, lo que cuesta aprenderlas
+          y en cuántos días se pagan solas. Incluye recetas de hasta 25 niveles por encima del tuyo.
+        </p>
+        <div className="tabla-caja">
+          <table className="sinclic">
+            <thead>
+              <tr>
+                <th className="izq">Poción</th>
+                <th title="Nivel de alquimia que pide la receta.">Nivel</th>
+                <th title="Precio mínimo actual del objeto de receta en subasta (casa más barata), o el precio del vendedor o instructor.">Coste de aprenderla</th>
+                <th title="Beneficio por unidad × unidades que fabricarías al día.">Oro/día</th>
+                <th title="Coste de aprenderla dividido entre el oro/día estimado.">Se paga sola en</th>
+                <th>Fiabilidad</th>
+                <th className="izq">Avisos</th>
+                <th>Orden</th>
+                <th title="Marca cuando la hayas aprendido.">La tengo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {aprender.map((a) => (
+                <tr key={a.receta.hechizo}>
+                  <td className="izq"><EnlaceObjeto id={a.receta.producto} objeto={datos.objetos.get(a.receta.producto)} /></td>
+                  <td>{a.receta.skill}{a.receta.skill > nivel && <span className="ambar" title={`Necesitas alquimia ${a.receta.skill}`}> · necesitas nivel {a.receta.skill}</span>}</td>
+                  <td>
+                    {a.coste ? <><Precio v={a.coste.precio} /> <span className="muted">({a.coste.origen})</span></> : <span className="muted">sin precio</span>}
+                  </td>
+                  <td><Precio v={Math.round(a.opcion.oroDia)} /></td>
+                  <td>{a.dias === null ? <span className="muted">-</span> : `${num(a.dias, a.dias < 10 ? 1 : 0)} días`}</td>
+                  <td><Fiabilidad r={a.opcion.producto} /></td>
+                  <td className="izq">
+                    {a.receta.seLiga && <span className="ambar" title="Se liga al recogerla: si te equivocas, no la puedes revender."> se liga al recogerla (no se puede revender)</span>}
+                  </td>
+                  <td>
+                    {a.coste?.casa && a.receta.objetoReceta !== false ? (
+                      <button onClick={() => abrirOrden({ item: a.receta.objetoReceta as number, casa: a.coste!.casa!, lado: 'comprar', precio: a.coste!.precio, cantidad: 1 })}>Crear orden de compra de la receta</button>
+                    ) : <span className="muted">-</span>}
+                  </td>
+                  <td><input type="checkbox" checked={false} aria-label="La tengo" onChange={() => marcarTengo(a.receta, true)} /></td>
+                </tr>
+              ))}
+              {aprender.length === 0 && <tr><td colSpan={9} className="izq muted">Ninguna receta pendiente con estos filtros.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </details>
 
       <details className="tarjeta" style={{ marginTop: 14 }}>
         <summary>{num(sinDatos.length)} recetas no recomendadas (sin datos o sin ventas)</summary>
         <ul>
           {sinDatos.map((r) => (
             <li key={r.receta.hechizo}>
+              <label title="Desmarca si no tienes esta receta.">
+                <input type="checkbox" checked={tengo(r.receta)} onChange={(e) => marcarTengo(r.receta, e.target.checked)} /> la tengo
+              </label>{' '}
               {nombre(r.receta.producto)} (nivel {r.receta.skill}):{' '}
               {r.motivo === 'sin-datos'
                 ? `falta precio de ${r.faltan.map(nombre).join(', ')}`
@@ -306,6 +392,29 @@ export default function Fabricar() {
       )}
     </section>
   );
+}
+
+interface FilaAprender {
+  receta: Receta;
+  opcion: OpcionVenta;
+  coste: { precio: number; origen: string; casa: CasaId | null } | null;
+  dias: number | null;
+}
+
+/** Lo más barato entre subasta (objeto de receta), vendedor e instructor. */
+function costeAprender(r: Receta, datos: Datos): FilaAprender['coste'] {
+  const opciones: NonNullable<FilaAprender['coste']>[] = [];
+  if (r.objetoReceta !== false) {
+    let mejor: { precio: number; casa: CasaId } | null = null;
+    for (const c of CASA_IDS) {
+      const p = datos.porCasa.get(c)?.get(r.objetoReceta)?.precio_min;
+      if (typeof p === 'number' && p > 0 && (!mejor || p < mejor.precio)) mejor = { precio: p, casa: c };
+    }
+    if (mejor) opciones.push({ precio: mejor.precio, origen: `subasta ${CASAS[mejor.casa].nombre}`, casa: mejor.casa });
+  }
+  if (typeof r.costeVendedor === 'number') opciones.push({ precio: r.costeVendedor, origen: 'vendedor', casa: null });
+  if (typeof r.costeInstructor === 'number') opciones.push({ precio: r.costeInstructor, origen: 'instructor', casa: null });
+  return opciones.sort((a, b) => a.precio - b.precio)[0] ?? null;
 }
 
 function EnlaceObjeto({ id, objeto }: { id: number; objeto?: Objeto }) {
@@ -349,7 +458,7 @@ function Detalle({ f, nombre, datos }: { f: FilaTabla; nombre: (id: number) => s
               <td className="izq"><NombreObjeto id={mat.id} objeto={datos.objetos.get(mat.id)} /></td>
               <td>{mat.n}</td>
               <td className="izq">{nombreOrigen(mat.origen)}{mat.origen !== 'vendedor' && mat.origen !== o.casa ? ' (por correo)' : ''}</td>
-              <td><Precio v={mat.precio} /></td>
+              <td>{mat.resumen ? <PrecioMin r={mat.resumen} /> : <Precio v={mat.precio} />}</td>
               <td>{Number.isFinite(mat.profundidad) ? num(mat.profundidad) : 'ilimitado'}</td>
               <td>{num(cantidad)}</td>
             </tr>

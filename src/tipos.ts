@@ -42,6 +42,21 @@ export interface Resumen {
   precio_min_bajo: number | null;
   precio_min_alto: number | null;
   horas_tot: number;
+  /** 'juego' si el precio mínimo viene de un escaneo del juego más reciente que la foto de la API */
+  fuentePrecio?: 'juego';
+  quienPrecio?: string;
+  /** precio mínimo que decía la API antes de sustituirlo */
+  precioApi?: number | null;
+}
+
+export interface PrecioJuego {
+  casa: CasaId;
+  item: number;
+  precio_min: number;
+  cantidad: number;
+  ofertas: number;
+  t: string;
+  usuario: string | null;
 }
 
 export type Calidad = 'POOR' | 'COMMON' | 'UNCOMMON' | 'RARE' | 'EPIC' | 'LEGENDARY';
@@ -126,6 +141,8 @@ export interface ParamsOrden {
   lado: Lado;
   /** precio límite inicial (cobre); si falta, se calcula */
   precio?: number;
+  /** cantidad inicial */
+  cantidad?: number;
 }
 
 export interface VendedorItem {
@@ -133,4 +150,33 @@ export interface VendedorItem {
   precio: number;
   limitado: boolean;
   nota: string | null;
+}
+
+export interface Movimiento {
+  id: number;
+  usuario?: string;
+  t: string;
+  item: number;
+  /** null = vendedor (NPC) */
+  casa: CasaId | null;
+  lado: Lado;
+  cantidad: number;
+  /** cobre por unidad, antes de comisión */
+  precio: number;
+  orden: number | null;
+  nota: string | null;
+}
+
+export type Sentido = 'baja' | 'sube';
+
+export interface Vigilado {
+  usuario?: string;
+  item: number;
+  /** null = cualquiera de las dos casas */
+  casa: CasaId | null;
+  /** null = solo favorito */
+  precio: number | null;
+  sentido: Sentido;
+  nota: string | null;
+  creado?: string;
 }

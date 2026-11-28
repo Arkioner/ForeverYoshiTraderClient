@@ -1,0 +1,222 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSesion } from './contexto';
+import { supabase, type Datos } from './datos';
+import BuscadorObjeto from './BuscadorObjeto';
+import EntradaPrecio from './EntradaPrecio';
+import { RECETAS_ALQUIMIA } from './fabricar';
+import { NombreObjeto, Precio, horaMadrid, num, pct } from './formato';
+import { calcularResultados, ultimosDias } from './resultados';
+import { CASAS, CASA_IDS, type CasaId, type Lado, type Movimiento } from './tipos';
+
+function aLocal(d: Date): string {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function FormMovimiento({ datos, onCerrar, onGuardado }: { datos: Datos; onCerrar: () => void; onGuardado: () => void }) {
+  const [item, setItem] = useState<number | null>(null);
+  const [casa, setCasa] = useState<CasaId | 0>(113); // 0 = vendedor
+  const [lado, setLado] = useState<Lado>('vender');
+  const [cantidad, setCantidad] = useState('1');
+  const [precio, setPrecio] = useState(0);
+  const [fecha, setFecha] = useState(() => aLocal(new Date()));
+  const [nota, setNota] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [guardando, setGuardando] = useState(false);
+  const cant = Math.floor(Number(cantidad) || 0);
+  const t = new Date(fecha);
+  const valido = item !== null && cant >= 1 && precio >= 0 && !isNaN(t.getTime()) && nota.length <= 200;
+
+  const guardar = async () => {
+    if (item === null) return;
+    setGuardando(true);
+    setError(null);
+    const r = await supabase.from('movimiento').insert({ item, casa: casa === 0 ? null : casa, lado, cantidad: cant, precio, t: t.toISOString(), nota: nota.trim() || null });
+    setGuardando(false);
+    if (r.error) setError(r.error.message);
+    else onGuardado();
+  };
+
+  return (
+    <div className="fondo-modal" onMouseDown={(e) => { if (e.target === e.currentTarget) onCerrar(); }}>
+      <div className="modal" role="dialog" aria-label="Apuntar compra o venta">
+        <h2>Apuntar compra o venta</h2>
+        <BuscadorObjeto datos={datos} valor={item} onElegir={setItem} />
+        <div className="fila-campos">
+          <label className="campo">Operación
+            <select value={lado} onChange={(e) => setLado(e.target.value as Lado)}>
+              <option value="comprar">Compra</option>
+              <option value="vender">Venta</option>
+            </select>
+          </label>
+          <label className="campo">Dónde
+            <select value={casa} onChange={(e) => setCasa(Number(e.target.value) as CasaId | 0)}>
+              {CASA_IDS.map((c) => <option key={c} value={c}>{CASAS[c].nombre}</option>)}
+              <option value={0}>Vendedor</option>
+            </select>
+          </label>
+          <label className="campo">Cantidad
+            <input type="number" min={1} value={cantidad} onChange={(e) => setCantidad(e.target.value)} />
+          </label>
+        </div>
+        <EntradaPrecio inicial={0} onCambio={setPrecio} etiqueta="Precio por unidad (antes de comisión)" />
+        <label className="campo">Fecha y hora
+          <input type="datetime-local" value={fecha} onChange={(e) => setFecha(e.target.value)} />
+        </label>
+        <label className="campo">Nota (opcional)
+          <input type="text" maxLength={200} value={nota} onChange={(e) => setNota(e.target.value)} />
+        </label>
+        {error && <div className="error">No se pudo guardar: {error}</div>}
+        <div className="modal-pie">
+          <button onClick={onCerrar}>Cancelar</button>
+          <button className="primario" onClick={guardar} disabled={guardando || !valido}>{guardando ? 'Guardando...' : 'Guardar'}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Barras({ dias, valores }: { dias: string[]; valores: number[] }) {
+  const W = 700, H = 200, ml = 8, mb = 26, mt = 14;
+  const max = Math.max(1, ...valores.map(Math.abs));
+  const hay = valores.some((v) => v < 0);
+  const base = hay ? mt + (H - mt - mb) / 2 : H - mb;
+  const escala = (hay ? (H - mt - mb) / 2 : H - mb - mt) / max;
+  const ancho = (W - ml * 2) / dias.length;
+  return (
+    <div className="barras-caja">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Beneficio por día de los últimos 14 días">
+        <line x1={ml} x2={W - ml} y1={base} y2={base} stroke="var(--borde)" />
+        {valores.map((v, i) => {
+          const h = Math.abs(v) * escala;
+          const x = ml + i * ancho + ancho * 0.15;
+          const y = v >= 0 ? base - h : base;
+          return (
+            <g key={dias[i]}>
+              <rect x={x} y={y} width={ancho * 0.7} height={Math.max(v !== 0 ? 1 : 0, h)} className={v >= 0 ? 'pos-b' : 'neg-b'}>
+                <title>{`${dias[i]}: ${v >= 0 ? '' : '-'}${Math.abs(Math.round(v / 100)) / 100} oro`}</title>
+              </rect>
+              <text x={x + ancho * 0.35} y={H - 8} textAnchor="middle">{dias[i].slice(8)}/{dias[i].slice(5, 7)}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+export default function Resultados({ datos, ahora }: { datos: Datos | null; ahora: number }) {
+  const { sesion } = useSesion();
+  const [movs, setMovs] = useState<Movimiento[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [formAbierto, setFormAbierto] = useState(false);
+  const uid = sesion?.user.id;
+
+  const cargar = useCallback(async () => {
+    const r = await supabase.from('movimiento').select('*').order('t', { ascending: false }).limit(5000);
+    if (r.error) setError(r.error.message);
+    else { setError(null); setMovs((r.data ?? []) as Movimiento[]); }
+  }, []);
+  useEffect(() => { if (uid) void cargar(); else setMovs(null); }, [uid, cargar]);
+
+  const res = useMemo(() => {
+    if (!movs || !datos) return null;
+    const vendedor: Record<string, number> = { ...RECETAS_ALQUIMIA.vendedor };
+    for (const v of datos.vendedorItems.values()) vendedor[String(v.item)] = v.precio;
+    return calcularResultados(movs, RECETAS_ALQUIMIA.recetas, vendedor, ahora);
+  }, [movs, datos, ahora]);
+
+  const borrar = async (id: number) => {
+    if (!window.confirm('¿Borrar este movimiento?')) return;
+    const r = await supabase.from('movimiento').delete().eq('id', id);
+    if (r.error) setError(r.error.message); else void cargar();
+  };
+
+  if (!sesion) return null;
+  const dias = ultimosDias(ahora, 14);
+
+  return (
+    <section>
+      <h2>Resultados</h2>
+      <div className="nota">
+        Apunta lo que compras y vendes de verdad (desde Órdenes con "Marcar hecha", o a mano) y aquí verás cuánto ganas. El coste es la media ponderada de tus compras anteriores del objeto; las pociones fabricadas usan el coste de sus materiales.
+      </div>
+      <p><button className="primario" onClick={() => setFormAbierto(true)} disabled={!datos}>Apuntar compra/venta</button></p>
+      {error && <div className="error" role="alert">{error}</div>}
+      {(!movs || !datos) && !error && <div className="cargando">Cargando...</div>}
+      {res && datos && movs && (
+        <>
+          <div className="tarjetas">
+            <div className="tarjeta"><div className="muted">Oro ganado hoy</div><div className="valor"><Precio v={Math.round(res.hoy)} /></div></div>
+            <div className="tarjeta"><div className="muted">Últimos 7 días</div><div className="valor"><Precio v={Math.round(res.dias7)} /></div></div>
+            <div className="tarjeta"><div className="muted">Total</div><div className="valor"><Precio v={Math.round(res.total)} /></div></div>
+            <div className="tarjeta" title="Compras que aún no se han vendido ni consumido en una fabricación, a su coste medio."><div className="muted">Invertido en existencias</div><div className="valor"><Precio v={Math.round(res.invertido)} /></div></div>
+          </div>
+
+          <div className="tarjeta">
+            <h3>Beneficio por día (14 días, hora de Madrid)</h3>
+            <Barras dias={dias} valores={dias.map((d) => res.porDia.get(d) ?? 0)} />
+          </div>
+
+          <h3>Por objeto</h3>
+          {res.filas.length === 0 ? <p className="muted">Todavía no hay movimientos apuntados.</p> : (
+            <div className="tabla-caja">
+              <table className="sinclic">
+                <thead>
+                  <tr>
+                    <th className="izq">Objeto</th><th>Comprado</th><th>Vendido</th>
+                    <th title="Coste medio ponderado de las compras apuntadas.">Coste medio</th>
+                    <th title="Precio medio de venta por unidad tras la comisión de la casa.">Venta media neta</th>
+                    <th>Beneficio</th>
+                    <th title="Beneficio dividido entre el coste de lo vendido.">Margen</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {res.filas.map((f) => (
+                    <tr key={f.item}>
+                      <td className="izq">
+                        <NombreObjeto id={f.item} objeto={datos.objetos.get(f.item)} />
+                        {f.incompleto && <span className="ambar" title="Hay ventas sin compras apuntadas del objeto ni de todos sus materiales: el beneficio puede estar inflado."> · coste incompleto</span>}
+                      </td>
+                      <td>{num(f.comprado)}</td>
+                      <td>{num(f.vendido)}</td>
+                      <td>{f.costeMedio === null ? <span className="muted">-</span> : <Precio v={Math.round(f.costeMedio)} />}</td>
+                      <td>{f.ventaMediaNeta === null ? <span className="muted">-</span> : <Precio v={Math.round(f.ventaMediaNeta)} />}</td>
+                      <td className={f.beneficio >= 0 ? 'pos' : 'neg'}><Precio v={Math.round(f.beneficio)} /></td>
+                      <td>{pct(f.margen)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          <h3 style={{ marginTop: 18 }}>Movimientos recientes</h3>
+          <div className="tabla-caja">
+            <table className="sinclic">
+              <thead>
+                <tr><th className="izq">Fecha</th><th className="izq">Objeto</th><th className="izq">Operación</th><th className="izq">Dónde</th><th>Cantidad</th><th>Precio/u</th><th className="izq">Nota</th><th></th></tr>
+              </thead>
+              <tbody>
+                {movs.slice(0, 50).map((m) => (
+                  <tr key={m.id}>
+                    <td className="izq">{horaMadrid.format(new Date(m.t))}</td>
+                    <td className="izq"><NombreObjeto id={m.item} objeto={datos.objetos.get(m.item)} /></td>
+                    <td className="izq">{m.lado === 'comprar' ? 'Compra' : 'Venta'}</td>
+                    <td className="izq">{m.casa === null ? 'Vendedor' : CASAS[m.casa].nombre}</td>
+                    <td>{num(m.cantidad)}</td>
+                    <td><Precio v={m.precio} /></td>
+                    <td className="izq muted">{m.nota ?? ''}</td>
+                    <td><button className="peligro" onClick={() => void borrar(m.id)}>Borrar</button></td>
+                  </tr>
+                ))}
+                {movs.length === 0 && <tr><td colSpan={8} className="izq muted">Sin movimientos.</td></tr>}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+      {formAbierto && datos && <FormMovimiento datos={datos} onCerrar={() => setFormAbierto(false)} onGuardado={() => { setFormAbierto(false); void cargar(); }} />}
+    </section>
+  );
+}

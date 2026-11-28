@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import type { Datos } from './datos';
-import type { Orden, ParamsOrden } from './tipos';
+import type { Orden, ParamsOrden, Vigilado } from './tipos';
 
 export interface Ctx {
   datos: Datos;
@@ -24,6 +24,9 @@ export interface SesionCtxTipo {
   version: number;
   abrirOrden: (p: ParamsOrden) => void;
   editarOrden: (o: Orden) => void;
+  /** objetos vigilados del usuario (favoritos y alertas) */
+  vigilados: Vigilado[];
+  recargarVigilados: () => void;
   salir: () => void;
 }
 export const SesionCtx = createContext<SesionCtxTipo | null>(null);

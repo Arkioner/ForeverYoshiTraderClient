@@ -2,13 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import type { Datos } from './datos';
 import { useSesion } from './contexto';
 import { CASAS, CASA_IDS } from './tipos';
-import { duracion, num } from './formato';
+import { Precio, duracion, nombreObjeto, num } from './formato';
+import { alertasQueSaltan } from './calculos';
 
 const PESTANAS = [
   ['mercado', 'Mercado'],
   ['fabricar', 'Fabricar'],
   ['oportunidades', 'Oportunidades'],
   ['ordenes', 'Órdenes'],
+  ['resultados', 'Resultados'],
+  ['vigilados', 'Vigilados'],
   ['guia', 'Guía'],
 ] as const;
 
@@ -23,6 +26,52 @@ interface Props {
 
 function claseEdad(ms: number) {
   return ms < 90 * 60000 ? 'ok' : ms < 3 * 3600000 ? 'aviso' : 'mal';
+}
+
+function Campana({ datos, ahora }: { datos: Datos; ahora: number }) {
+  const { vigilados } = useSesion();
+  const [abierto, setAbierto] = useState(false);
+  const raiz = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!abierto) return;
+    const clic = (e: MouseEvent) => {
+      if (raiz.current && !raiz.current.contains(e.target as Node)) setAbierto(false);
+    };
+    const tecla = (e: KeyboardEvent) => { if (e.key === 'Escape') setAbierto(false); };
+    document.addEventListener('mousedown', clic);
+    document.addEventListener('keydown', tecla);
+    return () => {
+      document.removeEventListener('mousedown', clic);
+      document.removeEventListener('keydown', tecla);
+    };
+  }, [abierto]);
+  const saltan = alertasQueSaltan(vigilados, datos.porCasa);
+  return (
+    <span className="campana-raiz" ref={raiz}>
+      <button type="button" className="estado-boton" aria-expanded={abierto} aria-haspopup="true" onClick={() => setAbierto((a) => !a)}
+        title="Alertas de precio de tus objetos vigilados que saltan ahora.">
+        <span aria-hidden="true">🔔</span>
+        {saltan.length > 0 && <span className="insignia">{saltan.length}</span>}
+      </button>
+      {abierto && (
+        <div className="campana-pop" role="region" aria-label="Alertas que saltan">
+          {saltan.length === 0 ? <p className="muted" style={{ margin: 0 }}>Ninguna alerta salta ahora. <a href="#vigilados" onClick={() => setAbierto(false)}>Ver vigilados</a></p> : (
+            <ul>
+              {saltan.map((e) => (
+                <li key={e.v.item}>
+                  <a href={`#objeto/${e.v.item}`} onClick={() => setAbierto(false)}>{nombreObjeto(e.v.item, datos.objetos.get(e.v.item))}</a>{' '}
+                  <span className="muted">({e.casa ? CASAS[e.casa].nombre : '-'}, dato de hace {e.t ? duracion(ahora - new Date(e.t).getTime()) : '?'})</span>
+                  <div>
+                    Ahora <Precio v={e.actual} /> · objetivo {e.v.sentido === 'baja' ? 'bajar de' : 'subir de'} <Precio v={e.v.precio} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </span>
+  );
 }
 
 function CasaFuentes({ id, ms, datos, ahora }: { id: number; ms: number; datos: Datos; ahora: number }) {
@@ -134,6 +183,7 @@ export default function Cabecera({ admin, pagina, datos, ahora, cargando, onReca
       </div>
       <div className="banda">
         {datos && fotos.map((f) => <CasaFuentes key={f.id} id={f.id} ms={f.ms} datos={datos} ahora={ahora} />)}
+        {datos && <Campana datos={datos} ahora={ahora} />}
         {historicoH !== null && (
           <span title="Cuánto tiempo llevamos guardando datos.">Histórico: {Math.round(historicoH)} h</span>
         )}

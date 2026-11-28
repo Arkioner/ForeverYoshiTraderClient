@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { cargarDatos, supabase, ErrorPermisos, HASH_INICIAL, type Datos } from './datos';
 import { DatosCtx, SesionCtx } from './contexto';
-import type { Orden, ParamsOrden } from './tipos';
+import type { Orden, ParamsOrden, Vigilado } from './tipos';
 import Ordenes from './Ordenes';
 import FormOrden from './FormOrden';
 import Cabecera from './Cabecera';
@@ -11,15 +11,17 @@ import Oportunidades from './Oportunidades';
 import Fabricar from './PantallaFabricar';
 import PaginaObjeto from './PaginaObjeto';
 import Guia from './Guia';
+import Resultados from './Resultados';
+import Vigilados from './Vigilados';
 import Actividad from './Actividad';
 import Entrar from './Entrar';
 
-type Ruta = { pagina: 'mercado' | 'fabricar' | 'oportunidades' | 'ordenes' | 'guia' | 'actividad' } | { pagina: 'objeto'; id: number };
+type Ruta = { pagina: 'mercado' | 'fabricar' | 'oportunidades' | 'ordenes' | 'resultados' | 'vigilados' | 'guia' | 'actividad' } | { pagina: 'objeto'; id: number };
 
 function leerRuta(): Ruta {
   const h = window.location.hash.replace(/^#\/?/, '');
   const [a, b] = h.split('/');
-  if (a === 'fabricar' || a === 'oportunidades' || a === 'ordenes' || a === 'guia' || a === 'actividad') return { pagina: a };
+  if (a === 'fabricar' || a === 'oportunidades' || a === 'ordenes' || a === 'resultados' || a === 'vigilados' || a === 'guia' || a === 'actividad') return { pagina: a };
   if (a === 'objeto' && /^\d+$/.test(b ?? '')) return { pagina: 'objeto', id: Number(b) };
   return { pagina: 'mercado' };
 }
@@ -36,6 +38,7 @@ export default function App() {
   const [errorEnlace, setErrorEnlace] = useState<string | null>(null);
   const [version, setVersion] = useState(0);
   const [admin, setAdmin] = useState(false);
+  const [vigilados, setVigilados] = useState<Vigilado[]>([]);
   const [form, setForm] = useState<{ params?: ParamsOrden; editar?: Orden } | null>(null);
 
   useEffect(() => {
@@ -110,6 +113,13 @@ export default function App() {
     }
   }, [uid, recargar]);
 
+  const recargarVigilados = useCallback(() => {
+    void supabase.from('vigilado').select('*').then((r) => { if (!r.error) setVigilados((r.data ?? []) as Vigilado[]); });
+  }, []);
+  useEffect(() => {
+    if (uid) recargarVigilados(); else setVigilados([]);
+  }, [uid, recargarVigilados]);
+
   useEffect(() => {
     setAdmin(false);
     if (!uid) return;
@@ -126,6 +136,8 @@ export default function App() {
     version,
     abrirOrden: (p: ParamsOrden) => setForm({ params: p }),
     editarOrden: (o: Orden) => setForm({ editar: o }),
+    vigilados,
+    recargarVigilados,
     salir: () => { void supabase.auth.signOut(); },
   };
 
@@ -161,10 +173,12 @@ export default function App() {
             <div hidden={ruta.pagina !== 'mercado'}><Mercado /></div>
             <div hidden={ruta.pagina !== 'fabricar'}><Fabricar /></div>
             <div hidden={ruta.pagina !== 'oportunidades'}><Oportunidades /></div>
+            {ruta.pagina === 'vigilados' && <Vigilados />}
             {ruta.pagina === 'objeto' && <PaginaObjeto id={ruta.id} />}
           </DatosCtx.Provider>
         )}
         {ruta.pagina === 'ordenes' && <Ordenes datos={datos} ahora={ahora} />}
+        {ruta.pagina === 'resultados' && <Resultados datos={datos} ahora={ahora} />}
         {ruta.pagina === 'guia' && <Guia />}
         {ruta.pagina === 'actividad' && admin && <Actividad ahora={ahora} />}
       </main>

@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { SUPABASE_KEY, SUPABASE_URL } from './config';
-import type { EstadoFila, FuenteFila, HistorialFila, Objeto, Resumen, VendedorItem } from './tipos';
+import type { EstadoFila, FuenteFila, HistorialFila, Objeto, PrecioJuego, Resumen, VendedorItem } from './tipos';
 
 /** Hash con el que se cargó la página (antes de que supabase-js lo procese): puede traer la sesión del enlace mágico. */
 export const HASH_INICIAL = window.location.hash;
@@ -51,15 +51,44 @@ export interface Datos {
   cargadoEn: number;
 }
 
+/** Sustituye el precio mínimo por el del último escaneo del juego (si lo hay). Los objetos solo presentes en precio_juego se ignoran. */
+export function aplicarPrecioJuego(resumen: Resumen[], juego: PrecioJuego[]): Resumen[] {
+  const mapa = new Map<string, PrecioJuego>();
+  for (const j of juego) mapa.set(`${j.casa}:${j.item}`, j);
+  return resumen.map((r) => {
+    const j = mapa.get(`${r.casa}:${r.item}`);
+    if (!j || !(j.precio_min > 0)) return r;
+    const mediana = r.mediana !== null && r.mediana >= j.precio_min ? r.mediana : j.precio_min;
+    return {
+      ...r,
+      precio_min: j.precio_min,
+      listadas: j.cantidad,
+      ofertas: j.ofertas,
+      t_foto: j.t,
+      mediana,
+      profundidad: Math.min(r.profundidad, j.cantidad),
+      fuentePrecio: 'juego' as const,
+      quienPrecio: j.usuario ?? undefined,
+      precioApi: r.precio_min,
+    };
+  });
+}
+
 export async function cargarDatos(): Promise<Datos> {
-  const [resumen, objetos, vendedorFilas, estadoRes, fuentesRes] = await Promise.all([
+  const [resumenApi, objetos, vendedorFilas, juego, estadoRes, fuentesRes] = await Promise.all([
     cargarTabla<Resumen>('resumen', ['casa', 'item']),
     cargarTabla<Objeto>('objeto', ['id']),
     cargarTabla<VendedorItem>('vendedor_item', ['item']),
+    // Puede estar vacía o no existir todavía: sin ella simplemente se usa la API.
+    cargarTabla<PrecioJuego>('precio_juego', ['casa', 'item']).catch((e: unknown) => {
+      if (e instanceof ErrorPermisos) throw e;
+      return [] as PrecioJuego[];
+    }),
     supabase.rpc('web_estado'),
     supabase.rpc('web_fuentes').then((r) => r, () => null),
   ]);
   comprobar('web_estado', estadoRes);
+  const resumen = aplicarPrecioJuego(resumenApi, juego);
   const mapaObj = new Map<number, Objeto>();
   for (const o of objetos) mapaObj.set(o.id, o);
   const porCasa = new Map<number, Map<number, Resumen>>();

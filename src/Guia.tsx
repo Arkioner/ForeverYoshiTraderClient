@@ -64,6 +64,22 @@ export default function Guia() {
         <p><b>Comprar al vendedor:</b> objetos que un vendedor vende y que en subasta se venden bien por más. Blizzard da precio de vendedor a casi todo, aunque nadie lo venda, así que por defecto solo salen los <b>confirmados</b>: los que has añadido tú (o cualquier usuario) con "Añadir objeto que vende un vendedor", con su precio real, y los materiales de las recetas de alquimia. Si el vendedor tiene existencias limitadas se avisa. "Ver candidatos sin confirmar" muestra además los que solo tienen precio de Blizzard: compruébalos en el juego y, si de verdad los vende alguien, pulsa "Lo vende un vendedor". Los materiales confirmados también se usan en Fabricar.</p>
       </div>
       <div className="tarjeta">
+        <h3>Precio al minuto</h3>
+        <p>La API de Blizzard da una foto cada hora, pero los jugadores que usan el programa del PC suben escaneos del juego más frescos. Cuando existe un escaneo posterior a la última foto de la API, el precio mínimo, las unidades en venta y las subastas salen de ese escaneo y se marca con la etiqueta <span className="etiqueta-origen juego">juego</span> (pasa el ratón para ver quién lo escaneó, cuándo y qué decía la API). Todos los cálculos (oportunidades, fabricar, órdenes) usan ese precio fresco. La mediana y la profundidad solo se ajustan si el nuevo mínimo las contradice.</p>
+      </div>
+      <div className="tarjeta">
+        <h3>Resultados</h3>
+        <p>La pestaña Resultados apunta lo que compras y vendes de verdad. En Órdenes, "Marcar hecha" pide las unidades y el precio real por unidad (y "Apuntar parte" deja la orden abierta); también puedes apuntar a mano con "Apuntar compra/venta". El beneficio de cada venta es unidades × (precio × (1 − comisión de la casa; 0 con el vendedor) − coste medio ponderado de tus compras anteriores de ese objeto). Si vendes una poción de la que no has apuntado compras, el coste sale de sus materiales (su coste medio de compra, o el precio de vendedor); si falta algo la fila avisa de "coste incompleto" y el beneficio puede estar inflado. Las tarjetas muestran lo ganado hoy, en 7 días y en total, y el oro invertido en existencias sin vender; el gráfico, el beneficio por día (hora de Madrid).</p>
+      </div>
+      <div className="tarjeta">
+        <h3>Vigilados y alertas</h3>
+        <p>En la ficha de un objeto, la estrella "Vigilar" lo guarda como favorito o como alerta: eliges la casa (o cualquiera), si avisar cuando el precio mínimo baje de o suba de un precio, y una nota. Sin precio es solo un favorito. La campana de la cabecera cuenta las alertas que saltan ahora (con "cualquiera" se mira el menor o el mayor de las dos casas) y su desplegable da el precio actual, el objetivo y la edad del dato. La pestaña Vigilados lista todos con el precio en ambas casas y su estado.</p>
+      </div>
+      <div className="tarjeta">
+        <h3>Qué receta aprender</h3>
+        <p>En Fabricar, cada receta tiene la casilla "la tengo" (se recuerda en este navegador). Por defecto cuentan como tuyas las que no necesitan un objeto de receta; las demás se consideran no aprendidas. Las recetas que no tienes salen del plan y de la tabla y aparecen en la sección plegable "Qué receta aprender", ordenadas por lo rápido que se pagan solas: coste de aprenderla (el objeto de receta más barato en subasta, o el precio del vendedor o instructor) dividido entre el oro/día que ganarías con ella. Se avisa si la receta se liga al recogerla (no se puede revender) y desde ahí puedes crear la orden de compra del objeto. Salen también las de hasta 25 niveles por encima del tuyo, marcadas con "necesitas nivel N".</p>
+      </div>
+      <div className="tarjeta">
         <h3>Cómo se calcula una oportunidad</h3>
         <p>Compras al precio mínimo de una casa y vendes en la otra al precio medio al que se ha vendido (o a la mediana si aún no hay ventas). Se resta la comisión de la casa donde vendes y el correo (30 cobre por pila; en objetos apilables se cuenta como 20 por pila). El "neto" es lo que te queda por unidad y el "margen" es ese neto dividido entre lo que pagaste.</p>
         <p>"Unidades sugeridas" es lo menor entre lo que hay barato para comprar y lo que se vende por día en destino. "Beneficio estimado" = neto × unidades sugeridas.</p>

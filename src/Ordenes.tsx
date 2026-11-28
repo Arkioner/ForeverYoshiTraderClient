@@ -2,11 +2,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { useSesion } from './contexto';
 import { supabase, type Datos } from './datos';
 import ClaveAddon from './ClaveAddon';
-import { NombreObjeto, Precio, duracion, num } from './formato';
+import EntradaPrecio from './EntradaPrecio';
+import { NombreObjeto, Precio, PrecioMin, duracion, num, precioTexto } from './formato';
 import { CASAS, type Orden } from './tipos';
 
 function Ahora({ o, datos }: { o: Orden; datos: Datos | null }) {
-  const p = datos?.porCasa.get(o.casa)?.get(o.item)?.precio_min;
+  const r = datos?.porCasa.get(o.casa)?.get(o.item);
+  const p = r?.precio_min;
   if (!datos) return <span className="muted">-</span>;
   if (p === null || p === undefined) return <span className="muted">sin datos</span>;
   const malo = o.lado === 'comprar' ? p > o.precio : p < o.precio;
@@ -14,7 +16,7 @@ function Ahora({ o, datos }: { o: Orden; datos: Datos | null }) {
     <span className={malo ? 'ambar' : 'verde'} title={malo
       ? (o.lado === 'comprar' ? 'El mercado está por encima de tu precio límite: no se podrá comprar.' : 'El mercado está por debajo de tu precio límite: no se podrá vender.')
       : 'El precio actual está dentro de tu límite.'}>
-      <Precio v={p} />
+      <PrecioMin r={r} />
     </span>
   );
 }
@@ -26,9 +28,10 @@ interface TablaProps {
   activas: boolean;
   onCambio: (id: number, cambios: Partial<Orden>) => void;
   onEditar: (o: Orden) => void;
+  onApuntar: (o: Orden, parte: boolean) => void;
 }
 
-function Tabla({ ordenes, datos, ahora, activas, onCambio, onEditar }: TablaProps) {
+function Tabla({ ordenes, datos, ahora, activas, onCambio, onEditar, onApuntar }: TablaProps) {
   return (
     <div className="tabla-caja">
       <table className="sinclic">
@@ -62,7 +65,8 @@ function Tabla({ ordenes, datos, ahora, activas, onCambio, onEditar }: TablaProp
                   {activas ? (
                     <span className="acciones">
                       <button onClick={() => onEditar(o)}>Editar</button>
-                      <button onClick={() => onCambio(o.id, { estado: 'hecha', hecha: o.cantidad })}>Marcar hecha</button>
+                      <button onClick={() => onApuntar(o, false)} title="Apunta lo que has comprado o vendido de verdad y cierra la orden.">Marcar hecha</button>
+                      <button onClick={() => onApuntar(o, true)} title="Apunta solo una parte de las unidades; la orden sigue activa.">Apuntar parte</button>
                       <button className="peligro" onClick={() => onCambio(o.id, { estado: 'cancelada' })}>Cancelar</button>
                     </span>
                   ) : o.estado === 'activa' ? 'Caducada' : o.estado === 'hecha' ? 'Hecha' : 'Cancelada'}
@@ -80,6 +84,7 @@ export default function Ordenes({ datos, ahora }: { datos: Datos | null; ahora: 
   const { sesion, version, editarOrden } = useSesion();
   const [ordenes, setOrdenes] = useState<Orden[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [apuntando, setApuntando] = useState<{ o: Orden; parte: boolean } | null>(null);
   const uid = sesion?.user.id;
 
   const cargar = useCallback(async () => {
@@ -122,16 +127,71 @@ export default function Ordenes({ datos, ahora }: { datos: Datos | null; ahora: 
           <h3>Activas</h3>
           {activas.length === 0
             ? <p className="muted">No tienes órdenes activas. Crea una desde la ficha de un objeto o desde Oportunidades.</p>
-            : <Tabla ordenes={activas} datos={datos} ahora={ahora} activas onCambio={cambiar} onEditar={editarOrden} />}
+            : <Tabla ordenes={activas} datos={datos} ahora={ahora} activas onCambio={cambiar} onEditar={editarOrden} onApuntar={(o, parte) => setApuntando({ o, parte })} />}
           <details className="terminadas">
             <summary>Terminadas ({terminadas.length})</summary>
             {terminadas.length === 0
               ? <p className="muted">Ninguna todavía.</p>
-              : <Tabla ordenes={terminadas} datos={datos} ahora={ahora} activas={false} onCambio={cambiar} onEditar={editarOrden} />}
+              : <Tabla ordenes={terminadas} datos={datos} ahora={ahora} activas={false} onCambio={cambiar} onEditar={editarOrden} onApuntar={(o, parte) => setApuntando({ o, parte })} />}
           </details>
         </>
       )}
+      {apuntando && (
+        <FormHecha
+          orden={apuntando.o}
+          datos={datos}
+          parte={apuntando.parte}
+          onCerrar={() => setApuntando(null)}
+          onGuardada={() => { setApuntando(null); void cargar(); }}
+        />
+      )}
       <ClaveAddon />
     </section>
+  );
+}
+
+/** Mini-formulario: apunta unidades hechas y precio real, crea el movimiento y actualiza la orden. */
+function FormHecha({ orden, datos, parte, onCerrar, onGuardada }: { orden: Orden; datos: Datos | null; parte: boolean; onCerrar: () => void; onGuardada: () => void }) {
+  const pendiente = Math.max(1, orden.cantidad - orden.hecha);
+  const [unidades, setUnidades] = useState(String(parte ? 1 : pendiente));
+  const [precio, setPrecio] = useState(orden.precio);
+  const [error, setError] = useState<string | null>(null);
+  const [guardando, setGuardando] = useState(false);
+  const n = Math.floor(Number(unidades) || 0);
+  const valido = n >= 1 && n <= pendiente && precio >= 0;
+
+  const guardar = async () => {
+    setError(null);
+    setGuardando(true);
+    const mov = await supabase.from('movimiento').insert({ item: orden.item, casa: orden.casa, lado: orden.lado, cantidad: n, precio, orden: orden.id });
+    if (mov.error) {
+      setGuardando(false);
+      setError(mov.error.message);
+      return;
+    }
+    const hecha = orden.hecha + n;
+    const upd = await supabase.from('orden').update(hecha >= orden.cantidad ? { hecha, estado: 'hecha' } : { hecha }).eq('id', orden.id);
+    setGuardando(false);
+    if (upd.error) setError(`El movimiento se apuntó, pero no se pudo actualizar la orden: ${upd.error.message}`);
+    else onGuardada();
+  };
+
+  return (
+    <div className="fondo-modal" onMouseDown={(e) => { if (e.target === e.currentTarget) onCerrar(); }}>
+      <div className="modal" role="dialog" aria-label="Apuntar resultado">
+        <h2>{parte ? 'Apuntar parte' : 'Marcar hecha'}</h2>
+        <p><NombreObjeto id={orden.item} objeto={datos?.objetos.get(orden.item)} /> · {orden.lado === 'comprar' ? 'compra' : 'venta'} en {CASAS[orden.casa].nombre}</p>
+        <label className="campo">Unidades {orden.lado === 'comprar' ? 'compradas' : 'vendidas'} (pendientes: {num(pendiente)})
+          <input type="number" min={1} max={pendiente} value={unidades} onChange={(e) => setUnidades(e.target.value)} />
+        </label>
+        <EntradaPrecio inicial={orden.precio} onCambio={setPrecio} etiqueta="Precio real por unidad (antes de comisión)" />
+        <p className="muted">Precio límite de la orden: {precioTexto(orden.precio)}. Esto alimenta la pestaña Resultados.</p>
+        {error && <div className="error">{error}</div>}
+        <div className="modal-pie">
+          <button onClick={onCerrar}>Cancelar</button>
+          <button className="primario" onClick={guardar} disabled={guardando || !valido}>{guardando ? 'Guardando...' : 'Apuntar'}</button>
+        </div>
+      </div>
+    </div>
   );
 }

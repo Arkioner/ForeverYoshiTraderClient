@@ -1,4 +1,4 @@
-import { CASAS, type CasaId, type Objeto, type Resumen } from './tipos';
+import { CASAS, CASA_IDS, type CasaId, type Objeto, type Resumen, type Vigilado } from './tipos';
 
 export const CORREO_POR_PILA = 30; // cobre
 export const PILA_APROX = 20;
@@ -182,4 +182,34 @@ export function comprasAlVendedor(
     out.push({ r, compra, confirmado: !!conf, limitado: !!conf?.limitado, ventaMedia: vm, neto, margen: neto / compra, ventasDia: vd, unidades, oroDia: neto * unidades });
   }
   return out.sort((a, b) => b.oroDia - a.oroDia);
+}
+
+export interface EstadoVigilado {
+  v: Vigilado;
+  /** precio mínimo actual que cuenta (null si no hay datos) */
+  actual: number | null;
+  /** casa de la que sale `actual` */
+  casa: CasaId | null;
+  /** hora del dato (t_foto) */
+  t: string | null;
+  salta: boolean;
+}
+
+/** Precio actual de un vigilado (la casa indicada, o el menor/mayor de ambas según el sentido) y si salta su alerta. */
+export function estadoVigilado(v: Vigilado, porCasa: Map<number, Map<number, Resumen>>): EstadoVigilado {
+  const casas = v.casa ? [v.casa] : CASA_IDS;
+  let mejor: Resumen | null = null;
+  for (const c of casas) {
+    const r = porCasa.get(c)?.get(v.item);
+    if (!r || r.precio_min === null || r.precio_min <= 0) continue;
+    if (!mejor || (v.sentido === 'baja' ? r.precio_min < mejor.precio_min! : r.precio_min > mejor.precio_min!)) mejor = r;
+  }
+  const actual = mejor?.precio_min ?? null;
+  const salta = actual !== null && v.precio !== null && (v.sentido === 'baja' ? actual <= v.precio : actual >= v.precio);
+  return { v, actual, casa: mejor?.casa ?? null, t: mejor?.t_foto ?? null, salta };
+}
+
+/** Alertas (vigilados con precio objetivo) cuya condición se cumple ahora. */
+export function alertasQueSaltan(vigilados: Vigilado[], porCasa: Map<number, Map<number, Resumen>>): EstadoVigilado[] {
+  return vigilados.map((v) => estadoVigilado(v, porCasa)).filter((e) => e.salta);
 }
