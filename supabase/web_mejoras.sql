@@ -119,7 +119,7 @@ returns table (item int, t timestamptz[], precio int[])
 language sql stable security definer set search_path = public as $$
   select h.item, array_agg(h.t order by h.t), array_agg(coalesce(h.precio_min, 0) order by h.t)
   from public.hora h
-  where h.casa = p_casa and h.item = any (p_items[1:200]) and h.t > now() - interval '24 hours'
+  where h.casa = p_casa and h.tipo in ('c', 'i') and h.item = any (p_items[1:200]) and h.t > now() - interval '24 hours'
   group by h.item;
 $$;
 revoke all on function public.web_chispas(smallint, int[]) from public, anon;
