@@ -1,7 +1,6 @@
 ---
 name: implementer
 description: Implementador. Úsalo cuando ya hay un plan claro (qué archivos, qué comportamiento). Escribe el código, lo compila y lo prueba, y devuelve un resumen del cambio.
-tools: Read, Edit, Write, Grep, Glob, Bash
 model: sonnet
 ---
 
