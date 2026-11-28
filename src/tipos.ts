@@ -70,6 +70,16 @@ export interface EstadoFila {
   desde: string;
 }
 
+export interface FuenteFila {
+  casa: CasaId;
+  origen: 'api' | 'juego';
+  detalle: string;
+  quien: string;
+  ultima: string;
+  objetos: number;
+  subastas: number | null;
+}
+
 export interface HistorialFila {
   casa: CasaId;
   t: string;

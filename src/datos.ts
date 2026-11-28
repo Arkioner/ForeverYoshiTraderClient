@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { SUPABASE_KEY, SUPABASE_URL } from './config';
-import type { EstadoFila, HistorialFila, Objeto, Resumen, VendedorItem } from './tipos';
+import type { EstadoFila, FuenteFila, HistorialFila, Objeto, Resumen, VendedorItem } from './tipos';
 
 /** Hash con el que se cargó la página (antes de que supabase-js lo procese): puede traer la sesión del enlace mágico. */
 export const HASH_INICIAL = window.location.hash;
@@ -44,17 +44,20 @@ export interface Datos {
   /** resumen indexado por casa y objeto */
   porCasa: Map<number, Map<number, Resumen>>;
   estado: EstadoFila[];
+  /** fuentes de datos por casa; null si no se pudieron cargar */
+  fuentes: FuenteFila[] | null;
   /** objetos que un vendedor vende de verdad (confirmados a mano) */
   vendedorItems: Map<number, VendedorItem>;
   cargadoEn: number;
 }
 
 export async function cargarDatos(): Promise<Datos> {
-  const [resumen, objetos, vendedorFilas, estadoRes] = await Promise.all([
+  const [resumen, objetos, vendedorFilas, estadoRes, fuentesRes] = await Promise.all([
     cargarTabla<Resumen>('resumen', ['casa', 'item']),
     cargarTabla<Objeto>('objeto', ['id']),
     cargarTabla<VendedorItem>('vendedor_item', ['item']),
     supabase.rpc('web_estado'),
+    supabase.rpc('web_fuentes').then((r) => r, () => null),
   ]);
   comprobar('web_estado', estadoRes);
   const mapaObj = new Map<number, Objeto>();
@@ -65,7 +68,7 @@ export async function cargarDatos(): Promise<Datos> {
     if (!m) porCasa.set(r.casa, (m = new Map()));
     m.set(r.item, r);
   }
-  return { resumen, objetos: mapaObj, porCasa, estado: (estadoRes.data ?? []) as EstadoFila[], vendedorItems: new Map(vendedorFilas.map((v) => [v.item, v])), cargadoEn: Date.now() };
+  return { resumen, objetos: mapaObj, porCasa, estado: (estadoRes.data ?? []) as EstadoFila[], fuentes: fuentesRes && !fuentesRes.error ? ((fuentesRes.data ?? []) as FuenteFila[]) : null, vendedorItems: new Map(vendedorFilas.map((v) => [v.item, v])), cargadoEn: Date.now() };
 }
 
 export async function cargarHistorial(item: number, dias = 30): Promise<HistorialFila[]> {
