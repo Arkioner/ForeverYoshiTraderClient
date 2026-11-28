@@ -16,7 +16,9 @@
    "objetoReceta": false,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Refined Scale of Onyxia",
+   "transmutacion": false
   },
   {
    "hechizo": 7183,
@@ -42,7 +44,9 @@
    "objetoReceta": false,
    "costeInstructor": 0,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Minor Defense",
+   "transmutacion": false
   },
   {
    "hechizo": 1245246,
@@ -64,7 +68,9 @@
    "objetoReceta": false,
    "costeInstructor": 0,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Minor Arcane Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 1245250,
@@ -86,7 +92,9 @@
    "objetoReceta": false,
    "costeInstructor": 0,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Minor Force",
+   "transmutacion": false
   },
   {
    "hechizo": 2329,
@@ -112,7 +120,9 @@
    "objetoReceta": false,
    "costeInstructor": 50,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Minor Strength",
+   "transmutacion": false
   },
   {
    "hechizo": 3170,
@@ -138,7 +148,9 @@
    "objetoReceta": false,
    "costeInstructor": 50,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Minor Troll's Blood Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 1250793,
@@ -164,7 +176,9 @@
    "objetoReceta": 250380,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Minor Spirit",
+   "transmutacion": false
   },
   {
    "hechizo": 1230564,
@@ -186,7 +200,9 @@
    "objetoReceta": false,
    "costeInstructor": 100,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Mana Well",
+   "transmutacion": false
   },
   {
    "hechizo": 2331,
@@ -212,7 +228,9 @@
    "objetoReceta": false,
    "costeInstructor": 100,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Minor Mana Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1250788,
@@ -234,7 +252,9 @@
    "objetoReceta": 250375,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Minor Mageblood Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 1251741,
@@ -260,7 +280,9 @@
    "objetoReceta": 250988,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Minor Mender's Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1251729,
@@ -286,7 +308,9 @@
    "objetoReceta": 250976,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Minor Spellblasting Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 2332,
@@ -312,7 +336,9 @@
    "objetoReceta": false,
    "costeInstructor": 150,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Minor Rejuvenation Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1249630,
@@ -334,7 +360,9 @@
    "objetoReceta": false,
    "costeInstructor": 150,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Cerulean Dye",
+   "transmutacion": false
   },
   {
    "hechizo": 1249633,
@@ -356,7 +384,9 @@
    "objetoReceta": false,
    "costeInstructor": 150,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Sulfuric Acid",
+   "transmutacion": false
   },
   {
    "hechizo": 1251735,
@@ -382,7 +412,9 @@
    "objetoReceta": 250982,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Minor Frenzy Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1250779,
@@ -408,7 +440,9 @@
    "objetoReceta": 250366,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Minor Cleric's Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 2334,
@@ -434,7 +468,9 @@
    "objetoReceta": 2554,
    "costeInstructor": 250,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Minor Fortitude",
+   "transmutacion": false
   },
   {
    "hechizo": 3230,
@@ -460,7 +496,9 @@
    "objetoReceta": 2553,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Minor Agility",
+   "transmutacion": false
   },
   {
    "hechizo": 4508,
@@ -486,7 +524,9 @@
    "objetoReceta": 4597,
    "costeInstructor": 10,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Minor Discolored Healing Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 2335,
@@ -512,7 +552,9 @@
    "objetoReceta": 2555,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Swiftness Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 6617,
@@ -538,7 +580,9 @@
    "objetoReceta": 5640,
    "costeInstructor": false,
    "costeVendedor": 100,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Rage Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1250794,
@@ -564,7 +608,9 @@
    "objetoReceta": 250381,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Elixir of Lesser Spirit",
+   "transmutacion": false
   },
   {
    "hechizo": 1250789,
@@ -586,7 +632,9 @@
    "objetoReceta": 250376,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Lesser Mageblood Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 7836,
@@ -608,7 +656,9 @@
    "objetoReceta": false,
    "costeInstructor": 225,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Blackmouth Oil",
+   "transmutacion": false
   },
   {
    "hechizo": 1251742,
@@ -634,7 +684,9 @@
    "objetoReceta": 250989,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Lesser Mender's Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1244645,
@@ -660,7 +712,9 @@
    "objetoReceta": false,
    "costeInstructor": 100,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Lesser Discolored Healing Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1251730,
@@ -686,7 +740,9 @@
    "objetoReceta": 250977,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Lesser Spellblasting Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 3171,
@@ -712,7 +768,9 @@
    "objetoReceta": false,
    "costeInstructor": 450,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Wisdom",
+   "transmutacion": false
   },
   {
    "hechizo": 7179,
@@ -738,7 +796,9 @@
    "objetoReceta": false,
    "costeInstructor": 405,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Draught of Water Breathing",
+   "transmutacion": false
   },
   {
    "hechizo": 8240,
@@ -764,7 +824,9 @@
    "objetoReceta": 6663,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Giant Growth",
+   "transmutacion": false
   },
   {
    "hechizo": 1251736,
@@ -790,7 +852,9 @@
    "objetoReceta": 250983,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Lesser Frenzy Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1250780,
@@ -816,7 +880,9 @@
    "objetoReceta": 250367,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Lesser Cleric's Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 1250801,
@@ -838,7 +904,9 @@
    "objetoReceta": 250388,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Elixir of Lesser Intellect",
+   "transmutacion": false
   },
   {
    "hechizo": 2365,
@@ -864,7 +932,9 @@
    "objetoReceta": false,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Draught of Tongues",
+   "transmutacion": false
   },
   {
    "hechizo": 7255,
@@ -890,7 +960,9 @@
    "objetoReceta": 6053,
    "costeInstructor": false,
    "costeVendedor": 800,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Holy Protection Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 7841,
@@ -916,7 +988,9 @@
    "objetoReceta": false,
    "costeInstructor": 900,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Swim Speed Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 3172,
@@ -942,7 +1016,9 @@
    "objetoReceta": 3393,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Minor Magic Resistance Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1250795,
@@ -968,7 +1044,9 @@
    "objetoReceta": 250382,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Spirit",
+   "transmutacion": false
   },
   {
    "hechizo": 3173,
@@ -994,7 +1072,9 @@
    "objetoReceta": false,
    "costeInstructor": 1350,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Lesser Mana Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 3174,
@@ -1020,7 +1100,9 @@
    "objetoReceta": 3394,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Potion of Poison Cleansing",
+   "transmutacion": false
   },
   {
    "hechizo": 1249631,
@@ -1042,7 +1124,9 @@
    "objetoReceta": false,
    "costeInstructor": 1500,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Magenta Dye",
+   "transmutacion": false
   },
   {
    "hechizo": 1250791,
@@ -1064,7 +1148,9 @@
    "objetoReceta": 250378,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Lesser Arcane Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 3176,
@@ -1090,7 +1176,9 @@
    "objetoReceta": false,
    "costeInstructor": 1350,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Lesser Troll's Blood Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 3177,
@@ -1116,7 +1204,9 @@
    "objetoReceta": false,
    "costeInstructor": 1800,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Lesser Defense",
+   "transmutacion": false
   },
   {
    "hechizo": 7837,
@@ -1138,7 +1228,9 @@
    "objetoReceta": false,
    "costeInstructor": 900,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Fire Oil",
+   "transmutacion": false
   },
   {
    "hechizo": 1251743,
@@ -1164,7 +1256,9 @@
    "objetoReceta": 250990,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Mender's Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 7256,
@@ -1190,7 +1284,9 @@
    "objetoReceta": 6054,
    "costeInstructor": false,
    "costeVendedor": 900,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Shadow Protection Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1244646,
@@ -1216,7 +1312,9 @@
    "objetoReceta": false,
    "costeInstructor": 500,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Discolored Healing Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1250802,
@@ -1238,7 +1336,9 @@
    "objetoReceta": 250389,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Intellect",
+   "transmutacion": false
   },
   {
    "hechizo": 1251731,
@@ -1264,7 +1364,9 @@
    "objetoReceta": 250978,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Spellblasting Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 2333,
@@ -1290,7 +1392,9 @@
    "objetoReceta": 3396,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Lesser Agility",
+   "transmutacion": false
   },
   {
    "hechizo": 7845,
@@ -1316,7 +1420,9 @@
    "objetoReceta": false,
    "costeInstructor": 2700,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Fire Power",
+   "transmutacion": false
   },
   {
    "hechizo": 1251737,
@@ -1342,7 +1448,9 @@
    "objetoReceta": 250984,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Frenzy Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1263005,
@@ -1368,7 +1476,9 @@
    "objetoReceta": 273085,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Fermenter",
+   "transmutacion": false
   },
   {
    "hechizo": 1250781,
@@ -1394,7 +1504,9 @@
    "objetoReceta": 250368,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Cleric's Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 3188,
@@ -1420,7 +1532,9 @@
    "objetoReceta": 6211,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Ogre Strength",
+   "transmutacion": false
   },
   {
    "hechizo": 6624,
@@ -1446,7 +1560,9 @@
    "objetoReceta": 5642,
    "costeInstructor": false,
    "costeVendedor": 1800,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Free Action Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1250783,
@@ -1468,7 +1584,9 @@
    "objetoReceta": 250370,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Fortitude",
+   "transmutacion": false
   },
   {
    "hechizo": 1250798,
@@ -1494,7 +1612,9 @@
    "objetoReceta": 250385,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Strength",
+   "transmutacion": false
   },
   {
    "hechizo": 3452,
@@ -1520,7 +1640,9 @@
    "objetoReceta": false,
    "costeInstructor": 5000,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Mana Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 3448,
@@ -1546,7 +1668,9 @@
    "objetoReceta": false,
    "costeInstructor": 5000,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Lesser Invisibility Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 3449,
@@ -1572,7 +1696,9 @@
    "objetoReceta": 6068,
    "costeInstructor": false,
    "costeVendedor": 1500,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Shadow Oil",
+   "transmutacion": false
   },
   {
    "hechizo": 7257,
@@ -1598,7 +1724,9 @@
    "objetoReceta": 6055,
    "costeInstructor": false,
    "costeVendedor": 1500,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Fire Protection Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1250796,
@@ -1624,7 +1752,9 @@
    "objetoReceta": 250383,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Elixir of Greater Spirit",
+   "transmutacion": false
   },
   {
    "hechizo": 3450,
@@ -1650,7 +1780,9 @@
    "objetoReceta": 3830,
    "costeInstructor": 6000,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Lesser Fortitude",
+   "transmutacion": false
   },
   {
    "hechizo": 6618,
@@ -1676,7 +1808,9 @@
    "objetoReceta": 5643,
    "costeInstructor": false,
    "costeVendedor": 2000,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Great Rage Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1244647,
@@ -1702,7 +1836,9 @@
    "objetoReceta": false,
    "costeInstructor": 1500,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Greater Discolored Healing Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1250790,
@@ -1728,7 +1864,9 @@
    "objetoReceta": 250377,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Greater Mageblood Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 3451,
@@ -1754,7 +1892,9 @@
    "objetoReceta": 3831,
    "costeInstructor": 2880,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Troll's Blood Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 11447,
@@ -1780,7 +1920,9 @@
    "objetoReceta": 288206,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Draught of Water Walking",
+   "transmutacion": false
   },
   {
    "hechizo": 1251744,
@@ -1806,7 +1948,9 @@
    "objetoReceta": 250991,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Greater Mender's Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 11449,
@@ -1832,7 +1976,9 @@
    "objetoReceta": false,
    "costeInstructor": 6500,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Agility",
+   "transmutacion": false
   },
   {
    "hechizo": 1251732,
@@ -1858,7 +2004,9 @@
    "objetoReceta": 250979,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Greater Spellblasting Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 7258,
@@ -1884,7 +2032,9 @@
    "objetoReceta": 6056,
    "costeInstructor": false,
    "costeVendedor": 2000,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Frost Protection Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 7259,
@@ -1910,7 +2060,9 @@
    "objetoReceta": 6057,
    "costeInstructor": false,
    "costeVendedor": 2000,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Nature Protection Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 21923,
@@ -1936,7 +2088,9 @@
    "objetoReceta": 17709,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Frost Power",
+   "transmutacion": false
   },
   {
    "hechizo": 1251738,
@@ -1962,7 +2116,9 @@
    "objetoReceta": 250985,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Greater Frenzy Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 3453,
@@ -1988,7 +2144,9 @@
    "objetoReceta": 3832,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Draught of Detect Lesser Invisibility",
+   "transmutacion": false
   },
   {
    "hechizo": 11450,
@@ -2014,7 +2172,9 @@
    "objetoReceta": false,
    "costeInstructor": 7500,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Defense",
+   "transmutacion": false
   },
   {
    "hechizo": 1250776,
@@ -2040,7 +2200,9 @@
    "objetoReceta": 250363,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Potion of Predatory Senses",
+   "transmutacion": false
   },
   {
    "hechizo": 1250782,
@@ -2066,7 +2228,9 @@
    "objetoReceta": 250369,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Greater Cleric's Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 3454,
@@ -2092,7 +2256,9 @@
    "objetoReceta": 14634,
    "costeInstructor": false,
    "costeVendedor": 2500,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Frost Oil",
+   "transmutacion": false
   },
   {
    "hechizo": 12609,
@@ -2118,7 +2284,9 @@
    "objetoReceta": false,
    "costeInstructor": 8000,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Catseye Draught",
+   "transmutacion": false
   },
   {
    "hechizo": 1250784,
@@ -2140,7 +2308,9 @@
    "objetoReceta": 250371,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Elixir of Greater Fortitude",
+   "transmutacion": false
   },
   {
    "hechizo": 11448,
@@ -2166,7 +2336,9 @@
    "objetoReceta": false,
    "costeInstructor": 9000,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Greater Mana Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 11451,
@@ -2192,7 +2364,9 @@
    "objetoReceta": false,
    "costeInstructor": 8000,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Oil of Immolation",
+   "transmutacion": false
   },
   {
    "hechizo": 1250775,
@@ -2218,7 +2392,9 @@
    "objetoReceta": 250362,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Revealing Draught",
+   "transmutacion": false
   },
   {
    "hechizo": 11453,
@@ -2244,7 +2420,9 @@
    "objetoReceta": 9293,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Magic Resistance Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 11456,
@@ -2270,7 +2448,9 @@
    "objetoReceta": 10644,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Goblin Rocket Fuel",
+   "transmutacion": false
   },
   {
    "hechizo": 4942,
@@ -2296,7 +2476,9 @@
    "objetoReceta": 4624,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Lesser Stoneshield Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 22808,
@@ -2322,7 +2504,9 @@
    "objetoReceta": false,
    "costeInstructor": 10000,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Draught of Greater Water Breathing",
+   "transmutacion": false
   },
   {
    "hechizo": 1249632,
@@ -2344,7 +2528,9 @@
    "objetoReceta": false,
    "costeInstructor": 10000,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Viridian Dye",
+   "transmutacion": false
   },
   {
    "hechizo": 11452,
@@ -2370,7 +2556,9 @@
    "objetoReceta": false,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Restorative Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 11458,
@@ -2396,7 +2584,9 @@
    "objetoReceta": 9294,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Wildvine Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 11459,
@@ -2426,7 +2616,9 @@
    "objetoReceta": 9303,
    "costeInstructor": false,
    "costeVendedor": 8000,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Philosopher's Stone",
+   "transmutacion": false
   },
   {
    "hechizo": 11479,
@@ -2444,7 +2636,9 @@
    "objetoReceta": 9304,
    "costeInstructor": false,
    "costeVendedor": 8000,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Transmute: Iron to Gold",
+   "transmutacion": true
   },
   {
    "hechizo": 11480,
@@ -2462,7 +2656,9 @@
    "objetoReceta": 9305,
    "costeInstructor": false,
    "costeVendedor": 8000,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Transmute: Mithril to Truesilver",
+   "transmutacion": true
   },
   {
    "hechizo": 11460,
@@ -2484,7 +2680,9 @@
    "objetoReceta": false,
    "costeInstructor": 5000,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Draught of Detect Undead",
+   "transmutacion": false
   },
   {
    "hechizo": 15833,
@@ -2506,7 +2704,9 @@
    "objetoReceta": false,
    "costeInstructor": 10000,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Dreamless Sleep Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1244648,
@@ -2532,7 +2732,9 @@
    "objetoReceta": false,
    "costeInstructor": 5000,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Superior Discolored Healing Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1251745,
@@ -2558,7 +2760,9 @@
    "objetoReceta": 250992,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Superior Mender's Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 11461,
@@ -2584,7 +2788,9 @@
    "objetoReceta": false,
    "costeInstructor": 10000,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Arcane Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 11464,
@@ -2610,7 +2816,9 @@
    "objetoReceta": 9295,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Invisibility Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 11465,
@@ -2636,7 +2844,9 @@
    "objetoReceta": false,
    "costeInstructor": 12000,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Greater Intellect",
+   "transmutacion": false
   },
   {
    "hechizo": 1251733,
@@ -2662,7 +2872,9 @@
    "objetoReceta": 250980,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Superior Spellblasting Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 11466,
@@ -2688,7 +2900,9 @@
    "objetoReceta": 9296,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Gift of Arthas",
+   "transmutacion": false
   },
   {
    "hechizo": 11467,
@@ -2714,7 +2928,9 @@
    "objetoReceta": false,
    "costeInstructor": 12000,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Greater Agility",
+   "transmutacion": false
   },
   {
    "hechizo": 11468,
@@ -2736,7 +2952,9 @@
    "objetoReceta": 9297,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Draught of Dream Vision",
+   "transmutacion": false
   },
   {
    "hechizo": 1251739,
@@ -2762,7 +2980,9 @@
    "objetoReceta": 250986,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Superior Frenzy Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 11472,
@@ -2788,7 +3008,9 @@
    "objetoReceta": 9298,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Greater Strength",
+   "transmutacion": false
   },
   {
    "hechizo": 11473,
@@ -2814,7 +3036,9 @@
    "objetoReceta": 9302,
    "costeInstructor": false,
    "costeVendedor": 9000,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Ghost Dye",
+   "transmutacion": false
   },
   {
    "hechizo": 1251751,
@@ -2840,7 +3064,9 @@
    "objetoReceta": 250997,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Dragonfire Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 3175,
@@ -2866,7 +3092,9 @@
    "objetoReceta": 3395,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Limited Invulnerability Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 11476,
@@ -2888,7 +3116,9 @@
    "objetoReceta": 9301,
    "costeInstructor": false,
    "costeVendedor": 9411,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Shadow Power",
+   "transmutacion": false
   },
   {
    "hechizo": 11477,
@@ -2914,7 +3144,9 @@
    "objetoReceta": 9300,
    "costeInstructor": false,
    "costeVendedor": 10000,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Potion of Demon Slaying",
+   "transmutacion": false
   },
   {
    "hechizo": 11478,
@@ -2936,7 +3168,9 @@
    "objetoReceta": false,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Draught of Detect Demon",
+   "transmutacion": false
   },
   {
    "hechizo": 17551,
@@ -2958,7 +3192,9 @@
    "objetoReceta": false,
    "costeInstructor": 15000,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Stonescale Oil",
+   "transmutacion": false
   },
   {
    "hechizo": 26277,
@@ -2984,7 +3220,9 @@
    "objetoReceta": 21547,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Holy Power",
+   "transmutacion": false
   },
   {
    "hechizo": 1231583,
@@ -3010,7 +3248,9 @@
    "objetoReceta": 241651,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Major Discolored Healing Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1244421,
@@ -3036,7 +3276,9 @@
    "objetoReceta": 236754,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Distilled Firewater",
+   "transmutacion": false
   },
   {
    "hechizo": 1250778,
@@ -3062,7 +3304,9 @@
    "objetoReceta": 250365,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Elixir of the Phalanx",
+   "transmutacion": false
   },
   {
    "hechizo": 17552,
@@ -3084,7 +3328,9 @@
    "objetoReceta": 13476,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Mighty Rage Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 17553,
@@ -3110,7 +3356,9 @@
    "objetoReceta": 13477,
    "costeInstructor": false,
    "costeVendedor": 12631,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Superior Mana Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 17554,
@@ -3136,7 +3384,9 @@
    "objetoReceta": 13478,
    "costeInstructor": false,
    "costeVendedor": 13000,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Greater Defense",
+   "transmutacion": false
   },
   {
    "hechizo": 1251749,
@@ -3162,7 +3412,9 @@
    "objetoReceta": 250995,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Caustic Smog Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 17555,
@@ -3188,7 +3440,9 @@
    "objetoReceta": 13479,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of the Sages",
+   "transmutacion": false
   },
   {
    "hechizo": 17187,
@@ -3210,7 +3464,9 @@
    "objetoReceta": 12958,
    "costeInstructor": false,
    "costeVendedor": 50000,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Transmute: Arcanite",
+   "transmutacion": true
   },
   {
    "hechizo": 17557,
@@ -3236,7 +3492,9 @@
    "objetoReceta": 13481,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of Brute Force",
+   "transmutacion": false
   },
   {
    "hechizo": 17559,
@@ -3254,7 +3512,9 @@
    "objetoReceta": 13482,
    "costeInstructor": false,
    "costeVendedor": 15000,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Transmute: Air to Fire",
+   "transmutacion": true
   },
   {
    "hechizo": 17560,
@@ -3272,7 +3532,9 @@
    "objetoReceta": 13483,
    "costeInstructor": false,
    "costeVendedor": 15000,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Transmute: Fire to Earth",
+   "transmutacion": true
   },
   {
    "hechizo": 17561,
@@ -3290,7 +3552,9 @@
    "objetoReceta": 13484,
    "costeInstructor": false,
    "costeVendedor": 15000,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Transmute: Earth to Water",
+   "transmutacion": true
   },
   {
    "hechizo": 17562,
@@ -3308,7 +3572,9 @@
    "objetoReceta": 13485,
    "costeInstructor": false,
    "costeVendedor": 15000,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Transmute: Water to Air",
+   "transmutacion": true
   },
   {
    "hechizo": 17563,
@@ -3326,7 +3592,9 @@
    "objetoReceta": 13486,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Transmute: Undeath to Water",
+   "transmutacion": true
   },
   {
    "hechizo": 17564,
@@ -3344,7 +3612,9 @@
    "objetoReceta": 13487,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Transmute: Water to Undeath",
+   "transmutacion": true
   },
   {
    "hechizo": 17565,
@@ -3362,7 +3632,9 @@
    "objetoReceta": 13488,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Transmute: Life to Earth",
+   "transmutacion": true
   },
   {
    "hechizo": 17566,
@@ -3380,7 +3652,9 @@
    "objetoReceta": 13489,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Transmute: Earth to Life",
+   "transmutacion": true
   },
   {
    "hechizo": 17632,
@@ -3422,7 +3696,9 @@
    "objetoReceta": 13517,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Alchemist's Stone",
+   "transmutacion": false
   },
   {
    "hechizo": 24365,
@@ -3448,7 +3724,9 @@
    "objetoReceta": 20011,
    "costeInstructor": false,
    "costeVendedor": 56250,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Mageblood Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 24366,
@@ -3474,7 +3752,9 @@
    "objetoReceta": 20012,
    "costeInstructor": false,
    "costeVendedor": 56250,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Greater Dreamless Sleep Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1250777,
@@ -3500,7 +3780,9 @@
    "objetoReceta": 250364,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Elixir of Cunning",
+   "transmutacion": false
   },
   {
    "hechizo": 1250787,
@@ -3526,7 +3808,9 @@
    "objetoReceta": 250374,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Elixir of Sages",
+   "transmutacion": false
   },
   {
    "hechizo": 1250797,
@@ -3552,7 +3836,9 @@
    "objetoReceta": 250384,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Elixir of the Whale",
+   "transmutacion": false
   },
   {
    "hechizo": 1250799,
@@ -3578,7 +3864,9 @@
    "objetoReceta": 250386,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Elixir of Ferocity",
+   "transmutacion": false
   },
   {
    "hechizo": 1251748,
@@ -3604,7 +3892,9 @@
    "objetoReceta": 250994,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Potion of Venomous Blood",
+   "transmutacion": false
   },
   {
    "hechizo": 1317279,
@@ -3626,7 +3916,9 @@
    "objetoReceta": 284871,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Transmute: Legionite",
+   "transmutacion": true
   },
   {
    "hechizo": 17570,
@@ -3652,7 +3944,9 @@
    "objetoReceta": 13490,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Greater Stoneshield Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 17571,
@@ -3678,7 +3972,9 @@
    "objetoReceta": 13491,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Elixir of the Mongoose",
+   "transmutacion": false
   },
   {
    "hechizo": 1250786,
@@ -3704,7 +4000,9 @@
    "objetoReceta": 250373,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Elixir of the Owl",
+   "transmutacion": false
   },
   {
    "hechizo": 1251747,
@@ -3730,7 +4028,9 @@
    "objetoReceta": 250993,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Major Mender's Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1251752,
@@ -3756,7 +4056,9 @@
    "objetoReceta": 250998,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Potion of Elemental Purging",
+   "transmutacion": false
   },
   {
    "hechizo": 1251753,
@@ -3782,7 +4084,9 @@
    "objetoReceta": 250999,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Potion of Beast Slaying",
+   "transmutacion": false
   },
   {
    "hechizo": 17572,
@@ -3808,7 +4112,9 @@
    "objetoReceta": 13492,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Purification Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 17573,
@@ -3834,7 +4140,9 @@
    "objetoReceta": 13493,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Greater Arcane Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 24367,
@@ -3864,7 +4172,9 @@
    "objetoReceta": 20013,
    "costeInstructor": false,
    "costeVendedor": 56250,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Living Action Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 1250785,
@@ -3890,7 +4200,9 @@
    "objetoReceta": 250372,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Elixir of Wicked Regeneration",
+   "transmutacion": false
   },
   {
    "hechizo": 1250792,
@@ -3916,7 +4228,9 @@
    "objetoReceta": 250379,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Elixir of Nature Power",
+   "transmutacion": false
   },
   {
    "hechizo": 1251734,
@@ -3942,7 +4256,9 @@
    "objetoReceta": 250981,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Major Spellblasting Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 17574,
@@ -3968,7 +4284,9 @@
    "objetoReceta": 13494,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Greater Fire Protection Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 17575,
@@ -3994,7 +4312,9 @@
    "objetoReceta": 13495,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Greater Frost Protection Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 17576,
@@ -4020,7 +4340,9 @@
    "objetoReceta": 13496,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Greater Nature Protection Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 17577,
@@ -4046,7 +4368,9 @@
    "objetoReceta": 13497,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Greater Arcane Protection Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 17578,
@@ -4072,7 +4396,9 @@
    "objetoReceta": 13499,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Greater Shadow Protection Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 17579,
@@ -4098,7 +4424,9 @@
    "objetoReceta": 13500,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Greater Holy Protection Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 24368,
@@ -4124,7 +4452,9 @@
    "objetoReceta": 20014,
    "costeInstructor": false,
    "costeVendedor": 52941,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Major Troll's Blood Elixir",
+   "transmutacion": false
   },
   {
    "hechizo": 1251740,
@@ -4150,7 +4480,9 @@
    "objetoReceta": 250987,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Major Frenzy Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 17580,
@@ -4176,7 +4508,9 @@
    "objetoReceta": 13501,
    "costeInstructor": false,
    "costeVendedor": 30000,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Major Mana Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 17634,
@@ -4206,7 +4540,9 @@
    "objetoReceta": 13518,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Flask of Petrification",
+   "transmutacion": false
   },
   {
    "hechizo": 17635,
@@ -4236,7 +4572,9 @@
    "objetoReceta": 13519,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Flask of the Titans",
+   "transmutacion": false
   },
   {
    "hechizo": 17636,
@@ -4266,7 +4604,9 @@
    "objetoReceta": 13520,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Flask of Distilled Wisdom",
+   "transmutacion": false
   },
   {
    "hechizo": 17637,
@@ -4296,7 +4636,9 @@
    "objetoReceta": 13521,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Flask of Supreme Power",
+   "transmutacion": false
   },
   {
    "hechizo": 17638,
@@ -4326,7 +4668,9 @@
    "objetoReceta": 13522,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Flask of Chromatic Resistance",
+   "transmutacion": false
   },
   {
    "hechizo": 22732,
@@ -4356,7 +4700,9 @@
    "objetoReceta": 18257,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Major Rejuvenation Potion",
+   "transmutacion": false
   },
   {
    "hechizo": 25146,
@@ -4374,7 +4720,9 @@
    "objetoReceta": 20761,
    "costeInstructor": false,
    "costeVendedor": 127058,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Transmute: Elemental Fire",
+   "transmutacion": true
   },
   {
    "hechizo": 1250800,
@@ -4400,7 +4748,9 @@
    "objetoReceta": 250387,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Elixir of the Grizzly",
+   "transmutacion": false
   },
   {
    "hechizo": 1263078,
@@ -4426,7 +4776,9 @@
    "objetoReceta": 273112,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Alchemy Laboratory",
+   "transmutacion": false
   },
   {
    "hechizo": 1293559,
@@ -4456,7 +4808,9 @@
    "objetoReceta": 274277,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Flask of Natural Accuracy",
+   "transmutacion": false
   },
   {
    "hechizo": 1293560,
@@ -4486,7 +4840,9 @@
    "objetoReceta": 274278,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Flask of Natural Aggression",
+   "transmutacion": false
   },
   {
    "hechizo": 1293561,
@@ -4516,7 +4872,9 @@
    "objetoReceta": 274279,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Flask of Natural Precision",
+   "transmutacion": false
   },
   {
    "hechizo": 1293562,
@@ -4546,7 +4904,9 @@
    "objetoReceta": 274280,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": true
+   "seLiga": true,
+   "nombreEn": "Flask of Natural Swiftness",
+   "transmutacion": false
   },
   {
    "hechizo": 24266,
@@ -4576,7 +4936,9 @@
    "objetoReceta": false,
    "costeInstructor": false,
    "costeVendedor": false,
-   "seLiga": false
+   "seLiga": false,
+   "nombreEn": "Gurubashi Mojo Madness",
+   "transmutacion": false
   }
  ],
  "vendedor": {

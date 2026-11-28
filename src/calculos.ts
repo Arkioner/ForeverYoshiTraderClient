@@ -1,4 +1,4 @@
-import { CASAS, type CasaId, type Resumen } from './tipos';
+import { CASAS, type CasaId, type Objeto, type Resumen } from './tipos';
 
 export const CORREO_POR_PILA = 30; // cobre
 export const PILA_APROX = 20;
@@ -108,4 +108,61 @@ export function precioMaximoCompra(
 
 export function normalizar(s: string): string {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
+export interface VentaAlVendedor {
+  r: Resumen;
+  precioSubasta: number;
+  paga: number;
+  beneficioUnidad: number;
+  unidades: number;
+  beneficioTotal: number;
+}
+
+/** Objetos que en subasta cuestan menos de lo que paga el vendedor. */
+export function ventasAlVendedor(resumenes: Resumen[], objetos: Map<number, Objeto>, minTotal: number): VentaAlVendedor[] {
+  const out: VentaAlVendedor[] = [];
+  for (const r of resumenes) {
+    if (r.precio_min === null || r.precio_min <= 0 || r.listadas <= 0) continue;
+    const paga = objetos.get(r.item)?.vendedor;
+    if (!paga || paga <= r.precio_min) continue;
+    const beneficioUnidad = paga - r.precio_min;
+    const beneficioTotal = beneficioUnidad * r.profundidad;
+    if (beneficioTotal < minTotal) continue;
+    out.push({ r, precioSubasta: r.precio_min, paga, beneficioUnidad, unidades: r.profundidad, beneficioTotal });
+  }
+  return out.sort((a, b) => b.beneficioTotal - a.beneficioTotal);
+}
+
+export interface CompraAlVendedor {
+  r: Resumen;
+  compra: number;
+  ventaMedia: number;
+  neto: number;
+  margen: number;
+  ventasDia: number;
+  unidades: number;
+  oroDia: number;
+}
+
+/** Objetos que un vendedor vende y que en subasta se venden bien por encima de su precio. */
+export function comprasAlVendedor(resumenes: Resumen[], objetos: Map<number, Objeto>, soloFiable: boolean): CompraAlVendedor[] {
+  const out: CompraAlVendedor[] = [];
+  for (const r of resumenes) {
+    const compra = objetos.get(r.item)?.compra;
+    if (!compra || compra <= 0) continue;
+    const vm = precioVentaMedio(r);
+    if (vm === null) continue;
+    const com = 1 - CASAS[r.casa].comision;
+    if (!(vm * com > compra * 1.2)) continue;
+    const vd = ventasDia(r);
+    if (vd < 4) continue;
+    if (soloFiable && !esFiable(r)) continue;
+    const base = r.precio_min !== null && r.precio_min > 0 ? Math.min(vm, r.precio_min) : vm;
+    const neto = base * com - compra;
+    if (neto <= 0) continue;
+    const unidades = Math.floor(vd * 0.25);
+    out.push({ r, compra, ventaMedia: vm, neto, margen: neto / compra, ventasDia: vd, unidades, oroDia: neto * unidades });
+  }
+  return out.sort((a, b) => b.oroDia - a.oroDia);
 }

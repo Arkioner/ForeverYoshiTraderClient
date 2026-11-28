@@ -5,12 +5,14 @@ import { duracion } from './formato';
 
 const PESTANAS = [
   ['mercado', 'Mercado'],
+  ['fabricar', 'Fabricar'],
   ['oportunidades', 'Oportunidades'],
   ['ordenes', 'Órdenes'],
   ['guia', 'Guía'],
 ] as const;
 
 interface Props {
+  admin: boolean;
   pagina: string;
   datos: Datos | null;
   ahora: number;
@@ -18,7 +20,7 @@ interface Props {
   onRecargar: () => void;
 }
 
-export default function Cabecera({ pagina, datos, ahora, cargando, onRecargar }: Props) {
+export default function Cabecera({ admin, pagina, datos, ahora, cargando, onRecargar }: Props) {
   const { sesion, salir } = useSesion();
   let historicoH: number | null = null;
   const fotos: { id: number; ms: number }[] = [];
@@ -35,7 +37,7 @@ export default function Cabecera({ pagina, datos, ahora, cargando, onRecargar }:
       <div className="cabecera-fila">
         <h1 className="titulo">Forever Yoshi Trader</h1>
         <nav className="pestanas">
-          {PESTANAS.map(([k, t]) => (
+          {(admin ? [...PESTANAS, ['actividad', 'Actividad'] as const] : PESTANAS).map(([k, t]) => (
             <a key={k} href={`#${k}`} className={pagina === k || (k === 'mercado' && pagina === 'objeto') ? 'activa' : ''}>
               {t}
             </a>

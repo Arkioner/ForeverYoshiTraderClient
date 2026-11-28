@@ -8,16 +8,18 @@ import FormOrden from './FormOrden';
 import Cabecera from './Cabecera';
 import Mercado from './Mercado';
 import Oportunidades from './Oportunidades';
+import Fabricar from './PantallaFabricar';
 import PaginaObjeto from './PaginaObjeto';
 import Guia from './Guia';
+import Actividad from './Actividad';
 import Entrar from './Entrar';
 
-type Ruta = { pagina: 'mercado' | 'oportunidades' | 'ordenes' | 'guia' } | { pagina: 'objeto'; id: number };
+type Ruta = { pagina: 'mercado' | 'fabricar' | 'oportunidades' | 'ordenes' | 'guia' | 'actividad' } | { pagina: 'objeto'; id: number };
 
 function leerRuta(): Ruta {
   const h = window.location.hash.replace(/^#\/?/, '');
   const [a, b] = h.split('/');
-  if (a === 'oportunidades' || a === 'ordenes' || a === 'guia') return { pagina: a };
+  if (a === 'fabricar' || a === 'oportunidades' || a === 'ordenes' || a === 'guia' || a === 'actividad') return { pagina: a };
   if (a === 'objeto' && /^\d+$/.test(b ?? '')) return { pagina: 'objeto', id: Number(b) };
   return { pagina: 'mercado' };
 }
@@ -33,6 +35,7 @@ export default function App() {
   const [listo, setListo] = useState(false);
   const [errorEnlace, setErrorEnlace] = useState<string | null>(null);
   const [version, setVersion] = useState(0);
+  const [admin, setAdmin] = useState(false);
   const [form, setForm] = useState<{ params?: ParamsOrden; editar?: Orden } | null>(null);
 
   useEffect(() => {
@@ -107,6 +110,14 @@ export default function App() {
     }
   }, [uid, recargar]);
 
+  useEffect(() => {
+    setAdmin(false);
+    if (!uid) return;
+    let vivo = true;
+    void supabase.rpc('web_soy_admin').then((r) => { if (vivo && !r.error && r.data === true) setAdmin(true); });
+    return () => { vivo = false; };
+  }, [uid]);
+
   const ctx = datos ? { datos, ahora } : null;
   const ctxSesion = {
     sesion,
@@ -136,7 +147,7 @@ export default function App() {
 
   return (
     <SesionCtx.Provider value={ctxSesion}>
-      <Cabecera pagina={ruta.pagina} datos={datos} ahora={ahora} cargando={cargando} onRecargar={recargar} />
+      <Cabecera admin={admin} pagina={ruta.pagina} datos={datos} ahora={ahora} cargando={cargando} onRecargar={recargar} />
       <main>
         {error && (
           <div className="error" role="alert">
@@ -148,12 +159,14 @@ export default function App() {
         {ctx && (
           <DatosCtx.Provider value={ctx}>
             <div hidden={ruta.pagina !== 'mercado'}><Mercado /></div>
+            <div hidden={ruta.pagina !== 'fabricar'}><Fabricar /></div>
             <div hidden={ruta.pagina !== 'oportunidades'}><Oportunidades /></div>
             {ruta.pagina === 'objeto' && <PaginaObjeto id={ruta.id} />}
           </DatosCtx.Provider>
         )}
         {ruta.pagina === 'ordenes' && <Ordenes datos={datos} ahora={ahora} />}
         {ruta.pagina === 'guia' && <Guia />}
+        {ruta.pagina === 'actividad' && admin && <Actividad ahora={ahora} />}
       </main>
       {form && datos && (
         <FormOrden

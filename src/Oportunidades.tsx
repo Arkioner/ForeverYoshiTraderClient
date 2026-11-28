@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { useDatosCtx, useSesion } from './contexto';
-import { arbitraje, edadMs, fiabilidad, ventasDia, type Arbitraje } from './calculos';
+import { arbitraje, comprasAlVendedor, edadMs, fiabilidad, ventasAlVendedor, ventasDia, type Arbitraje } from './calculos';
+import { RECETAS_ALQUIMIA } from './fabricar';
 import { Fiabilidad, NombreObjeto, Precio, duracion, num, pct } from './formato';
 import { CASAS } from './tipos';
 
 const POR_PAGINA = 100;
 
-export default function Oportunidades() {
+function EntreCasas() {
   const { datos, ahora } = useDatosCtx();
   const { abrirOrden } = useSesion();
   const [margenMin, setMargenMin] = useState(20);
@@ -54,8 +55,7 @@ export default function Oportunidades() {
   };
 
   return (
-    <section>
-      <h2>Oportunidades</h2>
+    <div>
       <div className="nota"><b>Compra solo hasta el precio de compra indicado. Si en el juego está más caro, no compres.</b></div>
       <div className="filtros">
         <label>Margen mínimo (%)
@@ -119,6 +119,141 @@ export default function Oportunidades() {
           <button disabled={pag >= paginas - 1} onClick={() => setPagina(pag + 1)}>Siguiente</button>
         </span>
       </div>
+    </div>
+  );
+}
+
+function VenderAlVendedor() {
+  const { datos, ahora } = useDatosCtx();
+  const { abrirOrden } = useSesion();
+  const [minPlata, setMinPlata] = useState(10);
+  const filas = useMemo(() => ventasAlVendedor(datos.resumen, datos.objetos, minPlata * 100).slice(0, 300), [datos, minPlata]);
+  return (
+    <div>
+      <div className="nota"><b>Compra solo mientras el precio de subasta siga por debajo de lo que paga el vendedor.</b></div>
+      <div className="filtros">
+        <label>Beneficio total mínimo (plata)
+          <input type="number" min={0} value={minPlata} onChange={(e) => setMinPlata(Number(e.target.value) || 0)} />
+        </label>
+      </div>
+      <div className="pie-tabla"><span>{num(filas.length)} oportunidades (máx. 300)</span></div>
+      <div className="tabla-caja">
+        <table>
+          <thead>
+            <tr>
+              <th className="izq">Objeto</th>
+              <th className="izq">Casa</th>
+              <th title="Precio mínimo ahora en la subasta.">Precio subasta</th>
+              <th title="Lo que te paga el vendedor del juego por unidad.">Paga el vendedor</th>
+              <th title="Lo que ganas por unidad: lo que paga el vendedor menos el precio de subasta.">Beneficio/u</th>
+              <th title="Solo las más baratas; al comprar el precio sube.">Unidades</th>
+              <th title="(Paga el vendedor - precio mínimo) × unidades. Aproximado: al comprar el precio sube.">Beneficio total aprox.</th>
+              <th title="Hace cuánto se actualizó el dato.">Edad</th>
+              <th>Orden</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filas.map((x) => {
+              const ed = edadMs(x.r, ahora);
+              return (
+                <tr key={`${x.r.casa}-${x.r.item}`} onClick={() => { window.location.hash = `#objeto/${x.r.item}`; }}>
+                  <td className="izq"><NombreObjeto id={x.r.item} objeto={datos.objetos.get(x.r.item)} /></td>
+                  <td className="izq">{CASAS[x.r.casa].nombre}</td>
+                  <td><Precio v={x.precioSubasta} /></td>
+                  <td><Precio v={x.paga} /></td>
+                  <td><Precio v={x.beneficioUnidad} /></td>
+                  <td>{num(x.unidades)}</td>
+                  <td><Precio v={Math.round(x.beneficioTotal)} /></td>
+                  <td className={ed > 3 * 3600000 ? 'neg' : 'muted'}>{duracion(ed)}</td>
+                  <td><button onClick={(e) => { e.stopPropagation(); abrirOrden({ item: x.r.item, casa: x.r.casa, lado: 'comprar', precio: x.paga - 1 }); }}>Crear orden</button></td>
+                </tr>
+              );
+            })}
+            {filas.length === 0 && <tr><td colSpan={9} className="izq muted">No hay oportunidades con este filtro.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function ComprarAlVendedor() {
+  const { datos } = useDatosCtx();
+  const { abrirOrden } = useSesion();
+  const [soloFiable, setSoloFiable] = useState(true);
+  const confirmados = useMemo(() => new Set(Object.keys(RECETAS_ALQUIMIA.vendedor).map(Number)), []);
+  const filas = useMemo(() => comprasAlVendedor(datos.resumen, datos.objetos, soloFiable).slice(0, 300), [datos, soloFiable]);
+  return (
+    <div>
+      <div className="avisos" role="alert">
+        <b>Ojo: Blizzard da un precio de vendedor para casi todos los objetos, aunque ningún vendedor los venda. Comprueba en el juego que un vendedor lo vende de verdad (y si tiene existencias limitadas) antes de fiarte.</b>
+      </div>
+      <div className="filtros">
+        <label className="check">
+          <input type="checkbox" checked={soloFiable} onChange={(e) => setSoloFiable(e.target.checked)} />
+          Solo fiabilidad media o alta
+        </label>
+      </div>
+      <div className="pie-tabla"><span>{num(filas.length)} oportunidades (máx. 300)</span></div>
+      <div className="tabla-caja">
+        <table>
+          <thead>
+            <tr>
+              <th className="izq">Objeto</th>
+              <th className="izq">Casa</th>
+              <th title="Lo que cuesta comprarlo al vendedor.">Cuesta al vendedor</th>
+              <th title="Precio medio al que se ha vendido de verdad en la subasta.">Se vende a (medio)</th>
+              <th title="Precio mínimo ahora en la subasta.">Precio mín ahora</th>
+              <th title="Lo menor entre precio medio y mínimo actual, menos comisión, menos lo que cuesta al vendedor.">Neto/u</th>
+              <th title="Neto dividido entre lo que cuesta al vendedor.">Margen</th>
+              <th title="Unidades que se venden de media cada día.">Ventas/día</th>
+              <th title="El 25 % de las ventas diarias.">Unidades sugeridas</th>
+              <th title="Neto por unidad × unidades sugeridas.">Oro/día</th>
+              <th>Orden</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filas.map((x) => (
+              <tr key={`${x.r.casa}-${x.r.item}`} onClick={() => { window.location.hash = `#objeto/${x.r.item}`; }}>
+                <td className="izq">
+                  <NombreObjeto id={x.r.item} objeto={datos.objetos.get(x.r.item)} />
+                  {confirmados.has(x.r.item) && <span className="verde" title="Sabemos por el addon que un vendedor lo vende."> · confirmado</span>}
+                </td>
+                <td className="izq">{CASAS[x.r.casa].nombre}</td>
+                <td><Precio v={x.compra} /></td>
+                <td><Precio v={Math.round(x.ventaMedia)} /></td>
+                <td><Precio v={x.r.precio_min} /></td>
+                <td><Precio v={Math.round(x.neto)} /></td>
+                <td>{pct(x.margen)}</td>
+                <td>{num(x.ventasDia, 1)}</td>
+                <td>{num(x.unidades)}</td>
+                <td><Precio v={Math.round(x.oroDia)} /></td>
+                <td><button onClick={(e) => { e.stopPropagation(); abrirOrden({ item: x.r.item, casa: x.r.casa, lado: 'vender', precio: Math.round(x.ventaMedia * 0.9) }); }}>Crear orden</button></td>
+              </tr>
+            ))}
+            {filas.length === 0 && <tr><td colSpan={11} className="izq muted">No hay oportunidades con estos filtros.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+const SUBS = [['casas', 'Entre casas'], ['vender', 'Vender al vendedor'], ['comprar', 'Comprar al vendedor']] as const;
+
+export default function Oportunidades() {
+  const [sub, setSub] = useState<(typeof SUBS)[number][0]>('casas');
+  return (
+    <section>
+      <h2>Oportunidades</h2>
+      <div className="filtros">
+        <span className="seg">
+          {SUBS.map(([k, t]) => <button key={k} className={sub === k ? 'on' : ''} onClick={() => setSub(k)}>{t}</button>)}
+        </span>
+      </div>
+      {sub === 'casas' && <EntreCasas />}
+      {sub === 'vender' && <VenderAlVendedor />}
+      {sub === 'comprar' && <ComprarAlVendedor />}
     </section>
   );
 }

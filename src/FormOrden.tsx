@@ -49,7 +49,7 @@ export default function FormOrden({ datos, ahora, params, editar, onCerrar, onGu
   const item = editar?.item ?? params!.item;
   const [casa, setCasa] = useState<CasaId>(editar?.casa ?? params!.casa);
   const [lado, setLado] = useState<Lado>(editar?.lado ?? params!.lado);
-  const ini = editar ? { precio: editar.precio, cantidad: editar.cantidad } : defectos(datos, item, casa, lado);
+  const ini = editar ? { precio: editar.precio, cantidad: editar.cantidad } : { ...defectos(datos, item, casa, lado), ...(params?.precio ? { precio: params.precio } : {}) };
   const [oro, setOro] = useState(String(partesPrecio(ini.precio).o));
   const [plata, setPlata] = useState(String(partesPrecio(ini.precio).p));
   const [cobre, setCobre] = useState(String(partesPrecio(ini.precio).c));

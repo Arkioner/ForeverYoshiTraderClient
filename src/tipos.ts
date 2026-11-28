@@ -55,6 +55,8 @@ export interface Objeto {
   nivel: number | null;
   nivel_req: number | null;
   vendedor: number | null;
+  /** precio al que un vendedor VENDE el objeto (cobre); null o 0 = desconocido */
+  compra: number | null;
   apilable: boolean | null;
   icono: string | null;
   estado: number | null;
@@ -112,4 +114,6 @@ export interface ParamsOrden {
   item: number;
   casa: CasaId;
   lado: Lado;
+  /** precio límite inicial (cobre); si falta, se calcula */
+  precio?: number;
 }

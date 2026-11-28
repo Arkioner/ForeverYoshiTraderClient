@@ -21,7 +21,7 @@ const valor = (s) => (s === 'false' ? false : s === 'true' ? true : Number(s));
 
 const recetas = [];
 for (const l of bloque('recetas').split('\n')) {
-  const m = l.match(/^\[(\d+)\]=\{(\d+),(\d+),(\d+),\{([\d,]*)\},([^,]+),([^,]+),([^,]+),([^,]+),([^,]+),([^,}]+)\}/);
+  const m = l.match(/^\[(\d+)\]=\{(\d+),(\d+),(\d+),\{([\d,]*)\},([^,]+),([^,]+),([^,]+),([^,]+),([^,]+),([^,}]+)\},?\s*(?:--\s*(.*))?$/);
   if (!m) continue;
   const n = m[5].split(',').filter(Boolean).map(Number);
   const mats = [];
@@ -30,6 +30,7 @@ for (const l of bloque('recetas').split('\n')) {
     hechizo: Number(m[1]), skill: Number(m[2]), producto: Number(m[3]), cantidad: Number(m[4]), mats,
     amarillo: valor(m[6]), gris: valor(m[7]), objetoReceta: valor(m[8]),
     costeInstructor: valor(m[9]), costeVendedor: valor(m[10]), seLiga: valor(m[11]),
+    nombreEn: (m[12] ?? '').trim(), transmutacion: /^Transmute/.test((m[12] ?? '').trim()),
   });
 }
 const vendedor = {};

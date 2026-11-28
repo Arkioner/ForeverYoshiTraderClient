@@ -52,6 +52,18 @@ export default function Guia() {
         <p>Pasa el ratón por encima del punto para ver el motivo exacto.</p>
       </div>
       <div className="tarjeta">
+        <h3>Fabricar</h3>
+        <p>La pestaña Fabricar calcula qué pociones de alquimia compensa fabricar. Para cada receta compra cada material en el sitio más barato (vendedor, subasta de Horda o de Aguasnegras, sumando el correo si hay que traerlo) y lo compara con lo que se obtiene vendiendo la poción.</p>
+        <p><b>El 25 % de las ventas diarias:</b> las transmutaciones (con tiempo de reutilización compartido) se limitan a una fabricación y el plan incluye como mucho una; no se sugiere fabricar más del 25 % de lo que se vende al día de esa poción. Es una forma de no inundar el mercado ni quedarte con pociones sin vender: si tú pones muchas más, bajarás el precio y tardarás en vender.</p>
+        <p><b>Sin ventas reales no se recomienda:</b> el precio de venta se toma de lo que de verdad se ha vendido, no de lo que otros piden. Si una poción aún no tiene ventas registradas, no sabemos si alguien la compra ni a qué precio, así que queda en la lista de no recomendadas.</p>
+        <p>Con un presupuesto, el plan reparte el oro empezando por las recetas de mayor margen y cuenta los materiales compartidos entre recetas. No tiene en cuenta que el precio sube a medida que compras: por eso las órdenes admiten un 5 % más que el precio visto y se limitan a lo que hay barato.</p>
+      </div>
+      <div className="tarjeta">
+        <h3>Oportunidades con el vendedor</h3>
+        <p><b>Vender al vendedor:</b> objetos que en subasta cuestan menos de lo que paga el vendedor del juego. Es oro casi seguro, pero solo mientras el precio de subasta siga por debajo; las unidades son las más baratas y al comprar el precio sube.</p>
+        <p><b>Comprar al vendedor:</b> objetos que un vendedor vende y que en subasta se venden bien por más. Blizzard da precio de vendedor a casi todo, aunque nadie lo venda: comprueba en el juego que existe y que no tiene existencias limitadas. Los marcados "confirmado" los conocemos por el addon.</p>
+      </div>
+      <div className="tarjeta">
         <h3>Cómo se calcula una oportunidad</h3>
         <p>Compras al precio mínimo de una casa y vendes en la otra al precio medio al que se ha vendido (o a la mediana si aún no hay ventas). Se resta la comisión de la casa donde vendes y el correo (30 cobre por pila; en objetos apilables se cuenta como 20 por pila). El "neto" es lo que te queda por unidad y el "margen" es ese neto dividido entre lo que pagaste.</p>
         <p>"Unidades sugeridas" es lo menor entre lo que hay barato para comprar y lo que se vende por día en destino. "Beneficio estimado" = neto × unidades sugeridas.</p>
