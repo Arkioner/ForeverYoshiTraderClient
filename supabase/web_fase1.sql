@@ -23,7 +23,7 @@ grant select on public.objeto to anon, authenticated;
 
 create or replace function fyt.rellenar_objetos(p_n int default 100) returns int
 language plpgsql security definer set search_path = public, extensions as $$
-declare it int; r extensions.http_response; m extensions.http_response; j jsonb; tok text; hechos int := 0;
+declare it int; ns text; r extensions.http_response; m extensions.http_response; j jsonb; tok text; hechos int := 0;
 begin
   if not pg_try_advisory_xact_lock(hashtext('fyt.rellenar_objetos')) then return -1; end if;
   perform set_config('http.timeout_msec', '15000', true);
@@ -35,13 +35,21 @@ begin
     limit p_n
   loop
     begin
+      ns := 'static-forever-eu';
       select * into r from extensions.http(('GET',
-        'https://eu.api.blizzard.com/data/wow/item/' || it || '?namespace=static-forever-eu&locale=es_ES',
+        'https://eu.api.blizzard.com/data/wow/item/' || it || '?namespace=' || ns || '&locale=es_ES',
         array[extensions.http_header('Authorization', 'Bearer ' || tok)], null, null)::extensions.http_request);
+      -- Unos 3000 objetos (recetas, piezas de Era) no están en el namespace de Forever: se buscan en Classic Era
+      if r.status = 404 then
+        ns := 'static-classic1x-eu';
+        select * into r from extensions.http(('GET',
+          'https://eu.api.blizzard.com/data/wow/item/' || it || '?namespace=' || ns || '&locale=es_ES',
+          array[extensions.http_header('Authorization', 'Bearer ' || tok)], null, null)::extensions.http_request);
+      end if;
       if r.status = 200 then
         j := r.content::jsonb;
         select * into m from extensions.http(('GET',
-          'https://eu.api.blizzard.com/data/wow/media/item/' || it || '?namespace=static-forever-eu',
+          'https://eu.api.blizzard.com/data/wow/media/item/' || it || '?namespace=' || ns,
           array[extensions.http_header('Authorization', 'Bearer ' || tok)], null, null)::extensions.http_request);
         insert into public.objeto (id, nombre, calidad, clase, subclase, nivel, nivel_req, vendedor, apilable, icono, estado, intento)
         values (it, j->>'name', j->'quality'->>'type', j->'item_class'->>'name', j->'item_subclass'->>'name',
