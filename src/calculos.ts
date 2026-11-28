@@ -1,0 +1,111 @@
+import { CASAS, type CasaId, type Resumen } from './tipos';
+
+export const CORREO_POR_PILA = 30; // cobre
+export const PILA_APROX = 20;
+
+export type Nivel = 'alta' | 'media' | 'baja';
+
+export function ventasDia(r: Resumen): number {
+  return r.horas_tot > 0 ? (r.vend_tot / r.horas_tot) * 24 : 0;
+}
+
+export function precioVentaMedio(r: Resumen): number | null {
+  return r.vend_tot > 0 ? r.oro_tot / r.vend_tot : null;
+}
+
+export function tasaVenta(r: Resumen): number | null {
+  const den = r.vend_tot + r.cad_tot + r.canc_tot;
+  return den > 0 ? r.vend_tot / den : null;
+}
+
+export function oroDia(r: Resumen): number {
+  const p = precioVentaMedio(r);
+  if (p === null) return 0;
+  return ventasDia(r) * p * (1 - CASAS[r.casa].comision);
+}
+
+export function edadMs(r: Resumen, ahora: number): number {
+  return ahora - new Date(r.t_foto).getTime();
+}
+
+export function fiabilidad(r: Resumen): { nivel: Nivel; motivo: string } {
+  const totalDud = r.vend_tot + r.dud_tot;
+  const pctDud = totalDud > 0 ? r.dud_tot / totalDud : 0;
+  let nivel: Nivel = 'baja';
+  if (r.horas_tot >= 72 && r.of_vend_tot >= 20 && r.dud_tot <= 0.2 * totalDud) nivel = 'alta';
+  else if (r.horas_tot >= 12 && r.of_vend_tot >= 5) nivel = 'media';
+  const motivo =
+    `${nivel === 'alta' ? 'Fiabilidad alta' : nivel === 'media' ? 'Fiabilidad media' : 'Fiabilidad baja'}. ` +
+    `Horas de datos: ${r.horas_tot.toFixed(0)} (alta pide 72 o más, media 12 o más). ` +
+    `Subastas vendidas: ${r.of_vend_tot} (alta pide 20 o más, media 5 o más). ` +
+    `Ventas dudosas: ${(pctDud * 100).toFixed(0)} % (alta pide 20 % o menos).`;
+  return { nivel, motivo };
+}
+
+export function esFiable(r: Resumen): boolean {
+  return fiabilidad(r).nivel !== 'baja';
+}
+
+export interface Arbitraje {
+  item: number;
+  origen: Resumen;
+  destino: Resumen;
+  compra: number;
+  venta: number;
+  ventaPorMediana: boolean;
+  correo: number;
+  neto: number;
+  margen: number;
+  unidades: number;
+  beneficio: number;
+}
+
+export function correoUnidad(apilable: boolean): number {
+  return apilable ? CORREO_POR_PILA / PILA_APROX : CORREO_POR_PILA;
+}
+
+export function arbitraje(origen: Resumen | undefined, destino: Resumen | undefined, apilable: boolean): Arbitraje | null {
+  if (!origen || !destino) return null;
+  if (origen.casa === destino.casa) return null;
+  if (origen.precio_min === null || origen.precio_min <= 0 || origen.listadas <= 0) return null;
+  const medio = precioVentaMedio(destino);
+  const venta = medio ?? destino.mediana;
+  if (venta === null || venta <= 0) return null;
+  const correo = correoUnidad(apilable);
+  const compra = origen.precio_min;
+  const neto = venta * (1 - CASAS[destino.casa].comision) - compra - correo;
+  const unidades = Math.max(0, Math.min(origen.profundidad, Math.floor(ventasDia(destino))));
+  return {
+    item: origen.item,
+    origen,
+    destino,
+    compra,
+    venta,
+    ventaPorMediana: medio === null,
+    correo,
+    neto,
+    margen: neto / compra,
+    unidades,
+    beneficio: neto * unidades,
+  };
+}
+
+/** Precio máximo de compra recomendado, usando la casa donde mejor se vende. */
+export function precioMaximoCompra(
+  filas: Partial<Record<CasaId, Resumen>>,
+  apilable: boolean,
+): { precio: number; casa: CasaId; venta: number } | null {
+  let mejor: { precio: number; casa: CasaId; venta: number } | null = null;
+  for (const r of Object.values(filas)) {
+    if (!r) continue;
+    const venta = precioVentaMedio(r) ?? r.mediana;
+    if (venta === null || venta <= 0) continue;
+    const precio = (venta * (1 - CASAS[r.casa].comision) - correoUnidad(apilable)) / 1.1;
+    if (!mejor || precio > mejor.precio) mejor = { precio, casa: r.casa, venta };
+  }
+  return mejor;
+}
+
+export function normalizar(s: string): string {
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}

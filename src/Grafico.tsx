@@ -1,0 +1,198 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { CASAS, CASA_IDS, type CasaId, type HistorialFila } from './tipos';
+import { horaMadrid, num, precioTexto } from './formato';
+
+const H = 3600000;
+const COLOR: Record<CasaId, string> = { 113: '#e5604d', 116: '#4aa3df' };
+
+interface Punto {
+  precio: number | null;
+  mediana: number | null;
+  listadas: number | null;
+  vend: number;
+}
+
+function construir(filas: HistorialFila[], finMs: number | null) {
+  if (!filas.length) return null;
+  const buckets = filas.map((f) => Math.floor(new Date(f.t).getTime() / H));
+  const ini = Math.min(...buckets);
+  let fin = Math.max(...buckets);
+  if (finMs !== null) fin = Math.max(fin, Math.floor(finMs / H));
+  const n = fin - ini + 1;
+  const series = {} as Record<CasaId, Punto[]>;
+  for (const c of CASA_IDS) {
+    const pts: Punto[] = Array.from({ length: n }, () => ({ precio: null, mediana: null, listadas: null, vend: 0 }));
+    const propias = filas
+      .filter((f) => f.casa === c)
+      .map((f) => ({ f, b: Math.floor(new Date(f.t).getTime() / H) }))
+      .sort((a, b) => new Date(a.f.t).getTime() - new Date(b.f.t).getTime());
+    let idx = 0;
+    let est: { precio: number | null; mediana: number | null; listadas: number | null } | null = null;
+    for (let i = 0; i < n; i++) {
+      const b = ini + i;
+      while (idx < propias.length && propias[idx].b <= b) {
+        const { f, b: bf } = propias[idx];
+        // listadas = 0: no hay nada en venta, la línea se corta
+        est = f.listadas === 0 ? { precio: null, mediana: null, listadas: 0 } : { precio: f.precio_min, mediana: f.mediana, listadas: f.listadas };
+        if (bf === b && f.horas !== null) pts[i].vend += f.vend;
+        idx++;
+      }
+      if (est) {
+        pts[i].precio = est.precio;
+        pts[i].mediana = est.mediana;
+        pts[i].listadas = est.listadas;
+      }
+    }
+    series[c] = pts;
+  }
+  return { ini, n, series };
+}
+
+function trazo(vals: (number | null)[], x: (i: number) => number, y: (v: number) => number): string {
+  let d = '';
+  let abierto = false;
+  vals.forEach((v, i) => {
+    if (v === null) {
+      abierto = false;
+      return;
+    }
+    d += `${abierto ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+    abierto = true;
+  });
+  return d;
+}
+
+export default function Grafico({ filas, finMs }: { filas: HistorialFila[]; finMs: Partial<Record<CasaId, number>> }) {
+  const caja = useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(800);
+  const [hover, setHover] = useState<{ i: number; px: number } | null>(null);
+
+  useEffect(() => {
+    const el = caja.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setW(Math.max(280, el.clientWidth)));
+    ro.observe(el);
+    setW(Math.max(280, el.clientWidth));
+    return () => ro.disconnect();
+  }, []);
+
+  const fin = useMemo(() => {
+    const v = Object.values(finMs);
+    return v.length ? Math.max(...v) : null;
+  }, [finMs]);
+  const d = useMemo(() => construir(filas, fin), [filas, fin]);
+  if (!d) return <p className="muted">Sin historial para este objeto.</p>;
+
+  const mIzq = w < 520 ? 78 : 104;
+  const mDer = 12;
+  const hP = 240;
+  const hB = 90;
+  const gap = 26;
+  const H_TOT = 14 + hP + gap + hB + 26;
+  const pw = w - mIzq - mDer;
+  const xi = (i: number) => mIzq + (d.n > 1 ? (i / (d.n - 1)) * pw : pw / 2);
+
+  const todos: number[] = [];
+  for (const c of CASA_IDS) for (const p of d.series[c]) {
+    if (p.precio !== null) todos.push(p.precio);
+    if (p.mediana !== null) todos.push(p.mediana);
+  }
+  let lo = todos.length ? Math.min(...todos) : 0;
+  let hi = todos.length ? Math.max(...todos) : 1;
+  if (hi === lo) { hi = lo + 1; lo = Math.max(0, lo - 1); }
+  const pad = (hi - lo) * 0.06;
+  lo = Math.max(0, lo - pad);
+  hi = hi + pad;
+  const yP = (v: number) => 14 + hP - ((v - lo) / (hi - lo)) * hP;
+
+  const maxV = Math.max(1, ...CASA_IDS.flatMap((c) => d.series[c].map((p) => p.vend)));
+  const yB0 = 14 + hP + gap + hB;
+  const yB = (v: number) => yB0 - (v / maxV) * hB;
+  const bw = Math.max(1, Math.min(8, pw / d.n / 2 - 0.5));
+
+  const pasos = [1, 2, 3, 6, 12, 24, 48, 168];
+  const paso = pasos.find((p) => d.n / p <= 7) ?? 168;
+  const ticksX: number[] = [];
+  for (let i = 0; i < d.n; i++) if ((d.ini + i) % paso === 0 && xi(i) + 40 < w) ticksX.push(i);
+  const fmtX = (i: number) => {
+    const s = horaMadrid.format(new Date((d.ini + i) * H));
+    return paso >= 24 ? s.split(',')[0].trim() : s.replace(',', '');
+  };
+  const ticksY = Array.from({ length: 5 }, (_, k) => lo + ((hi - lo) * k) / 4);
+
+  const mueve = (e: React.PointerEvent<SVGSVGElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = e.clientX - r.left;
+    const i = Math.round(((px - mIzq) / pw) * (d.n - 1));
+    setHover(i < 0 || i >= d.n ? null : { i, px });
+  };
+
+  const fi = hover?.i ?? 0;
+  return (
+    <div>
+      <div className="leyenda">
+        {CASA_IDS.map((c) => (
+          <span key={c}>
+            <i style={{ borderColor: COLOR[c] }} />{CASAS[c].nombre}: precio mín{' '}
+            <i style={{ borderColor: COLOR[c], borderTopStyle: 'dashed', marginLeft: 8 }} />mediana
+          </span>
+        ))}
+      </div>
+      <div className="grafico-caja" ref={caja}>
+        <svg viewBox={`0 0 ${w} ${H_TOT}`} width={w} height={H_TOT} role="img"
+          aria-label="Historial de precios y ventas" onPointerMove={mueve} onPointerLeave={() => setHover(null)} style={{ touchAction: 'pan-y' }}>
+          {ticksY.map((v, k) => (
+            <g key={k}>
+              <line x1={mIzq} x2={w - mDer} y1={yP(v)} y2={yP(v)} stroke="#2a2f3a" />
+              <text x={mIzq - 6} y={yP(v) + 4} textAnchor="end" fontSize="11" fill="#9aa1ad">{precioTexto(Math.round(v))}</text>
+            </g>
+          ))}
+          {ticksX.map((i) => (
+            <g key={i}>
+              <line x1={xi(i)} x2={xi(i)} y1={14} y2={yB0} stroke="#20242d" />
+              <text x={xi(i)} y={yB0 + 16} textAnchor="middle" fontSize="11" fill="#9aa1ad">{fmtX(i)}</text>
+            </g>
+          ))}
+          {CASA_IDS.map((c) => (
+            <g key={c}>
+              <path d={trazo(d.series[c].map((p) => p.mediana), xi, yP)} fill="none" stroke={COLOR[c]} strokeWidth="1.5" strokeDasharray="5 4" opacity="0.8" />
+              <path d={trazo(d.series[c].map((p) => p.precio), xi, yP)} fill="none" stroke={COLOR[c]} strokeWidth="2" />
+            </g>
+          ))}
+          <text x={mIzq} y={14 + hP + gap - 8} fontSize="11" fill="#9aa1ad">Unidades vendidas por hora</text>
+          <line x1={mIzq} x2={w - mDer} y1={yB0} y2={yB0} stroke="#2a2f3a" />
+          <text x={mIzq - 6} y={yB0} textAnchor="end" fontSize="11" fill="#9aa1ad">0</text>
+          <text x={mIzq - 6} y={yB0 - hB + 10} textAnchor="end" fontSize="11" fill="#9aa1ad">{num(maxV)}</text>
+          {CASA_IDS.map((c, k) =>
+            d.series[c].map((p, i) =>
+              p.vend > 0 ? (
+                <rect key={`${c}-${i}`} x={xi(i) - bw + k * bw} y={yB(p.vend)} width={bw} height={yB0 - yB(p.vend)} fill={COLOR[c]} opacity="0.85" />
+              ) : null,
+            ),
+          )}
+          {hover && <line x1={xi(fi)} x2={xi(fi)} y1={14} y2={yB0} stroke="#d4a64a" strokeDasharray="3 3" />}
+          {hover && CASA_IDS.map((c) => {
+            const p = d.series[c][fi];
+            return p.precio !== null ? <circle key={c} cx={xi(fi)} cy={yP(p.precio)} r="3.5" fill={COLOR[c]} /> : null;
+          })}
+        </svg>
+        {hover && (
+          <div className="tip" style={{ left: Math.min(Math.max(hover.px + 12, 0), w - 200), top: 10 }}>
+            <b>{horaMadrid.format(new Date((d.ini + fi) * H)).replace(',', '')}</b>
+            {CASA_IDS.map((c) => {
+              const p = d.series[c][fi];
+              return (
+                <div key={c} style={{ color: COLOR[c] }}>
+                  {CASAS[c].nombre}:{' '}
+                  {p.listadas === 0 ? 'nada en venta' : p.precio === null ? 'sin datos' : `mín ${precioTexto(p.precio)} · med ${precioTexto(p.mediana)} · ${num(p.listadas)} en venta`}
+                  {' · '}{num(p.vend)} vendidas
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+      <p className="muted" style={{ fontSize: 12 }}>Horas en horario de Madrid. Si falta una hora se mantiene el valor anterior; si no hay nada en venta, la línea se corta.</p>
+    </div>
+  );
+}

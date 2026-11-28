@@ -1,0 +1,89 @@
+export type CasaId = 113 | 116;
+
+export interface Casa {
+  id: CasaId;
+  nombre: string;
+  comision: number;
+}
+
+export const CASAS: Record<CasaId, Casa> = {
+  113: { id: 113, nombre: 'Horda', comision: 0.05 },
+  116: { id: 116, nombre: 'Aguasnegras', comision: 0.15 },
+};
+export const CASA_IDS: CasaId[] = [113, 116];
+
+export interface Resumen {
+  casa: CasaId;
+  item: number;
+  tipo: 'c' | 'i';
+  t_foto: string;
+  precio_min: number | null;
+  p25: number | null;
+  mediana: number | null;
+  listadas: number;
+  ofertas: number;
+  profundidad: number;
+  pub_24h: number;
+  vend_24h: number;
+  cad_24h: number;
+  canc_24h: number;
+  dud_24h: number;
+  oro_24h: number;
+  venta_min_24h: number | null;
+  venta_max_24h: number | null;
+  pub_tot: number;
+  vend_tot: number;
+  cad_tot: number;
+  canc_tot: number;
+  dud_tot: number;
+  oro_tot: number;
+  of_vend_tot: number;
+  dias_con_venta: number;
+  precio_min_bajo: number | null;
+  precio_min_alto: number | null;
+  horas_tot: number;
+}
+
+export type Calidad = 'POOR' | 'COMMON' | 'UNCOMMON' | 'RARE' | 'EPIC' | 'LEGENDARY';
+
+export interface Objeto {
+  id: number;
+  nombre: string | null;
+  calidad: Calidad | null;
+  clase: string | null;
+  subclase: string | null;
+  nivel: number | null;
+  nivel_req: number | null;
+  vendedor: number | null;
+  apilable: boolean | null;
+  icono: string | null;
+  estado: number | null;
+}
+
+export interface EstadoFila {
+  casa: CasaId;
+  tipo: 'c' | 'i';
+  ultima_foto: string;
+  resumen: string;
+  desde: string;
+}
+
+export interface HistorialFila {
+  casa: CasaId;
+  t: string;
+  horas: number | null;
+  pub: number;
+  vend: number;
+  cad: number;
+  canc: number;
+  dud: number;
+  oro: number;
+  venta_min: number | null;
+  venta_max: number | null;
+  listadas: number;
+  ofertas: number;
+  precio_min: number | null;
+  p25: number | null;
+  mediana: number | null;
+  profundidad: number;
+}
