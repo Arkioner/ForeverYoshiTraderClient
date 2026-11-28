@@ -141,7 +141,7 @@ Deno.serve(async (req) => {
         for (const x0 of l) {
           const x = lista(x0);
           libro.push({ usuario, casa, tipo: e.k, item: Number(e.i), t, aid: x[0] || null, q: x[1], pu: x[2],
-            segs: typeof x[3] === "number" ? x[3] : null, banda: x[4] ?? null });
+            segs: typeof x[3] === "number" && x[3] >= 0 && x[3] < 2147483647 ? Math.round(x[3]) : null, banda: x[4] ?? null });
         }
       }
     }
