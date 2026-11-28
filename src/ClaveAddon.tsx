@@ -48,7 +48,7 @@ export default function ClaveAddon() {
   return (
     <div className="tarjeta">
       <h3>Conectar con el addon</h3>
-      <p>El addon no tiene internet. El programa <b>descargar.ps1</b> de tu PC baja tus órdenes con esta clave.</p>
+      <p>El addon no tiene internet. El programa <b>descargar.ps1</b> de tu PC usa esta clave para bajar tus órdenes y para que tus subidas de datos queden a tu nombre.</p>
       {estado === undefined && !error && <p className="muted">Comprobando...</p>}
       {estado === null && <p className="muted">Todavía no has creado ninguna clave.</p>}
       {estado && (

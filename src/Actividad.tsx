@@ -5,6 +5,7 @@ import { duracion, horaMadrid, num } from './formato';
 
 interface Fila {
   usuario: string;
+  cuenta: string | null;
   subidas: number;
   primera: string;
   ultima: string;
@@ -34,7 +35,7 @@ export default function Actividad({ ahora }: { ahora: number }) {
   return (
     <section>
       <h2>Quién sube datos desde el juego</h2>
-      <p className="muted">Cada subida la hace el programa del PC (descargar.ps1) con el nombre USUARIO de config.txt.</p>
+      <p className="muted">Cada subida la hace el programa del PC (descargar.ps1) con el nombre USUARIO de config.txt o, si usa la clave de la web, a nombre de su cuenta.</p>
       <p><button onClick={() => void cargar()} disabled={cargando}>{cargando ? 'Cargando...' : 'Recargar'}</button></p>
       {error && <div className="error" role="alert">No se pudo cargar: {error}</div>}
       <div className="tabla-caja">
@@ -42,6 +43,7 @@ export default function Actividad({ ahora }: { ahora: number }) {
           <thead>
             <tr>
               <th className="izq">Usuario</th>
+              <th className="izq" title="Cuenta de la web a la que está ligada la subida (por la clave ORDENES_CLAVE).">Cuenta</th>
               <th title="Cuándo fue la última subida de ese usuario.">Última subida</th>
               <th>Subidas</th>
               <th>Datos nuevos</th>
@@ -55,8 +57,9 @@ export default function Actividad({ ahora }: { ahora: number }) {
               const ms = ahora - new Date(f.ultima).getTime();
               const cls = ms < 24 * 3600000 ? 'verde' : ms < 3 * 86400000 ? 'ambar' : 'muted';
               return (
-                <tr key={f.usuario}>
+                <tr key={f.usuario + "|" + (f.cuenta ?? "")}>
                   <td className="izq">{f.usuario}</td>
+                  <td className="izq">{f.cuenta ?? <span className="muted">sin clave de la web</span>}</td>
                   <td className={cls}>hace {duracion(ms)}</td>
                   <td>{num(f.subidas)}</td>
                   <td>{num(f.nuevos)}</td>
@@ -66,7 +69,7 @@ export default function Actividad({ ahora }: { ahora: number }) {
                 </tr>
               );
             })}
-            {filas && filas.length === 0 && <tr><td colSpan={7} className="izq muted">Todavía no hay subidas.</td></tr>}
+            {filas && filas.length === 0 && <tr><td colSpan={8} className="izq muted">Todavía no hay subidas.</td></tr>}
           </tbody>
         </table>
       </div>
