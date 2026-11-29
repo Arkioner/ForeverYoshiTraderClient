@@ -356,3 +356,14 @@ tr.fila-aviso td { padding-top: 0; border-top: 0; white-space: normal; }
   .tanda td:not(.izq) { white-space: nowrap; }
   .tanda th { position: static; }
 }
+
+/* Fabricar: modo "Dar salida a lo que tengo" */
+.modos { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.modos button.on { color: var(--acento); border-color: var(--acento); font-weight: 600; }
+.fila-existencia { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.fila-existencia p { margin: 0; flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.fila-existencia .cantidad { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--suave); }
+.fila-existencia .cantidad input { width: 96px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.lista-recetas { list-style: none; padding: 0; margin: 0; columns: 2 220px; }
+.lista-recetas li { margin: 4px 0; break-inside: avoid; }

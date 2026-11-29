@@ -1,12 +1,16 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDatosCtx, useSesion } from './contexto';
-import { cargarInventario, cargarLibro, recargarPrecioJuego, refrescarPreciosJuego, supabase, type Datos } from './datos';
+import { cargarInventario, cargarLibro, cargarRecetasSabidas, recargarPrecioJuego, refrescarPreciosJuego, supabase, type Datos } from './datos';
 import {
   FACTOR_VENTA_MIN, INVERSION_AVISO, RECETAS_ALQUIMIA, calcularRecetas, construirOrdenes, costeMaterial, lineasCompra, materialesNecesarios, mejorOpcion, planDeFilas, planificar, seleccionarCandidatas, vendedorConfirmado,
   type CtxCompra, type FilaPlan, type LineaMaterial, type Mercado, type OpcionVenta, type OrigenMat, type Plan, type Receta,
 } from './fabricar';
 import { agruparExistencias, antiguedadExistencias, conLoQueTienes, productosTerminados, textoDetalle, type Existencias, type FilaInventario, type FilaYaTienes, type ProductoTerminado } from './existencias';
 import { crearFijado, guardarFijado, leerFijado, progresoFijado, restaurarFilas, type PlanFijado, type ProgresoMaterial } from './planFijado';
+import PanelSalida from './PantallaSalida';
+import { IconoNota } from './notas';
+import { resumirSabidas, tengoReceta, type Sabidas } from './sabidas';
+import { aplicarManual, guardarManual, leerManual } from './salida';
 import { correoUnidad } from './calculos';
 import { planATanda } from './tandas';
 import { enlazarFijadoAntiguo, registrarTanda } from './tandasDatos';
@@ -46,7 +50,8 @@ interface FilaTabla {
   unidades: number;
 }
 
-type EstadoCarga = 'cargando' | 'ok' | 'error';
+export type EstadoCarga = 'cargando' | 'ok' | 'error';
+type Modo = 'hoy' | 'salida';
 
 export default function Fabricar({ activo }: { activo: boolean }) {
   const { datos: datosCtx, ahora } = useDatosCtx();
@@ -69,7 +74,10 @@ export default function Fabricar({ activo }: { activo: boolean }) {
   const [errorLibro, setErrorLibro] = useState<string | null>(null);
   const [inv, setInv] = useState<FilaInventario[] | null>(null);
   const [errorInv, setErrorInv] = useState<string | null>(null);
+  const [sabidasFilas, setSabidasFilas] = useState<{ pj: string; hechizo: number; t: string }[]>([]);
   const [usarExist, setUsarExist] = useState(() => leerLS('fyt.fab.existencias', '1') !== '0');
+  const [modo, setModo] = useState<Modo>(() => (leerLS('fyt.fab.modo', 'hoy') === 'salida' ? 'salida' : 'hoy'));
+  const [manual, setManual] = useState<Record<number, number>>(leerManual);
   const [fijado, setFijado] = useState<PlanFijado | null>(leerFijado);
   const [avisoTanda, setAvisoTanda] = useState<string | null>(null);
   const [refrescando, setRefrescando] = useState(false);
@@ -100,6 +108,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
     setErrorInv(null);
     try {
       setInv(await cargarInventario(uid, forzar));
+      setSabidasFilas(await cargarRecetasSabidas(uid, forzar));
     } catch (e) {
       setErrorInv(mensajeError(e));
     }
@@ -139,15 +148,15 @@ export default function Fabricar({ activo }: { activo: boolean }) {
     void enlazarFijadoAntiguo(datos, Date.now()).then((creada) => { if (creada) setFijado(leerFijado()); });
   }, [uid, fijado, datos]);
 
-  const fijarPlan = (p: Plan) => {
-    const f = crearFijado(p, Date.now());
+  const fijarPlan = (p: Plan, salida?: { valorPropio: number }) => {
+    const f = crearFijado(p, Date.now(), salida ? 'salida' : undefined);
     guardarFijado(f);
     setFijado(f);
     setAvisoTanda(null);
     if (!uid) return;
     // La tanda guarda la previsión completa; si falla, el plan queda fijado igualmente.
     const nombre = (id: number) => nombreObjeto(id, datos.objetos.get(id));
-    registrarTanda(f, planATanda(p, f.t, nombre))
+    registrarTanda(f, planATanda(p, f.t, nombre, false, salida))
       .then((id) => { if (id !== null) setFijado(leerFijado()); })
       .catch((e) => setAvisoTanda(mensajeError(e)));
   };
@@ -159,10 +168,15 @@ export default function Fabricar({ activo }: { activo: boolean }) {
 
   const exist = useMemo(() => agruparExistencias(inv ?? []), [inv]);
   const hayExist = exist.filas > 0;
+  // Lo que tienes contando los ajustes a mano (solo lo usa "Dar salida a lo que tengo")
+  const stock = useMemo(() => aplicarManual(exist.total, manual), [exist, manual]);
+  const existSalida = useMemo<Existencias>(() => ({ ...exist, total: stock, filas: stock.size }), [exist, stock]);
+  const cambiarManual = (m: Record<number, number>) => { guardarManual(m); setManual(m); };
   const antig = useMemo(() => antiguedadExistencias(inv ?? [], ahora), [inv, ahora]);
   const ctxCompra = useMemo<CtxCompra>(() => ({ mercado, anterior: datosCtx, existencias: usarExist && hayExist ? exist.total : null }), [mercado, datosCtx, usarExist, hayExist, exist]);
 
-  const tengo = (r: Receta) => tengoOvr[r.hechizo] ?? r.objetoReceta === false;
+  const sabidas = useMemo<Sabidas>(() => resumirSabidas(sabidasFilas), [sabidasFilas]);
+  const tengo = (r: Receta) => tengoReceta(r, tengoOvr, sabidas.hechizos);
   const marcarTengo = (r: Receta, v: boolean) => {
     guardarLS(`fyt.fab.tengo.${r.hechizo}`, v ? '1' : '0');
     setTengoOvr((o) => ({ ...o, [r.hechizo]: v }));
@@ -171,7 +185,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
   const candidatas = useMemo(() => {
     return seleccionarCandidatas(resultados, nivel, tengo, soloFiable, margenMin);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [resultados, nivel, soloFiable, margenMin, tengoOvr]);
+  }, [resultados, nivel, soloFiable, margenMin, tengoOvr, sabidas]);
 
   /** Recetas que no tengo, con lo que ganaría si las tuviera y lo que cuesta aprenderlas. */
   const aprender = useMemo(() => {
@@ -186,22 +200,24 @@ export default function Fabricar({ activo }: { activo: boolean }) {
     }
     return out.sort((a, b) => (a.dias ?? Infinity) - (b.dias ?? Infinity) || b.opcion.oroDia - a.opcion.oroDia);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [resultados, nivel, soloFiable, margenMin, tengoOvr, datos]);
+  }, [resultados, nivel, soloFiable, margenMin, tengoOvr, sabidas, datos]);
 
   const plan = useMemo(() => planificar(candidatas, presCobre ?? Infinity, ctxCompra), [candidatas, presCobre, ctxCompra]);
 
   // Plan fijado: mismas recetas y unidades que se fijaron, con los precios y existencias de ahora.
-  const ctxFijado = useMemo<CtxCompra>(() => ({ mercado, anterior: datosCtx, existencias: hayExist ? exist.total : null }), [mercado, datosCtx, hayExist, exist]);
+  const fijadoSalida = fijado?.modo === 'salida';
+  const existFijado = fijadoSalida ? (stock.size > 0 ? stock : null) : hayExist ? exist.total : null;
+  const ctxFijado = useMemo<CtxCompra>(() => ({ mercado, anterior: datosCtx, existencias: existFijado }), [mercado, datosCtx, existFijado]);
   const planFijado = useMemo(() => (fijado ? planDeFilas(restaurarFilas(fijado, resultados), ctxFijado) : null), [fijado, resultados, ctxFijado]);
   const progreso = useMemo(
-    () => (fijado && planFijado ? new Map(progresoFijado(fijado, planFijado.compra, hayExist ? exist.total : null).map((p) => [p.id, p])) : null),
-    [fijado, planFijado, hayExist, exist],
+    () => (fijado && planFijado ? new Map(progresoFijado(fijado, planFijado.compra, existFijado).map((p) => [p.id, p])) : null),
+    [fijado, planFijado, existFijado],
   );
 
   // Con lo que ya tienes
   const conocidas = useMemo(() => RECETAS_ALQUIMIA.recetas.filter((r) => r.skill <= nivel && tengo(r)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [nivel, tengoOvr]);
+    [nivel, tengoOvr, sabidas]);
   const yaFilas = useMemo(
     () => (hayExist ? conLoQueTienes(conocidas, exist.total, mercado, (id) => costeMaterial(id, 1, null, mercado, vendedor)?.coste ?? null) : []),
     [hayExist, conocidas, exist, mercado, vendedor],
@@ -238,18 +254,49 @@ export default function Fabricar({ activo }: { activo: boolean }) {
 
   const filaPlan = (f: FilaTabla): FilaPlan => ({ receta: f.receta, opcion: f.opcion, unidades: f.unidades });
 
+  const cambiarModo = (m: Modo) => { setModo(m); guardarLS('fyt.fab.modo', m); };
   const botonActualizar = (
     <button type="button" onClick={actualizar} disabled={refrescando}>{refrescando ? tr('Actualizando...') : tr('Actualizar precios ahora')}</button>
   );
   const vistaComun = { datos, nombre, existencias: exist, estadoLibro };
   const ctxVista = (p: Plan, conExist: boolean) => ({ ...vistaComun, plan: p, conExistencias: conExist });
 
+  const tarjetaFijado = fijado && planFijado ? (
+  <div className="tarjeta plan plan-fijado">
+    <h3>{tr('Plan fijado')} <span className="muted" style={{ fontWeight: 400 }}>{tr('(fijado el {fecha})', { fecha: new Date(fijado.t).toLocaleString(undefined, { hourCycle: 'h23', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) })}</span></h3>
+    <p className="muted">{tr('Este plan no cambia aunque cambien los precios: es el que decidiste seguir. Los materiales que ya tienes cuentan como comprados.')}</p>
+    <p>
+      <button type="button" onClick={() => { guardarFijado(null); setFijado(null); }}>{tr('Soltar plan y recalcular')}</button>{' '}
+      {botonActualizar}
+    </p>
+    {fijado.tanda !== undefined && <p className="muted">{trx('Este plan tiene su tanda: en {enlace} verás cómo va frente a lo previsto.', { enlace: <a href="#resultados">{tr('Resultados')}</a> })}</p>}
+    {avisoTanda && <p className="muted">{tr('No se pudo guardar la tanda ({error}). El plan sí está fijado.', { error: avisoTanda })}</p>}
+    {planFijado.filas.length === 0 ? (
+      <p className="muted">{tr('Ya no se puede calcular este plan (faltan datos de sus recetas). Suéltalo y recalcula.')}</p>
+    ) : (
+      <PlanVista {...(fijadoSalida ? { ...vistaComun, existencias: existSalida } : vistaComun)} plan={planFijado} conExistencias={fijadoSalida ? stock.size > 0 : hayExist} salida={fijadoSalida} progreso={progreso} onCrear={() => setConfirmar({ filas: planFijado.filas, ctx: ctxFijado })} />
+    )}
+  </div>
+  ) : null;
+
   return (
     <section>
       <h2>{tr('Fabricar (alquimia)')}</h2>
-      <div className="nota">
-        <b>{tr('Compra solo hasta el precio máximo indicado y no fabriques más de lo sugerido:')}</b> {tr('solo contamos con llevarnos el 25 % de las ventas diarias de cada poción.')}
+      <div className="modos" role="group" aria-label={tr('Qué quieres hacer')}>
+        <button type="button" className={modo === 'hoy' ? 'on' : ''} aria-pressed={modo === 'hoy'} onClick={() => cambiarModo('hoy')}>{tr('Plan de hoy')}</button>
+        <button type="button" className={modo === 'salida' ? 'on' : ''} aria-pressed={modo === 'salida'} onClick={() => cambiarModo('salida')}>{tr('Dar salida a lo que tengo')}</button>
       </div>
+      <div className="nota">
+        {modo === 'hoy'
+          ? <><b>{tr('Compra solo hasta el precio máximo indicado y no fabriques más de lo sugerido:')}</b> {tr('solo contamos con llevarnos el 25 % de las ventas diarias de cada poción.')}</>
+          : <><b>{tr('Aquí lo que ya gastaste no cuenta:')}</b> {tr('el plan busca sacar el máximo oro de lo que tienes comprando lo mínimo, y solo cuenta con vender lo que el mercado aguanta cada día.')}</>}
+      </div>
+
+      <p className={sabidas.hechizos.size > 0 ? 'muted' : 'ambar'}>
+        {sabidas.hechizos.size > 0
+          ? tr('Recetas aprendidas leídas del juego: {n} (de {pjs}, hace {t})', { n: num(sabidas.hechizos.size), pjs: sabidas.personajes.join(', '), t: duracion(ahora - (sabidas.ultima ?? ahora)) })
+          : tr('Aún no sé qué recetas tienes aprendidas: doy por sabidas las de instructor. Con el addon 0.10.3, abre la ventana de alquimia una vez y se corrige solo; mientras, desmarca "la tengo" en las que no tengas.')}
+      </p>
 
       <div className="tarjeta barra-precios">
         <p className="fila-actualizar">
@@ -267,47 +314,51 @@ export default function Fabricar({ activo }: { activo: boolean }) {
           <input type="number" min={1} max={300} value={nivel}
             onChange={(e) => { const v = Math.min(300, Math.max(1, Math.floor(Number(e.target.value) || 1))); setNivel(v); guardarLS('fyt.fab.nivel', String(v)); }} />
         </label>
-        <label>{tr('Presupuesto de oro (vacío = sin límite)')}
-          <input type="number" min={0} step="any" value={presupuesto}
-            onChange={(e) => { setPresupuesto(e.target.value); guardarLS('fyt.fab.presupuesto', e.target.value); }} />
-        </label>
-        <label>{tr('Margen mínimo (%)')}
-          <input type="number" min={0} value={margenMin} onChange={(e) => setMargenMin(Number(e.target.value) || 0)} />
-        </label>
+        {modo === 'hoy' && (
+          <>
+            <label>{tr('Presupuesto de oro (vacío = sin límite)')}
+              <input type="number" min={0} step="any" value={presupuesto}
+                onChange={(e) => { setPresupuesto(e.target.value); guardarLS('fyt.fab.presupuesto', e.target.value); }} />
+            </label>
+            <label>{tr('Margen mínimo (%)')}
+              <input type="number" min={0} value={margenMin} onChange={(e) => setMargenMin(Number(e.target.value) || 0)} />
+            </label>
+          </>
+        )}
         <label className="check">
           <input type="checkbox" checked={soloFiable} onChange={(e) => setSoloFiable(e.target.checked)} />
           {tr('Solo fiabilidad media o alta')}
         </label>
-        <label className="check">
-          <input type="checkbox" checked={usarExist} onChange={(e) => { setUsarExist(e.target.checked); guardarLS('fyt.fab.existencias', e.target.checked ? '1' : '0'); }} />
-          {tr('Tener en cuenta mis existencias')}
-        </label>
+        {modo === 'hoy' && (
+          <label className="check">
+            <input type="checkbox" checked={usarExist} onChange={(e) => { setUsarExist(e.target.checked); guardarLS('fyt.fab.existencias', e.target.checked ? '1' : '0'); }} />
+            {tr('Tener en cuenta mis existencias')}
+          </label>
+        )}
       </div>
 
+      {modo === 'salida' && (
+        <PanelSalida
+          datos={datos} mercado={mercado} vendedor={vendedor} resultados={resultados} nivel={nivel} tengoOvr={tengoOvr} tengo={tengo} marcarTengo={marcarTengo}
+          soloFiable={soloFiable} sabidas={sabidas.hechizos} exist={exist} existSalida={existSalida} stock={stock} inv={inv} errorInv={errorInv} antig={antig?.masVieja ?? null}
+          estadoLibro={estadoLibro} manual={manual} cambiarManual={cambiarManual} anterior={datosCtx} botonActualizar={botonActualizar} nombre={nombre}
+          fijado={tarjetaFijado}
+          onFijar={(p, valorPropio) => fijarPlan(p, { valorPropio })}
+          onCrear={(filasPlan, ctx) => setConfirmar({ filas: filasPlan, ctx })} />
+      )}
+
+      {modo === 'hoy' && (
+        <>
       <ConLoQueTienes
         inv={inv} error={errorInv} hayExist={hayExist} antig={antig?.masVieja ?? null} filas={yaFilas} terminados={terminados}
         exist={exist} datos={datos} nombre={nombre} />
 
-      {fijado && planFijado ? (
+      {tarjetaFijado ? (
         <>
-          <div className="tarjeta plan plan-fijado">
-            <h3>{tr('Plan fijado')} <span className="muted" style={{ fontWeight: 400 }}>{tr('(fijado el {fecha})', { fecha: new Date(fijado.t).toLocaleString(undefined, { hourCycle: 'h23', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) })}</span></h3>
-            <p className="muted">{tr('Este plan no cambia aunque cambien los precios: es el que decidiste seguir. Los materiales que ya tienes cuentan como comprados.')}</p>
-            <p>
-              <button type="button" onClick={() => { guardarFijado(null); setFijado(null); }}>{tr('Soltar plan y recalcular')}</button>{' '}
-              {botonActualizar}
-            </p>
-            {fijado.tanda !== undefined && <p className="muted">{trx('Este plan tiene su tanda: en {enlace} verás cómo va frente a lo previsto.', { enlace: <a href="#resultados">{tr('Resultados')}</a> })}</p>}
-            {avisoTanda && <p className="muted">{tr('No se pudo guardar la tanda ({error}). El plan sí está fijado.', { error: avisoTanda })}</p>}
-            {planFijado.filas.length === 0 ? (
-              <p className="muted">{tr('Ya no se puede calcular este plan (faltan datos de sus recetas). Suéltalo y recalcula.')}</p>
-            ) : (
-              <PlanVista {...ctxVista(planFijado, hayExist)} progreso={progreso} onCrear={() => setConfirmar({ filas: planFijado.filas, ctx: ctxFijado })} />
-            )}
-          </div>
+          {tarjetaFijado}
           <details className="tarjeta plegable">
             <summary>{tr('Plan nuevo calculado ahora (no sustituye al fijado)')}</summary>
-            <PlanVista {...ctxVista(plan, usarExist && hayExist)} progreso={null} onCrear={() => setConfirmar({ filas: plan.filas, ctx: ctxCompra })} />
+            <PlanVista {...ctxVista(plan, usarExist && hayExist)} marcarTengo={marcarTengo} progreso={null} onCrear={() => setConfirmar({ filas: plan.filas, ctx: ctxCompra })} />
           </details>
         </>
       ) : (
@@ -317,7 +368,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
             <p className="muted">{tr('Con este presupuesto y estos filtros no sale ninguna fabricación.')}</p>
           ) : (
             <>
-              <PlanVista {...ctxVista(plan, usarExist && hayExist)} progreso={null} onCrear={() => setConfirmar({ filas: plan.filas, ctx: ctxCompra })} />
+              <PlanVista {...ctxVista(plan, usarExist && hayExist)} marcarTengo={marcarTengo} progreso={null} onCrear={() => setConfirmar({ filas: plan.filas, ctx: ctxCompra })} />
               <p className="muted">{tr('Si vas a seguir este plan, fíjalo: así no cambia cuando cambien los precios y la web te dice cuánto te falta de cada material.')}</p>
               <p><button type="button" onClick={() => fijarPlan(plan)}>{tr('Fijar este plan')}</button> {botonActualizar}</p>
             </>
@@ -504,6 +555,9 @@ export default function Fabricar({ activo }: { activo: boolean }) {
         </ul>
       </details>
 
+        </>
+      )}
+
       {confirmar && (
         <Confirmar
           filas={confirmar.filas}
@@ -540,12 +594,12 @@ function costeAprender(r: Receta, datos: Datos): FilaAprender['coste'] {
   return opciones.sort((a, b) => a.precio - b.precio)[0] ?? null;
 }
 
-function EnlaceObjeto({ id, objeto }: { id: number; objeto?: Objeto }) {
+export function EnlaceObjeto({ id, objeto }: { id: number; objeto?: Objeto }) {
   return <a href={`#objeto/${id}`} className="enlace-objeto"><NombreObjeto id={id} objeto={objeto} /></a>;
 }
 
 /** `2 × A + 1 × B → 1 × Poción`, con iconos; parte en líneas en pantallas estrechas. */
-function FormulaReceta({ receta, opcion, objetos }: { receta: Receta; opcion: OpcionVenta; objetos: Map<number, Objeto> }) {
+export function FormulaReceta({ receta, opcion, objetos }: { receta: Receta; opcion: OpcionVenta; objetos: Map<number, Objeto> }) {
   return (
     <div className="formula">
       {opcion.mats.map((m, i) => (
@@ -709,10 +763,14 @@ interface VistaProps {
   estadoLibro: EstadoCarga;
   progreso: Map<number, ProgresoMaterial> | null;
   onCrear: () => void;
+  /** si se da, cada receta del paso Fabricar lleva su casilla "la tengo" */
+  marcarTengo?: (r: Receta, v: boolean) => void;
+  /** plan de "Dar salida a lo que tengo" (las cifras de beneficio no se enseñan como en el plan de hoy) */
+  salida?: boolean;
 }
 
 /** Plan en tres pasos (Comprar, Fabricar, Vender). */
-function PlanVista({ plan, datos, nombre, existencias, conExistencias, estadoLibro, progreso, onCrear }: VistaProps) {
+function PlanVista({ plan, datos, nombre, existencias, conExistencias, estadoLibro, progreso, onCrear, salida, marcarTengo }: VistaProps) {
   const nPociones = plan.filas.reduce((s, f) => s + f.unidades, 0);
   const orientativo = plan.compra.some((l) => l.orientativo);
   const ven = (l: LineaMaterial): CasaId | null => {
@@ -729,7 +787,9 @@ function PlanVista({ plan, datos, nombre, existencias, conExistencias, estadoLib
     });
   return (
     <>
-      <p className="plan-resumen">{resumen}</p>
+      {salida
+        ? <p className="plan-resumen">{trx('Plan para dar salida a lo que tenías: compras {inv} y fabricas {n} pociones de {tipos}. Lo que ya tenías cuenta como comprado.', { inv: <b><Precio v={Math.round(plan.inversion)} /></b>, n: <b>{num(nPociones)}</b>, tipos: <b>{num(plan.filas.length)}</b> })}</p>
+        : <p className="plan-resumen">{resumen}</p>}
       {orientativo && (
         <div className="nota" role="status">
           {estadoLibro === 'cargando'
@@ -757,6 +817,9 @@ function PlanVista({ plan, datos, nombre, existencias, conExistencias, estadoLib
                 {trx(crafts === 1 ? 'Repite {n} vez → obtienes {u} pociones.' : 'Repite {n} veces → obtienes {u} pociones.', { n: <b>{num(crafts)}</b>, u: <b>{num(f.unidades)}</b> })}
                 <span className="muted"> {tr('Alquimia')} {f.receta.skill}{f.receta.transmutacion ? tr(' · Transmutación (1 al día)') : ''}.</span>
               </p>
+              {marcarTengo && (
+                <label className="check-mini"><input type="checkbox" checked aria-label={tr('La tengo')} onChange={() => marcarTengo(f.receta, false)} /> {tr('la tengo')} <span className="muted">{tr('(desmarca si no la tienes aprendida)')}</span></label>
+              )}
               <p className="muted">
                 {trx('Coste {coste} → venta neta {neta} → beneficio {ben} por unidad.', { coste: <Precio v={Math.round(o.costeUnidad)} />, neta: <Precio v={Math.round(o.ventaNeta)} />, ben: <b><Precio v={Math.round(o.beneficioUnidad)} /></b> })}
               </p>
@@ -789,7 +852,7 @@ function PlanVista({ plan, datos, nombre, existencias, conExistencias, estadoLib
   );
 }
 
-function MaterialPlan({ l, datos, nombre, existencias, conExistencias, ventaCasa, prog }: {
+export function MaterialPlan({ l, datos, nombre, existencias, conExistencias, ventaCasa, prog }: {
   l: LineaMaterial; datos: Datos; nombre: (id: number) => string; existencias: Existencias; conExistencias: boolean; ventaCasa: CasaId | null; prog: ProgresoMaterial | null;
 }) {
   const det = existencias.detalle.get(l.id);
@@ -800,7 +863,7 @@ function MaterialPlan({ l, datos, nombre, existencias, conExistencias, ventaCasa
   return (
     <div className="receta-plan mat-plan">
       <p>
-        <b><EnlaceObjeto id={l.id} objeto={datos.objetos.get(l.id)} /></b>{' '}
+        <b><EnlaceObjeto id={l.id} objeto={datos.objetos.get(l.id)} /></b><IconoNota id={l.id} />{' '}
         <span className="muted">{tr('· para {para}', { para: l.usos.slice(0, 3).map((d) => `${num(d.cantidad)} × ${nombre(d.producto)}`).join(', ') + (l.usos.length > 3 ? ' ' + tr('y {n} más', { n: l.usos.length - 3 }) : '') })}</span>
       </p>
       {conExistencias && hayExist ? (

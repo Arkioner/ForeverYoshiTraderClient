@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import FormVigilar from './FormVigilar';
 import Fabricarlo from './Fabricarlo';
+import ParaQue from './ParaQue';
 import { useDatosCtx, useSesion } from './contexto';
 import { arbitraje, capacidadCompra, capacidadVentaDia, correoUnidad, edadMs, oroDia, precioMaximoCompra, precioVentaMedio, tasaVenta, ventasDia, fiabilidad, type Arbitraje } from './calculos';
 import { cargarHistorial, cargarInventario } from './datos';
@@ -98,6 +99,7 @@ export default function PaginaObjeto({ id }: { id: number }) {
         <div>
           <h3>{tr('En resumen: {titulo}', { titulo: vered.titulo })}</h3>
           {vered.frases.map((f) => <p key={f}>{f}</p>)}
+          <ParaQue id={id} />
           <details className="vered-motivos"><summary>{tr('Por qué')}</summary><ul>{vered.motivos.map((m) => <li key={m}>{m}</li>)}</ul></details>
           {!hist && !error && <p className="muted">{tr('Calculando si está caro o barato...')}</p>}
         </div>

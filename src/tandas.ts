@@ -49,6 +49,10 @@ export interface PlanTanda {
   aproximado?: true;
   /** tanda sin previsión, para agrupar operaciones a mano */
   vacia?: true;
+  /** plan de "Dar salida a lo que tengo": `inversion` es solo lo que se compra y `valorPropio` lo que valía lo propio que gasta */
+  modo?: 'salida';
+  /** valor (vendiéndolo suelto) del material propio que gasta el plan; solo con `modo: 'salida'` */
+  valorPropio?: number;
 }
 
 export interface Tanda {
@@ -66,7 +70,7 @@ export function planVacio(t: number): PlanTanda {
 }
 
 /** Previsión de un plan de Fabricar. `nombre`: nombre del objeto por id. */
-export function planATanda(plan: Plan, t: number, nombre: (id: number) => string, aproximado = false): PlanTanda {
+export function planATanda(plan: Plan, t: number, nombre: (id: number) => string, aproximado = false, salida?: { valorPropio: number }): PlanTanda {
   const productos: PlanProducto[] = plan.filas.filter((f) => f.unidades > 0).map((f) => ({
     hechizo: f.receta.hechizo,
     item: f.receta.producto,
@@ -95,6 +99,7 @@ export function planATanda(plan: Plan, t: number, nombre: (id: number) => string
     beneficio: Math.round(plan.beneficio),
   };
   if (aproximado) p.aproximado = true;
+  if (salida) { p.modo = 'salida'; p.valorPropio = Math.round(salida.valorPropio); }
   return p;
 }
 

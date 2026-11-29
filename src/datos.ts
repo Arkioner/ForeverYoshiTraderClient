@@ -198,6 +198,25 @@ export function cargarInventario(uid: string, forzar = false): Promise<FilaInven
 
 export function olvidarInventario() {
   cacheInventario = null;
+  cacheSabidas = null;
+}
+
+/** Receta aprendida por un personaje (tabla `receta_sabida`, la rellena el addon). */
+export interface RecetaSabida {
+  pj: string;
+  hechizo: number;
+  t: string;
+}
+let cacheSabidas: { uid: string; promesa: Promise<RecetaSabida[]> } | null = null;
+
+/** Recetas aprendidas de tus personajes. Si la tabla aún no existe o falla, se trata como vacía. */
+export function cargarRecetasSabidas(uid: string, forzar = false): Promise<RecetaSabida[]> {
+  if (!forzar && cacheSabidas && cacheSabidas.uid === uid) return cacheSabidas.promesa;
+  const promesa = pedir(() => supabase.from('receta_sabida').select('pj,hechizo,t').limit(20000))
+    .then((r) => (r.error ? [] : ((r.data ?? []) as RecetaSabida[])))
+    .catch(() => [] as RecetaSabida[]);
+  cacheSabidas = { uid, promesa };
+  return promesa;
 }
 
 /** Oculta un personaje: borra su buzón e inventario y no vuelve a guardarse. */
@@ -233,4 +252,26 @@ export async function cargarHistorial(item: number, dias = 30): Promise<Historia
   const r = await pedir(() => supabase.rpc('web_historial', { p_item: item, p_dias: dias }));
   if (r.error) throw new Error(`web_historial: ${r.error.message}`);
   return (r.data ?? []) as HistorialFila[];
+}
+
+// ---------------------------------------------------------------- notas de objetos (tabla `nota_item`, compartida)
+
+/** Todas las notas (si la tabla no existe o falla, vacío). */
+export async function cargarNotas(): Promise<Map<number, { nota: string; t: string }>> {
+  const r = await pedir(() => supabase.from('nota_item').select('item,nota,t').limit(5000));
+  const m = new Map<number, { nota: string; t: string }>();
+  if (r.error) return m;
+  for (const f of (r.data ?? []) as { item: number; nota: string; t: string }[]) m.set(f.item, { nota: f.nota, t: f.t });
+  return m;
+}
+
+/** Crea o cambia la nota de un objeto (el autor lo pone la base por defecto). */
+export async function guardarNota(item: number, nota: string, t: string): Promise<void> {
+  const r = await supabase.from('nota_item').upsert({ item, nota, t }, { onConflict: 'item' });
+  if (r.error) throw new Error(r.error.message);
+}
+
+export async function borrarNota(item: number): Promise<void> {
+  const r = await supabase.from('nota_item').delete().eq('item', item);
+  if (r.error) throw new Error(r.error.message);
 }

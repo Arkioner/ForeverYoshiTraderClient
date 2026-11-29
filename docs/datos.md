@@ -72,6 +72,12 @@ Existencias de cada personaje, que el addon (0.10.2+, `Existencias.lua`) deja en
 
 Clave primaria `(usuario, pj, sitio, item)`. Para cada (pj, sitio) del fichero: si su `t` es más nueva que la guardada (o no hay nada) se borran las filas anteriores y se insertan las nuevas (una foto vacía también borra); si no, se ignora. Límites: 20 personajes, 5000 objetos por sitio, item 1..2147483646, n 1..10000000. La respuesta de `subir` lleva `inv: {pjs, filas, sin_cambios?}`, `{error}` o `{omitido}` sin romper la subida de escaneos. RLS: lectura solo de lo propio.
 
+## Tabla `receta_sabida` (privada: cada usuario lee lo suyo)
+Recetas de alquimia que cada personaje tiene aprendidas (`usuario, pj, hechizo, t`); la rellena el addon 0.10.3 (`ns.CapturarRecetas` en `Subida.lua`, llamada al final de `ns.GuardarRecetas`: al abrir la ventana de profesión, al aprender una receta y al entrar al mundo). Lo deja en `ForeverYoshiTraderSubida.rec[pj]` = `{ t = epoch, r = { spellID, ... } }` (ordenado; solo el personaje actual, solo si sabe alguna; `t` cambia solo si la lista cambia). La Edge Function `subir` la guarda con `x-clave-addon`: por cada pj (máx. 20), si su `t` es más nueva que la guardada o no hay nada, borra las filas de ese (usuario, pj) e inserta las nuevas (hechizo 1..2147483646, sin duplicados, máx. 5000); una lista vacía se ignora y no borra. Clave primaria `(usuario, pj, hechizo)`, SQL en `supabase/web_recetas_sabidas.sql`. La respuesta de `subir` lleva `rec: {pjs, filas, sin_cambios?}`, `{error}` o `{omitido}` sin romper la subida. La web la lee en Fabricar (`cargarRecetasSabidas`, `src/sabidas.ts`): el ajuste manual "la tengo" manda siempre; sin ajuste, si hay filas, la receta se tiene solo si algún personaje la sabe; si la tabla está vacía (o no existe) se dan por sabidas las recetas que no se aprenden con objeto.
+
+## Tabla `nota_item` (compartida entre usuarios con sesión)
+`nota_item(item PK, nota 1..500 caracteres, autor default auth.uid(), t)`. La web (`src/notas.tsx`, `src/datos.ts`) la carga entera una vez (`select item,nota,t limit 5000`), hace upsert por `item` con `t` nuevo y borra para quitar. Se ve en la página del objeto, como icono en Mercado y en los materiales de Fabricar. La frase automática "para qué se compra" sale de `src/demanda.ts` (recetas de todas las profesiones + ventas/día del producto), sin tabla. Si la tabla no existe se trata como vacía.
+
 ## Tandas (`tanda`, `buzon_tanda`; privadas: cada usuario lo suyo)
 SQL en `supabase/web_tandas.sql`. Una tanda es un plan de Fabricar que se siguió, con su previsión, para compararla con lo que pasó de verdad en el buzón.
 
@@ -88,7 +94,8 @@ Formato de `plan` (tipo `PlanTanda` en `src/tandas.ts`; dinero en cobre, precios
   inversion,    // oro a gastar en comprar lo que falta
   ingresoNeto,  // ventas previstas sin comisión
   beneficio,    // beneficio del plan (descuenta también el valor de lo que ya tenías)
-  aproximado?: true, vacia?: true }
+  aproximado?: true, vacia?: true,
+  modo?: 'salida', valorPropio? }  // "Dar salida a lo que tengo": inversion = solo lo que se compra; valorPropio = lo que valía (vendido suelto) el material propio que gasta; beneficio = ingreso - inversion - valorPropio
 ```
 `precioVenta` es el precio antes de comisión, `netoUnidad` lo que queda tras la comisión, `precioMedio` el medio previsto por unidad comprada (con correo) y `beneficio` el de la fila entera.
 

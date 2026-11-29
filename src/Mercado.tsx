@@ -8,6 +8,8 @@ import Estrella from './Estrella';
 import { DetalleMovil, SelectorOrden, TarjetaMovil, useEsMovil } from './movil';
 import { useSesion } from './contexto';
 import Ayuda from './Ayuda';
+import { ParaQueCelda } from './ParaQue';
+import { IconoNota } from './notas';
 import { T, comparar, tr } from './i18n';
 import type { ClaveGlosario } from './glosario';
 
@@ -28,7 +30,7 @@ const NIVEL = { alta: 3, media: 2, baja: 1 };
 
 const COLS: Col[] = [
   { k: 'objeto', titulo: T('Objeto'), izq: true, tip: T('Nombre del objeto. Si aún no lo conocemos aparece como "Objeto #número".'),
-    valor: (r, o) => normalizar(nombreObjeto(r.item, o)), ver: (r, o) => <><Estrella item={r.item} /><NombreObjeto id={r.item} objeto={o} /></> },
+    valor: (r, o) => normalizar(nombreObjeto(r.item, o)), ver: (r, o) => <><Estrella item={r.item} /><NombreObjeto id={r.item} objeto={o} /><IconoNota id={r.item} /></> },
   { k: 'precio_min', titulo: T('Precio mín'), ayuda: 'precioMin', tip: T('El precio por unidad más barato que hay ahora en la subasta.'),
     valor: (r) => r.precio_min, ver: (r) => <PrecioMin r={r} /> },
   { k: 'chispa', titulo: T('24 h'), sinOrden: true, tip: T('Precio mínimo de las últimas 24 horas. El punto es el precio de ahora: verde si está en el tercio bajo del rango, rojo si en el alto, gris si en medio.'),
@@ -64,6 +66,8 @@ const COLS: Col[] = [
     valor: (r) => precioVentaMedio(r), ver: (r) => <Precio v={precioVentaMedio(r) === null ? null : Math.round(precioVentaMedio(r)!)} /> },
   { k: 'rango', titulo: T('Rango precio'), extra: true, tip: T('Precio unitario más bajo y más alto al que se ha vendido en las últimas 24 horas.'),
     valor: (r) => r.venta_min_24h, ver: (r) => r.venta_min_24h === null ? '-' : <><Precio v={r.venta_min_24h} /> - <Precio v={r.venta_max_24h} /></> },
+  { k: 'paraque', titulo: T('Para qué'), extra: true, sinOrden: true, izq: true, tip: T('Producto que más material de este objeto consume al día, según lo que se vende. Se calcula solo si activas la columna.'),
+    valor: () => null, ver: (r) => <ParaQueCelda id={r.item} /> },
   { k: 'vendedor', titulo: T('Vendedor'), extra: true, tip: T('Lo que paga el vendedor del juego por este objeto.'),
     valor: (_r, o) => o?.vendedor ?? null, ver: (_r, o) => <Precio v={o?.vendedor} /> },
 ];

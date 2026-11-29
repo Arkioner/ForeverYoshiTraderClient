@@ -11,13 +11,16 @@ export interface PlanFijado {
   mats: { id: number; necesaria: number; precioRef: number | null; noPagues: number | null }[];
   /** id de la tanda (tabla `tanda`) creada al fijar el plan */
   tanda?: number;
+  /** plan de "Dar salida a lo que tengo": las existencias incluyen los ajustes a mano */
+  modo?: 'salida';
 }
 
 const CLAVE = 'fyt.fab.fijado';
 
-export function crearFijado(plan: Plan, ahora: number): PlanFijado {
+export function crearFijado(plan: Plan, ahora: number, modo?: 'salida'): PlanFijado {
   return {
     t: ahora,
+    ...(modo ? { modo } : {}),
     filas: plan.filas.map((f) => ({ hechizo: f.receta.hechizo, casa: f.opcion.casa, unidades: f.unidades })),
     mats: plan.compra.map((l) => ({
       id: l.id,

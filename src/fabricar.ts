@@ -44,7 +44,7 @@ export interface Mercado {
 
 export type OrigenMat = OrigenCompra;
 
-function esApilable(m: Mercado, id: number): boolean {
+export function esApilable(m: Mercado, id: number): boolean {
   const r = m.porCasa.get(113)?.get(id) ?? m.porCasa.get(116)?.get(id);
   return !!(m.objetos.get(id)?.apilable ?? (r ? r.tipo === 'c' : true));
 }

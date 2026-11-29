@@ -10,6 +10,6 @@ alter table public.nota_item enable row level security;
 drop policy if exists leer on public.nota_item;
 create policy leer on public.nota_item for select to authenticated using (true);
 drop policy if exists escribir on public.nota_item;
-create policy escribir on public.nota_item for all to authenticated using (true) with check (autor = auth.uid());
+create policy escribir on public.nota_item for all to authenticated using (true) with check (true);
 revoke all on public.nota_item from anon;
 grant select, insert, update, delete on public.nota_item to authenticated;
