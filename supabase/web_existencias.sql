@@ -46,3 +46,17 @@ begin
   get diagnostics n = row_count;
   return n;
 end $$;
+
+-- 3. Libro de ofertas actual de unos pocos objetos (los materiales de un plan): cuántas unidades hay a cada
+--    precio en la última foto procesada. Sirve para saber cuánto cuesta de verdad comprar N unidades.
+create or replace function public.web_libro(p_items integer[]) returns jsonb
+language sql stable security definer set search_path to 'public' as $$
+  select jsonb_build_object(
+    'fotos', (select jsonb_object_agg(casa, t) from (select casa, max(t) t from fyt.fuente where casa in (113, 116) group by casa) f),
+    'libro', coalesce((select jsonb_agg(jsonb_build_array(casa, item, pu, q) order by casa, item, pu)
+              from (select a.casa, a.item, a.pu, sum(a.q) q from fyt.activa a
+                    where a.casa in (113, 116) and a.item = any(p_items[1:200]) and a.pu > 0
+                    group by 1, 2, 3) x), '[]'::jsonb));
+$$;
+revoke all on function public.web_libro(integer[]) from public, anon;
+grant execute on function public.web_libro(integer[]) to authenticated;
