@@ -186,7 +186,8 @@ export interface Vigilado {
   creado?: string;
 }
 
-export type TipoBuzon = 'vendida' | 'comprada' | 'caducada' | 'cancelada';
+/** `vendedor_venta` / `vendedor_compra`: operaciones con un vendedor (NPC), sin casa, precio, comisión ni depósito. */
+export type TipoBuzon = 'vendida' | 'comprada' | 'caducada' | 'cancelada' | 'vendedor_venta' | 'vendedor_compra';
 
 /** Movimiento de subasta leído del buzón del juego (tabla `buzon`, lo sube el addon). Dinero en cobre. */
 export interface Buzon {

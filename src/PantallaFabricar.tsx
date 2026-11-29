@@ -730,7 +730,7 @@ function Confirmar({ filas, ctx, nombre, haySesion, onCerrar }: { filas: FilaPla
 }
 
 /** Hora de la última foto de ofertas de cada casa; en ámbar si tiene más de 70 minutos. */
-function FotosLibro({ libro, estado, error, ahora }: { libro: Libro | null; estado: EstadoCarga; error: string | null; ahora: number }) {
+export function FotosLibro({ libro, estado, error, ahora }: { libro: Libro | null; estado: EstadoCarga; error: string | null; ahora: number }) {
   if (estado === 'cargando' && !libro) return <p className="muted">{tr('Cargando las ofertas reales...')}</p>;
   if (!libro) return <p className="ambar">{tr('No se pudieron cargar las ofertas reales ({error}): los costes de abajo son orientativos.', { error: error ?? '?' })}</p>;
   return (

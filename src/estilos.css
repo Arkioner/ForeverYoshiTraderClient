@@ -342,7 +342,7 @@ tr.fila-aviso td { padding-top: 0; border-top: 0; white-space: normal; }
 .op-linea { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; min-width: 0; overflow-wrap: anywhere; }
 .op-nombre { font-weight: 600; }
 .op-tipo { font-size: 11px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--borde); }
-.op-tipo.vendida { color: var(--ok); } .op-tipo.comprada { color: var(--agua); } .op-tipo.caducada, .op-tipo.cancelada { color: var(--aviso); }
+.op-tipo.vendida, .op-tipo.vendedor_venta { color: var(--ok); } .op-tipo.comprada, .op-tipo.vendedor_compra { color: var(--agua); } .op-tipo.caducada, .op-tipo.cancelada { color: var(--aviso); }
 .sel-tanda { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--suave); min-width: 0; max-width: 100%; }
 .sel-tanda select { min-width: 0; max-width: 100%; }
 @media (max-width: 639.98px) {
@@ -367,3 +367,7 @@ tr.fila-aviso td { padding-top: 0; border-top: 0; white-space: normal; }
 .acciones { display: flex; flex-wrap: wrap; gap: 8px; }
 .lista-recetas { list-style: none; padding: 0; margin: 0; columns: 2 220px; }
 .lista-recetas li { margin: 4px 0; break-inside: avoid; }
+
+.nota-fila { font-size: 12px; font-weight: normal; }
+.ofertas-reales { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin: 4px 0; }
+.ofertas-reales p { margin: 0; }

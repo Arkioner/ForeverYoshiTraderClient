@@ -21,7 +21,16 @@ export interface CtxTandas {
 const nombreTanda = (tandas: Tanda[], id: number | null | undefined) => (id === null || id === undefined ? null : tandas.find((t) => t.id === id)?.nombre ?? null);
 const mensaje = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
-const tipoTexto = (t: Buzon['tipo']) => (t === 'vendida' ? tr('Vendida') : t === 'comprada' ? tr('Comprada') : t === 'caducada' ? tr('Caducada') : tr('Cancelada'));
+const tipoTexto = (t: Buzon['tipo']) => {
+  switch (t) {
+    case 'vendida': return tr('Vendida');
+    case 'comprada': return tr('Comprada');
+    case 'caducada': return tr('Caducada');
+    case 'cancelada': return tr('Cancelada');
+    case 'vendedor_venta': return tr('Vendida al vendedor');
+    case 'vendedor_compra': return tr('Comprada al vendedor');
+  }
+};
 
 export function valorDe(ctx: CtxTandas, buzonId: number): ValorAsignacion {
   if (!ctx.manuales.has(buzonId)) return 'auto';
@@ -61,7 +70,7 @@ export function FilaOperacion({ fila, datos, ctx, exceso, onError }: { fila: Buz
         <span className="muted">{horaMadrid.format(new Date(fila.t))}</span>
         <span className={`op-tipo ${fila.tipo}`}>{tipoTexto(fila.tipo)}</span>
         <span className="op-nombre">{fila.n > 1 ? `${num(fila.n)} × ` : ''}{nombre}</span>
-        {(fila.tipo === 'vendida' || fila.tipo === 'comprada') && <Precio v={fila.dinero} />}
+        {(fila.tipo === 'vendida' || fila.tipo === 'comprada' || fila.tipo === 'vendedor_venta' || fila.tipo === 'vendedor_compra') && <Precio v={fila.dinero} />}
         {exceso && <span className="ambar" title={tr('Esta operación es mayor que lo que quedaba por cubrir de lo previsto.')}>{tr('(más de lo previsto)')}</span>}
       </div>
       <SelectorTanda id={fila.id} ctx={ctx} onError={onError} />
@@ -87,7 +96,7 @@ function TablaProductos({ filas, datos }: { filas: FilaProducto[]; datos: Datos 
           <div className="tm-titulo"><NombreObjeto id={p.item} objeto={datos?.objetos.get(p.item)} /></div>
           <DetalleMovil filas={[
             { etiqueta: tr('Previstas'), valor: num(p.previstas) },
-            { etiqueta: tr('Vendidas'), valor: num(p.vendidas) },
+            { etiqueta: tr('Vendidas'), valor: p.alVendedor > 0 ? tr('{n} ({v} al vendedor)', { n: num(p.vendidas), v: num(p.alVendedor) }) : num(p.vendidas) },
             { etiqueta: tr('Pendientes'), valor: num(p.pendientes) },
             { etiqueta: tr('Precio previsto'), valor: <Precio v={Math.round(p.precioPrevisto)} /> },
             { etiqueta: tr('Precio medio real'), valor: <>{p.precioReal === null ? <span className="muted">-</span> : <Precio v={Math.round(p.precioReal)} />} <Desv v={p.desv} sube="bien" /></> },
@@ -105,7 +114,7 @@ function TablaProductos({ filas, datos }: { filas: FilaProducto[]; datos: Datos 
               {filas.map((p) => (
                 <tr key={p.item}>
                   <td className="izq"><NombreObjeto id={p.item} objeto={datos?.objetos.get(p.item)} /></td>
-                  <td>{num(p.previstas)}</td><td>{num(p.vendidas)}</td><td>{num(p.pendientes)}</td>
+                  <td>{num(p.previstas)}</td><td>{num(p.vendidas)}{p.alVendedor > 0 && <span className="muted" title={tr('Unidades vendidas al vendedor (NPC)')}> ({num(p.alVendedor)} {tr('al vendedor')})</span>}</td><td>{num(p.pendientes)}</td>
                   <td><Precio v={Math.round(p.precioPrevisto)} /></td>
                   <td>{p.precioReal === null ? <span className="muted">-</span> : <Precio v={Math.round(p.precioReal)} />}</td>
                   <td><Desv v={p.desv} sube="bien" /></td>

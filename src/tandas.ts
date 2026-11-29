@@ -162,8 +162,8 @@ export function asignar(
     porTanda.get(tanda)!.push({ fila: f, item, manual, exceso });
     const u = usado.get(tanda)!;
     if (item !== null) {
-      if (f.tipo === 'comprada') sumar(u.compra, item, f.n);
-      else if (f.tipo === 'vendida') sumar(u.vend, item, f.n);
+      if (f.tipo === 'comprada' || f.tipo === 'vendedor_compra') sumar(u.compra, item, f.n);
+      else if (f.tipo === 'vendida' || f.tipo === 'vendedor_venta') sumar(u.vend, item, f.n);
     }
   };
 
@@ -188,14 +188,15 @@ export function asignar(
       if (tanda.cerrada && t > new Date(tanda.cerrada).getTime()) continue;
       const prev = previsto.get(tanda.id)!;
       const u = usado.get(tanda.id)!;
-      if (f.tipo === 'comprada') {
+      if (f.tipo === 'comprada' || f.tipo === 'vendedor_compra') {
         const total = prev.comprar.get(item) ?? 0;
         const resta = total - (u.compra.get(item) ?? 0);
         if (total > 0 && resta >= 1) { poner(f, item, tanda.id, false, f.n > resta); break; }
       } else {
+        // una venta al vendedor solo cuenta si es de un producto de la tanda (prev.vender no tiene materiales): los materiales, a mano
         const total = prev.vender.get(item) ?? 0;
         const resta = total - (u.vend.get(item) ?? 0);
-        if (total > 0 && resta >= 1) { poner(f, item, tanda.id, false, f.tipo === 'vendida' && f.n > resta); break; }
+        if (total > 0 && resta >= 1) { poner(f, item, tanda.id, false, (f.tipo === 'vendida' || f.tipo === 'vendedor_venta') && f.n > resta); break; }
       }
     }
   }
@@ -211,6 +212,8 @@ export interface FilaProducto {
   previstas: number;
   vendidas: number;
   pendientes: number;
+  /** vendidas al vendedor (unidades; ya incluidas en `vendidas`) */
+  alVendedor: number;
   /** caducadas o canceladas (unidades) */
   caducadas: number;
   precioPrevisto: number;
@@ -244,6 +247,8 @@ export interface ResumenTanda {
   /** ingresado - invertido - depósitos perdidos */
   beneficio: number;
   vendidas: number;
+  /** unidades de producto vendidas a vendedores (NPC); incluidas en `vendidas` */
+  alVendedor: number;
   previstas: number;
   /** parte de lo previsto (en oro de venta) que ya se ha vendido, de 0 a 1 */
   fraccion: number;
@@ -263,8 +268,10 @@ export function resumirTanda(tanda: Tanda, ops: OpTanda[], estimar: (f: Buzon) =
   let invertido = 0, ingresado = 0, comisiones = 0, depositos = 0, sinDeposito = 0, vendidas = 0;
   for (const { fila: f } of ops) {
     if (f.tipo === 'comprada') invertido += f.dinero;
+    else if (f.tipo === 'vendedor_compra') invertido += f.dinero;
     else if (f.tipo === 'vendida') { ingresado += netoVenta(f); comisiones += f.comision ?? 0; vendidas += f.n; }
-    else {
+    else if (f.tipo === 'vendedor_venta') { ingresado += f.dinero; vendidas += f.n; }
+    else if (f.tipo === 'caducada' || f.tipo === 'cancelada') {
       const d = f.deposito ?? estimar(f);
       if (d === null) sinDeposito++; else depositos += d;
     }
@@ -280,7 +287,8 @@ export function resumirTanda(tanda: Tanda, ops: OpTanda[], estimar: (f: Buzon) =
   const productos: FilaProducto[] = [];
   let previstas = 0, valorTotal = 0, valorVendido = 0;
   for (const [item, g] of grupos) {
-    const vend = delItem(item, ['vendida']);
+    const vend = delItem(item, ['vendida', 'vendedor_venta']);
+    const udVend = vend.filter((f) => f.tipo === 'vendedor_venta').reduce((s, f) => s + f.n, 0);
     const ud = vend.reduce((s, f) => s + f.n, 0);
     const bruto = vend.reduce((s, f) => s + brutoVenta(f), 0);
     const neto = vend.reduce((s, f) => s + netoVenta(f), 0);
@@ -289,7 +297,7 @@ export function resumirTanda(tanda: Tanda, ops: OpTanda[], estimar: (f: Buzon) =
     const netoPrev = g.neto / g.u;
     const precioReal = ud > 0 ? bruto / ud : null;
     productos.push({
-      item, nombre: g.nombre, previstas: g.u, vendidas: ud, pendientes: Math.max(0, g.u - ud), caducadas: cad,
+      item, nombre: g.nombre, previstas: g.u, vendidas: ud, alVendedor: udVend, pendientes: Math.max(0, g.u - ud), caducadas: cad,
       precioPrevisto: precioPrev, precioReal, desv: precioReal === null || precioPrev <= 0 ? null : precioReal / precioPrev - 1,
       efecto: ud > 0 ? neto - netoPrev * ud : 0,
     });
@@ -301,7 +309,7 @@ export function resumirTanda(tanda: Tanda, ops: OpTanda[], estimar: (f: Buzon) =
   for (const m of plan.mats) gm.set(m.item, m);
   const mats: FilaMat[] = [];
   for (const m of gm.values()) {
-    const comp = delItem(m.item, ['comprada']);
+    const comp = delItem(m.item, ['comprada', 'vendedor_compra']);
     const n = comp.reduce((s, f) => s + f.n, 0);
     const gasto = comp.reduce((s, f) => s + f.dinero, 0);
     const precioReal = n > 0 ? gasto / n : null;
@@ -316,7 +324,7 @@ export function resumirTanda(tanda: Tanda, ops: OpTanda[], estimar: (f: Buzon) =
   return {
     vacia: !!plan.vacia, nOps: ops.length, invertido, ingresado, comisiones, depositos, sinDeposito,
     beneficio: ingresado - invertido - depositos,
-    vendidas, previstas, fraccion, prevBeneficio,
+    vendidas, alVendedor: productos.reduce((s, p) => s + p.alVendedor, 0), previstas, fraccion, prevBeneficio,
     prevParcial: prevBeneficio * fraccion,
     realParcial: ingresado - invertido * fraccion - depositos,
     productos, mats,
@@ -336,8 +344,9 @@ export function fraseTanda(r: ResumenTanda): string {
       ? tr('Ya has comprado materiales por {real} (previsto: {previsto}), pero todavía no se ha vendido nada de esta tanda.', { real: precioTexto(r.invertido), previsto: precioTexto(Math.round(r.mats.reduce((s, m) => s + m.prevComprar * m.prevPrecio, 0))) })
       : tr('Hay operaciones de esta tanda, pero todavía ninguna venta.');
   }
+  const vend = r.alVendedor === 0 ? '' : ' ' + (r.alVendedor === 1 ? tr('1 unidad se vendió al vendedor.') : tr('{n} unidades se vendieron al vendedor.', { n: String(r.alVendedor) }));
   const dif = r.realParcial - r.prevParcial;
-  if (Math.abs(dif) < Math.max(100, Math.abs(r.prevParcial) * 0.02)) return tr('Vas según lo previsto.');
+  if (Math.abs(dif) < Math.max(100, Math.abs(r.prevParcial) * 0.02)) return tr('Vas según lo previsto.') + vend;
   const peor = dif < 0;
   const causas: { e: number; texto: string }[] = [];
   for (const p of r.productos) {
@@ -353,7 +362,7 @@ export function fraseTanda(r: ResumenTanda): string {
   const elegidas = causas.filter((c) => (peor ? c.e < 0 : c.e > 0)).sort((a, b) => (peor ? a.e - b.e : b.e - a.e)).slice(0, 2).map((c) => c.texto);
   const cuanto = precioTexto(Math.round(Math.abs(dif)));
   const base = peor ? tr('Vas {dif} por debajo de lo previsto', { dif: cuanto }) : tr('Vas {dif} por encima de lo previsto', { dif: cuanto });
-  return elegidas.length ? `${base}: ${elegidas.join(tr(' y '))}.` : `${base}.`;
+  return (elegidas.length ? `${base}: ${elegidas.join(tr(' y '))}.` : `${base}.`) + vend;
 }
 
 /** Valor para un `<input type="datetime-local">` (hora local del navegador). */

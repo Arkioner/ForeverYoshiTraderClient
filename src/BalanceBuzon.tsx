@@ -25,7 +25,9 @@ const COLS: Col[] = [
   { k: 'deposito', titulo: T('Depósito perdido'), tip: T('Exacto si el addon lo calculó; si no, estimado con el depósito de tus ventas del mismo objeto'), valor: (f) => f.depositoPerdido },
   { k: 'compradas', titulo: T('Compradas'), tip: T('Unidades compradas'), valor: (f) => f.compradasUd },
   { k: 'gastado', titulo: T('Gastado'), valor: (f) => f.gastado },
-  { k: 'balance', titulo: T('Balance'), tip: T('Ingresado - gastado - depósito perdido'), valor: (f) => f.balance },
+  { k: 'vendedorVende', titulo: T('Vendido al vendedor'), tip: T('Unidades y oro de lo que vendiste a vendedores (NPC), fuera de las subastas'), valor: (f) => f.vendedorIngresado },
+  { k: 'vendedorCompra', titulo: T('Comprado al vendedor'), tip: T('Unidades y oro de lo que compraste a vendedores (NPC), por ejemplo viales'), valor: (f) => f.vendedorGastado },
+  { k: 'balance', titulo: T('Balance'), tip: T('Ingresado + vendido al vendedor - gastado - comprado al vendedor - depósito perdido'), valor: (f) => f.balance },
 ];
 
 const PERIODOS: { k: Periodo; t: string }[] = [{ k: '24h', t: T('24 horas') }, { k: '7', t: T('7 días') }, { k: '30', t: T('30 días') }, { k: 'todo', t: T('Todo') }];
@@ -115,12 +117,14 @@ export default function BalanceBuzon({ ctxTandas, buzon, datos, ahora, error, on
           <div className="tarjetas">
             <div className="tarjeta"><div className="muted">{tr('Ingresado por ventas')}</div><div className="valor"><Precio v={b.ingresado} /></div></div>
             <div className="tarjeta"><div className="muted">{tr('Gastado en compras')}</div><div className="valor"><Precio v={b.gastado} /></div></div>
+            <div className="tarjeta" title={tr('Lo que cobraste vendiendo a vendedores (NPC); cuenta en el balance.')}><div className="muted">{tr('Vendido al vendedor')}</div><div className="valor"><Precio v={b.vendedorIngresado} /></div></div>
+            <div className="tarjeta" title={tr('Lo que pagaste comprando a vendedores (NPC), por ejemplo viales; cuenta en el balance.')}><div className="muted">{tr('Comprado al vendedor')}</div><div className="valor"><Precio v={b.vendedorGastado} /></div></div>
             <div className="tarjeta" title={tr('Informativo: ya está descontada de lo ingresado.')}><div className="muted">{tr('Comisiones pagadas')} <Ayuda t="comision" /></div><div className="valor"><Precio v={b.comisiones} /></div></div>
             <div className="tarjeta"><div className="muted">{tr('Depósitos perdidos')} <Ayuda t="deposito" /></div><div className="valor"><Precio v={b.depositosPerdidos} /></div></div>
             <div className="tarjeta"><div className="muted">{tr('Balance')}</div><div className="valor"><Balanceo v={b.balance} /></div></div>
           </div>
           <p className="muted nota-balance">
-            {tr('Balance = ingresado - gastado - depósitos perdidos. Las comisiones ya vienen descontadas de lo ingresado: se muestran solo como dato, no se restan otra vez.')}{' '}
+            {tr('Balance = ingresado + vendido al vendedor - gastado - comprado al vendedor - depósitos perdidos. Las ventas y compras a vendedores (NPC) no son subastas: no entran en el % vendido. Las comisiones ya vienen descontadas de lo ingresado: se muestran solo como dato, no se restan otra vez.')}{' '}
             {tr('El depósito de las subastas caducadas o canceladas es exacto cuando el addon lo calcula (el 20 % del precio de vendedor × unidades, en Horda). Si no viene calculado, se estima con el depósito por unidad de tus ventas del mismo objeto y casa (o de cualquier casa si no hay).')}
             {b.sinDeposito > 0 && <> <b>{b.sinDeposito === 1 ? tr('{n} subasta sin depósito conocido', { n: num(b.sinDeposito) }) : tr('{n} subastas sin depósito conocido', { n: num(b.sinDeposito) })}</b> {tr('(no cuentan en la cifra).')}</>}
           </p>
@@ -147,6 +151,8 @@ export default function BalanceBuzon({ ctxTandas, buzon, datos, ahora, error, on
                     { etiqueta: tr('Depósito perdido'), valor: <>{<Precio v={f.depositoPerdido} />}{f.sinDeposito > 0 && <span className="muted"> {tr('(+{n} sin dato)', { n: f.sinDeposito })}</span>}</> },
                     { etiqueta: tr('Compradas'), valor: num(f.compradasUd) },
                     { etiqueta: tr('Gastado'), valor: <Precio v={f.gastado} /> },
+                    { etiqueta: tr('Vendido al vendedor'), valor: f.vendedorVendidasUd > 0 ? <>{num(f.vendedorVendidasUd)} · <Precio v={f.vendedorIngresado} /></> : '-' },
+                    { etiqueta: tr('Comprado al vendedor'), valor: f.vendedorCompradasUd > 0 ? <>{num(f.vendedorCompradasUd)} · <Precio v={f.vendedorGastado} /></> : '-' },
                   ]} />}
                 />
               ))}
@@ -174,6 +180,8 @@ export default function BalanceBuzon({ ctxTandas, buzon, datos, ahora, error, on
                       <td><Precio v={f.depositoPerdido} />{f.sinDeposito > 0 && <span className="muted" title={tr('Subastas sin depósito conocido')}> +{f.sinDeposito}?</span>}</td>
                       <td>{num(f.compradasUd)}</td>
                       <td><Precio v={f.gastado} /></td>
+                      <td>{f.vendedorVendidasUd > 0 ? <>{num(f.vendedorVendidasUd)} · <Precio v={f.vendedorIngresado} /></> : <span className="muted">-</span>}</td>
+                      <td>{f.vendedorCompradasUd > 0 ? <>{num(f.vendedorCompradasUd)} · <Precio v={f.vendedorGastado} /></> : <span className="muted">-</span>}</td>
                       <td><Balanceo v={f.balance} /></td>
                     </tr>
                   ))}

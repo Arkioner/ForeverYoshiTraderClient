@@ -17,18 +17,28 @@ export interface FilaBalance {
   sinDeposito: number;
   compradasUd: number;
   gastado: number;
+  /** unidades vendidas a un vendedor (NPC) y lo cobrado */
+  vendedorVendidasUd: number;
+  vendedorIngresado: number;
+  /** unidades compradas a un vendedor (NPC) y lo pagado */
+  vendedorCompradasUd: number;
+  vendedorGastado: number;
   balance: number;
 }
 
 export interface Balance {
   ingresado: number;
   gastado: number;
+  /** cobrado vendiendo a vendedores (NPC); aparte de `ingresado` (subastas) */
+  vendedorIngresado: number;
+  /** pagado comprando a vendedores (NPC); aparte de `gastado` (subastas) */
+  vendedorGastado: number;
   comisiones: number;
   /** exacto cuando el addon lo calcula, estimado si no */
   depositosPerdidos: number;
   /** subastas caducadas o canceladas cuyo depósito viene calculado */
   depositoExacto: number;
-  /** ingresado - gastado - depositosPerdidos (la comisión ya está descontada de lo ingresado) */
+  /** ingresado + vendedorIngresado - gastado - vendedorGastado - depositosPerdidos (la comisión ya está descontada de lo ingresado) */
   balance: number;
   vendidas: number;
   caducadas: number;
@@ -83,17 +93,23 @@ export function calcularBalance(todas: Buzon[], ahoraMs: number, periodo: Period
   for (const f of delPj) if (f.item !== null && !idDe.has(clave(f.nombre))) idDe.set(clave(f.nombre), f.item);
 
   const mapa = new Map<string, FilaBalance>();
-  const b: Balance = { ingresado: 0, gastado: 0, comisiones: 0, depositosPerdidos: 0, depositoExacto: 0, balance: 0, vendidas: 0, caducadas: 0, canceladas: 0, tasa: null, sinDeposito: 0, filas: [] };
+  const b: Balance = { ingresado: 0, gastado: 0, vendedorIngresado: 0, vendedorGastado: 0, comisiones: 0, depositosPerdidos: 0, depositoExacto: 0, balance: 0, vendidas: 0, caducadas: 0, canceladas: 0, tasa: null, sinDeposito: 0, filas: [] };
   for (const f of filas) {
     const k = clave(f.nombre);
     let r = mapa.get(k);
-    if (!r) mapa.set(k, (r = { clave: k, item: idDe.get(k) ?? null, nombre: f.nombre, vendidasUd: 0, ingresado: 0, comision: 0, caducadas: 0, perdidas: 0, depositoPerdido: 0, sinDeposito: 0, compradasUd: 0, gastado: 0, balance: 0 }));
+    if (!r) mapa.set(k, (r = { clave: k, item: idDe.get(k) ?? null, nombre: f.nombre, vendidasUd: 0, ingresado: 0, comision: 0, caducadas: 0, perdidas: 0, depositoPerdido: 0, sinDeposito: 0, compradasUd: 0, gastado: 0, vendedorVendidasUd: 0, vendedorIngresado: 0, vendedorCompradasUd: 0, vendedorGastado: 0, balance: 0 }));
     if (f.tipo === 'vendida') {
       b.vendidas++; b.ingresado += f.dinero; b.comisiones += f.comision ?? 0;
       r.vendidasUd += f.n; r.ingresado += f.dinero; r.comision += f.comision ?? 0;
     } else if (f.tipo === 'comprada') {
       b.gastado += f.dinero; r.compradasUd += f.n; r.gastado += f.dinero;
-    } else {
+    } else if (f.tipo === 'vendedor_venta') {
+      b.vendedorIngresado += f.dinero;
+      r.vendedorVendidasUd += f.n; r.vendedorIngresado += f.dinero;
+    } else if (f.tipo === 'vendedor_compra') {
+      b.vendedorGastado += f.dinero;
+      r.vendedorCompradasUd += f.n; r.vendedorGastado += f.dinero;
+    } else if (f.tipo === 'caducada' || f.tipo === 'cancelada') {
       if (f.tipo === 'caducada') { b.caducadas++; r.caducadas++; } else b.canceladas++;
       r.perdidas++;
       // Si el addon ya calculó el depósito (20 % del precio de vendedor × unidades en Horda), es exacto.
@@ -103,10 +119,10 @@ export function calcularBalance(todas: Buzon[], ahoraMs: number, periodo: Period
       else { b.depositosPerdidos += d; r.depositoPerdido += d; }
     }
   }
-  b.balance = b.ingresado - b.gastado - b.depositosPerdidos;
+  b.balance = b.ingresado + b.vendedorIngresado - b.gastado - b.vendedorGastado - b.depositosPerdidos;
   const cerradas = b.vendidas + b.caducadas + b.canceladas;
   b.tasa = cerradas > 0 ? b.vendidas / cerradas : null;
-  for (const r of mapa.values()) r.balance = r.ingresado - r.gastado - r.depositoPerdido;
+  for (const r of mapa.values()) r.balance = r.ingresado + r.vendedorIngresado - r.gastado - r.vendedorGastado - r.depositoPerdido;
   b.filas = [...mapa.values()].sort((x, y) => y.balance - x.balance);
   return b;
 }
