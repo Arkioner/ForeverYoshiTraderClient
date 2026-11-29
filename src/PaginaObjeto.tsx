@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import FormVigilar from './FormVigilar';
+import Fabricarlo from './Fabricarlo';
 import { useDatosCtx, useSesion } from './contexto';
 import { arbitraje, correoUnidad, edadMs, oroDia, precioMaximoCompra, precioVentaMedio, tasaVenta, ventasDia, fiabilidad, type Arbitraje } from './calculos';
 import { cargarHistorial } from './datos';
@@ -92,6 +93,8 @@ export default function PaginaObjeto({ id }: { id: number }) {
         {error && <div className="error">No se pudo cargar el historial: {error}</div>}
         {hist && <Grafico filas={hist} finMs={finMs} />}
       </div>
+
+      <Fabricarlo id={id} />
 
       <div className="tarjeta">
         <h3>¿Merece la pena?</h3>

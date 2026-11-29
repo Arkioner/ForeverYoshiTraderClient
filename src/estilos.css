@@ -241,3 +241,16 @@ ol.lista-simple { counter-reset: n; }
   .fila-campos { gap: 0 10px; }
   .campana-pop { right: -8px; }
 }
+
+.receta-obj { margin-bottom: 18px; }
+.receta-obj + .receta-obj { border-top: 1px solid var(--borde); padding-top: 14px; }
+.receta-obj p { margin: 6px 0; }
+.etiqueta-tengo { margin-left: 8px; font-size: 11px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--borde); color: var(--suave); }
+.etiqueta-tengo.si { color: var(--ok); }
+.origen-mat { font-size: 11px; }
+.receta-obj tfoot td { background: var(--tarjeta2); border-bottom: 0; }
+.receta-obj tbody tr, .receta-obj tbody tr:hover { cursor: default; }
+ul.se-usa { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 14px; }
+@media (max-width: 639.98px) {
+  .receta-obj th, .receta-obj td { padding: 6px 6px; }
+}

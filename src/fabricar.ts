@@ -78,7 +78,8 @@ export interface ResultadoReceta {
   faltan: number[];
 }
 
-function costeMaterial(id: number, n: number, venta: CasaId, m: Mercado, vendedor: Record<string, number>): CosteMat | null {
+/** `venta`: casa donde se venderá (los materiales de la otra casa suman correo); null = sin contar correo. */
+export function costeMaterial(id: number, n: number, venta: CasaId | null, m: Mercado, vendedor: Record<string, number>): CosteMat | null {
   let mejor: CosteMat | null = null;
   const pv = vendedor[String(id)];
   if (pv !== undefined) mejor = { id, n, origen: 'vendedor', precio: pv, coste: pv, profundidad: Infinity, resumen: null };
@@ -86,7 +87,7 @@ function costeMaterial(id: number, n: number, venta: CasaId, m: Mercado, vendedo
     const r = m.porCasa.get(c)?.get(id);
     if (!r || r.precio_min === null || r.precio_min <= 0 || r.listadas <= 0) continue;
     const apil = m.objetos.get(id)?.apilable ?? r.tipo === 'c';
-    const coste = r.precio_min + (c !== venta ? correoUnidad(!!apil) : 0);
+    const coste = r.precio_min + (venta !== null && c !== venta ? correoUnidad(!!apil) : 0);
     if (!mejor || coste < mejor.coste) {
       mejor = { id, n, origen: c, precio: r.precio_min, coste, profundidad: r.profundidad, resumen: r };
     }
