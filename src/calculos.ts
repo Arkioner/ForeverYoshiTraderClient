@@ -18,6 +18,20 @@ export function tasaVenta(r: Resumen): number | null {
   return den > 0 ? r.vend_tot / den : null;
 }
 
+/** Parte de las ventas diarias que se considera prudente vender/fabricar al día sin hundir el precio (como en Fabricar y compras al vendedor). */
+export const FRACCION_PRUDENTE = 0.25;
+
+/** Unidades al día que puedes vender sin hundir el precio: el 25 % de las ventas/día (mínimo 1 si se vende al menos una al día). 0 = se vende menos de una al día. */
+export function capacidadVentaDia(r: Resumen): number {
+  const vd = ventasDia(r);
+  return vd < 1 ? 0 : Math.max(1, Math.floor(vd * FRACCION_PRUDENTE));
+}
+
+/** Unidades que puedes comprar sin que el precio suba más de un 10 % sobre el mínimo (la profundidad). */
+export function capacidadCompra(r: Resumen): number {
+  return Math.max(0, Math.floor(r.profundidad));
+}
+
 export function oroDia(r: Resumen): number {
   const p = precioVentaMedio(r);
   if (p === null) return 0;

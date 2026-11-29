@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { arbitraje, edadMs, fiabilidad, precioMaximoCompra, precioVentaMedio } from './calculos';
+import { arbitraje, capacidadVentaDia, edadMs, fiabilidad, precioMaximoCompra, precioVentaMedio } from './calculos';
 import { useSesion } from './contexto';
 import { supabase, type Datos } from './datos';
-import { NombreObjeto, partesPrecio, precioTexto } from './formato';
+import { NombreObjeto, num, unas, partesPrecio, precioTexto } from './formato';
+import { ventasDia } from './calculos';
 import { CASAS, CASA_IDS, type CasaId, type Lado, type Orden, type ParamsOrden } from './tipos';
 
 const TOPE_ORO_AVISO = 10_000_000; // 1000 oro en cobre
@@ -117,6 +118,20 @@ export default function FormOrden({ datos, ahora, params, editar, onCerrar, onGu
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [precio, lado, casa, topeCobre, r, ahora, datos]);
 
+  /** Sugerencias de cantidad: ámbar, no bloquean ni piden confirmación. */
+  const sugerencias: string[] = [];
+  if (r && cant > 0) {
+    if (lado === 'vender') {
+      const n = capacidadVentaDia(r);
+      if (n >= 1 && cant > n)
+        sugerencias.push(`Es más de lo que el mercado suele absorber sin bajar el precio (${unas(n)} al día; se venden ${unas(ventasDia(r), 1)} al día en total): tardará o tendrás que bajar el precio.`);
+      else if (n < 1 && ventasDia(r) > 0 && cant > 1)
+        sugerencias.push(`Aquí se vende menos de una unidad al día (${unas(ventasDia(r), 1)}): ${num(cant)} unidades tardarán en venderse.`);
+    } else if (cant > r.listadas) {
+      sugerencias.push(`Pides más de lo que hay a la venta ahora (${num(r.listadas)} unidades): no podrás completar la compra de golpe.`);
+    }
+  }
+
   const clave = avisos.join('|');
   const confirmado = avisos.length === 0 || riesgoDe === clave;
   const minCantidad = Math.max(1, editar?.hecha ?? 1);
@@ -205,6 +220,11 @@ export default function FormOrden({ datos, ahora, params, editar, onCerrar, onGu
           </label>
         )}
 
+        {sugerencias.length > 0 && (
+          <div className="aviso-ambar" role="status">
+            <ul>{sugerencias.map((a) => <li key={a}>{a}</li>)}</ul>
+          </div>
+        )}
         {avisos.length > 0 && (
           <div className="avisos" role="alert">
             <b>Ojo, revisa esto antes de guardar:</b>

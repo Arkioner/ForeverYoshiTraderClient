@@ -62,7 +62,7 @@ function trazo(vals: (number | null)[], x: (i: number) => number, y: (v: number)
   return d;
 }
 
-export default function Grafico({ filas, finMs }: { filas: HistorialFila[]; finMs: Partial<Record<CasaId, number>> }) {
+export default function Grafico({ filas, finMs, habitual }: { filas: HistorialFila[]; finMs: Partial<Record<CasaId, number>>; habitual?: Partial<Record<CasaId, number>> }) {
   const caja = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(800);
   const [hover, setHover] = useState<{ i: number; px: number } | null>(null);
@@ -97,6 +97,7 @@ export default function Grafico({ filas, finMs }: { filas: HistorialFila[]; finM
     if (p.precio !== null) todos.push(p.precio);
     if (p.mediana !== null) todos.push(p.mediana);
   }
+  for (const c of CASA_IDS) { const h = habitual?.[c]; if (h) todos.push(h); }
   let lo = todos.length ? Math.min(...todos) : 0;
   let hi = todos.length ? Math.max(...todos) : 1;
   if (hi === lo) { hi = lo + 1; lo = Math.max(0, lo - 1); }
@@ -135,6 +136,7 @@ export default function Grafico({ filas, finMs }: { filas: HistorialFila[]; finM
           <span key={c}>
             <i style={{ borderColor: COLOR[c] }} />{CASAS[c].nombre}: precio mín{' '}
             <i style={{ borderColor: COLOR[c], borderTopStyle: 'dashed', marginLeft: 8 }} />mediana
+            {habitual?.[c] ? <><i style={{ borderColor: COLOR[c], borderTopStyle: 'dotted', borderTopWidth: 3, marginLeft: 8 }} />habitual</> : null}
           </span>
         ))}
       </div>
@@ -155,6 +157,7 @@ export default function Grafico({ filas, finMs }: { filas: HistorialFila[]; finM
           ))}
           {CASA_IDS.map((c) => (
             <g key={c}>
+              {habitual?.[c] ? <line x1={mIzq} x2={w - mDer} y1={yP(habitual[c]!)} y2={yP(habitual[c]!)} stroke={COLOR[c]} strokeWidth="2" strokeDasharray="1 5" strokeLinecap="round" opacity="0.95" /> : null}
               <path d={trazo(d.series[c].map((p) => p.mediana), xi, yP)} fill="none" stroke={COLOR[c]} strokeWidth="1.5" strokeDasharray="5 4" opacity="0.8" />
               <path d={trazo(d.series[c].map((p) => p.precio), xi, yP)} fill="none" stroke={COLOR[c]} strokeWidth="2" />
             </g>

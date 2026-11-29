@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import FormVigilar from './FormVigilar';
 import Fabricarlo from './Fabricarlo';
 import { useDatosCtx, useSesion } from './contexto';
-import { arbitraje, correoUnidad, edadMs, oroDia, precioMaximoCompra, precioVentaMedio, tasaVenta, ventasDia, fiabilidad, type Arbitraje } from './calculos';
+import { arbitraje, capacidadCompra, capacidadVentaDia, correoUnidad, edadMs, oroDia, precioMaximoCompra, precioVentaMedio, tasaVenta, ventasDia, fiabilidad, type Arbitraje } from './calculos';
 import { cargarHistorial } from './datos';
 import Grafico from './Grafico';
-import { Fiabilidad, Precio, PrecioMin, duracion, enlaceWowhead, COLOR_CALIDAD, nombreObjeto, num, pct } from './formato';
+import Ayuda from './Ayuda';
+import { compararPrecio, precioHabitual, textoComparacion, veredicto, type Comparacion } from './veredicto';
+import { Fiabilidad, Precio, PrecioMin, duracion, enlaceWowhead, COLOR_CALIDAD, nombreObjeto, num, pct, unas } from './formato';
 import { CASAS, CASA_IDS, type CasaId, type HistorialFila } from './tipos';
 
 export default function PaginaObjeto({ id }: { id: number }) {
@@ -39,6 +41,17 @@ export default function PaginaObjeto({ id }: { id: number }) {
   ].filter((x): x is Arbitraje => !!x);
   const max = precioMaximoCompra(filas, !!apilable);
 
+  const comps = useMemo(() => {
+    const out: Partial<Record<CasaId, Comparacion | null>> = {};
+    if (!hist) return out;
+    for (const c of CASA_IDS) out[c] = compararPrecio(filas[c]?.precio_min, precioHabitual(hist, c, ahora));
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hist, datos, ahora]);
+  const habituales: Partial<Record<CasaId, number>> = {};
+  for (const c of CASA_IDS) { const h = comps[c]?.habitual.precio; if (h) habituales[c] = h; }
+  const vered = veredicto(filas, comps, ahora);
+
   return (
     <section>
       <p><a href="#mercado">&larr; Volver al mercado</a></p>
@@ -61,26 +74,52 @@ export default function PaginaObjeto({ id }: { id: number }) {
       </div>
       {vigilar && <FormVigilar datos={datos} item={id} existente={vigilado} onCerrar={() => setVigilar(false)} />}
 
+      <div className={`tarjeta resumen-veredicto c-${vered.color}`}>
+        <span className="semaforo" role="img" aria-label={{ verde: 'Semáforo verde', ambar: 'Semáforo ámbar', rojo: 'Semáforo rojo', gris: 'Semáforo gris' }[vered.color]} />
+        <div>
+          <h3>En resumen: {vered.titulo}</h3>
+          {vered.frases.map((f) => <p key={f}>{f}</p>)}
+          <details className="vered-motivos"><summary>Por qué</summary><ul>{vered.motivos.map((m) => <li key={m}>{m}</li>)}</ul></details>
+          {!hist && !error && <p className="muted">Calculando si está caro o barato...</p>}
+        </div>
+      </div>
+
       <div className="casas">
         {CASA_IDS.map((c) => {
           const r = filas[c];
           return (
             <div className="tarjeta" key={c}>
-              <h3>{CASAS[c].nombre} <span className="muted" style={{ fontWeight: 400 }}>(comisión {pct(CASAS[c].comision)})</span></h3>
+              <h3>{CASAS[c].nombre} <span className="muted" style={{ fontWeight: 400 }}>(comisión {pct(CASAS[c].comision)}) <Ayuda t="comision" /></span></h3>
               <p><button onClick={() => abrirOrden({ item: id, casa: c, lado: 'comprar' })}>Crear orden</button></p>
               {!r ? <p className="muted">Sin datos de este objeto en esta casa.</p> : (
+                <>
+                {hist && (comps[c] ? (
+                  <p className={`etiqueta-precio ${comps[c]!.situacion}`}>
+                    {textoComparacion(comps[c]!)}
+                    <span className="habitual">Habitual: <Precio v={Math.round(comps[c]!.habitual.precio)} /> <Ayuda t="habitual" /></span>
+                  </p>
+                ) : <p className="muted etiqueta-sin">Pocos datos para saber si está caro o barato.</p>)}
                 <dl className="metricas">
-                  <dt>Precio mín</dt><dd><PrecioMin r={r} /></dd>
-                  <dt>Mediana</dt><dd><Precio v={r.mediana} /></dd>
-                  <dt>En venta</dt><dd>{num(r.listadas)} ({num(r.ofertas)} subastas)</dd>
-                  <dt>Profundidad</dt><dd>{num(r.profundidad)}</dd>
-                  <dt>Ventas/día</dt><dd>{num(ventasDia(r), 1)}</dd>
-                  <dt>Precio venta medio</dt><dd><Precio v={precioVentaMedio(r) === null ? null : Math.round(precioVentaMedio(r)!)} /></dd>
-                  <dt>% vendido</dt><dd>{pct(tasaVenta(r))}</dd>
-                  <dt>Oro/día</dt><dd><Precio v={Math.round(oroDia(r))} /></dd>
-                  <dt>Fiabilidad</dt><dd><Fiabilidad r={r} /></dd>
-                  <dt>Edad del dato</dt><dd>{duracion(edadMs(r, ahora))}</dd>
+                  <dt>Precio mín <Ayuda t="precioMin" /></dt><dd><PrecioMin r={r} /></dd>
+                  <dt>Mediana <Ayuda t="mediana" /></dt><dd><Precio v={r.mediana} /></dd>
+                  <dt>En venta <Ayuda t="enVenta" /></dt><dd>{num(r.listadas)} ({num(r.ofertas)} subastas)</dd>
+                  <dt>Profundidad <Ayuda t="profundidad" /></dt><dd>{num(r.profundidad)}</dd>
+                  <dt>Ventas/día <Ayuda t="ventasDia" /></dt><dd>{num(ventasDia(r), 1)}</dd>
+                  <dt>Precio venta medio <Ayuda t="precioVentaMedio" /></dt><dd><Precio v={precioVentaMedio(r) === null ? null : Math.round(precioVentaMedio(r)!)} /></dd>
+                  <dt>% vendido <Ayuda t="tasa" /></dt><dd>{pct(tasaVenta(r))}</dd>
+                  <dt>Oro/día <Ayuda t="oroDia" /></dt><dd><Precio v={Math.round(oroDia(r))} /></dd>
+                  <dt>Fiabilidad <Ayuda t="fiabilidad" /></dt><dd><Fiabilidad r={r} /></dd>
+                  <dt>Edad del dato <Ayuda t="edad" /></dt><dd>{duracion(edadMs(r, ahora))}</dd>
                 </dl>
+                <div className="capacidad">
+                  <p>{capacidadVentaDia(r) >= 1
+                    ? <>Puedes vender <b>{unas(capacidadVentaDia(r))}</b> al día sin hundir el precio. <Ayuda t="capacidad" /></>
+                    : <>Se vende menos de una al día: pon pocas unidades. <Ayuda t="capacidad" /></>}</p>
+                  <p>{capacidadCompra(r) >= 1
+                    ? <>Puedes comprar <b>{unas(capacidadCompra(r))}</b> sin que el precio suba más de un 10 %.</>
+                    : <>No hay unidades baratas ahora mismo para comprar.</>}</p>
+                </div>
+                </>
               )}
             </div>
           );
@@ -91,7 +130,7 @@ export default function PaginaObjeto({ id }: { id: number }) {
         <h3>Historial (30 días)</h3>
         {!hist && !error && <div className="cargando">Cargando historial...</div>}
         {error && <div className="error">No se pudo cargar el historial: {error}</div>}
-        {hist && <Grafico filas={hist} finMs={finMs} />}
+        {hist && <Grafico filas={hist} finMs={finMs} habitual={habituales} />}
       </div>
 
       <Fabricarlo id={id} />

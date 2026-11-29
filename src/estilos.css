@@ -254,3 +254,34 @@ ul.se-usa { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 @media (max-width: 639.98px) {
   .receta-obj th, .receta-obj td { padding: 6px 6px; }
 }
+
+/* Veredicto, caro/barato y ayuda "?" */
+.resumen-veredicto { display: flex; gap: 14px; align-items: flex-start; border-left: 5px solid var(--suave); }
+.resumen-veredicto > div { min-width: 0; }
+.resumen-veredicto h3 { color: var(--texto); margin-bottom: .3em; }
+.resumen-veredicto p { margin: 4px 0; font-size: 15px; overflow-wrap: anywhere; }
+.resumen-veredicto.c-verde { border-left-color: var(--ok); }
+.resumen-veredicto.c-ambar { border-left-color: var(--aviso); }
+.resumen-veredicto.c-rojo { border-left-color: var(--mal); }
+.semaforo { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--suave); margin-top: 2px; box-shadow: 0 0 0 3px #ffffff14; }
+.resumen-veredicto.c-verde .semaforo { background: var(--ok); }
+.resumen-veredicto.c-ambar .semaforo { background: var(--aviso); }
+.resumen-veredicto.c-rojo .semaforo { background: var(--mal); }
+.vered-motivos { margin-top: 6px; font-size: 12.5px; color: var(--suave); }
+.vered-motivos summary { cursor: pointer; }
+.vered-motivos ul { margin: 4px 0 0; padding-left: 18px; }
+.etiqueta-precio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin: 0 0 10px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--borde); font-size: 13px; background: var(--tarjeta2); }
+.etiqueta-precio.barato { border-color: #2c6b3a; color: #b6e8c2; background: #12261a; }
+.etiqueta-precio.caro { border-color: #6d2428; color: #ffb3b0; background: #2d1416; }
+.etiqueta-precio .habitual { color: var(--suave); white-space: nowrap; }
+.etiqueta-sin { margin: 0 0 10px; font-size: 13px; }
+.capacidad { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--borde); }
+.capacidad p { margin: 4px 0; }
+.aviso-ambar { background: #2a2312; border: 1px solid #5a4a1e; color: #f1dca4; border-radius: 8px; padding: 4px 14px; margin: 10px 0; }
+.aviso-ambar ul { margin: 6px 0; padding-left: 20px; }
+.ayuda-raiz { display: inline-block; vertical-align: middle; }
+.ayuda-boton { width: 18px; height: 18px; padding: 0; border-radius: 50%; font-size: 11px; font-weight: 700; line-height: 1; color: var(--suave); background: var(--tarjeta2); cursor: help; }
+.ayuda-boton:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+.ayuda-pop { position: fixed; z-index: 60; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: var(--tarjeta); border: 1px solid var(--acento); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.5); color: var(--texto); font-size: 13px; font-weight: 400; line-height: 1.4; text-align: left; white-space: normal; text-transform: none; cursor: default; }
+.ayuda-pop b { color: var(--acento); }
+.ayuda-ej { color: var(--suave); }

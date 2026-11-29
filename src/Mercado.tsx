@@ -7,6 +7,8 @@ import { Chispa, useChispas, type FilaChispa } from './Chispa';
 import Estrella from './Estrella';
 import { DetalleMovil, SelectorOrden, TarjetaMovil, useEsMovil } from './movil';
 import { useSesion } from './contexto';
+import Ayuda from './Ayuda';
+import type { ClaveGlosario } from './glosario';
 
 interface Col {
   k: string;
@@ -18,6 +20,7 @@ interface Col {
   ver: (r: Resumen, o: Objeto | undefined, ahora: number, chispa: FilaChispa | null | undefined) => ReactNode;
   /** no se puede ordenar por esta columna */
   sinOrden?: boolean;
+  ayuda?: ClaveGlosario;
 }
 
 const NIVEL = { alta: 3, media: 2, baja: 1 };
@@ -25,28 +28,28 @@ const NIVEL = { alta: 3, media: 2, baja: 1 };
 const COLS: Col[] = [
   { k: 'objeto', titulo: 'Objeto', izq: true, tip: 'Nombre del objeto. Si aún no lo conocemos aparece como "Objeto #número".',
     valor: (r, o) => normalizar(nombreObjeto(r.item, o)), ver: (r, o) => <><Estrella item={r.item} /><NombreObjeto id={r.item} objeto={o} /></> },
-  { k: 'precio_min', titulo: 'Precio mín', tip: 'El precio por unidad más barato que hay ahora en la subasta.',
+  { k: 'precio_min', titulo: 'Precio mín', ayuda: 'precioMin', tip: 'El precio por unidad más barato que hay ahora en la subasta.',
     valor: (r) => r.precio_min, ver: (r) => <PrecioMin r={r} /> },
   { k: 'chispa', titulo: '24 h', sinOrden: true, tip: 'Precio mínimo de las últimas 24 horas. El punto es el precio de ahora: verde si está en el tercio bajo del rango, rojo si en el alto, gris si en medio.',
     valor: () => null, ver: (r, _o, a, ch) => <Chispa fila={ch} actual={r.precio_min} ahora={a} /> },
-  { k: 'mediana', titulo: 'Mediana', tip: 'El precio "normal" ahora: la mitad de las unidades en venta cuestan menos y la otra mitad más.',
+  { k: 'mediana', titulo: 'Mediana', ayuda: 'mediana', tip: 'El precio "normal" ahora: la mitad de las unidades en venta cuestan menos y la otra mitad más.',
     valor: (r) => r.mediana, ver: (r) => <Precio v={r.mediana} /> },
-  { k: 'listadas', titulo: 'En venta', tip: 'Unidades que hay a la venta ahora mismo.',
+  { k: 'listadas', titulo: 'En venta', ayuda: 'enVenta', tip: 'Unidades que hay a la venta ahora mismo.',
     valor: (r) => r.listadas, ver: (r) => num(r.listadas) },
-  { k: 'ventasDia', titulo: 'Ventas/día', tip: 'Unidades que se venden de media cada día, según todas las horas de datos que tenemos.',
+  { k: 'ventasDia', titulo: 'Ventas/día', ayuda: 'ventasDia', tip: 'Unidades que se venden de media cada día, según todas las horas de datos que tenemos.',
     valor: (r) => ventasDia(r), ver: (r) => num(ventasDia(r), 1) },
-  { k: 'tasa', titulo: '% vendido', tip: 'De lo que termina (vendido, caducado o cancelado), qué parte se vende. Bajo = mucha gente publica y no vende.',
+  { k: 'tasa', titulo: '% vendido', ayuda: 'tasa', tip: 'De lo que termina (vendido, caducado o cancelado), qué parte se vende. Bajo = mucha gente publica y no vende.',
     valor: (r) => tasaVenta(r), ver: (r) => pct(tasaVenta(r)) },
-  { k: 'oroDia', titulo: 'Oro/día', tip: 'Lo que ganaría un vendedor al día: ventas por día × precio medio de venta, menos la comisión de la casa.',
+  { k: 'oroDia', titulo: 'Oro/día', ayuda: 'oroDia', tip: 'Lo que ganaría un vendedor al día: ventas por día × precio medio de venta, menos la comisión de la casa.',
     valor: (r) => oroDia(r), ver: (r) => <Precio v={Math.round(oroDia(r))} /> },
-  { k: 'fiab', titulo: 'Fiabilidad', tip: 'Cuánto te puedes fiar de las cifras de esta fila. Pasa el ratón por el punto para ver el motivo.',
+  { k: 'fiab', titulo: 'Fiabilidad', ayuda: 'fiabilidad', tip: 'Cuánto te puedes fiar de las cifras de esta fila. Pasa el ratón por el punto para ver el motivo.',
     valor: (r) => NIVEL[fiabilidad(r).nivel], ver: (r) => <Fiabilidad r={r} /> },
-  { k: 'edad', titulo: 'Edad', tip: 'Hace cuánto se actualizó el dato de este objeto. Más de 3 horas: no te fíes.',
+  { k: 'edad', titulo: 'Edad', ayuda: 'edad', tip: 'Hace cuánto se actualizó el dato de este objeto. Más de 3 horas: no te fíes.',
     valor: (r, _o, a) => edadMs(r, a), ver: (r, _o, a) => duracion(edadMs(r, a)) },
   // extras
   { k: 'p25', titulo: 'p25', extra: true, tip: 'Precio por unidad por debajo del cual está el 25 % de lo que hay en venta.',
     valor: (r) => r.p25, ver: (r) => <Precio v={r.p25} /> },
-  { k: 'profundidad', titulo: 'Profundidad', extra: true, tip: 'Unidades que puedes comprar a menos de un 10 % por encima del precio mínimo.',
+  { k: 'profundidad', titulo: 'Profundidad', extra: true, ayuda: 'profundidad', tip: 'Unidades que puedes comprar a menos de un 10 % por encima del precio mínimo.',
     valor: (r) => r.profundidad, ver: (r) => num(r.profundidad) },
   { k: 'ofertas', titulo: 'Ofertas', extra: true, tip: 'Número de subastas distintas que hay ahora (una subasta puede tener varias unidades).',
     valor: (r) => r.ofertas, ver: (r) => num(r.ofertas) },
@@ -56,7 +59,7 @@ const COLS: Col[] = [
     valor: (r) => r.cad_24h, ver: (r) => num(r.cad_24h) },
   { k: 'canc24', titulo: 'Canceladas 24 h', extra: true, tip: 'Unidades retiradas por su dueño en las últimas 24 horas.',
     valor: (r) => r.canc_24h, ver: (r) => num(r.canc_24h) },
-  { k: 'pvm', titulo: 'Precio venta medio', extra: true, tip: 'Lo que se pagó de media por unidad en las ventas registradas.',
+  { k: 'pvm', titulo: 'Precio venta medio', extra: true, ayuda: 'precioVentaMedio', tip: 'Lo que se pagó de media por unidad en las ventas registradas.',
     valor: (r) => precioVentaMedio(r), ver: (r) => <Precio v={precioVentaMedio(r) === null ? null : Math.round(precioVentaMedio(r)!)} /> },
   { k: 'rango', titulo: 'Rango precio', extra: true, tip: 'Precio unitario más bajo y más alto al que se ha vendido en las últimas 24 horas.',
     valor: (r) => r.venta_min_24h, ver: (r) => r.venta_min_24h === null ? '-' : <><Precio v={r.venta_min_24h} /> - <Precio v={r.venta_max_24h} /></> },
@@ -222,8 +225,8 @@ export default function Mercado({ activo }: { activo: boolean }) {
           <thead>
             <tr>
               {colsVisibles.map((c) => (
-                <th key={c.k} title={c.tip} className={`${c.sinOrden ? '' : 'orden'} ${c.izq ? 'izq' : ''} ${orden.k === c.k ? 'activa' : ''}`} onClick={() => clicOrden(c.k)}>
-                  {c.titulo}{orden.k === c.k ? (orden.desc ? ' ▼' : ' ▲') : ''}
+                <th key={c.k} title={c.ayuda ? undefined : c.tip} className={`${c.sinOrden ? '' : 'orden'} ${c.izq ? 'izq' : ''} ${orden.k === c.k ? 'activa' : ''}`} onClick={() => clicOrden(c.k)}>
+                  {c.titulo}{orden.k === c.k ? (orden.desc ? ' ▼' : ' ▲') : ''}{c.ayuda && <> <Ayuda t={c.ayuda} /></>}
                 </th>
               ))}
             </tr>

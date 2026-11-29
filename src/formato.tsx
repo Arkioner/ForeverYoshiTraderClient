@@ -41,6 +41,11 @@ export function num(n: number | null | undefined, dec = 0): string {
   return n.toLocaleString('es-ES', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 }
 
+/** "una" o "unas N" (aproximado) para frases tipo "unas 15 al día". */
+export function unas(n: number, dec = 0): string {
+  return n === 1 ? 'una' : `unas ${num(n, n % 1 === 0 ? 0 : dec)}`;
+}
+
 export function pct(n: number | null | undefined, dec = 0): string {
   if (n === null || n === undefined || !isFinite(n)) return '-';
   return `${num(n * 100, dec)} %`;
