@@ -65,3 +65,38 @@ begin
 end $$;
 drop trigger if exists buzon_normalizar on public.buzon;
 create trigger buzon_normalizar before insert on public.buzon for each row execute function public.buzon_normalizar();
+
+-- Personajes que el usuario no quiere ver en su balance (p. ej. borrados): sus correos no se guardan.
+create table if not exists public.buzon_oculto (
+  usuario uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  pj text not null,
+  primary key (usuario, pj)
+);
+alter table public.buzon_oculto enable row level security;
+drop policy if exists propios on public.buzon_oculto;
+create policy propios on public.buzon_oculto for all to authenticated using (usuario = auth.uid()) with check (usuario = auth.uid());
+revoke all on public.buzon_oculto from anon;
+grant select, insert, delete on public.buzon_oculto to authenticated;
+
+-- Oculta un personaje y borra lo que ya había llegado de él.
+create or replace function public.web_ocultar_pj(p_pj text) returns integer
+language plpgsql security definer set search_path to 'public' as $$
+declare n integer;
+begin
+  if auth.uid() is null then raise exception 'sin sesión'; end if;
+  insert into public.buzon_oculto (usuario, pj) values (auth.uid(), p_pj) on conflict do nothing;
+  delete from public.buzon where usuario = auth.uid() and pj = p_pj;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+revoke all on function public.web_ocultar_pj(text) from public, anon;
+grant execute on function public.web_ocultar_pj(text) to authenticated;
+
+create or replace function public.buzon_filtrar_oculto() returns trigger
+language plpgsql security definer set search_path to 'public' as $$
+begin
+  if exists (select 1 from public.buzon_oculto o where o.usuario = new.usuario and o.pj = new.pj) then return null; end if;
+  return new;
+end $$;
+drop trigger if exists buzon_a_filtrar_oculto on public.buzon;
+create trigger buzon_a_filtrar_oculto before insert on public.buzon for each row execute function public.buzon_filtrar_oculto();
