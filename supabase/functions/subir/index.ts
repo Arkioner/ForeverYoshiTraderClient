@@ -131,13 +131,17 @@ function filasBuzon(usuario: string, crudo: unknown[]) {
   return filas;
 }
 
-async function guardarBuzon(claveAddon: string, crudo: unknown[]) {
+async function resolverUsuario(claveAddon: string): Promise<string> {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/usuario_de_clave`, {
     method: "POST", headers: H, body: JSON.stringify({ p_clave: claveAddon }),
   });
   if (!r.ok) throw new Error(`usuario_de_clave: ${r.status}`);
   const uuid = await r.json();
   if (typeof uuid !== "string" || !uuid) throw new Error("clave sin usuario");
+  return uuid;
+}
+
+async function guardarBuzon(uuid: string, crudo: unknown[]) {
   const filas = filasBuzon(uuid, crudo);
   let guardados = 0;
   for (let j = 0; j < filas.length; j += 1000) {
@@ -150,6 +154,69 @@ async function guardarBuzon(claveAddon: string, crudo: unknown[]) {
     guardados += ((await w.json()) as unknown[]).length;
   }
   return { recibidos: crudo.length, validas: filas.length, guardados };
+}
+
+// ---------------------------------------------------------------- existencias (bolsas, banco, correo de cada personaje)
+const SITIOS = ["bolsas", "banco", "correo"] as const;
+const MAX_PJ = 20, MAX_OBJETOS = 5000;
+
+// inv[pj] = { bolsas = { t, i = { [itemID] = n } }, banco = {...}, correo = {...} }
+// leerLua deja las claves numericas ([123] = 4) como claves string de un objeto; una tabla vacia llega como [].
+function filasInventario(usuario: string, inv: unknown) {
+  const ahora = Date.now() / 1000;
+  const fotos: { pj: string; sitio: string; t: string; tms: number; filas: Record<string, unknown>[] }[] = [];
+  if (!inv || typeof inv !== "object" || Array.isArray(inv)) return fotos;
+  let pjs = 0;
+  for (const [pj, datos] of Object.entries(inv as Record<string, unknown>)) {
+    if (pj.length < 1 || pj.length > 100 || !datos || typeof datos !== "object") continue;
+    if (++pjs > MAX_PJ) break;
+    for (const sitio of SITIOS) {
+      const foto = (datos as any)[sitio];
+      if (!foto || typeof foto !== "object") continue;
+      const t = entero(foto.t, 1.5e9, ahora + 86400);
+      if (t === null) continue;
+      const i = foto.i;
+      const pares: [string, unknown][] = Array.isArray(i)
+        ? i.map((v, j) => [String(j + 1), v] as [string, unknown])
+        : i && typeof i === "object" ? Object.entries(i) : [];
+      const tIso = new Date(t * 1000).toISOString();
+      const filas: Record<string, unknown>[] = [];
+      for (const [k, v] of pares) {
+        if (filas.length >= MAX_OBJETOS) break;
+        const item = /^\d+$/.test(k) ? entero(Number(k), 1, 2147483646) : null;
+        const n = entero(v, 1, 10000000);
+        if (item === null || n === null) continue;
+        filas.push({ usuario, pj, sitio, item, n, t: tIso });
+      }
+      fotos.push({ pj, sitio, t: tIso, tms: t * 1000, filas });
+    }
+  }
+  return fotos;
+}
+
+async function guardarInventario(uuid: string, inv: unknown) {
+  const fotos = filasInventario(uuid, inv);
+  const pjs = new Set<string>();
+  let filas = 0, omitidas = 0;
+  for (const f of fotos) {
+    const filtro = `usuario=eq.${uuid}&pj=eq.${encodeURIComponent(f.pj)}&sitio=eq.${f.sitio}`;
+    const q = await fetch(`${SB_URL}/rest/v1/inventario?select=t&${filtro}&order=t.desc&limit=1`, { headers: H });
+    if (!q.ok) throw new Error(`inventario: ${q.status} ${await q.text()}`);
+    const previa = (await q.json()) as { t: string }[];
+    if (previa.length && new Date(previa[0].t).getTime() >= f.tms) { omitidas++; continue; }
+    // la foto nueva sustituye a la anterior entera (tambien si esta vacia)
+    const d = await fetch(`${SB_URL}/rest/v1/inventario?${filtro}`, { method: "DELETE", headers: { ...H, Prefer: "return=minimal" } });
+    if (!d.ok) throw new Error(`inventario: ${d.status} ${await d.text()}`);
+    for (let j = 0; j < f.filas.length; j += 1000) {
+      const w = await fetch(`${SB_URL}/rest/v1/inventario`, {
+        method: "POST", headers: { ...H, Prefer: "return=minimal" }, body: JSON.stringify(f.filas.slice(j, j + 1000)),
+      });
+      if (!w.ok) throw new Error(`inventario: ${w.status} ${await w.text()}`);
+    }
+    pjs.add(f.pj);
+    filas += f.filas.length;
+  }
+  return { pjs: pjs.size, filas, ...(omitidas ? { sin_cambios: omitidas } : {}) };
 }
 
 Deno.serve(async (req) => {
@@ -207,19 +274,38 @@ Deno.serve(async (req) => {
       await insertar("obs_libro", libro.filter((l) => claves.has(`${l.casa}|${l.item}|${l.t}`)));
     }
     await insertar("obs_resumen", resumen);
-    // El buzón no debe tumbar la subida de escaneos: si falla, se cuenta en la respuesta
+    // El buzón y las existencias no deben tumbar la subida de escaneos: si fallan, se cuenta en la respuesta
     let buzon: Record<string, unknown> | null = null;
+    let inventario: Record<string, unknown> | null = null;
     const mov = lista(raiz.mov);
-    if (mov.length) {
-      if (!claveAddon || !cuenta) buzon = { omitido: "falta la clave personal" };
+    const hayInv = !!raiz.inv && typeof raiz.inv === "object" && Object.keys(raiz.inv).length > 0;
+    if (mov.length || hayInv) {
+      let uuid: string | null = null;
+      let fallo: string | null = null;
+      if (!claveAddon || !cuenta) fallo = "falta la clave personal";
       else {
-        try { buzon = await guardarBuzon(claveAddon, mov); }
-        catch (e) { console.error(e); buzon = { error: String(e) }; }
+        try { uuid = await resolverUsuario(claveAddon); }
+        catch (e) { console.error(e); fallo = String(e); }
+      }
+      const sin = (): Record<string, unknown> => !claveAddon || !cuenta ? { omitido: fallo } : { error: fallo };
+      if (mov.length) {
+        if (!uuid) buzon = sin();
+        else {
+          try { buzon = await guardarBuzon(uuid, mov); }
+          catch (e) { console.error(e); buzon = { error: String(e) }; }
+        }
+      }
+      if (hayInv) {
+        if (!uuid) inventario = sin();
+        else {
+          try { inventario = await guardarInventario(uuid, raiz.inv); }
+          catch (e) { console.error(e); inventario = { error: String(e) }; }
+        }
       }
     }
     const ap = await fetch(`${SB_URL}/rest/v1/rpc/fyt_aplicar_libros`, { method: "POST", headers: H, body: "{}" });
     const aplicado = ap.ok ? await ap.json() : { error: ap.status };
-    const info = { envios: envios.length, resumen: resumen.length, libros: nuevosCab.length, aplicado, ...(buzon ? { buzon } : {}) };
+    const info = { envios: envios.length, resumen: resumen.length, libros: nuevosCab.length, aplicado, ...(buzon ? { buzon } : {}), ...(inventario ? { inv: inventario } : {}) };
     await insertar("subidas", [{ usuario, cuenta, reino: raiz.reino ?? null, envios: envios.length, nuevos: nuevosCab.length, info }]);
     return Response.json(info);
   } catch (e) {

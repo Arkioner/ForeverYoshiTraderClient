@@ -59,3 +59,15 @@ Movimientos de subasta que el addon lee del buzón del juego (vendida, comprada,
 Clave primaria `(usuario, pj, t, tipo, nombre, n, dinero)`: reenviar lo mismo no duplica. RLS: lectura solo de lo propio; escribe solo la función con la service key. La función resuelve el usuario con el RPC `usuario_de_clave(p_clave)` (solo service_role) y devuelve `buzon: {recibidos, validas, guardados}`, `{error}` o `{omitido}` sin romper la subida de escaneos.
 
 La web (Resultados → "Tu balance") calcula en `src/balance.ts`: ingresado, gastado, comisiones (informativas, ya descontadas), depósitos perdidos estimados (mediana de deposito/n de tus vendidas del mismo objeto y casa; si no, de cualquier casa; si no, "sin depósito conocido") y balance = ingresado - gastado - depósitos perdidos.
+
+## Tabla `inventario` (privada: cada usuario lee lo suyo)
+Existencias de cada personaje, que el addon (0.10.2+, `Existencias.lua`) deja en `ForeverYoshiTraderSubida.inv[pj]` = `{ bolsas = {t, i}, banco = {t, i}, correo = {t, i} }` (`i[itemID] = cantidad`, `t` = epoch de la foto; `pj` es el mismo `Nombre-Reino` que el buzón). El banco solo existe si se abrió alguna vez; el correo es lo adjunto en el buzón en el momento de la foto. La Edge Function `subir` las guarda cuando la petición trae `x-clave-addon`. SQL en `supabase/web_existencias.sql`.
+
+| columna | significado |
+|---|---|
+| usuario, pj | dueño y personaje |
+| sitio | `bolsas`, `banco` o `correo` |
+| item, n | itemID y cantidad total (> 0) |
+| t | cuándo se miró ese sitio en el juego |
+
+Clave primaria `(usuario, pj, sitio, item)`. Para cada (pj, sitio) del fichero: si su `t` es más nueva que la guardada (o no hay nada) se borran las filas anteriores y se insertan las nuevas (una foto vacía también borra); si no, se ignora. Límites: 20 personajes, 5000 objetos por sitio, item 1..2147483646, n 1..10000000. La respuesta de `subir` lleva `inv: {pjs, filas, sin_cambios?}`, `{error}` o `{omitido}` sin romper la subida de escaneos. RLS: lectura solo de lo propio.
