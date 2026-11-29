@@ -219,6 +219,58 @@ async function guardarInventario(uuid: string, inv: unknown) {
   return { pjs: pjs.size, filas, ...(omitidas ? { sin_cambios: omitidas } : {}) };
 }
 
+// ---------------------------------------------------------------- recetas aprendidas
+// rec[pj] = { t = epoch, r = { spellID, ... } }. Una lista mas nueva sustituye a la guardada del (usuario, pj).
+// Una lista vacia se ignora (el addon nunca la manda): no borra nada.
+const MAX_RECETAS = 5000;
+
+function filasRecetas(usuario: string, rec: unknown) {
+  const ahora = Date.now() / 1000;
+  const out: { pj: string; t: string; tms: number; filas: Record<string, unknown>[] }[] = [];
+  if (!rec || typeof rec !== "object" || Array.isArray(rec)) return out;
+  let pjs = 0;
+  for (const [pj, datos] of Object.entries(rec as Record<string, unknown>)) {
+    if (pj.length < 1 || pj.length > 100 || !datos || typeof datos !== "object") continue;
+    if (++pjs > MAX_PJ) break;
+    const t = entero((datos as any).t, 1.5e9, ahora + 86400);
+    if (t === null) continue;
+    const tIso = new Date(t * 1000).toISOString();
+    const vistos = new Set<number>();
+    for (const v of lista((datos as any).r)) {
+      if (vistos.size >= MAX_RECETAS) break;
+      const h = entero(v, 1, 2147483646);
+      if (h !== null) vistos.add(h);
+    }
+    if (!vistos.size) continue;
+    out.push({ pj, t: tIso, tms: t * 1000, filas: [...vistos].map((hechizo) => ({ usuario, pj, hechizo, t: tIso })) });
+  }
+  return out;
+}
+
+async function guardarRecetas(uuid: string, rec: unknown) {
+  const listas = filasRecetas(uuid, rec);
+  const pjs = new Set<string>();
+  let filas = 0, omitidas = 0;
+  for (const f of listas) {
+    const filtro = `usuario=eq.${uuid}&pj=eq.${encodeURIComponent(f.pj)}`;
+    const q = await fetch(`${SB_URL}/rest/v1/receta_sabida?select=t&${filtro}&order=t.desc&limit=1`, { headers: H });
+    if (!q.ok) throw new Error(`receta_sabida: ${q.status} ${await q.text()}`);
+    const previa = (await q.json()) as { t: string }[];
+    if (previa.length && new Date(previa[0].t).getTime() >= f.tms) { omitidas++; continue; }
+    const d = await fetch(`${SB_URL}/rest/v1/receta_sabida?${filtro}`, { method: "DELETE", headers: { ...H, Prefer: "return=minimal" } });
+    if (!d.ok) throw new Error(`receta_sabida: ${d.status} ${await d.text()}`);
+    for (let j = 0; j < f.filas.length; j += 1000) {
+      const w = await fetch(`${SB_URL}/rest/v1/receta_sabida`, {
+        method: "POST", headers: { ...H, Prefer: "return=minimal" }, body: JSON.stringify(f.filas.slice(j, j + 1000)),
+      });
+      if (!w.ok) throw new Error(`receta_sabida: ${w.status} ${await w.text()}`);
+    }
+    pjs.add(f.pj);
+    filas += f.filas.length;
+  }
+  return { pjs: pjs.size, filas, ...(omitidas ? { sin_cambios: omitidas } : {}) };
+}
+
 Deno.serve(async (req) => {
   const secreto = Deno.env.get("CLAVE_SUBIDA");
   const claveComun = !!secreto && req.headers.get("x-clave") === secreto;
@@ -274,12 +326,14 @@ Deno.serve(async (req) => {
       await insertar("obs_libro", libro.filter((l) => claves.has(`${l.casa}|${l.item}|${l.t}`)));
     }
     await insertar("obs_resumen", resumen);
-    // El buzón y las existencias no deben tumbar la subida de escaneos: si fallan, se cuenta en la respuesta
+    // El buzón, las existencias y las recetas no deben tumbar la subida de escaneos: si fallan, se cuenta en la respuesta
     let buzon: Record<string, unknown> | null = null;
     let inventario: Record<string, unknown> | null = null;
+    let recetas: Record<string, unknown> | null = null;
     const mov = lista(raiz.mov);
     const hayInv = !!raiz.inv && typeof raiz.inv === "object" && Object.keys(raiz.inv).length > 0;
-    if (mov.length || hayInv) {
+    const hayRec = !!raiz.rec && typeof raiz.rec === "object" && Object.keys(raiz.rec).length > 0;
+    if (mov.length || hayInv || hayRec) {
       let uuid: string | null = null;
       let fallo: string | null = null;
       if (!claveAddon || !cuenta) fallo = "falta la clave personal";
@@ -302,10 +356,17 @@ Deno.serve(async (req) => {
           catch (e) { console.error(e); inventario = { error: String(e) }; }
         }
       }
+      if (hayRec) {
+        if (!uuid) recetas = sin();
+        else {
+          try { recetas = await guardarRecetas(uuid, raiz.rec); }
+          catch (e) { console.error(e); recetas = { error: String(e) }; }
+        }
+      }
     }
     const ap = await fetch(`${SB_URL}/rest/v1/rpc/fyt_aplicar_libros`, { method: "POST", headers: H, body: "{}" });
     const aplicado = ap.ok ? await ap.json() : { error: ap.status };
-    const info = { envios: envios.length, resumen: resumen.length, libros: nuevosCab.length, aplicado, ...(buzon ? { buzon } : {}), ...(inventario ? { inv: inventario } : {}) };
+    const info = { envios: envios.length, resumen: resumen.length, libros: nuevosCab.length, aplicado, ...(buzon ? { buzon } : {}), ...(inventario ? { inv: inventario } : {}), ...(recetas ? { rec: recetas } : {}) };
     await insertar("subidas", [{ usuario, cuenta, reino: raiz.reino ?? null, envios: envios.length, nuevos: nuevosCab.length, info }]);
     return Response.json(info);
   } catch (e) {
