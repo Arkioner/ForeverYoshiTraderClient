@@ -1,4 +1,4 @@
-import { ventasDia, type Arbitraje, type VentaAlVendedor } from './calculos';
+import { capacidadVentaDia, type Arbitraje, type VentaAlVendedor } from './calculos';
 import { costeComprar, unidadesHasta, type Libro, type Oferta } from './libro';
 import type { CasaId } from './tipos';
 
@@ -55,7 +55,7 @@ export interface ArbitrajeReal extends Arbitraje {
 }
 
 /**
- * Corrige las unidades sugeridas (lo menor entre lo que se vende al día en destino y lo que hay de verdad a un precio
+ * Corrige las unidades sugeridas (lo menor entre el 25 % de lo que se vende al día en destino y lo que hay de verdad a un precio
  * con el que aún sale el margen mínimo) y el beneficio (con el coste real recorriendo el libro). null si ya no sale a cuenta.
  */
 export function arbitrajeConLibro(x: Arbitraje, libro: Libro | null | undefined, margenMin: number): ArbitrajeReal | null {
@@ -64,7 +64,7 @@ export function arbitrajeConLibro(x: Arbitraje, libro: Libro | null | undefined,
   // lo que queda por unidad vendida (tras comisión y correo) = neto + compra
   const ingresoUnidad = x.neto + x.compra;
   const tope = Math.floor(ingresoUnidad / (1 + margenMin / 100));
-  const demanda = Math.max(0, Math.floor(ventasDia(x.destino)));
+  const demanda = capacidadVentaDia(x.destino);
   const unidades = Math.min(demanda, unidadesHasta(ofertas, tope));
   if (unidades < 1) return null;
   const compra = costeComprar(ofertas, unidades);

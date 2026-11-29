@@ -48,9 +48,19 @@ export function num(n: number | null | undefined, dec = 0): string {
   return n.toLocaleString(locale(), { minimumFractionDigits: dec, maximumFractionDigits: dec });
 }
 
+/** Ventas por día: sin decimales desde 100, con uno por debajo. */
+export function ventasTxt(n: number | null | undefined): string {
+  return num(n, n !== null && n !== undefined && n >= 100 ? 0 : 1);
+}
+
 /** "una" o "unas N" (aproximado) para frases tipo "unas 15 al día" ("one" / "about 15" en inglés). */
 export function unas(n: number, dec = 0): string {
   return n === 1 ? tr('una') : tr('unas {n}', { n: num(n, n % 1 === 0 ? 0 : dec) });
+}
+
+/** Como `unas`, para ventas por día (0 decimales desde 100). */
+export function unasVentas(n: number): string {
+  return unas(n, n >= 100 ? 0 : 1);
 }
 
 export function pct(n: number | null | undefined, dec = 0): string {

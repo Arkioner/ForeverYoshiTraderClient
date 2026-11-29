@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useDatosCtx, useSesion } from './contexto';
 import { arbitrajesEntreCasas, coincideNombre, comprasAlVendedor, type CompraAlVendedor, edadMs, filtrarArbitrajes, normalizar, ventasAlVendedor } from './calculos';
 import { RECETAS_ALQUIMIA } from './fabricar';
-import { Fiabilidad, NombreObjeto, Precio, duracion, num, partesPrecio, pct } from './formato';
+import { Fiabilidad, NombreObjeto, Precio, duracion, num, partesPrecio, pct, ventasTxt } from './formato';
 import { supabase } from './datos';
 import { CASAS, type Objeto, type ParamsOrden, type VendedorItem } from './tipos';
 import Estrella from './Estrella';
@@ -69,7 +69,7 @@ function EntreCasas() {
     venta: tr('Precio al que se espera vender: la media de lo vendido allí o, si aún no hay ventas, la mediana (marcada con *).'),
     neto: tr('Lo que te queda por unidad tras la comisión de la casa de venta, el correo y lo que pagaste.'),
     margen: tr('Neto dividido entre el precio de compra.'),
-    unid: tr('Máximo recomendado: lo menor entre lo que hay ahora a un precio con el que aún sale el margen (según las ofertas reales) y lo que se vende por día en destino.'),
+    unid: tr('Máximo recomendado: lo menor entre lo que hay ahora a un precio con el que aún sale el margen (según las ofertas reales) y el 25 % de lo que se vende al día en destino.'),
     benef: tr('Neto por unidad × unidades sugeridas.'),
     fiab: tr('Fiabilidad de los datos de la casa donde vendes.'),
   };
@@ -447,7 +447,7 @@ function ComprarAlVendedor() {
                 { etiqueta: tr('Se vende a (medio)'), valor: <Precio v={Math.round(x.ventaMedia)} /> },
                 { etiqueta: tr('Precio mín ahora'), valor: <Precio v={x.r.precio_min} /> },
                 { etiqueta: tr('Neto/u'), valor: <Precio v={Math.round(x.neto)} /> },
-                { etiqueta: tr('Ventas/día'), valor: num(x.ventasDia, 1) },
+                { etiqueta: tr('Ventas/día'), valor: ventasTxt(x.ventasDia) },
                 { etiqueta: tr('Unidades sugeridas'), valor: num(x.unidades) },
                 { etiqueta: tr('Edad del dato'), valor: duracion(edadMs(x.r, ahora)) },
               ]} />}
@@ -488,7 +488,7 @@ function ComprarAlVendedor() {
                 <td><Precio v={x.r.precio_min} /></td>
                 <td><Precio v={Math.round(x.neto)} /></td>
                 <td>{pct(x.margen)}</td>
-                <td>{num(x.ventasDia, 1)}</td>
+                <td>{ventasTxt(x.ventasDia)}</td>
                 <td>{num(x.unidades)}</td>
                 <td><Precio v={Math.round(x.oroDia)} /></td>
                 <td>

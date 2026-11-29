@@ -10,7 +10,7 @@ import Grafico from './Grafico';
 import CuandoSeVende from './CuandoSeVende';
 import Ayuda from './Ayuda';
 import { compararPrecio, precioHabitual, textoComparacion, veredicto, type Comparacion } from './veredicto';
-import { Fiabilidad, Precio, PrecioMin, duracion, enlaceWowhead, COLOR_CALIDAD, nombreObjeto, num, pct, unas } from './formato';
+import { Fiabilidad, Precio, PrecioMin, duracion, enlaceWowhead, COLOR_CALIDAD, nombreObjeto, num, pct, unas, ventasTxt } from './formato';
 import { CASAS, CASA_IDS, type CasaId, type HistorialFila } from './tipos';
 import { T, tr, trx } from './i18n';
 
@@ -125,7 +125,7 @@ export default function PaginaObjeto({ id }: { id: number }) {
                   <dt>{tr('Mediana')} <Ayuda t="mediana" /></dt><dd><Precio v={r.mediana} /></dd>
                   <dt>{tr('En venta')} <Ayuda t="enVenta" /></dt><dd>{tr('{n} ({o} subastas)', { n: num(r.listadas), o: num(r.ofertas) })}</dd>
                   <dt>{tr('Profundidad')} <Ayuda t="profundidad" /></dt><dd>{num(r.profundidad)}</dd>
-                  <dt>{tr('Ventas/día')} <Ayuda t="ventasDia" /></dt><dd>{num(ventasDia(r), 1)}</dd>
+                  <dt>{tr('Ventas/día')} <Ayuda t="ventasDia" /></dt><dd>{ventasTxt(ventasDia(r))}</dd>
                   <dt>{tr('Precio venta medio')} <Ayuda t="precioVentaMedio" /></dt><dd><Precio v={precioVentaMedio(r) === null ? null : Math.round(precioVentaMedio(r)!)} /></dd>
                   <dt>{tr('% vendido')} <Ayuda t="tasa" /></dt><dd>{pct(tasaVenta(r))}</dd>
                   <dt>{tr('Oro/día')} <Ayuda t="oroDia" /></dt><dd><Precio v={Math.round(oroDia(r))} /></dd>

@@ -35,7 +35,7 @@ function construir(filas: HistorialFila[], finMs: number | null) {
         const { f, b: bf } = propias[idx];
         // listadas = 0: no hay nada en venta, la línea se corta
         est = f.listadas === 0 ? { precio: null, mediana: null, listadas: 0 } : { precio: f.precio_min, mediana: f.mediana, listadas: f.listadas };
-        if (bf === b && f.horas !== null) pts[i].vend += f.vend;
+        if (bf === b && f.horas !== null) pts[i].vend += f.horas > 1.5 ? f.vend / f.horas : f.vend; // fila diaria: ritmo por hora
         idx++;
       }
       if (est) {

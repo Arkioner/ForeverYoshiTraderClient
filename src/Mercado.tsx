@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { useDatosCtx } from './contexto';
 import { coincideNombre, edadMs, fiabilidad, normalizar, oroDia, precioVentaMedio, tasaVenta, ventasDia } from './calculos';
-import { Fiabilidad, NombreObjeto, Precio, PrecioMin, duracion, nombreObjeto, num, pct } from './formato';
+import { Fiabilidad, NombreObjeto, Precio, PrecioMin, duracion, nombreObjeto, num, pct, ventasTxt } from './formato';
 import { CASAS, type CasaId, type Objeto, type Resumen } from './tipos';
 import { Chispa, useChispas, type FilaChispa } from './Chispa';
 import Estrella from './Estrella';
@@ -40,7 +40,7 @@ const COLS: Col[] = [
   { k: 'listadas', titulo: T('En venta'), ayuda: 'enVenta', tip: T('Unidades que hay a la venta ahora mismo.'),
     valor: (r) => r.listadas, ver: (r) => num(r.listadas) },
   { k: 'ventasDia', titulo: T('Ventas/día'), ayuda: 'ventasDia', tip: T('Unidades que se venden de media cada día, según todas las horas de datos que tenemos.'),
-    valor: (r) => ventasDia(r), ver: (r) => num(ventasDia(r), 1) },
+    valor: (r) => ventasDia(r), ver: (r) => ventasTxt(ventasDia(r)) },
   { k: 'tasa', titulo: T('% vendido'), ayuda: 'tasa', tip: T('De lo que termina (vendido, caducado o cancelado), qué parte se vende. Bajo = mucha gente publica y no vende.'),
     valor: (r) => tasaVenta(r), ver: (r) => pct(tasaVenta(r)) },
   { k: 'oroDia', titulo: T('Oro/día'), ayuda: 'oroDia', tip: T('Lo que ganaría un vendedor al día: ventas por día × precio medio de venta, menos la comisión de la casa.'),

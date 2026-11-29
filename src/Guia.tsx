@@ -100,7 +100,7 @@ export default function Guia() {
       <div className="tarjeta">
         <h3>{tr('Cómo se calcula una oportunidad')}</h3>
         <p>{tr('Compras al precio mínimo de una casa y vendes en la otra al precio medio al que se ha vendido (o a la mediana si aún no hay ventas). Se resta la comisión de la casa donde vendes y el correo (30 cobre por pila; en objetos apilables se cuenta como 20 por pila). El "neto" es lo que te queda por unidad y el "margen" es ese neto dividido entre lo que pagaste.')}</p>
-        <p>{tr('"Unidades sugeridas" es lo menor entre lo que hay barato para comprar y lo que se vende por día en destino. "Beneficio estimado" = neto × unidades sugeridas.')}</p>
+        <p>{tr('"Unidades sugeridas" es lo menor entre lo que hay barato para comprar en origen y el 25 % de lo que se vende al día en destino (para no hundir el precio). "Beneficio estimado" = neto × unidades sugeridas.')}</p>
       </div>
     </div>
   );

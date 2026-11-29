@@ -15,6 +15,8 @@ export const DIAS_SEMANA_MIN = 14;
 export const FRACCION_TRAMO = 0.7;
 /** Ventas mínimas en una franja para calcular su precio medio. */
 export const MIN_VENTAS_PRECIO = 5;
+/** Una fila del historial con más horas que esto es un día compactado, no una hora: no sirve para repartir por hora del día. */
+export const MAX_HORAS_FILA_HORARIA = 3;
 
 const fmt = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Europe/Madrid',
@@ -105,6 +107,10 @@ export function analizarHoras(filas: HistorialFila[], casa: CasaId): AnalisisHor
   const oro = new Map<number, number>();
   const comparadas = new Set<number>();
   const sinComparar = new Set<number>();
+  // filas diarias (ya compactadas, `horas` > MAX_HORAS_FILA_HORARIA): no dicen a qué hora se vendió, solo sirven para el día de la semana
+  const diarias = new Set<number>();
+  const diaSem = Array.from({ length: 7 }, () => ({ horasObs: 0, vend: 0 }));
+  let ventasDiarias = 0;
   let ini = Infinity;
   let fin = -Infinity;
   for (const f of propias) {
@@ -118,6 +124,15 @@ export function analizarHoras(filas: HistorialFila[], casa: CasaId): AnalisisHor
     }
     const h = Math.min(168, Math.max(1, Math.round(f.horas)));
     ini = Math.min(ini, b - h + 1);
+    if (f.horas > MAX_HORAS_FILA_HORARIA) {
+      for (let i = 0; i < h; i++) diarias.add(b - i);
+      // el día de la semana es el del `t` de la fila (mediodía de Madrid de ese día)
+      const d = diaSem[relojMadrid(new Date(f.t).getTime()).dia];
+      d.horasObs += h;
+      d.vend += f.vend;
+      ventasDiarias += f.vend;
+      continue;
+    }
     for (let i = 0; i < h; i++) {
       comparadas.add(b - i);
       vend.set(b - i, (vend.get(b - i) ?? 0) + f.vend / h);
@@ -131,6 +146,7 @@ export function analizarHoras(filas: HistorialFila[], casa: CasaId): AnalisisHor
   const porDia = Array.from({ length: 7 }, (_, dia) => ({ dia, horasObs: 0, vend: 0, ventasHora: null as number | null }));
   for (let b = ini; b <= fin; b++) {
     if (sinComparar.has(b) && !comparadas.has(b)) continue;
+    if (diarias.has(b) && !comparadas.has(b)) { horasDatos++; continue; }
     const { hora, dia } = relojMadrid(b * H);
     const v = vend.get(b) ?? 0;
     franjas[hora].horasObs++;
@@ -141,6 +157,8 @@ export function analizarHoras(filas: HistorialFila[], casa: CasaId): AnalisisHor
     horasDatos++;
     ventas += v;
   }
+  ventas += ventasDiarias;
+  for (let dia = 0; dia < 7; dia++) { porDia[dia].horasObs += diaSem[dia].horasObs; porDia[dia].vend += diaSem[dia].vend; }
   for (const fr of franjas) {
     fr.ventasHora = fr.horasObs > 0 ? fr.vend / fr.horasObs : null;
     fr.precioMedio = fr.vend >= MIN_VENTAS_PRECIO ? fr.oro / fr.vend : null;
@@ -148,7 +166,9 @@ export function analizarHoras(filas: HistorialFila[], casa: CasaId): AnalisisHor
   for (const d of porDia) d.ventasHora = d.horasObs > 0 ? d.vend / d.horasObs : null;
 
   const dias = horasDatos / 24;
-  const estado: EstadoHoras = horasDatos < MIN_HORAS_DATOS || ventas < MIN_VENTAS_HORAS ? 'insuficiente' : 'ok';
+  const horasHorarias = franjas.reduce((t, fr) => t + fr.horasObs, 0);
+  // sin horas sueltas (solo días compactados) no se puede decir a qué hora se vende
+  const estado: EstadoHoras = horasDatos < MIN_HORAS_DATOS || horasHorarias < MIN_HORAS_DATOS || ventas < MIN_VENTAS_HORAS ? 'insuficiente' : 'ok';
   const res: AnalisisHoras = { ...vacio, estado, franjas, horasDatos, dias, ventas, orientativo: dias < DIAS_ORIENTATIVO };
   if (estado !== 'ok') return res;
 

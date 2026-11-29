@@ -15,7 +15,7 @@ import { correoUnidad } from './calculos';
 import { planATanda } from './tandas';
 import { enlazarFijadoAntiguo, registrarTanda } from './tandasDatos';
 import type { Libro } from './libro';
-import { Fiabilidad, NombreObjeto, Precio, PrecioMin, duracion, nombreObjeto, num, pct, precioTexto, soloHoraMadrid } from './formato';
+import { Fiabilidad, NombreObjeto, Precio, PrecioMin, duracion, nombreObjeto, num, pct, precioTexto, soloHoraMadrid, ventasTxt } from './formato';
 import { CASAS, CASA_IDS, type CasaId, type Objeto } from './tipos';
 import { guardarLS, leerLS, leerPrefsFabricar } from './almacen';
 import Ayuda from './Ayuda';
@@ -405,7 +405,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
                     { etiqueta: tr('Coste/u'), valor: <Precio v={Math.round(o.costeUnidad)} /> },
                     { etiqueta: tr('Venta neta/u'), valor: <Precio v={Math.round(o.ventaNeta)} /> },
                     { etiqueta: tr('Margen'), valor: pct(o.margen) },
-                    { etiqueta: tr('Ventas/día'), valor: num(o.ventasDia, 1) },
+                    { etiqueta: tr('Ventas/día'), valor: ventasTxt(o.ventasDia) },
                     { etiqueta: tr('Inversión'), valor: <Precio v={Math.round(o.costeUnidad * f.unidades)} /> },
                   ]} />
                   <Detalle f={f} nombre={nombre} datos={datos} />
@@ -462,7 +462,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
                     <td><Precio v={Math.round(o.ventaNeta)} /></td>
                     <td><Precio v={Math.round(o.beneficioUnidad)} /></td>
                     <td>{pct(o.margen)}</td>
-                    <td>{num(o.ventasDia, 1)}</td>
+                    <td>{ventasTxt(o.ventasDia)}</td>
                     <td>{num(f.unidades)}</td>
                     <td><Precio v={Math.round(o.costeUnidad * f.unidades)} /></td>
                     <td><Precio v={Math.round(o.beneficioUnidad * f.unidades)} /></td>
@@ -839,7 +839,7 @@ function PlanVista({ plan, datos, nombre, existencias, conExistencias, estadoLib
                 {' '}{trx('Ponlas a {precio} (precio medio de venta); no aceptes menos de {min}.', { precio: <Precio v={Math.round(o.precioVenta)} />, min: <Precio v={Math.max(1, Math.round(o.precioVenta * FACTOR_VENTA_MIN))} /> })}
               </p>
               <p className="muted">
-                {tr('Se venden {n} al día en {casa}: tus {u} son el {p} de las ventas diarias.', { n: num(o.ventasDia, 1), casa: CASAS[o.casa].nombre, u: num(f.unidades), p: pct(o.ventasDia > 0 ? f.unidades / o.ventasDia : 0) })}
+                {tr('Se venden {n} al día en {casa}: tus {u} son el {p} de las ventas diarias.', { n: ventasTxt(o.ventasDia), casa: CASAS[o.casa].nombre, u: num(f.unidades), p: pct(o.ventasDia > 0 ? f.unidades / o.ventasDia : 0) })}
                 {' '}{trx('Ingreso neto esperado: {precio}.', { precio: <Precio v={Math.round(o.ventaNeta * f.unidades)} /> })}
                 {o.casa === 116 && ' ' + tr('Se envía por correo al alt.')}
               </p>

@@ -91,7 +91,7 @@ export function arbitraje(origen: Resumen | undefined, destino: Resumen | undefi
   const correo = correoUnidad(apilable);
   const compra = origen.precio_min;
   const neto = venta * (1 - CASAS[destino.casa].comision) - compra - correo;
-  const unidades = Math.max(0, Math.min(origen.profundidad, Math.floor(ventasDia(destino))));
+  const unidades = Math.max(0, Math.min(origen.profundidad, capacidadVentaDia(destino)));
   return {
     item: origen.item,
     origen,

@@ -84,7 +84,7 @@ export default function Inicio() {
             <p className="muted">{tr('Ahora mismo ninguna receta sale rentable con tu nivel y presupuesto. Ajusta el nivel en Fabricar.')}</p>
           ) : (
             <ol className="lista-simple">
-              {plan.filas.slice(0, 3).map((f) => (
+              {[...plan.filas].sort((a, b) => b.opcion.beneficioUnidad * b.unidades - a.opcion.beneficioUnidad * a.unidades).slice(0, 3).map((f) => (
                 <li key={f.receta.hechizo}>
                   <b><a href={`#objeto/${f.receta.producto}`} className="enlace-objeto">{nombre(f.receta.producto)}</a></b>
                   <div className="muted">{formulaCorta(f, nombre)}</div>

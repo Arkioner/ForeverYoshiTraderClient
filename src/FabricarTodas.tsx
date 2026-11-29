@@ -3,7 +3,7 @@ import { filtrarTodas, rentabilidadTodas, resumenPorProfesion, type FilaTodas } 
 import { useDatosCtx } from './contexto';
 import { vendedorConfirmado } from './fabricar';
 import { T, comparar, tr, trx } from './i18n';
-import { Fiabilidad, NombreObjeto, Precio, num } from './formato';
+import { Fiabilidad, NombreObjeto, Precio, num, ventasTxt } from './formato';
 import { DetalleMovil, TarjetaMovil, useEsMovil, useOrden } from './movil';
 import { cargarRecetas, vendedorTodas, type RecetaTodas } from './recetasTodas';
 import { CASAS } from './tipos';
@@ -127,7 +127,7 @@ export default function FabricarTodas() {
                 { etiqueta: tr('Mejor casa de venta'), valor: CASAS[f.casa].nombre },
                 { etiqueta: tr('Precio de venta usado'), valor: <Precio v={f.precioVenta} /> },
                 { etiqueta: tr('Neto/u'), valor: <Precio v={Math.round(f.neto)} /> },
-                { etiqueta: tr('Ventas/día'), valor: num(f.ventasDia, 1) },
+                { etiqueta: tr('Ventas/día'), valor: ventasTxt(f.ventasDia) },
                 { etiqueta: tr('Unidades/día prudentes'), valor: num(f.unidadesDia) },
                 { etiqueta: tr('Fiabilidad'), valor: <Fiabilidad r={f.producto} /> },
               ]} />}
@@ -160,7 +160,7 @@ export default function FabricarTodas() {
                   <td className="izq">{CASAS[f.casa].nombre}</td>
                   <td><Precio v={Math.round(f.neto)} /></td>
                   <td><Precio v={Math.round(f.beneficio)} /></td>
-                  <td>{num(f.ventasDia, 1)}</td>
+                  <td>{ventasTxt(f.ventasDia)}</td>
                   <td><b><Precio v={Math.round(f.oroDia)} /></b></td>
                   <td><Fiabilidad r={f.producto} /></td>
                 </tr>

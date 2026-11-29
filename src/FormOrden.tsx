@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { arbitraje, capacidadVentaDia, edadMs, fiabilidad, precioMaximoCompra, precioVentaMedio } from './calculos';
 import { useSesion } from './contexto';
 import { supabase, type Datos } from './datos';
-import { NombreObjeto, num, unas, partesPrecio, precioTexto } from './formato';
+import { NombreObjeto, num, unas, unasVentas, partesPrecio, precioTexto } from './formato';
 import { ventasDia } from './calculos';
 import { CASAS, CASA_IDS, type CasaId, type Lado, type Orden, type ParamsOrden } from './tipos';
 import { T, tr, useIdioma } from './i18n';
@@ -126,9 +126,9 @@ export default function FormOrden({ datos, ahora, params, editar, onCerrar, onGu
     if (lado === 'vender') {
       const n = capacidadVentaDia(r);
       if (n >= 1 && cant > n)
-        sugerencias.push(tr('Es más de lo que el mercado suele absorber sin bajar el precio ({n} al día; se venden {total} al día en total): tardará o tendrás que bajar el precio.', { n: unas(n), total: unas(ventasDia(r), 1) }));
+        sugerencias.push(tr('Es más de lo que el mercado suele absorber sin bajar el precio ({n} al día; se venden {total} al día en total): tardará o tendrás que bajar el precio.', { n: unas(n), total: unasVentas(ventasDia(r)) }));
       else if (n < 1 && ventasDia(r) > 0 && cant > 1)
-        sugerencias.push(tr('Aquí se vende menos de una unidad al día ({n}): {cant} unidades tardarán en venderse.', { n: unas(ventasDia(r), 1), cant: num(cant) }));
+        sugerencias.push(tr('Aquí se vende menos de una unidad al día ({n}): {cant} unidades tardarán en venderse.', { n: unasVentas(ventasDia(r)), cant: num(cant) }));
     } else if (cant > r.listadas) {
       sugerencias.push(tr('Pides más de lo que hay a la venta ahora ({n} unidades): no podrás completar la compra de golpe.', { n: num(r.listadas) }));
     }
