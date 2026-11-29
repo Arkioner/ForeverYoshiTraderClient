@@ -1,4 +1,4 @@
-import type { CasaId, HistorialFila } from './tipos';
+import type { CasaId, HistorialFila, Perfil } from './tipos';
 
 import { T, locale, tr } from './i18n';
 
@@ -97,11 +97,16 @@ export interface AnalisisHoras {
  * Se cuenta como observada toda hora de reloj entre la primera y la última fila (si no hay fila es que no hubo cambios),
  * salvo las horas cuya única fila es una foto sin comparar (`horas` nulo).
  */
-export function analizarHoras(filas: HistorialFila[], casa: CasaId): AnalisisHoras {
+export function analizarHoras(filas: HistorialFila[], casa: CasaId, perfil?: Perfil): AnalisisHoras {
+  // el perfil acumulado solo cuenta si trae algo de esta casa; si no, todo funciona como siempre
+  const pHoras = perfil?.horas.filter((x) => x.casa === casa) ?? [];
+  const pDias = perfil?.dias.filter((x) => x.casa === casa) ?? [];
+  const pObs = perfil?.obs.filter((x) => x.casa === casa) ?? [];
+  const conPerfil = pHoras.length + pDias.length + pObs.length > 0;
   const propias = filas.filter((f) => f.casa === casa);
   const franjas: Franja[] = Array.from({ length: 24 }, (_, hora) => ({ hora, horasObs: 0, vend: 0, oro: 0, ventasHora: null, precioMedio: null }));
   const vacio: AnalisisHoras = { casa, estado: 'sin-datos', franjas, horasDatos: 0, dias: 0, ventas: 0, orientativo: false, tramo: null, semana: null, mejorDia: null };
-  if (!propias.length) return vacio;
+  if (!propias.length && !conPerfil) return vacio;
 
   const vend = new Map<number, number>();
   const oro = new Map<number, number>();
@@ -114,6 +119,8 @@ export function analizarHoras(filas: HistorialFila[], casa: CasaId): AnalisisHor
   let ini = Infinity;
   let fin = -Infinity;
   for (const f of propias) {
+    // con perfil, las filas diarias ya están dentro de él: no se cuentan dos veces
+    if (conPerfil && f.horas !== null && f.horas !== undefined && f.horas > MAX_HORAS_FILA_HORARIA) continue;
     const b = Math.floor(new Date(f.t).getTime() / H);
     if (!isFinite(b)) continue;
     fin = Math.max(fin, b);
@@ -139,12 +146,12 @@ export function analizarHoras(filas: HistorialFila[], casa: CasaId): AnalisisHor
       oro.set(b - i, (oro.get(b - i) ?? 0) + f.oro / h);
     }
   }
-  if (!isFinite(ini) || !isFinite(fin)) return vacio;
+  if ((!isFinite(ini) || !isFinite(fin)) && !conPerfil) return vacio;
 
   let horasDatos = 0;
   let ventas = 0;
   const porDia = Array.from({ length: 7 }, (_, dia) => ({ dia, horasObs: 0, vend: 0, ventasHora: null as number | null }));
-  for (let b = ini; b <= fin; b++) {
+  for (let b = ini; b <= fin; b++) { // sin filas horarias ini=Infinity y el bucle no entra
     if (sinComparar.has(b) && !comparadas.has(b)) continue;
     if (diarias.has(b) && !comparadas.has(b)) { horasDatos++; continue; }
     const { hora, dia } = relojMadrid(b * H);
@@ -158,6 +165,22 @@ export function analizarHoras(filas: HistorialFila[], casa: CasaId): AnalisisHor
     ventas += v;
   }
   ventas += ventasDiarias;
+  if (conPerfil) {
+    // dow ISO 1 = lunes ... 7 = domingo; aquí 0 = lunes
+    for (const x of pHoras) {
+      if (x.hora < 0 || x.hora > 23) continue;
+      franjas[x.hora].vend += x.vend;
+      franjas[x.hora].oro += x.oro;
+      ventas += x.vend;
+    }
+    for (const x of pObs) {
+      if (x.hora < 0 || x.hora > 23 || x.dow < 1 || x.dow > 7) continue;
+      franjas[x.hora].horasObs += x.n;
+      porDia[x.dow - 1].horasObs += x.n;
+      horasDatos += x.n;
+    }
+    for (const x of pDias) if (x.dow >= 1 && x.dow <= 7) porDia[x.dow - 1].vend += x.vend;
+  }
   for (let dia = 0; dia < 7; dia++) { porDia[dia].horasObs += diaSem[dia].horasObs; porDia[dia].vend += diaSem[dia].vend; }
   for (const fr of franjas) {
     fr.ventasHora = fr.horasObs > 0 ? fr.vend / fr.horasObs : null;

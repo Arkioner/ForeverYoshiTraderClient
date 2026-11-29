@@ -4,14 +4,14 @@ import Fabricarlo from './Fabricarlo';
 import ParaQue from './ParaQue';
 import { useDatosCtx, useSesion } from './contexto';
 import { arbitraje, capacidadCompra, capacidadVentaDia, correoUnidad, edadMs, oroDia, precioMaximoCompra, precioVentaMedio, tasaVenta, ventasDia, fiabilidad, type Arbitraje } from './calculos';
-import { cargarHistorial, cargarInventario } from './datos';
+import { cargarHistorial, cargarInventario, cargarPerfil } from './datos';
 import { agruparExistencias, textoDetalle, type DetalleExistencia } from './existencias';
 import Grafico from './Grafico';
 import CuandoSeVende from './CuandoSeVende';
 import Ayuda from './Ayuda';
 import { compararPrecio, precioHabitual, textoComparacion, veredicto, type Comparacion } from './veredicto';
 import { Fiabilidad, Precio, PrecioMin, duracion, enlaceWowhead, COLOR_CALIDAD, nombreObjeto, num, pct, unas, ventasTxt } from './formato';
-import { CASAS, CASA_IDS, type CasaId, type HistorialFila } from './tipos';
+import { CASAS, CASA_IDS, type CasaId, type HistorialFila, type Perfil } from './tipos';
 import { T, tr, trx } from './i18n';
 
 export default function PaginaObjeto({ id }: { id: number }) {
@@ -24,6 +24,8 @@ export default function PaginaObjeto({ id }: { id: number }) {
   const obj = datos.objetos.get(id);
   const filas = { 113: datos.porCasa.get(113)?.get(id), 116: datos.porCasa.get(116)?.get(id) };
   const [hist, setHist] = useState<HistorialFila[] | null>(null);
+  // perfil acumulado: undefined = cargando, null = no disponible (se sigue sin él, sin error)
+  const [perfil, setPerfil] = useState<Perfil | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -31,6 +33,13 @@ export default function PaginaObjeto({ id }: { id: number }) {
     setHist(null);
     setError(null);
     cargarHistorial(id, 30).then((h) => vivo && setHist(h)).catch((e: unknown) => vivo && setError(e instanceof Error ? e.message : String(e)));
+    return () => { vivo = false; };
+  }, [id]);
+
+  useEffect(() => {
+    let vivo = true;
+    setPerfil(undefined);
+    cargarPerfil(id).then((p) => vivo && setPerfil(p)).catch(() => vivo && setPerfil(null));
     return () => { vivo = false; };
   }, [id]);
 
@@ -154,7 +163,7 @@ export default function PaginaObjeto({ id }: { id: number }) {
         {hist && <Grafico filas={hist} finMs={finMs} habitual={habituales} />}
       </div>
 
-      {hist && <CuandoSeVende hist={hist} />}
+      {hist && perfil !== undefined && <CuandoSeVende hist={hist} perfil={perfil ?? undefined} />}
 
       <Fabricarlo id={id} />
 

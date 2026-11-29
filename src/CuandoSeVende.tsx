@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { avisoPocosDias, analizarHoras, fraseHoras, NOMBRES_DIA, type AnalisisHoras } from './horas';
 import { Precio, num, precioTexto } from './formato';
-import { CASAS, CASA_IDS, type CasaId, type HistorialFila } from './tipos';
+import { CASAS, CASA_IDS, type CasaId, type HistorialFila, type Perfil } from './tipos';
 import { tr, trx } from './i18n';
 
 const COLOR: Record<CasaId, string> = { 113: '#e5604d', 116: '#4aa3df' };
@@ -92,8 +92,8 @@ function Casa({ a }: { a: AnalisisHoras }) {
 }
 
 /** Tarjeta "¿Cuándo se vende mejor?": ventas por hora del día (horario de Madrid) en cada casa. */
-export default function CuandoSeVende({ hist }: { hist: HistorialFila[] }) {
-  const analisis = useMemo(() => CASA_IDS.map((c) => analizarHoras(hist, c)), [hist]);
+export default function CuandoSeVende({ hist, perfil }: { hist: HistorialFila[]; perfil?: Perfil }) {
+  const analisis = useMemo(() => CASA_IDS.map((c) => analizarHoras(hist, c, perfil)), [hist, perfil]);
   if (analisis.every((a) => a.estado === 'sin-datos')) return null;
   return (
     <div className="tarjeta">

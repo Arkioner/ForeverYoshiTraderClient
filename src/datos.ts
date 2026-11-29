@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 import { SUPABASE_KEY, SUPABASE_URL } from './config';
 import { parsearLibro, unirLibros, type Libro } from './libro';
 import type { FilaInventario } from './existencias';
-import type { EstadoFila, FuenteFila, HistorialFila, Objeto, PrecioJuego, Resumen, VendedorItem } from './tipos';
+import type { CasaId, EstadoFila, FuenteFila, HistorialFila, Objeto, Perfil, PrecioJuego, Resumen, VendedorItem } from './tipos';
 
 /** Hash con el que se cargó la página (antes de que supabase-js lo procese): puede traer la sesión del enlace mágico. */
 export const HASH_INICIAL = window.location.hash;
@@ -252,6 +252,19 @@ export async function cargarHistorial(item: number, dias = 30): Promise<Historia
   const r = await pedir(() => supabase.rpc('web_historial', { p_item: item, p_dias: dias }));
   if (r.error) throw new Error(`web_historial: ${r.error.message}`);
   return (r.data ?? []) as HistorialFila[];
+}
+
+/** Perfil acumulado de ventas por hora y día de la semana (lo que ya no está en el historial por horas). */
+export async function cargarPerfil(item: number): Promise<Perfil> {
+  const r = await pedir(() => supabase.rpc('web_perfil', { p_item: item }));
+  if (r.error) throw new Error(`web_perfil: ${r.error.message}`);
+  const d = (r.data ?? {}) as { horas?: number[][]; dias?: number[][]; obs?: number[][] };
+  const n = (x: number | undefined) => Number(x) || 0;
+  return {
+    horas: (d.horas ?? []).map((a) => ({ casa: a[0] as CasaId, hora: n(a[1]), vend: n(a[2]), oro: n(a[3]) })),
+    dias: (d.dias ?? []).map((a) => ({ casa: a[0] as CasaId, dow: n(a[1]), vend: n(a[2]) })),
+    obs: (d.obs ?? []).map((a) => ({ casa: a[0] as CasaId, hora: n(a[1]), dow: n(a[2]), n: n(a[3]) })),
+  };
 }
 
 // ---------------------------------------------------------------- notas de objetos (tabla `nota_item`, compartida)

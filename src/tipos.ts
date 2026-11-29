@@ -100,6 +100,13 @@ export interface FuenteFila {
   subastas: number | null;
 }
 
+/** Perfil acumulado de ventas de un objeto (horas ya compactadas): por hora del día, por día de la semana ISO (1 lunes ... 7 domingo) y horas vigiladas. */
+export interface Perfil {
+  horas: { casa: CasaId; hora: number; vend: number; oro: number }[];
+  dias: { casa: CasaId; dow: number; vend: number }[];
+  obs: { casa: CasaId; hora: number; dow: number; n: number }[];
+}
+
 export interface HistorialFila {
   casa: CasaId;
   t: string;
