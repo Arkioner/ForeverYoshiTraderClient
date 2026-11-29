@@ -1,0 +1,212 @@
+import type { CasaId, HistorialFila } from './tipos';
+
+const H = 3600000;
+
+/** Ventas mínimas y horas mínimas de datos para opinar sobre la mejor hora. */
+export const MIN_VENTAS_HORAS = 20;
+export const MIN_HORAS_DATOS = 24;
+/** Con menos de estos días de datos se avisa de que es solo orientación. */
+export const DIAS_ORIENTATIVO = 3;
+/** Días de datos que hacen falta para hablar del día de la semana. */
+export const DIAS_SEMANA_MIN = 14;
+/** Una hora entra en el tramo bueno si vende al menos esta parte de la mejor hora. */
+export const FRACCION_TRAMO = 0.7;
+/** Ventas mínimas en una franja para calcular su precio medio. */
+export const MIN_VENTAS_PRECIO = 5;
+
+const fmt = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Madrid',
+  hourCycle: 'h23',
+  hour: '2-digit',
+  weekday: 'short',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+const DIAS: Record<string, number> = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+export const NOMBRES_DIA = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+
+/** Hora (0-23), día de la semana (0 = lunes) y fecha en horario de Madrid de un instante. */
+export function relojMadrid(ms: number): { hora: number; dia: number; fecha: string } {
+  const p: Record<string, string> = {};
+  for (const x of fmt.formatToParts(new Date(ms))) p[x.type] = x.value;
+  return { hora: Number(p.hour) % 24, dia: DIAS[p.weekday] ?? 0, fecha: `${p.year}-${p.month}-${p.day}` };
+}
+
+export interface Franja {
+  /** hora del día en Madrid, 0-23 */
+  hora: number;
+  /** horas de reloj observadas en esa franja (una por cada día con datos) */
+  horasObs: number;
+  vend: number;
+  oro: number;
+  /** ventas por hora observada; null si la franja no se ha observado nunca */
+  ventasHora: number | null;
+  /** cobre por unidad vendida; null si hay muy pocas ventas */
+  precioMedio: number | null;
+}
+
+export interface DiaSemana {
+  dia: number;
+  horasObs: number;
+  vend: number;
+  ventasHora: number | null;
+}
+
+export interface Tramo {
+  /** primera hora del tramo */
+  desde: number;
+  /** hora en que acaba (exclusiva, puede ser menor que desde si cruza la medianoche) */
+  hasta: number;
+  /** nº de horas del tramo */
+  n: number;
+  /** precio medio de venta dentro del tramo (null si no hay datos) */
+  precioTramo: number | null;
+  /** precio medio de venta fuera del tramo */
+  precioResto: number | null;
+}
+
+export type EstadoHoras = 'sin-datos' | 'insuficiente' | 'ok';
+
+export interface AnalisisHoras {
+  casa: CasaId;
+  estado: EstadoHoras;
+  franjas: Franja[];
+  /** horas de reloj con datos */
+  horasDatos: number;
+  /** días de datos (horasDatos / 24) */
+  dias: number;
+  ventas: number;
+  /** pocos días: gráfico con aviso */
+  orientativo: boolean;
+  /** null = no hay una hora claramente mejor */
+  tramo: Tramo | null;
+  /** solo con DIAS_SEMANA_MIN días o más */
+  semana: DiaSemana[] | null;
+  mejorDia: number | null;
+}
+
+/**
+ * Ventas por hora del día (horario de Madrid) de una casa, a partir del historial.
+ * Cada fila cubre `horas` horas que terminan en su hora `t`: sus ventas se reparten a partes iguales en ese tramo.
+ * Se cuenta como observada toda hora de reloj entre la primera y la última fila (si no hay fila es que no hubo cambios),
+ * salvo las horas cuya única fila es una foto sin comparar (`horas` nulo).
+ */
+export function analizarHoras(filas: HistorialFila[], casa: CasaId): AnalisisHoras {
+  const propias = filas.filter((f) => f.casa === casa);
+  const franjas: Franja[] = Array.from({ length: 24 }, (_, hora) => ({ hora, horasObs: 0, vend: 0, oro: 0, ventasHora: null, precioMedio: null }));
+  const vacio: AnalisisHoras = { casa, estado: 'sin-datos', franjas, horasDatos: 0, dias: 0, ventas: 0, orientativo: false, tramo: null, semana: null, mejorDia: null };
+  if (!propias.length) return vacio;
+
+  const vend = new Map<number, number>();
+  const oro = new Map<number, number>();
+  const comparadas = new Set<number>();
+  const sinComparar = new Set<number>();
+  let ini = Infinity;
+  let fin = -Infinity;
+  for (const f of propias) {
+    const b = Math.floor(new Date(f.t).getTime() / H);
+    if (!isFinite(b)) continue;
+    fin = Math.max(fin, b);
+    if (f.horas === null || f.horas === undefined) {
+      sinComparar.add(b);
+      ini = Math.min(ini, b);
+      continue;
+    }
+    const h = Math.min(168, Math.max(1, Math.round(f.horas)));
+    ini = Math.min(ini, b - h + 1);
+    for (let i = 0; i < h; i++) {
+      comparadas.add(b - i);
+      vend.set(b - i, (vend.get(b - i) ?? 0) + f.vend / h);
+      oro.set(b - i, (oro.get(b - i) ?? 0) + f.oro / h);
+    }
+  }
+  if (!isFinite(ini) || !isFinite(fin)) return vacio;
+
+  let horasDatos = 0;
+  let ventas = 0;
+  const porDia = Array.from({ length: 7 }, (_, dia) => ({ dia, horasObs: 0, vend: 0, ventasHora: null as number | null }));
+  for (let b = ini; b <= fin; b++) {
+    if (sinComparar.has(b) && !comparadas.has(b)) continue;
+    const { hora, dia } = relojMadrid(b * H);
+    const v = vend.get(b) ?? 0;
+    franjas[hora].horasObs++;
+    franjas[hora].vend += v;
+    franjas[hora].oro += oro.get(b) ?? 0;
+    porDia[dia].horasObs++;
+    porDia[dia].vend += v;
+    horasDatos++;
+    ventas += v;
+  }
+  for (const fr of franjas) {
+    fr.ventasHora = fr.horasObs > 0 ? fr.vend / fr.horasObs : null;
+    fr.precioMedio = fr.vend >= MIN_VENTAS_PRECIO ? fr.oro / fr.vend : null;
+  }
+  for (const d of porDia) d.ventasHora = d.horasObs > 0 ? d.vend / d.horasObs : null;
+
+  const dias = horasDatos / 24;
+  const estado: EstadoHoras = horasDatos < MIN_HORAS_DATOS || ventas < MIN_VENTAS_HORAS ? 'insuficiente' : 'ok';
+  const res: AnalisisHoras = { ...vacio, estado, franjas, horasDatos, dias, ventas, orientativo: dias < DIAS_ORIENTATIVO };
+  if (estado !== 'ok') return res;
+
+  res.tramo = mejorTramo(franjas);
+  if (dias >= DIAS_SEMANA_MIN) {
+    res.semana = porDia;
+    let mejor: DiaSemana | null = null;
+    for (const d of porDia) if (d.ventasHora !== null && (!mejor || d.ventasHora > mejor.ventasHora!)) mejor = d;
+    // solo si destaca algo sobre la media de la semana
+    const vals = porDia.map((d) => d.ventasHora).filter((x): x is number => x !== null);
+    const media = vals.reduce((s, x) => s + x, 0) / (vals.length || 1);
+    res.mejorDia = mejor && mejor.ventasHora! >= 1.15 * media ? mejor.dia : null;
+  }
+  return res;
+}
+
+/** Agrupa las horas que más venden en un tramo contiguo (puede cruzar la medianoche). null si el reparto es plano. */
+export function mejorTramo(franjas: Franja[]): Tramo | null {
+  const v = franjas.map((f) => f.ventasHora ?? 0);
+  const max = Math.max(...v);
+  if (max <= 0) return null;
+  const media = v.reduce((s, x) => s + x, 0) / 24;
+  if (max < 1.25 * media) return null;
+  const sel = v.map((x) => x >= FRACCION_TRAMO * max);
+  if (sel.every(Boolean)) return null;
+  // tramos contiguos circulares: empieza en una hora seleccionada cuya anterior no lo está
+  let mejor: { desde: number; n: number; suma: number } | null = null;
+  for (let h = 0; h < 24; h++) {
+    if (!sel[h] || sel[(h + 23) % 24]) continue;
+    let n = 0;
+    let suma = 0;
+    while (sel[(h + n) % 24] && n < 24) { suma += v[(h + n) % 24]; n++; }
+    if (!mejor || suma > mejor.suma) mejor = { desde: h, n, suma };
+  }
+  if (!mejor || mejor.n >= 12) return null;
+  const dentro = new Set(Array.from({ length: mejor.n }, (_, i) => (mejor!.desde + i) % 24));
+  let vd = 0, od = 0, vr = 0, or = 0;
+  for (const f of franjas) {
+    if (dentro.has(f.hora)) { vd += f.vend; od += f.oro; } else { vr += f.vend; or += f.oro; }
+  }
+  return {
+    desde: mejor.desde,
+    hasta: (mejor.desde + mejor.n) % 24,
+    n: mejor.n,
+    precioTramo: vd >= MIN_VENTAS_PRECIO ? od / vd : null,
+    precioResto: vr >= MIN_VENTAS_PRECIO ? or / vr : null,
+  };
+}
+
+const hh = (n: number) => String(n);
+
+/** Frase para el jugador. */
+export function fraseHoras(a: AnalisisHoras): string {
+  if (a.estado !== 'ok') return 'Aún no hay datos suficientes para decir cuándo se vende mejor.';
+  if (!a.tramo) return 'No se nota una hora mejor: se vende parecido a todas horas.';
+  return `Se vende más entre las ${hh(a.tramo.desde)} y las ${hh(a.tramo.hasta)} h. Pon tus subastas un poco antes.`;
+}
+
+export function avisoPocosDias(a: AnalisisHoras): string | null {
+  if (a.estado !== 'ok' || !a.orientativo) return null;
+  const d = a.dias;
+  const txt = d < 10 ? d.toLocaleString('es-ES', { maximumFractionDigits: 1 }) : String(Math.round(d));
+  return `Solo hay ${txt} ${txt === '1' ? 'día' : 'días'} de datos: tómalo como orientación; mejorará con los días.`;
+}

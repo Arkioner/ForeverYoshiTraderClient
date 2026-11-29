@@ -4,6 +4,7 @@ import { vendedorConfirmado, type OrigenMat } from './fabricar';
 import { NombreObjeto, Precio, num, nombreObjeto, pct } from './formato';
 import { leerLS } from './almacen';
 import { CASAS, CASA_IDS, type CasaId } from './tipos';
+import { costeCadena, TRANSMUTACIONES, type ContextoCadena, type MatCadena } from './cadena';
 import { cargarRecetas, costeReceta, recetasQueProducen, recetasQueUsan, vendedorTodas, type RecetaTodas } from './recetasTodas';
 
 const LINEA_ALQUIMIA = 171;
@@ -42,6 +43,12 @@ function RecetaCard({ r }: { r: RecetaTodas }) {
   const { datos } = useDatosCtx();
   const vendedor = useMemo(() => ({ ...vendedorTodas(), ...vendedorConfirmado(datos.vendedorItems.values()) }), [datos]);
   const c = useMemo(() => costeReceta(r, datos, vendedor), [r, datos, vendedor]);
+  const cadena = useMemo(() => {
+    const ctx: ContextoCadena = { mercado: datos, vendedor, producen: recetasQueProducen };
+    return costeCadena(r, ctx);
+  }, [r, datos, vendedor]);
+  const catMat = new Map(cadena.mats.map((m) => [m.id, m]));
+  const transm = TRANSMUTACIONES.has(r.hechizo);
   const objRec = r.objetoReceta ? datos.objetos.get(r.objetoReceta) : undefined;
   const minRec = r.objetoReceta
     ? Math.min(...CASA_IDS.map((k) => {
@@ -71,6 +78,7 @@ function RecetaCard({ r }: { r: RecetaTodas }) {
       <p className="receta-cab">
         <b>{r.profesion} {r.skill}</b>
         <span className="muted"> · da {num(r.cantidad, Number.isInteger(r.cantidad) ? 0 : 1)} {r.cantidad === 1 ? 'unidad' : 'unidades'} por fabricación</span>
+        {transm && <span className="muted"> (con tiempo de reutilización)</span>}
         {etiqueta && <span className={`etiqueta-tengo ${etiqueta === 'la tienes' ? 'si' : ''}`}>{etiqueta}</span>}
       </p>
       {r.objetoReceta > 0 && (
@@ -89,6 +97,7 @@ function RecetaCard({ r }: { r: RecetaTodas }) {
               <tr key={m.id}>
                 <td className="izq" style={{ whiteSpace: 'normal' }}>
                   <a href={`#objeto/${m.id}`}><NombreObjeto id={m.id} objeto={datos.objetos.get(m.id)} /></a>
+                  <ConsejoMaterial m={catMat.get(m.id)} />
                 </td>
                 <td>{num(m.n, Number.isInteger(m.n) ? 0 : 1)}</td>
                 {m.coste ? (
@@ -110,6 +119,11 @@ function RecetaCard({ r }: { r: RecetaTodas }) {
           </tfoot>
         </table>
       </div>
+      {cadena.hayAhorro && !c.incompleto && (
+        <p>Coste por unidad fabricando también los materiales que compensan: <b><Precio v={Math.round(cadena.porUnidadOptimo)} /></b>
+          <span className="muted"> (en vez de <Precio v={Math.round(cadena.porUnidadComprando)} /> comprándolos todos; sin contar correo)</span>
+        </p>
+      )}
       {c.mats.some((m) => m.coste?.origen === 'vendedor') && (
         <p className="muted">Precio de vendedor según ForeverRecipes; algunos vendedores tienen existencias limitadas.</p>
       )}
@@ -139,6 +153,18 @@ function RecetaCard({ r }: { r: RecetaTodas }) {
       {masBarato && (
         <p className="neg">Ahora sale más barato comprarlo hecho en {CASAS[hecho.casa].nombre}.</p>
       )}
+    </div>
+  );
+}
+
+/** Bajo un material que también se fabrica: ¿compensa fabricarlo o es mejor comprarlo? Sin precio de compra no se opina. */
+function ConsejoMaterial({ m }: { m: MatCadena | undefined }) {
+  if (!m || !m.fabricar || m.comprar === null) return null;
+  const f = m.fabricar;
+  if (!m.compensa) return <div className="muted consejo-mat">Mejor comprarlo.</div>;
+  return (
+    <div className="consejo-mat">
+      Fabricarlo tú sale a <Precio v={Math.round(f.coste)} /> ({f.receta.profesion} {f.receta.skill}): ahorras <Precio v={Math.round(m.ahorro)} /> por unidad.
     </div>
   );
 }

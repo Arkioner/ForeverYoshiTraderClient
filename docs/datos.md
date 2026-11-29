@@ -41,3 +41,21 @@ Solo se guarda una fila cuando algo cambia: si falta una hora, el estado de la a
 `horas` nulo = foto sin comparar (no cuenta movimientos).
 
 El SQL está en `supabase/`.
+
+## Tabla `buzon` (privada: cada usuario lee lo suyo)
+Movimientos de subasta que el addon lee del buzón del juego (vendida, comprada, caducada, cancelada). El addon (0.10.1+) los deja en `ForeverYoshiTraderSubida.mov` (últimos 35 días, máx. 3000) y la Edge Function `subir` los guarda cuando la petición trae la clave personal (`x-clave-addon`, la `ORDENES_CLAVE` del config.txt del PC; se crea en Órdenes → "Conectar con el addon"). Con solo la clave compartida se omite. SQL en `supabase/web_buzon.sql`.
+
+| columna | qué es |
+|---|---|
+| usuario, pj | dueño (uuid) y personaje `Nombre-Reino` |
+| t | momento aproximado del correo (el juego solo dice cuántos días le quedan) |
+| tipo | `vendida`, `comprada`, `caducada`, `cancelada` |
+| nombre, item | nombre del objeto en el correo; id solo si el correo traía adjunto (caducadas/canceladas), si no null |
+| n | unidades |
+| dinero | cobre que llegó (venta: precio - comisión + depósito devuelto) o que se pagó (compra); 0 en caducadas/canceladas |
+| precio, deposito, comision | solo en vendidas (el resto null) |
+| casa | 113, 116 o null si no se sabe |
+
+Clave primaria `(usuario, pj, t, tipo, nombre, n, dinero)`: reenviar lo mismo no duplica. RLS: lectura solo de lo propio; escribe solo la función con la service key. La función resuelve el usuario con el RPC `usuario_de_clave(p_clave)` (solo service_role) y devuelve `buzon: {recibidos, validas, guardados}`, `{error}` o `{omitido}` sin romper la subida de escaneos.
+
+La web (Resultados → "Tu balance") calcula en `src/balance.ts`: ingresado, gastado, comisiones (informativas, ya descontadas), depósitos perdidos estimados (mediana de deposito/n de tus vendidas del mismo objeto y casa; si no, de cualquier casa; si no, "sin depósito conocido") y balance = ingresado - gastado - depósitos perdidos.

@@ -5,6 +5,7 @@ import { useDatosCtx, useSesion } from './contexto';
 import { arbitraje, capacidadCompra, capacidadVentaDia, correoUnidad, edadMs, oroDia, precioMaximoCompra, precioVentaMedio, tasaVenta, ventasDia, fiabilidad, type Arbitraje } from './calculos';
 import { cargarHistorial } from './datos';
 import Grafico from './Grafico';
+import CuandoSeVende from './CuandoSeVende';
 import Ayuda from './Ayuda';
 import { compararPrecio, precioHabitual, textoComparacion, veredicto, type Comparacion } from './veredicto';
 import { Fiabilidad, Precio, PrecioMin, duracion, enlaceWowhead, COLOR_CALIDAD, nombreObjeto, num, pct, unas } from './formato';
@@ -132,6 +133,8 @@ export default function PaginaObjeto({ id }: { id: number }) {
         {error && <div className="error">No se pudo cargar el historial: {error}</div>}
         {hist && <Grafico filas={hist} finMs={finMs} habitual={habituales} />}
       </div>
+
+      {hist && <CuandoSeVende hist={hist} />}
 
       <Fabricarlo id={id} />
 

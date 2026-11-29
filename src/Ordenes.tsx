@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { useSesion } from './contexto';
 import { supabase, type Datos } from './datos';
 import ClaveAddon from './ClaveAddon';
@@ -6,6 +6,8 @@ import EntradaPrecio from './EntradaPrecio';
 import { NombreObjeto, Precio, PrecioMin, duracion, num, precioTexto } from './formato';
 import { CASAS, type Orden } from './tipos';
 import { oroComprometido } from './calculos';
+import { AvisoOrden, useAvisosCompetencia } from './AvisosCompetencia';
+import type { AvisoCompetencia } from './competencia';
 import { DetalleMovil, TarjetaMovil, useEsMovil, useOrden } from './movil';
 
 function Ahora({ o, datos }: { o: Orden; datos: Datos | null }) {
@@ -31,9 +33,10 @@ interface TablaProps {
   onCambio: (id: number, cambios: Partial<Orden>) => void;
   onEditar: (o: Orden) => void;
   onApuntar: (o: Orden, parte: boolean) => void;
+  avisos?: Map<number, AvisoCompetencia>;
 }
 
-function Tabla({ ordenes: lista, datos, ahora, activas, onCambio, onEditar, onApuntar }: TablaProps) {
+function Tabla({ ordenes: lista, datos, ahora, activas, onCambio, onEditar, onApuntar, avisos }: TablaProps) {
   const movil = useEsMovil();
   const { ordenados: ordenes, selector } = useOrden(lista, [
     { k: 'creada', titulo: 'Más recientes', valor: (o: Orden) => new Date(o.creada).getTime() },
@@ -56,6 +59,7 @@ function Tabla({ ordenes: lista, datos, ahora, activas, onCambio, onEditar, onAp
                 { etiqueta: activas ? 'Ahora' : 'Estado', valor: activas ? <Ahora o={o} datos={datos} /> : o.estado === 'activa' ? 'Caducada' : o.estado === 'hecha' ? 'Hecha' : 'Cancelada' },
                 { etiqueta: 'Pendiente', valor: `${num(Math.max(0, o.cantidad - o.hecha))}/${num(o.cantidad)}` },
               ]}
+              extra={avisos?.get(o.id) && <AvisoOrden a={avisos.get(o.id)!} datos={datos} onEditar={onEditar} />}
               acciones={activas ? (
                 <>
                   <button onClick={() => onEditar(o)}>Editar</button>
@@ -95,8 +99,10 @@ function Tabla({ ordenes: lista, datos, ahora, activas, onCambio, onEditar, onAp
         <tbody>
           {ordenes.map((o) => {
             const ms = new Date(o.caduca).getTime() - ahora;
+            const av = avisos?.get(o.id);
             return (
-              <tr key={o.id}>
+              <Fragment key={o.id}>
+              <tr className={av ? 'con-aviso' : undefined}>
                 <td className="izq"><NombreObjeto id={o.item} objeto={datos?.objetos.get(o.item)} /></td>
                 <td className="izq">{CASAS[o.casa].nombre}</td>
                 <td className="izq">{o.lado === 'comprar' ? 'Compro' : 'Vendo'}</td>
@@ -116,6 +122,8 @@ function Tabla({ ordenes: lista, datos, ahora, activas, onCambio, onEditar, onAp
                   ) : o.estado === 'activa' ? 'Caducada' : o.estado === 'hecha' ? 'Hecha' : 'Cancelada'}
                 </td>
               </tr>
+              {av && <tr className="fila-aviso"><td colSpan={9} className="izq"><AvisoOrden a={av} datos={datos} onEditar={onEditar} /></td></tr>}
+              </Fragment>
             );
           })}
         </tbody>
@@ -146,9 +154,12 @@ export default function Ordenes({ datos, ahora }: { datos: Datos | null; ahora: 
     if (e) setError(e.message); else void cargar();
   };
 
+  const activas = useMemo(() => (ordenes ?? []).filter((o) => o.estado === 'activa' && new Date(o.caduca).getTime() >= ahora), [ordenes, ahora]);
+  const avisosLista = useAvisosCompetencia(activas, datos, ahora);
+  const avisos = useMemo(() => new Map(avisosLista.map((a) => [a.orden.id, a])), [avisosLista]);
+
   if (!sesion) return null;
 
-  const activas = (ordenes ?? []).filter((o) => o.estado === 'activa' && new Date(o.caduca).getTime() >= ahora);
   const terminadas = (ordenes ?? []).filter((o) => !activas.includes(o));
   const comprometido = oroComprometido(activas);
 
@@ -169,7 +180,7 @@ export default function Ordenes({ datos, ahora }: { datos: Datos | null; ahora: 
           <h3>Activas</h3>
           {activas.length === 0
             ? <p className="muted">No tienes órdenes activas. Crea una desde la ficha de un objeto o desde Oportunidades.</p>
-            : <Tabla ordenes={activas} datos={datos} ahora={ahora} activas onCambio={cambiar} onEditar={editarOrden} onApuntar={(o, parte) => setApuntando({ o, parte })} />}
+            : <Tabla ordenes={activas} datos={datos} ahora={ahora} activas avisos={avisos} onCambio={cambiar} onEditar={editarOrden} onApuntar={(o, parte) => setApuntando({ o, parte })} />}
           <details className="terminadas">
             <summary>Terminadas ({terminadas.length})</summary>
             {terminadas.length === 0

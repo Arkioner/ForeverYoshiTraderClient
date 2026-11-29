@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { TextoAviso, useAvisosCompetencia } from './AvisosCompetencia';
 import { alertasQueSaltan, arbitrajesEntreCasas, claseEdad, estadoDatos, filtrarArbitrajes, resumenOrdenes, ventasAlVendedor } from './calculos';
 import { useDatosCtx, useSesion } from './contexto';
 import { supabase } from './datos';
@@ -55,6 +56,7 @@ export default function Inicio() {
   const alVendedor = useMemo(() => ventasAlVendedor(datos.resumen, datos.objetos, 10 * 100).slice(0, 3), [datos]);
   const saltan = alertasQueSaltan(vigilados, datos.porCasa);
   const ord = useMemo(() => (ordenes ? resumenOrdenes(ordenes, datos.porCasa, ahora) : null), [ordenes, datos, ahora]);
+  const avisos = useAvisosCompetencia(ordenes, datos, ahora);
   const res = useMemo(
     () => (movs ? calcularResultados(movs, RECETAS_ALQUIMIA.recetas, vendedorConfirmado(datos.vendedorItems.values()), ahora) : null),
     [movs, datos, ahora],
@@ -118,6 +120,17 @@ export default function Inicio() {
             </ul>
           )}
         </Tarjeta>
+
+        {avisos.length > 0 && (
+          <Tarjeta titulo="Atención" enlace="#ordenes" textoEnlace="Ver órdenes">
+            <ul className="lista-simple">
+              {avisos.slice(0, 5).map((a) => (
+                <li key={a.orden.id}><TextoAviso a={a} datos={datos} conNombre /></li>
+              ))}
+              {avisos.length > 5 && <li className="muted">y {avisos.length - 5} más</li>}
+            </ul>
+          </Tarjeta>
+        )}
 
         <Tarjeta titulo="Tus órdenes" enlace="#ordenes" textoEnlace="Ver órdenes">
           {!ord ? <p className="muted">Cargando...</p> : ord.activas === 0 ? (

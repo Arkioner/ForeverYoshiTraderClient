@@ -102,6 +102,56 @@ async function insertar(tabla: string, filas: unknown[]) {
   }
 }
 
+// ---------------------------------------------------------------- buzón (movimientos de subasta)
+const TIPOS_BUZON = new Set(["vendida", "comprada", "caducada", "cancelada"]);
+const entero = (v: unknown, min: number, max: number): number | null =>
+  typeof v === "number" && Number.isInteger(v) && v >= min && v <= max ? v : null;
+const dinero = (v: unknown): number | null => entero(v, 0, 1e12);
+
+// Cada fila viene como { t, tipo, id|false, nombre, n, dinero, precio|false, deposito|false, comision|false, casa|false, pj }
+function filasBuzon(usuario: string, crudo: unknown[]) {
+  const ahora = Date.now() / 1000;
+  const filas: Record<string, unknown>[] = [];
+  for (const m0 of crudo) {
+    const m = lista(m0);
+    const t = entero(m[0], 1.5e9, ahora + 86400);
+    const tipo = typeof m[1] === "string" && TIPOS_BUZON.has(m[1]) ? m[1] : null;
+    const nombre = typeof m[3] === "string" && m[3].length > 0 && m[3].length <= 200 ? m[3] : null;
+    const n = entero(m[4], 1, 100000);
+    const din = dinero(m[5]);
+    const pj = typeof m[10] === "string" && m[10].length > 0 && m[10].length <= 100 ? m[10] : null;
+    if (t === null || !tipo || !nombre || n === null || din === null || !pj) continue;
+    filas.push({
+      usuario, pj, t: new Date(t * 1000).toISOString(), tipo, nombre, n, dinero: din,
+      item: entero(m[2], 1, 2147483646),
+      precio: dinero(m[6]), deposito: dinero(m[7]), comision: dinero(m[8]),
+      casa: m[9] === 113 || m[9] === 116 ? m[9] : null,
+    });
+  }
+  return filas;
+}
+
+async function guardarBuzon(claveAddon: string, crudo: unknown[]) {
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/usuario_de_clave`, {
+    method: "POST", headers: H, body: JSON.stringify({ p_clave: claveAddon }),
+  });
+  if (!r.ok) throw new Error(`usuario_de_clave: ${r.status}`);
+  const uuid = await r.json();
+  if (typeof uuid !== "string" || !uuid) throw new Error("clave sin usuario");
+  const filas = filasBuzon(uuid, crudo);
+  let guardados = 0;
+  for (let j = 0; j < filas.length; j += 1000) {
+    const lote = filas.slice(j, j + 1000);
+    const w = await fetch(`${SB_URL}/rest/v1/buzon?on_conflict=usuario,pj,t,tipo,nombre,n,dinero&select=t`, {
+      method: "POST", headers: { ...H, Prefer: "resolution=ignore-duplicates,return=representation" },
+      body: JSON.stringify(lote),
+    });
+    if (!w.ok) throw new Error(`buzon: ${w.status} ${await w.text()}`);
+    guardados += ((await w.json()) as unknown[]).length;
+  }
+  return { recibidos: crudo.length, validas: filas.length, guardados };
+}
+
 Deno.serve(async (req) => {
   const secreto = Deno.env.get("CLAVE_SUBIDA");
   const claveComun = !!secreto && req.headers.get("x-clave") === secreto;
@@ -157,9 +207,19 @@ Deno.serve(async (req) => {
       await insertar("obs_libro", libro.filter((l) => claves.has(`${l.casa}|${l.item}|${l.t}`)));
     }
     await insertar("obs_resumen", resumen);
+    // El buzón no debe tumbar la subida de escaneos: si falla, se cuenta en la respuesta
+    let buzon: Record<string, unknown> | null = null;
+    const mov = lista(raiz.mov);
+    if (mov.length) {
+      if (!claveAddon || !cuenta) buzon = { omitido: "falta la clave personal" };
+      else {
+        try { buzon = await guardarBuzon(claveAddon, mov); }
+        catch (e) { console.error(e); buzon = { error: String(e) }; }
+      }
+    }
     const ap = await fetch(`${SB_URL}/rest/v1/rpc/fyt_aplicar_libros`, { method: "POST", headers: H, body: "{}" });
     const aplicado = ap.ok ? await ap.json() : { error: ap.status };
-    const info = { envios: envios.length, resumen: resumen.length, libros: nuevosCab.length, aplicado };
+    const info = { envios: envios.length, resumen: resumen.length, libros: nuevosCab.length, aplicado, ...(buzon ? { buzon } : {}) };
     await insertar("subidas", [{ usuario, cuenta, reino: raiz.reino ?? null, envios: envios.length, nuevos: nuevosCab.length, info }]);
     return Response.json(info);
   } catch (e) {

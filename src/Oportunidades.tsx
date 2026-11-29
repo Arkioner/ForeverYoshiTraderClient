@@ -6,6 +6,7 @@ import { Fiabilidad, NombreObjeto, Precio, duracion, num, partesPrecio, pct } fr
 import { supabase } from './datos';
 import { CASAS, type Objeto, type VendedorItem } from './tipos';
 import Estrella from './Estrella';
+import FabricarTodas from './FabricarTodas';
 import { DetalleMovil, TarjetaMovil, useEsMovil, useOrden } from './movil';
 
 const POR_PAGINA = 100;
@@ -469,7 +470,7 @@ function ComprarAlVendedor() {
   );
 }
 
-const SUBS = [['casas', 'Entre casas'], ['vender', 'Vender al vendedor'], ['comprar', 'Comprar al vendedor']] as const;
+const SUBS = [['casas', 'Entre casas'], ['vender', 'Vender al vendedor'], ['comprar', 'Comprar al vendedor'], ['fabricar', 'Fabricar (todas las profesiones)']] as const;
 
 export default function Oportunidades() {
   const [sub, setSub] = useState<(typeof SUBS)[number][0]>('casas');
@@ -484,6 +485,7 @@ export default function Oportunidades() {
       {sub === 'casas' && <EntreCasas />}
       {sub === 'vender' && <VenderAlVendedor />}
       {sub === 'comprar' && <ComprarAlVendedor />}
+      {sub === 'fabricar' && <FabricarTodas />}
     </section>
   );
 }

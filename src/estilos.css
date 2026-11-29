@@ -285,3 +285,35 @@ ul.se-usa { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .ayuda-pop { position: fixed; z-index: 60; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: var(--tarjeta); border: 1px solid var(--acento); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.5); color: var(--texto); font-size: 13px; font-weight: 400; line-height: 1.4; text-align: left; white-space: normal; text-transform: none; cursor: default; }
 .ayuda-pop b { color: var(--acento); }
 .ayuda-ej { color: var(--suave); }
+
+.nota-balance { font-size: 12px; margin: -4px 0 12px; }
+.balance-buzon .tarjetas .tarjeta .valor { overflow-wrap: anywhere; }
+
+/* ¿Cuándo se vende mejor? */
+.cuando { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.cuando-casa { min-width: 0; }
+.cuando-casa h4 { margin: 0 0 6px; }
+.cuando-casa p { margin: 6px 0; }
+.barras-horas { display: block; max-width: 420px; }
+
+/* Aviso de competencia en órdenes e Inicio */
+.aviso-competencia { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; background: #2a2312; border: 1px solid #5a4a1e; color: #f1dca4; border-radius: 8px; padding: 6px 10px; margin: 2px 0; }
+.aviso-competencia.comprable { background: #12261a; border-color: #1f5a33; color: #bfe8cb; }
+.aviso-competencia .muted { color: inherit; opacity: .8; }
+.aviso-competencia > span { flex: 1 1 260px; min-width: 0; }
+tr.fila-aviso td { padding-top: 0; border-top: 0; white-space: normal; }
+
+/* Material que también se fabrica */
+.consejo-mat { font-size: 12px; margin-top: 2px; color: var(--ok); font-weight: 400; }
+.consejo-mat.muted { color: var(--suave); }
+
+/* Resumen por profesión (Fabricar, todas) */
+.resumen-prof { margin-bottom: 14px; }
+.resumen-prof ul { margin: 0; padding-left: 0; }
+.resumen-prof li { margin: 3px 0; }
+.enlace-boton { background: none; border: 0; padding: 0; color: var(--acento); text-decoration: underline; cursor: pointer; font: inherit; }
+.enlace-boton.on { font-weight: 700; }
+@media (max-width: 639.98px) {
+  .balance-buzon .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .balance-buzon .tarjetas .valor { font-size: 1.1rem; }
+}

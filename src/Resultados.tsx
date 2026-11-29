@@ -6,7 +6,8 @@ import EntradaPrecio from './EntradaPrecio';
 import { RECETAS_ALQUIMIA } from './fabricar';
 import { NombreObjeto, Precio, horaMadrid, num, pct } from './formato';
 import { calcularResultados, ultimosDias } from './resultados';
-import { CASAS, CASA_IDS, type CasaId, type Lado, type Movimiento } from './tipos';
+import BalanceBuzon from './BalanceBuzon';
+import { CASAS, CASA_IDS, type Buzon, type CasaId, type Lado, type Movimiento } from './tipos';
 
 function aLocal(d: Date): string {
   const p = (n: number) => String(n).padStart(2, '0');
@@ -110,6 +111,8 @@ export default function Resultados({ datos, ahora }: { datos: Datos | null; ahor
   const [movs, setMovs] = useState<Movimiento[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [formAbierto, setFormAbierto] = useState(false);
+  const [buzon, setBuzon] = useState<Buzon[] | null>(null);
+  const [errorBuzon, setErrorBuzon] = useState<string | null>(null);
   const uid = sesion?.user.id;
 
   const cargar = useCallback(async () => {
@@ -118,6 +121,16 @@ export default function Resultados({ datos, ahora }: { datos: Datos | null; ahor
     else { setError(null); setMovs((r.data ?? []) as Movimiento[]); }
   }, []);
   useEffect(() => { if (uid) void cargar(); else setMovs(null); }, [uid, cargar]);
+  useEffect(() => {
+    if (!uid) { setBuzon(null); return; }
+    let vivo = true;
+    void supabase.from('buzon').select('*').order('t', { ascending: false }).limit(5000).then((r) => {
+      if (!vivo) return;
+      if (r.error) setErrorBuzon(r.error.message);
+      else { setErrorBuzon(null); setBuzon((r.data ?? []) as Buzon[]); }
+    });
+    return () => { vivo = false; };
+  }, [uid]);
 
   const res = useMemo(() => {
     if (!movs || !datos) return null;
@@ -138,6 +151,8 @@ export default function Resultados({ datos, ahora }: { datos: Datos | null; ahor
   return (
     <section>
       <h2>Resultados</h2>
+      <BalanceBuzon buzon={buzon} datos={datos} ahora={ahora} error={errorBuzon} />
+      <h3 style={{ marginTop: 22 }}>Apuntes a mano</h3>
       <div className="nota">
         Apunta lo que compras y vendes de verdad (desde Órdenes con "Marcar hecha", o a mano) y aquí verás cuánto ganas. El coste es la media ponderada de tus compras anteriores del objeto; las pociones fabricadas usan el coste de sus materiales.
       </div>

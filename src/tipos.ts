@@ -180,3 +180,24 @@ export interface Vigilado {
   nota: string | null;
   creado?: string;
 }
+
+export type TipoBuzon = 'vendida' | 'comprada' | 'caducada' | 'cancelada';
+
+/** Movimiento de subasta leído del buzón del juego (tabla `buzon`, lo sube el addon). Dinero en cobre. */
+export interface Buzon {
+  usuario?: string;
+  pj: string;
+  t: string;
+  tipo: TipoBuzon;
+  nombre: string;
+  n: number;
+  /** cobre que llegó en el correo (venta) o que se pagó (compra) */
+  dinero: number;
+  item: number | null;
+  casa: CasaId | null;
+  precio: number | null;
+  /** solo en vendidas: depósito devuelto */
+  deposito: number | null;
+  /** solo en vendidas: comisión de la casa */
+  comision: number | null;
+}

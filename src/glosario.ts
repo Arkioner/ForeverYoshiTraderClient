@@ -71,6 +71,11 @@ export const GLOSARIO = {
     texto: 'Unidades que puedes vender al día sin hundir el precio: una cuarta parte de las ventas diarias (el mismo criterio que "unidades sugeridas" y que Fabricar).',
     ejemplo: 'Si se venden 40 al día, unas 10 al día es una cantidad prudente; con 100 tendrías que bajar el precio.',
   },
+  deposito: {
+    titulo: 'Depósito',
+    texto: 'Lo que pagas por adelantado al publicar una subasta. Si se vende, te lo devuelven en el correo; si caduca o la cancelas, lo pierdes.',
+    ejemplo: 'Publicas con 2 plata de depósito: si vendes, vuelve; si caduca, esas 2 plata se pierden.',
+  },
 } satisfies Record<string, Entrada>;
 
 export type ClaveGlosario = keyof typeof GLOSARIO;
