@@ -748,6 +748,7 @@ export const EN: Record<string, string> = {
   "Total": "Total",
   "Compras que aún no se han vendido ni consumido en una fabricación, a su coste medio.": "Buys that haven't been sold or used in a craft yet, at their average cost.",
   "Invertido en existencias": "Invested in stock",
+  "Balance por día (hora de Madrid)": "Balance per day (Madrid time)",
   "Beneficio por día (14 días, hora de Madrid)": "Profit per day (14 days, Madrid time)",
   "Por objeto": "By item",
   "Todavía no hay movimientos apuntados.": "No entries logged yet.",

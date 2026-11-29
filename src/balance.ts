@@ -1,4 +1,5 @@
 import { comparar } from './i18n';
+import { claveDia, ultimosDias } from './resultados';
 import type { Buzon } from './tipos';
 
 export type Periodo = '24h' | '7' | '30' | 'todo';
@@ -83,11 +84,56 @@ export function referenciasDeposito(filas: Buzon[]) {
   };
 }
 
-export function calcularBalance(todas: Buzon[], ahoraMs: number, periodo: Periodo, pj: string | null): Balance {
+/** Filas del personaje y del periodo, y la estimación de depósito (calculada con todas las del personaje). */
+function filasDelPeriodo(todas: Buzon[], ahoraMs: number, periodo: Periodo, pj: string | null) {
   const delPj = pj ? todas.filter((f) => f.pj === pj) : todas;
   const desde = periodo === 'todo' ? -Infinity : ahoraMs - (periodo === '24h' ? 3600000 * 24 : Number(periodo) * 86400000);
   const filas = delPj.filter((f) => new Date(f.t).getTime() >= desde);
-  const estimar = referenciasDeposito(delPj);
+  return { delPj, filas, estimar: referenciasDeposito(delPj) };
+}
+
+/** Depósito de una subasta caducada o cancelada: el exacto del addon, o el estimado (null si no hay dato). */
+function depositoDe(f: Buzon, estimar: (f: Buzon) => number | null): number | null {
+  return f.deposito !== null && f.deposito !== undefined ? f.deposito : estimar(f);
+}
+
+/** Efecto de una fila en el balance (misma fórmula que `calcularBalance`). */
+function efectoBalance(f: Buzon, estimar: (f: Buzon) => number | null): number {
+  if (f.tipo === 'vendida' || f.tipo === 'vendedor_venta') return f.dinero;
+  if (f.tipo === 'comprada' || f.tipo === 'vendedor_compra') return -f.dinero;
+  if (f.tipo === 'caducada' || f.tipo === 'cancelada') return -(depositoDe(f, estimar) ?? 0);
+  return 0;
+}
+
+/**
+ * Balance por día (hora de Madrid) con los mismos filtros y fórmula que `calcularBalance`.
+ * Días: 24h = hoy y ayer; 7 y 30 = esos días; todo = desde el primer día con datos, como mucho 60.
+ * Lo que cae antes del primer día mostrado (el día parcial del borde de la ventana, o más de 60 días)
+ * se suma a ese primer día, para que la suma de los días coincida siempre con el balance del periodo.
+ */
+export function balancePorDia(todas: Buzon[], ahoraMs: number, periodo: Periodo, pj: string | null): { dias: string[]; valores: number[] } {
+  const { filas, estimar } = filasDelPeriodo(todas, ahoraMs, periodo, pj);
+  let n: number;
+  if (periodo === '24h') n = 2;
+  else if (periodo === 'todo') {
+    const hoy = Date.parse(`${claveDia(ahoraMs)}T00:00:00Z`);
+    let primero = hoy;
+    for (const f of filas) primero = Math.min(primero, Date.parse(`${claveDia(new Date(f.t).getTime())}T00:00:00Z`));
+    n = Math.min(60, Math.round((hoy - primero) / 86400000) + 1);
+  } else n = Number(periodo);
+  const dias = ultimosDias(ahoraMs, n);
+  const valores = dias.map(() => 0);
+  const indice = new Map(dias.map((d, i) => [d, i]));
+  for (const f of filas) {
+    const k = claveDia(new Date(f.t).getTime());
+    const i = indice.get(k) ?? (k < dias[0] ? 0 : dias.length - 1);
+    valores[i] += efectoBalance(f, estimar);
+  }
+  return { dias, valores };
+}
+
+export function calcularBalance(todas: Buzon[], ahoraMs: number, periodo: Periodo, pj: string | null): Balance {
+  const { delPj, filas, estimar } = filasDelPeriodo(todas, ahoraMs, periodo, pj);
   // el id del objeto solo viene en algunos correos: se reparte a todos los del mismo nombre
   const idDe = new Map<string, number>();
   for (const f of delPj) if (f.item !== null && !idDe.has(clave(f.nombre))) idDe.set(clave(f.nombre), f.item);
@@ -113,7 +159,7 @@ export function calcularBalance(todas: Buzon[], ahoraMs: number, periodo: Period
       if (f.tipo === 'caducada') { b.caducadas++; r.caducadas++; } else b.canceladas++;
       r.perdidas++;
       // Si el addon ya calculó el depósito (20 % del precio de vendedor × unidades en Horda), es exacto.
-      const d = f.deposito !== null && f.deposito !== undefined ? f.deposito : estimar(f);
+      const d = depositoDe(f, estimar);
       if (f.deposito !== null && f.deposito !== undefined) b.depositoExacto++;
       if (d === null) { b.sinDeposito++; r.sinDeposito++; }
       else { b.depositosPerdidos += d; r.depositoPerdido += d; }

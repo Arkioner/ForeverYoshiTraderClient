@@ -4,7 +4,8 @@ import { ocultarPersonaje, type Datos } from './datos';
 import { NombreObjeto, Precio, num, pct } from './formato';
 import { DetalleMovil, SelectorOrden, TarjetaMovil, ordenarPor, useEsMovil } from './movil';
 import { T, nombreObjeto as nombreIdioma, tr, trx } from './i18n';
-import { calcularBalance, personajes, type FilaBalance, type Periodo } from './balance';
+import Barras from './Barras';
+import { balancePorDia, calcularBalance, personajes, type FilaBalance, type Periodo } from './balance';
 import type { Buzon } from './tipos';
 import { FilaOperacion, type CtxTandas } from './TandasFabricacion';
 
@@ -46,6 +47,7 @@ export default function BalanceBuzon({ ctxTandas, buzon, datos, ahora, error, on
   const [errorOp, setErrorOp] = useState<string | null>(null);
   const pjs = useMemo(() => (buzon ? personajes(buzon) : []), [buzon]);
   const b = useMemo(() => (buzon ? calcularBalance(buzon, ahora, periodo, pjs.length > 1 && pj ? pj : null) : null), [buzon, ahora, periodo, pj, pjs.length]);
+  const porDia = useMemo(() => (buzon ? balancePorDia(buzon, ahora, periodo, pjs.length > 1 && pj ? pj : null) : null), [buzon, ahora, periodo, pj, pjs.length]);
   const operaciones = useMemo(() => {
     if (!buzon) return [];
     const desde = periodo === 'todo' ? -Infinity : ahora - (periodo === '24h' ? 1 : Number(periodo)) * 86400000;
@@ -123,6 +125,12 @@ export default function BalanceBuzon({ ctxTandas, buzon, datos, ahora, error, on
             <div className="tarjeta"><div className="muted">{tr('Depósitos perdidos')} <Ayuda t="deposito" /></div><div className="valor"><Precio v={b.depositosPerdidos} /></div></div>
             <div className="tarjeta"><div className="muted">{tr('Balance')}</div><div className="valor"><Balanceo v={b.balance} /></div></div>
           </div>
+          {porDia && (
+            <div className="tarjeta">
+              <h3>{tr('Balance por día (hora de Madrid)')}</h3>
+              <Barras dias={porDia.dias} valores={porDia.valores} etiqueta={tr('Balance por día (hora de Madrid)')} />
+            </div>
+          )}
           <p className="muted nota-balance">
             {tr('Balance = ingresado + vendido al vendedor - gastado - comprado al vendedor - depósitos perdidos. Las ventas y compras a vendedores (NPC) no son subastas: no entran en el % vendido. Las comisiones ya vienen descontadas de lo ingresado: se muestran solo como dato, no se restan otra vez.')}{' '}
             {tr('El depósito de las subastas caducadas o canceladas es exacto cuando el addon lo calcula (el 20 % del precio de vendedor × unidades, en Horda). Si no viene calculado, se estima con el depósito por unidad de tus ventas del mismo objeto y casa (o de cualquier casa si no hay).')}
