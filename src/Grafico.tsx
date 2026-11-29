@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CASAS, CASA_IDS, type CasaId, type HistorialFila } from './tipos';
 import { horaMadrid, num, precioTexto } from './formato';
+import { tr } from './i18n';
 
 const H = 3600000;
 const COLOR: Record<CasaId, string> = { 113: '#e5604d', 116: '#4aa3df' };
@@ -81,7 +82,7 @@ export default function Grafico({ filas, finMs, habitual }: { filas: HistorialFi
     return v.length ? Math.max(...v) : null;
   }, [finMs]);
   const d = useMemo(() => construir(filas, fin), [filas, fin]);
-  if (!d) return <p className="muted">Sin historial para este objeto.</p>;
+  if (!d) return <p className="muted">{tr('Sin historial para este objeto.')}</p>;
 
   const mIzq = w < 520 ? 78 : 104;
   const mDer = 12;
@@ -134,15 +135,15 @@ export default function Grafico({ filas, finMs, habitual }: { filas: HistorialFi
       <div className="leyenda">
         {CASA_IDS.map((c) => (
           <span key={c}>
-            <i style={{ borderColor: COLOR[c] }} />{CASAS[c].nombre}: precio mín{' '}
-            <i style={{ borderColor: COLOR[c], borderTopStyle: 'dashed', marginLeft: 8 }} />mediana
-            {habitual?.[c] ? <><i style={{ borderColor: COLOR[c], borderTopStyle: 'dotted', borderTopWidth: 3, marginLeft: 8 }} />habitual</> : null}
+            <i style={{ borderColor: COLOR[c] }} />{CASAS[c].nombre}: {tr('precio mín')}{' '}
+            <i style={{ borderColor: COLOR[c], borderTopStyle: 'dashed', marginLeft: 8 }} />{tr('mediana')}
+            {habitual?.[c] ? <><i style={{ borderColor: COLOR[c], borderTopStyle: 'dotted', borderTopWidth: 3, marginLeft: 8 }} />{tr('habitual')}</> : null}
           </span>
         ))}
       </div>
       <div className="grafico-caja" ref={caja}>
         <svg viewBox={`0 0 ${w} ${H_TOT}`} width={w} height={H_TOT} role="img"
-          aria-label="Historial de precios y ventas" onPointerMove={mueve} onPointerLeave={() => setHover(null)} style={{ touchAction: 'pan-y' }}>
+          aria-label={tr('Historial de precios y ventas')} onPointerMove={mueve} onPointerLeave={() => setHover(null)} style={{ touchAction: 'pan-y' }}>
           {ticksY.map((v, k) => (
             <g key={k}>
               <line x1={mIzq} x2={w - mDer} y1={yP(v)} y2={yP(v)} stroke="#2a2f3a" />
@@ -162,7 +163,7 @@ export default function Grafico({ filas, finMs, habitual }: { filas: HistorialFi
               <path d={trazo(d.series[c].map((p) => p.precio), xi, yP)} fill="none" stroke={COLOR[c]} strokeWidth="2" />
             </g>
           ))}
-          <text x={mIzq} y={14 + hP + gap - 8} fontSize="11" fill="#9aa1ad">Unidades vendidas por hora</text>
+          <text x={mIzq} y={14 + hP + gap - 8} fontSize="11" fill="#9aa1ad">{tr('Unidades vendidas por hora')}</text>
           <line x1={mIzq} x2={w - mDer} y1={yB0} y2={yB0} stroke="#2a2f3a" />
           <text x={mIzq - 6} y={yB0} textAnchor="end" fontSize="11" fill="#9aa1ad">0</text>
           <text x={mIzq - 6} y={yB0 - hB + 10} textAnchor="end" fontSize="11" fill="#9aa1ad">{num(maxV)}</text>
@@ -187,15 +188,15 @@ export default function Grafico({ filas, finMs, habitual }: { filas: HistorialFi
               return (
                 <div key={c} style={{ color: COLOR[c] }}>
                   {CASAS[c].nombre}:{' '}
-                  {p.listadas === 0 ? 'nada en venta' : p.precio === null ? 'sin datos' : `mín ${precioTexto(p.precio)} · med ${precioTexto(p.mediana)} · ${num(p.listadas)} en venta`}
-                  {' · '}{num(p.vend)} vendidas
+                  {p.listadas === 0 ? tr('nada en venta') : p.precio === null ? tr('sin datos') : tr('mín {min} · med {med} · {n} en venta', { min: precioTexto(p.precio), med: precioTexto(p.mediana), n: num(p.listadas) })}
+                  {' · '}{tr('{n} vendidas', { n: num(p.vend) })}
                 </div>
               );
             })}
           </div>
         )}
       </div>
-      <p className="muted" style={{ fontSize: 12 }}>Horas en horario de Madrid. Si falta una hora se mantiene el valor anterior; si no hay nada en venta, la línea se corta.</p>
+      <p className="muted" style={{ fontSize: 12 }}>{tr('Horas en horario de Madrid. Si falta una hora se mantiene el valor anterior; si no hay nada en venta, la línea se corta.')}</p>
     </div>
   );
 }

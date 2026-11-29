@@ -1,3 +1,4 @@
+import { comparar } from './i18n';
 import type { Buzon } from './tipos';
 
 export type Periodo = '7' | '30' | 'todo';
@@ -107,5 +108,5 @@ export function calcularBalance(todas: Buzon[], ahoraMs: number, periodo: Period
 }
 
 export function personajes(filas: Buzon[]): string[] {
-  return [...new Set(filas.map((f) => f.pj))].sort((a, b) => a.localeCompare(b, 'es'));
+  return [...new Set(filas.map((f) => f.pj))].sort(comparar);
 }

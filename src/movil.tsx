@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { comparar, tr } from './i18n';
 
 const CONSULTA = '(max-width: 639.98px)';
 
@@ -31,7 +32,7 @@ export function ordenarPor<T>(items: T[], valor: (x: T) => number | string | nul
       if (a.v === null && b.v === null) return 0;
       if (a.v === null) return 1;
       if (b.v === null) return -1;
-      if (typeof a.v === 'string' || typeof b.v === 'string') return String(a.v).localeCompare(String(b.v), 'es') * dir;
+      if (typeof a.v === 'string' || typeof b.v === 'string') return comparar(String(a.v), String(b.v)) * dir;
       return (a.v - b.v) * dir;
     })
     .map((e) => e.x);
@@ -46,12 +47,12 @@ export function SelectorOrden({ opciones, k, desc, onCambio, onDir }: {
 }) {
   return (
     <div className="ordenar-movil">
-      <label>Ordenar por
+      <label>{tr('Ordenar por')}
         <select value={k} onChange={(e) => onCambio(e.target.value)}>
-          {opciones.map((o) => <option key={o.k} value={o.k}>{o.titulo}</option>)}
+          {opciones.map((o) => <option key={o.k} value={o.k}>{tr(o.titulo)}</option>)}
         </select>
       </label>
-      <button type="button" onClick={onDir} aria-label={desc ? 'De mayor a menor' : 'De menor a mayor'} title={desc ? 'De mayor a menor' : 'De menor a mayor'}>{desc ? '▼' : '▲'}</button>
+      <button type="button" onClick={onDir} aria-label={desc ? tr('De mayor a menor') : tr('De menor a mayor')} title={desc ? tr('De mayor a menor') : tr('De menor a mayor')}>{desc ? '▼' : '▲'}</button>
     </div>
   );
 }
@@ -108,7 +109,7 @@ export function TarjetaMovil({ titulo, cifras, extra, acciones, detalle }: {
       {acciones && <div className="tm-acciones">{acciones}</div>}
       {detalle && (
         <>
-          <button type="button" className="tm-mas" aria-expanded={abierta} onClick={() => setAbierta((a) => !a)}>{abierta ? 'Menos ▴' : 'Más ▾'}</button>
+          <button type="button" className="tm-mas" aria-expanded={abierta} onClick={() => setAbierta((a) => !a)}>{abierta ? tr('Menos ▴') : tr('Más ▾')}</button>
           {abierta && <div className="tm-detalle">{detalle}</div>}
         </>
       )}

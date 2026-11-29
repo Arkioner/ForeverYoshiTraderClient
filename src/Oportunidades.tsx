@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useDatosCtx, useSesion } from './contexto';
-import { arbitrajesEntreCasas, comprasAlVendedor, type Arbitraje, type CompraAlVendedor, type VentaAlVendedor, edadMs, filtrarArbitrajes, normalizar, ventasAlVendedor } from './calculos';
+import { arbitrajesEntreCasas, coincideNombre, comprasAlVendedor, type Arbitraje, type CompraAlVendedor, type VentaAlVendedor, edadMs, filtrarArbitrajes, normalizar, ventasAlVendedor } from './calculos';
 import { RECETAS_ALQUIMIA } from './fabricar';
 import { Fiabilidad, NombreObjeto, Precio, duracion, num, partesPrecio, pct } from './formato';
 import { supabase } from './datos';
@@ -8,6 +8,7 @@ import { CASAS, type Objeto, type VendedorItem } from './tipos';
 import Estrella from './Estrella';
 import FabricarTodas from './FabricarTodas';
 import { DetalleMovil, TarjetaMovil, useEsMovil, useOrden } from './movil';
+import { T, tr, trx } from './i18n';
 
 const POR_PAGINA = 100;
 
@@ -24,45 +25,45 @@ function EntreCasas() {
   const filtradas = useMemo(() => filtrarArbitrajes(todas, margenMin, ventasMin, soloFiable), [todas, margenMin, ventasMin, soloFiable]);
   const movil = useEsMovil();
   const { ordenados: filas, selector } = useOrden(filtradas, [
-    { k: 'beneficio', titulo: 'Beneficio estimado', valor: (x: Arbitraje) => x.beneficio },
-    { k: 'margen', titulo: 'Margen', valor: (x: Arbitraje) => x.margen },
-    { k: 'neto', titulo: 'Neto por unidad', valor: (x: Arbitraje) => x.neto },
-    { k: 'unidades', titulo: 'Unidades sugeridas', valor: (x: Arbitraje) => x.unidades },
-    { k: 'compra', titulo: 'Precio de compra', valor: (x: Arbitraje) => x.compra, desc: false },
+    { k: 'beneficio', titulo: T('Beneficio estimado'), valor: (x: Arbitraje) => x.beneficio },
+    { k: 'margen', titulo: T('Margen'), valor: (x: Arbitraje) => x.margen },
+    { k: 'neto', titulo: T('Neto por unidad'), valor: (x: Arbitraje) => x.neto },
+    { k: 'unidades', titulo: T('Unidades sugeridas'), valor: (x: Arbitraje) => x.unidades },
+    { k: 'compra', titulo: T('Precio de compra'), valor: (x: Arbitraje) => x.compra, desc: false },
   ], 'beneficio');
 
   const paginas = Math.max(1, Math.ceil(filas.length / POR_PAGINA));
   const pag = Math.min(pagina, paginas - 1);
   const visibles = filas.slice(pag * POR_PAGINA, (pag + 1) * POR_PAGINA);
   const tip = {
-    objeto: 'Objeto a comprar en una casa y vender en la otra.',
-    comprar: 'Casa donde está más barato. Debajo, hace cuánto se actualizó su dato.',
-    compra: 'Precio máximo al que comprar. Si en el juego está más caro, no compres.',
-    vender: 'Casa donde lo venderías.',
-    venta: 'Precio al que se espera vender: la media de lo vendido allí o, si aún no hay ventas, la mediana (marcada con *).',
-    neto: 'Lo que te queda por unidad tras la comisión de la casa de venta, el correo y lo que pagaste.',
-    margen: 'Neto dividido entre el precio de compra.',
-    unid: 'Máximo recomendado: lo menor entre lo que hay barato para comprar y lo que se vende por día en destino.',
-    benef: 'Neto por unidad × unidades sugeridas.',
-    fiab: 'Fiabilidad de los datos de la casa donde vendes.',
+    objeto: tr('Objeto a comprar en una casa y vender en la otra.'),
+    comprar: tr('Casa donde está más barato. Debajo, hace cuánto se actualizó su dato.'),
+    compra: tr('Precio máximo al que comprar. Si en el juego está más caro, no compres.'),
+    vender: tr('Casa donde lo venderías.'),
+    venta: tr('Precio al que se espera vender: la media de lo vendido allí o, si aún no hay ventas, la mediana (marcada con *).'),
+    neto: tr('Lo que te queda por unidad tras la comisión de la casa de venta, el correo y lo que pagaste.'),
+    margen: tr('Neto dividido entre el precio de compra.'),
+    unid: tr('Máximo recomendado: lo menor entre lo que hay barato para comprar y lo que se vende por día en destino.'),
+    benef: tr('Neto por unidad × unidades sugeridas.'),
+    fiab: tr('Fiabilidad de los datos de la casa donde vendes.'),
   };
 
   return (
     <div>
-      <div className="nota"><b>Compra solo hasta el precio de compra indicado. Si en el juego está más caro, no compres.</b></div>
+      <div className="nota"><b>{tr('Compra solo hasta el precio de compra indicado. Si en el juego está más caro, no compres.')}</b></div>
       <div className="filtros">
-        <label>Margen mínimo (%)
+        <label>{tr('Margen mínimo (%)')}
           <input type="number" min={0} value={margenMin} onChange={(e) => { setMargenMin(Number(e.target.value) || 0); setPagina(0); }} />
         </label>
-        <label>Ventas/día mínimas en destino
+        <label>{tr('Ventas/día mínimas en destino')}
           <input type="number" min={0} step={0.5} value={ventasMin} onChange={(e) => { setVentasMin(Number(e.target.value) || 0); setPagina(0); }} />
         </label>
         <label className="check">
           <input type="checkbox" checked={soloFiable} onChange={(e) => { setSoloFiable(e.target.checked); setPagina(0); }} />
-          Solo fiabilidad media o alta en destino
+          {tr('Solo fiabilidad media o alta en destino')}
         </label>
       </div>
-      <div className="pie-tabla"><span>{num(filas.length)} oportunidades</span></div>
+      <div className="pie-tabla"><span>{tr('{n} oportunidades', { n: num(filas.length) })}</span></div>
       {movil && selector}
       {movil ? (
         <div>
@@ -70,39 +71,39 @@ function EntreCasas() {
             <TarjetaMovil key={`${x.item}-${x.origen.casa}`}
               titulo={<><Estrella item={x.item} /><a href={`#objeto/${x.item}`} className="enlace-objeto"><NombreObjeto id={x.item} objeto={datos.objetos.get(x.item)} /></a></>}
               cifras={[
-                { etiqueta: 'Comprar en → vender en', valor: <span className="texto-cifra">{CASAS[x.origen.casa].nombre} → {CASAS[x.destino.casa].nombre}</span> },
-                { etiqueta: 'Margen', valor: pct(x.margen) },
-                { etiqueta: 'Beneficio', valor: <Precio v={Math.round(x.beneficio)} /> },
+                { etiqueta: tr('Comprar en → vender en'), valor: <span className="texto-cifra">{CASAS[x.origen.casa].nombre} → {CASAS[x.destino.casa].nombre}</span> },
+                { etiqueta: tr('Margen'), valor: pct(x.margen) },
+                { etiqueta: tr('Beneficio'), valor: <Precio v={Math.round(x.beneficio)} /> },
               ]}
-              acciones={<button onClick={() => abrirOrden({ item: x.item, casa: x.origen.casa, lado: 'comprar' })}>Crear orden</button>}
+              acciones={<button onClick={() => abrirOrden({ item: x.item, casa: x.origen.casa, lado: 'comprar' })}>{tr('Crear orden')}</button>}
               detalle={<DetalleMovil filas={[
-                { etiqueta: 'Precio compra', valor: <Precio v={x.compra} /> },
-                { etiqueta: 'Venta esperada', valor: <><Precio v={Math.round(x.venta)} />{x.ventaPorMediana ? '*' : ''}</> },
-                { etiqueta: 'Neto/u', valor: <Precio v={Math.round(x.neto)} /> },
-                { etiqueta: 'Unidades sugeridas', valor: num(x.unidades) },
-                { etiqueta: 'Fiabilidad destino', valor: <Fiabilidad r={x.destino} /> },
-                { etiqueta: 'Dato de compra', valor: <span className={edadMs(x.origen, ahora) > 3 * 3600000 ? 'neg' : ''}>hace {duracion(edadMs(x.origen, ahora))}</span> },
+                { etiqueta: tr('Precio compra'), valor: <Precio v={x.compra} /> },
+                { etiqueta: tr('Venta esperada'), valor: <><Precio v={Math.round(x.venta)} />{x.ventaPorMediana ? '*' : ''}</> },
+                { etiqueta: tr('Neto/u'), valor: <Precio v={Math.round(x.neto)} /> },
+                { etiqueta: tr('Unidades sugeridas'), valor: num(x.unidades) },
+                { etiqueta: tr('Fiabilidad destino'), valor: <Fiabilidad r={x.destino} /> },
+                { etiqueta: tr('Dato de compra'), valor: <span className={edadMs(x.origen, ahora) > 3 * 3600000 ? 'neg' : ''}>{tr('hace {t}', { t: duracion(edadMs(x.origen, ahora)) })}</span> },
               ]} />}
             />
           ))}
-          {visibles.length === 0 && <p className="muted">No hay oportunidades con estos filtros.</p>}
+          {visibles.length === 0 && <p className="muted">{tr('No hay oportunidades con estos filtros.')}</p>}
         </div>
       ) : (
       <div className="tabla-caja">
         <table>
           <thead>
             <tr>
-              <th className="izq" title={tip.objeto}>Objeto</th>
-              <th className="izq" title={tip.comprar}>Comprar en</th>
-              <th title={tip.compra}>Precio compra</th>
-              <th className="izq" title={tip.vender}>Vender en</th>
-              <th title={tip.venta}>Venta esperada</th>
-              <th title={tip.neto}>Neto/u</th>
-              <th title={tip.margen}>Margen</th>
-              <th title={tip.unid}>Unidades sugeridas</th>
-              <th title={tip.benef}>Beneficio estimado</th>
-              <th title={tip.fiab}>Fiabilidad destino</th>
-              <th title="Deja una orden de compra en la casa donde está más barato.">Orden</th>
+              <th className="izq" title={tip.objeto}>{tr('Objeto')}</th>
+              <th className="izq" title={tip.comprar}>{tr('Comprar en')}</th>
+              <th title={tip.compra}>{tr('Precio compra')}</th>
+              <th className="izq" title={tip.vender}>{tr('Vender en')}</th>
+              <th title={tip.venta}>{tr('Venta esperada')}</th>
+              <th title={tip.neto}>{tr('Neto/u')}</th>
+              <th title={tip.margen}>{tr('Margen')}</th>
+              <th title={tip.unid}>{tr('Unidades sugeridas')}</th>
+              <th title={tip.benef}>{tr('Beneficio estimado')}</th>
+              <th title={tip.fiab}>{tr('Fiabilidad destino')}</th>
+              <th title={tr('Deja una orden de compra en la casa donde está más barato.')}>{tr('Orden')}</th>
             </tr>
           </thead>
           <tbody>
@@ -111,7 +112,7 @@ function EntreCasas() {
               return (
                 <tr key={`${x.item}-${x.origen.casa}`} onClick={() => { window.location.hash = `#objeto/${x.item}`; }}>
                   <td className="izq"><Estrella item={x.item} /><NombreObjeto id={x.item} objeto={datos.objetos.get(x.item)} /></td>
-                  <td className="izq">{CASAS[x.origen.casa].nombre} <span className={cm > 3 * 3600000 ? 'neg' : 'muted'}>(hace {duracion(cm)})</span></td>
+                  <td className="izq">{CASAS[x.origen.casa].nombre} <span className={cm > 3 * 3600000 ? 'neg' : 'muted'}>({tr('hace {t}', { t: duracion(cm) })})</span></td>
                   <td><Precio v={x.compra} /></td>
                   <td className="izq">{CASAS[x.destino.casa].nombre}</td>
                   <td><Precio v={Math.round(x.venta)} />{x.ventaPorMediana ? '*' : ''}</td>
@@ -120,22 +121,22 @@ function EntreCasas() {
                   <td>{num(x.unidades)}</td>
                   <td><Precio v={Math.round(x.beneficio)} /></td>
                   <td><Fiabilidad r={x.destino} /></td>
-                  <td><button onClick={(e) => { e.stopPropagation(); abrirOrden({ item: x.item, casa: x.origen.casa, lado: 'comprar' }); }}>Crear orden</button></td>
+                  <td><button onClick={(e) => { e.stopPropagation(); abrirOrden({ item: x.item, casa: x.origen.casa, lado: 'comprar' }); }}>{tr('Crear orden')}</button></td>
                 </tr>
               );
             })}
             {visibles.length === 0 && (
-              <tr><td colSpan={11} className="izq muted">No hay oportunidades con estos filtros.</td></tr>
+              <tr><td colSpan={11} className="izq muted">{tr('No hay oportunidades con estos filtros.')}</td></tr>
             )}
           </tbody>
         </table>
       </div>
       )}
       <div className="pie-tabla">
-        <span>Página {pag + 1} de {paginas} · * = sin ventas registradas, se usa la mediana</span>
+        <span>{tr('Página {a} de {b}', { a: pag + 1, b: paginas })} · {tr('* = sin ventas registradas, se usa la mediana')}</span>
         <span>
-          <button disabled={pag === 0} onClick={() => setPagina(pag - 1)}>Anterior</button>{' '}
-          <button disabled={pag >= paginas - 1} onClick={() => setPagina(pag + 1)}>Siguiente</button>
+          <button disabled={pag === 0} onClick={() => setPagina(pag - 1)}>{tr('Anterior')}</button>{' '}
+          <button disabled={pag >= paginas - 1} onClick={() => setPagina(pag + 1)}>{tr('Siguiente')}</button>
         </span>
       </div>
     </div>
@@ -149,20 +150,20 @@ function VenderAlVendedor() {
   const filtradas = useMemo(() => ventasAlVendedor(datos.resumen, datos.objetos, minPlata * 100).slice(0, 300), [datos, minPlata]);
   const movil = useEsMovil();
   const { ordenados: filas, selector } = useOrden(filtradas, [
-    { k: 'total', titulo: 'Beneficio total', valor: (x: VentaAlVendedor) => x.beneficioTotal },
-    { k: 'unidad', titulo: 'Beneficio por unidad', valor: (x: VentaAlVendedor) => x.beneficioUnidad },
-    { k: 'unidades', titulo: 'Unidades', valor: (x: VentaAlVendedor) => x.unidades },
-    { k: 'precio', titulo: 'Precio de subasta', valor: (x: VentaAlVendedor) => x.precioSubasta, desc: false },
+    { k: 'total', titulo: T('Beneficio total'), valor: (x: VentaAlVendedor) => x.beneficioTotal },
+    { k: 'unidad', titulo: T('Beneficio por unidad'), valor: (x: VentaAlVendedor) => x.beneficioUnidad },
+    { k: 'unidades', titulo: T('Unidades'), valor: (x: VentaAlVendedor) => x.unidades },
+    { k: 'precio', titulo: T('Precio de subasta'), valor: (x: VentaAlVendedor) => x.precioSubasta, desc: false },
   ], 'total');
   return (
     <div>
-      <div className="nota"><b>Compra solo mientras el precio de subasta siga por debajo de lo que paga el vendedor.</b></div>
+      <div className="nota"><b>{tr('Compra solo mientras el precio de subasta siga por debajo de lo que paga el vendedor.')}</b></div>
       <div className="filtros">
-        <label>Beneficio total mínimo (plata)
+        <label>{tr('Beneficio total mínimo (plata)')}
           <input type="number" min={0} value={minPlata} onChange={(e) => setMinPlata(Number(e.target.value) || 0)} />
         </label>
       </div>
-      <div className="pie-tabla"><span>{num(filas.length)} oportunidades (máx. 300)</span></div>
+      <div className="pie-tabla"><span>{tr('{n} oportunidades (máx. 300)', { n: num(filas.length) })}</span></div>
       {movil && selector}
       {movil ? (
         <div>
@@ -170,35 +171,35 @@ function VenderAlVendedor() {
             <TarjetaMovil key={`${x.r.casa}-${x.r.item}`}
               titulo={<><Estrella item={x.r.item} /><a href={`#objeto/${x.r.item}`} className="enlace-objeto"><NombreObjeto id={x.r.item} objeto={datos.objetos.get(x.r.item)} /></a></>}
               cifras={[
-                { etiqueta: 'Precio subasta', valor: <Precio v={x.precioSubasta} /> },
-                { etiqueta: 'Paga el vendedor', valor: <Precio v={x.paga} /> },
-                { etiqueta: 'Beneficio total', valor: <Precio v={Math.round(x.beneficioTotal)} /> },
+                { etiqueta: tr('Precio subasta'), valor: <Precio v={x.precioSubasta} /> },
+                { etiqueta: tr('Paga el vendedor'), valor: <Precio v={x.paga} /> },
+                { etiqueta: tr('Beneficio total'), valor: <Precio v={Math.round(x.beneficioTotal)} /> },
               ]}
-              acciones={<button onClick={() => abrirOrden({ item: x.r.item, casa: x.r.casa, lado: 'comprar', precio: x.paga - 1 })}>Crear orden</button>}
+              acciones={<button onClick={() => abrirOrden({ item: x.r.item, casa: x.r.casa, lado: 'comprar', precio: x.paga - 1 })}>{tr('Crear orden')}</button>}
               detalle={<DetalleMovil filas={[
-                { etiqueta: 'Casa', valor: CASAS[x.r.casa].nombre },
-                { etiqueta: 'Beneficio/u', valor: <Precio v={x.beneficioUnidad} /> },
-                { etiqueta: 'Unidades', valor: num(x.unidades) },
-                { etiqueta: 'Edad del dato', valor: <span className={edadMs(x.r, ahora) > 3 * 3600000 ? 'neg' : ''}>{duracion(edadMs(x.r, ahora))}</span> },
+                { etiqueta: tr('Casa'), valor: CASAS[x.r.casa].nombre },
+                { etiqueta: tr('Beneficio/u'), valor: <Precio v={x.beneficioUnidad} /> },
+                { etiqueta: tr('Unidades'), valor: num(x.unidades) },
+                { etiqueta: tr('Edad del dato'), valor: <span className={edadMs(x.r, ahora) > 3 * 3600000 ? 'neg' : ''}>{duracion(edadMs(x.r, ahora))}</span> },
               ]} />}
             />
           ))}
-          {filas.length === 0 && <p className="muted">No hay oportunidades con este filtro.</p>}
+          {filas.length === 0 && <p className="muted">{tr('No hay oportunidades con este filtro.')}</p>}
         </div>
       ) : (
       <div className="tabla-caja">
         <table>
           <thead>
             <tr>
-              <th className="izq">Objeto</th>
-              <th className="izq">Casa</th>
-              <th title="Precio mínimo ahora en la subasta.">Precio subasta</th>
-              <th title="Lo que te paga el vendedor del juego por unidad.">Paga el vendedor</th>
-              <th title="Lo que ganas por unidad: lo que paga el vendedor menos el precio de subasta.">Beneficio/u</th>
-              <th title="Solo las más baratas; al comprar el precio sube.">Unidades</th>
-              <th title="(Paga el vendedor - precio mínimo) × unidades. Aproximado: al comprar el precio sube.">Beneficio total aprox.</th>
-              <th title="Hace cuánto se actualizó el dato.">Edad</th>
-              <th>Orden</th>
+              <th className="izq">{tr('Objeto')}</th>
+              <th className="izq">{tr('Casa')}</th>
+              <th title={tr('Precio mínimo ahora en la subasta.')}>{tr('Precio subasta')}</th>
+              <th title={tr('Lo que te paga el vendedor del juego por unidad.')}>{tr('Paga el vendedor')}</th>
+              <th title={tr('Lo que ganas por unidad: lo que paga el vendedor menos el precio de subasta.')}>{tr('Beneficio/u')}</th>
+              <th title={tr('Solo las más baratas; al comprar el precio sube.')}>{tr('Unidades')}</th>
+              <th title={tr('(Paga el vendedor - precio mínimo) × unidades. Aproximado: al comprar el precio sube.')}>{tr('Beneficio total aprox.')}</th>
+              <th title={tr('Hace cuánto se actualizó el dato.')}>{tr('Edad')}</th>
+              <th>{tr('Orden')}</th>
             </tr>
           </thead>
           <tbody>
@@ -214,11 +215,11 @@ function VenderAlVendedor() {
                   <td>{num(x.unidades)}</td>
                   <td><Precio v={Math.round(x.beneficioTotal)} /></td>
                   <td className={ed > 3 * 3600000 ? 'neg' : 'muted'}>{duracion(ed)}</td>
-                  <td><button onClick={(e) => { e.stopPropagation(); abrirOrden({ item: x.r.item, casa: x.r.casa, lado: 'comprar', precio: x.paga - 1 }); }}>Crear orden</button></td>
+                  <td><button onClick={(e) => { e.stopPropagation(); abrirOrden({ item: x.r.item, casa: x.r.casa, lado: 'comprar', precio: x.paga - 1 }); }}>{tr('Crear orden')}</button></td>
                 </tr>
               );
             })}
-            {filas.length === 0 && <tr><td colSpan={9} className="izq muted">No hay oportunidades con este filtro.</td></tr>}
+            {filas.length === 0 && <tr><td colSpan={9} className="izq muted">{tr('No hay oportunidades con este filtro.')}</td></tr>}
           </tbody>
         </table>
       </div>
@@ -260,27 +261,27 @@ function FormVendedor({ ini, onCerrar, onGuardado }: { ini: BorradorVendedor; on
   };
   return (
     <div className="fondo-modal" onMouseDown={(e) => { if (e.target === e.currentTarget) onCerrar(); }}>
-      <div className="modal" role="dialog" aria-label="Objeto que vende un vendedor">
-        <h2>Lo vende un vendedor</h2>
+      <div className="modal" role="dialog" aria-label={tr('Objeto que vende un vendedor')}>
+        <h2>{tr('Lo vende un vendedor')}</h2>
         <p><NombreObjeto id={ini.item} objeto={datos.objetos.get(ini.item)} /></p>
         <div className="campo">
-          Precio al que lo vende el vendedor (por unidad)
+          {tr('Precio al que lo vende el vendedor (por unidad)')}
           <div className="precio-input">
-            <input type="number" min={0} aria-label="Oro" value={oro} onChange={(e) => setOro(e.target.value)} /><span className="oro">oro</span>
-            <input type="number" min={0} max={99} aria-label="Plata" value={plata} onChange={(e) => setPlata(e.target.value)} /><span className="plata">plata</span>
-            <input type="number" min={0} max={99} aria-label="Cobre" value={cobre} onChange={(e) => setCobre(e.target.value)} /><span className="cobre">cobre</span>
+            <input type="number" min={0} aria-label={tr('Oro')} value={oro} onChange={(e) => setOro(e.target.value)} /><span className="oro">{tr('oro')}</span>
+            <input type="number" min={0} max={99} aria-label={tr('Plata')} value={plata} onChange={(e) => setPlata(e.target.value)} /><span className="plata">{tr('plata')}</span>
+            <input type="number" min={0} max={99} aria-label={tr('Cobre')} value={cobre} onChange={(e) => setCobre(e.target.value)} /><span className="cobre">{tr('cobre')}</span>
           </div>
         </div>
         <label className="campo check">
-          <input type="checkbox" checked={limitado} onChange={(e) => setLimitado(e.target.checked)} /> Existencias limitadas
+          <input type="checkbox" checked={limitado} onChange={(e) => setLimitado(e.target.checked)} /> {tr('Existencias limitadas')}
         </label>
-        <label className="campo">Nota (opcional)
+        <label className="campo">{tr('Nota (opcional)')}
           <input type="text" maxLength={200} value={nota} onChange={(e) => setNota(e.target.value)} />
         </label>
-        {error && <div className="error">No se pudo guardar: {error}</div>}
+        {error && <div className="error">{tr('No se pudo guardar: {error}', { error })}</div>}
         <div className="modal-pie">
-          <button onClick={onCerrar}>Cancelar</button>
-          <button className="primario" disabled={guardando || precio <= 0 || !sesion} onClick={guardar}>{guardando ? 'Guardando...' : 'Guardar'}</button>
+          <button onClick={onCerrar}>{tr('Cancelar')}</button>
+          <button className="primario" disabled={guardando || precio <= 0 || !sesion} onClick={guardar}>{guardando ? tr('Guardando...') : tr('Guardar')}</button>
         </div>
       </div>
     </div>
@@ -322,17 +323,17 @@ function ComprarAlVendedor() {
   );
   const movil = useEsMovil();
   const { ordenados: filas, selector } = useOrden(filtradas, [
-    { k: 'oroDia', titulo: 'Oro/día', valor: (x: CompraAlVendedor) => x.oroDia },
-    { k: 'margen', titulo: 'Margen', valor: (x: CompraAlVendedor) => x.margen },
-    { k: 'neto', titulo: 'Neto por unidad', valor: (x: CompraAlVendedor) => x.neto },
-    { k: 'ventas', titulo: 'Ventas/día', valor: (x: CompraAlVendedor) => x.ventasDia },
+    { k: 'oroDia', titulo: T('Oro/día'), valor: (x: CompraAlVendedor) => x.oroDia },
+    { k: 'margen', titulo: T('Margen'), valor: (x: CompraAlVendedor) => x.margen },
+    { k: 'neto', titulo: T('Neto por unidad'), valor: (x: CompraAlVendedor) => x.neto },
+    { k: 'ventas', titulo: T('Ventas/día'), valor: (x: CompraAlVendedor) => x.ventasDia },
   ], 'oroDia');
   const encontrados = useMemo(() => {
     const q = normalizar(busca.trim());
     if (q.length < 2) return [];
     const out: Objeto[] = [];
     for (const o of datos.objetos.values()) {
-      if (String(o.id) === q || (o.nombre && normalizar(o.nombre).includes(q))) {
+      if (String(o.id) === q || coincideNombre(o, q)) {
         out.push(o);
         if (out.length >= 8) break;
       }
@@ -349,19 +350,19 @@ function ComprarAlVendedor() {
   return (
     <div>
       <div className="nota">
-        Solo se muestran objetos <b>confirmados</b> como vendidos por un vendedor (los añadidos a mano y los de las recetas de alquimia), con su precio real.
+        {trx('Solo se muestran objetos {conf} como vendidos por un vendedor (los añadidos a mano y los de las recetas de alquimia), con su precio real.', { conf: <b>{tr('confirmados')}</b> })}
       </div>
       <div className="filtros">
-        <label>Añadir objeto que vende un vendedor
-          <input type="search" value={busca} placeholder="Nombre o id" onChange={(e) => setBusca(e.target.value)} />
+        <label>{tr('Añadir objeto que vende un vendedor')}
+          <input type="search" value={busca} placeholder={tr('Nombre o id')} onChange={(e) => setBusca(e.target.value)} />
         </label>
         <label className="check">
           <input type="checkbox" checked={soloFiable} onChange={(e) => setSoloFiable(e.target.checked)} />
-          Solo fiabilidad media o alta
+          {tr('Solo fiabilidad media o alta')}
         </label>
         <label className="check">
           <input type="checkbox" checked={candidatos} onChange={(e) => setCandidatos(e.target.checked)} />
-          Ver candidatos sin confirmar
+          {tr('Ver candidatos sin confirmar')}
         </label>
       </div>
       {encontrados.length > 0 && (
@@ -370,18 +371,18 @@ function ComprarAlVendedor() {
             <div key={o.id} style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 4 }}>
               <NombreObjeto id={o.id} objeto={o} />
               <span className="muted">#{o.id}</span>
-              <button onClick={() => { abrirForm(o.id); setBusca(''); }}>Elegir</button>
+              <button onClick={() => { abrirForm(o.id); setBusca(''); }}>{tr('Elegir')}</button>
             </div>
           ))}
         </div>
       )}
       {candidatos && (
         <div className="avisos" role="alert">
-          <b>Ojo: Blizzard da un precio de vendedor para casi todos los objetos, aunque ningún vendedor los venda. Comprueba en el juego que un vendedor lo vende de verdad (y si tiene existencias limitadas) antes de fiarte.</b>
+          <b>{tr('Ojo: Blizzard da un precio de vendedor para casi todos los objetos, aunque ningún vendedor los venda. Comprueba en el juego que un vendedor lo vende de verdad (y si tiene existencias limitadas) antes de fiarte.')}</b>
         </div>
       )}
       {error && <div className="error" role="alert">{error}</div>}
-      <div className="pie-tabla"><span>{num(filas.length)} oportunidades (máx. 300)</span></div>
+      <div className="pie-tabla"><span>{tr('{n} oportunidades (máx. 300)', { n: num(filas.length) })}</span></div>
       {movil && selector}
       {movil ? (
         <div>
@@ -389,50 +390,50 @@ function ComprarAlVendedor() {
             <TarjetaMovil key={`${x.r.casa}-${x.r.item}`}
               titulo={<>
                 <Estrella item={x.r.item} /><a href={`#objeto/${x.r.item}`} className="enlace-objeto"><NombreObjeto id={x.r.item} objeto={datos.objetos.get(x.r.item)} /></a>
-                {x.confirmado ? <span className="verde"> · confirmado</span> : <span className="ambar"> · sin confirmar</span>}
-                {x.limitado && <span className="ambar"> · limitado</span>}
+                {x.confirmado ? <span className="verde"> {tr('· confirmado')}</span> : <span className="ambar"> {tr('· sin confirmar')}</span>}
+                {x.limitado && <span className="ambar"> {tr('· limitado')}</span>}
               </>}
               cifras={[
-                { etiqueta: 'Cuesta al vendedor', valor: <Precio v={x.compra} /> },
-                { etiqueta: 'Margen', valor: pct(x.margen) },
-                { etiqueta: 'Oro/día', valor: <Precio v={Math.round(x.oroDia)} /> },
+                { etiqueta: tr('Cuesta al vendedor'), valor: <Precio v={x.compra} /> },
+                { etiqueta: tr('Margen'), valor: pct(x.margen) },
+                { etiqueta: tr('Oro/día'), valor: <Precio v={Math.round(x.oroDia)} /> },
               ]}
               acciones={<>
                 {x.confirmado
-                  ? items.has(x.r.item) && <button className="peligro" onClick={() => void quitar(x.r.item)}>Quitar</button>
-                  : <button onClick={() => abrirForm(x.r.item)}>Lo vende un vendedor</button>}
-                <button onClick={() => abrirOrden({ item: x.r.item, casa: x.r.casa, lado: 'vender', precio: Math.round(x.ventaMedia * 0.9) })}>Crear orden</button>
+                  ? items.has(x.r.item) && <button className="peligro" onClick={() => void quitar(x.r.item)}>{tr('Quitar')}</button>
+                  : <button onClick={() => abrirForm(x.r.item)}>{tr('Lo vende un vendedor')}</button>}
+                <button onClick={() => abrirOrden({ item: x.r.item, casa: x.r.casa, lado: 'vender', precio: Math.round(x.ventaMedia * 0.9) })}>{tr('Crear orden')}</button>
               </>}
               detalle={<DetalleMovil filas={[
-                { etiqueta: 'Casa', valor: CASAS[x.r.casa].nombre },
-                { etiqueta: 'Se vende a (medio)', valor: <Precio v={Math.round(x.ventaMedia)} /> },
-                { etiqueta: 'Precio mín ahora', valor: <Precio v={x.r.precio_min} /> },
-                { etiqueta: 'Neto/u', valor: <Precio v={Math.round(x.neto)} /> },
-                { etiqueta: 'Ventas/día', valor: num(x.ventasDia, 1) },
-                { etiqueta: 'Unidades sugeridas', valor: num(x.unidades) },
-                { etiqueta: 'Edad del dato', valor: duracion(edadMs(x.r, ahora)) },
+                { etiqueta: tr('Casa'), valor: CASAS[x.r.casa].nombre },
+                { etiqueta: tr('Se vende a (medio)'), valor: <Precio v={Math.round(x.ventaMedia)} /> },
+                { etiqueta: tr('Precio mín ahora'), valor: <Precio v={x.r.precio_min} /> },
+                { etiqueta: tr('Neto/u'), valor: <Precio v={Math.round(x.neto)} /> },
+                { etiqueta: tr('Ventas/día'), valor: num(x.ventasDia, 1) },
+                { etiqueta: tr('Unidades sugeridas'), valor: num(x.unidades) },
+                { etiqueta: tr('Edad del dato'), valor: duracion(edadMs(x.r, ahora)) },
               ]} />}
             />
           ))}
-          {filas.length === 0 && <p className="muted">No hay oportunidades con estos filtros.</p>}
+          {filas.length === 0 && <p className="muted">{tr('No hay oportunidades con estos filtros.')}</p>}
         </div>
       ) : (
       <div className="tabla-caja">
         <table className="sinclic">
           <thead>
             <tr>
-              <th className="izq">Objeto</th>
-              <th className="izq">Casa</th>
-              <th title="Lo que cuesta comprarlo al vendedor.">Cuesta al vendedor</th>
-              <th title="Precio medio al que se ha vendido de verdad en la subasta.">Se vende a (medio)</th>
-              <th title="Precio mínimo ahora en la subasta.">Precio mín ahora</th>
-              <th title="Lo menor entre precio medio y mínimo actual, menos comisión, menos lo que cuesta al vendedor.">Neto/u</th>
-              <th title="Neto dividido entre lo que cuesta al vendedor.">Margen</th>
-              <th title="Unidades que se venden de media cada día.">Ventas/día</th>
-              <th title="El 25 % de las ventas diarias.">Unidades sugeridas</th>
-              <th title="Neto por unidad × unidades sugeridas.">Oro/día</th>
-              <th>Vendedor</th>
-              <th>Orden</th>
+              <th className="izq">{tr('Objeto')}</th>
+              <th className="izq">{tr('Casa')}</th>
+              <th title={tr('Lo que cuesta comprarlo al vendedor.')}>{tr('Cuesta al vendedor')}</th>
+              <th title={tr('Precio medio al que se ha vendido de verdad en la subasta.')}>{tr('Se vende a (medio)')}</th>
+              <th title={tr('Precio mínimo ahora en la subasta.')}>{tr('Precio mín ahora')}</th>
+              <th title={tr('Lo menor entre precio medio y mínimo actual, menos comisión, menos lo que cuesta al vendedor.')}>{tr('Neto/u')}</th>
+              <th title={tr('Neto dividido entre lo que cuesta al vendedor.')}>{tr('Margen')}</th>
+              <th title={tr('Unidades que se venden de media cada día.')}>{tr('Ventas/día')}</th>
+              <th title={tr('El 25 % de las ventas diarias.')}>{tr('Unidades sugeridas')}</th>
+              <th title={tr('Neto por unidad × unidades sugeridas.')}>{tr('Oro/día')}</th>
+              <th>{tr('Vendedor')}</th>
+              <th>{tr('Orden')}</th>
             </tr>
           </thead>
           <tbody>
@@ -440,8 +441,8 @@ function ComprarAlVendedor() {
               <tr key={`${x.r.casa}-${x.r.item}`}>
                 <td className="izq">
                   <Estrella item={x.r.item} /><NombreObjeto id={x.r.item} objeto={datos.objetos.get(x.r.item)} />
-                  {x.confirmado ? <span className="verde" title="Confirmado: un vendedor lo vende."> · confirmado</span> : <span className="ambar" title="Solo el precio de Blizzard: no se sabe si lo vende alguien."> · sin confirmar</span>}
-                  {x.limitado && <span className="ambar"> · existencias limitadas</span>}
+                  {x.confirmado ? <span className="verde" title={tr('Confirmado: un vendedor lo vende.')}> {tr('· confirmado')}</span> : <span className="ambar" title={tr('Solo el precio de Blizzard: no se sabe si lo vende alguien.')}> {tr('· sin confirmar')}</span>}
+                  {x.limitado && <span className="ambar"> {tr('· existencias limitadas')}</span>}
                 </td>
                 <td className="izq">{CASAS[x.r.casa].nombre}</td>
                 <td><Precio v={x.compra} /></td>
@@ -454,13 +455,13 @@ function ComprarAlVendedor() {
                 <td><Precio v={Math.round(x.oroDia)} /></td>
                 <td>
                   {x.confirmado
-                    ? items.has(x.r.item) && <button className="peligro" onClick={() => void quitar(x.r.item)}>Quitar</button>
-                    : <button onClick={() => abrirForm(x.r.item)}>Lo vende un vendedor</button>}
+                    ? items.has(x.r.item) && <button className="peligro" onClick={() => void quitar(x.r.item)}>{tr('Quitar')}</button>
+                    : <button onClick={() => abrirForm(x.r.item)}>{tr('Lo vende un vendedor')}</button>}
                 </td>
-                <td><button onClick={() => abrirOrden({ item: x.r.item, casa: x.r.casa, lado: 'vender', precio: Math.round(x.ventaMedia * 0.9) })}>Crear orden</button></td>
+                <td><button onClick={() => abrirOrden({ item: x.r.item, casa: x.r.casa, lado: 'vender', precio: Math.round(x.ventaMedia * 0.9) })}>{tr('Crear orden')}</button></td>
               </tr>
             ))}
-            {filas.length === 0 && <tr><td colSpan={12} className="izq muted">No hay oportunidades con estos filtros.</td></tr>}
+            {filas.length === 0 && <tr><td colSpan={12} className="izq muted">{tr('No hay oportunidades con estos filtros.')}</td></tr>}
           </tbody>
         </table>
       </div>
@@ -470,16 +471,16 @@ function ComprarAlVendedor() {
   );
 }
 
-const SUBS = [['casas', 'Entre casas'], ['vender', 'Vender al vendedor'], ['comprar', 'Comprar al vendedor'], ['fabricar', 'Fabricar (todas las profesiones)']] as const;
+const SUBS = [['casas', T('Entre casas')], ['vender', T('Vender al vendedor')], ['comprar', T('Comprar al vendedor')], ['fabricar', T('Fabricar (todas las profesiones)')]] as const;
 
 export default function Oportunidades() {
   const [sub, setSub] = useState<(typeof SUBS)[number][0]>('casas');
   return (
     <section>
-      <h2>Oportunidades</h2>
+      <h2>{tr('Oportunidades')}</h2>
       <div className="filtros">
         <span className="seg">
-          {SUBS.map(([k, t]) => <button key={k} className={sub === k ? 'on' : ''} onClick={() => setSub(k)}>{t}</button>)}
+          {SUBS.map(([k, t]) => <button key={k} className={sub === k ? 'on' : ''} onClick={() => setSub(k)}>{tr(t)}</button>)}
         </span>
       </div>
       {sub === 'casas' && <EntreCasas />}

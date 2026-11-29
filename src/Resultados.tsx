@@ -8,6 +8,7 @@ import { NombreObjeto, Precio, horaMadrid, num, pct } from './formato';
 import { calcularResultados, ultimosDias } from './resultados';
 import BalanceBuzon from './BalanceBuzon';
 import { CASAS, CASA_IDS, type Buzon, type CasaId, type Lado, type Movimiento } from './tipos';
+import { tr } from './i18n';
 
 function aLocal(d: Date): string {
   const p = (n: number) => String(n).padStart(2, '0');
@@ -40,37 +41,37 @@ function FormMovimiento({ datos, onCerrar, onGuardado }: { datos: Datos; onCerra
 
   return (
     <div className="fondo-modal" onMouseDown={(e) => { if (e.target === e.currentTarget) onCerrar(); }}>
-      <div className="modal" role="dialog" aria-label="Apuntar compra o venta">
-        <h2>Apuntar compra o venta</h2>
+      <div className="modal" role="dialog" aria-label={tr('Apuntar compra o venta')}>
+        <h2>{tr('Apuntar compra o venta')}</h2>
         <BuscadorObjeto datos={datos} valor={item} onElegir={setItem} />
         <div className="fila-campos">
-          <label className="campo">Operación
+          <label className="campo">{tr('Operación')}
             <select value={lado} onChange={(e) => setLado(e.target.value as Lado)}>
-              <option value="comprar">Compra</option>
-              <option value="vender">Venta</option>
+              <option value="comprar">{tr('Compra')}</option>
+              <option value="vender">{tr('Venta')}</option>
             </select>
           </label>
-          <label className="campo">Dónde
+          <label className="campo">{tr('Dónde')}
             <select value={casa} onChange={(e) => setCasa(Number(e.target.value) as CasaId | 0)}>
               {CASA_IDS.map((c) => <option key={c} value={c}>{CASAS[c].nombre}</option>)}
-              <option value={0}>Vendedor</option>
+              <option value={0}>{tr('Vendedor')}</option>
             </select>
           </label>
-          <label className="campo">Cantidad
+          <label className="campo">{tr('Cantidad')}
             <input type="number" min={1} value={cantidad} onChange={(e) => setCantidad(e.target.value)} />
           </label>
         </div>
-        <EntradaPrecio inicial={0} onCambio={setPrecio} etiqueta="Precio por unidad (antes de comisión)" />
-        <label className="campo">Fecha y hora
+        <EntradaPrecio inicial={0} onCambio={setPrecio} etiqueta={tr('Precio por unidad (antes de comisión)')} />
+        <label className="campo">{tr('Fecha y hora')}
           <input type="datetime-local" value={fecha} onChange={(e) => setFecha(e.target.value)} />
         </label>
-        <label className="campo">Nota (opcional)
+        <label className="campo">{tr('Nota (opcional)')}
           <input type="text" maxLength={200} value={nota} onChange={(e) => setNota(e.target.value)} />
         </label>
-        {error && <div className="error">No se pudo guardar: {error}</div>}
+        {error && <div className="error">{tr('No se pudo guardar: {error}', { error })}</div>}
         <div className="modal-pie">
-          <button onClick={onCerrar}>Cancelar</button>
-          <button className="primario" onClick={guardar} disabled={guardando || !valido}>{guardando ? 'Guardando...' : 'Guardar'}</button>
+          <button onClick={onCerrar}>{tr('Cancelar')}</button>
+          <button className="primario" onClick={guardar} disabled={guardando || !valido}>{guardando ? tr('Guardando...') : tr('Guardar')}</button>
         </div>
       </div>
     </div>
@@ -86,7 +87,7 @@ function Barras({ dias, valores }: { dias: string[]; valores: number[] }) {
   const ancho = (W - ml * 2) / dias.length;
   return (
     <div className="barras-caja">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Beneficio por día de los últimos 14 días">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr('Beneficio por día de los últimos 14 días')}>
         <line x1={ml} x2={W - ml} y1={base} y2={base} stroke="var(--borde)" />
         {valores.map((v, i) => {
           const h = Math.abs(v) * escala;
@@ -95,7 +96,7 @@ function Barras({ dias, valores }: { dias: string[]; valores: number[] }) {
           return (
             <g key={dias[i]}>
               <rect x={x} y={y} width={ancho * 0.7} height={Math.max(v !== 0 ? 1 : 0, h)} className={v >= 0 ? 'pos-b' : 'neg-b'}>
-                <title>{`${dias[i]}: ${v >= 0 ? '' : '-'}${Math.abs(Math.round(v / 100)) / 100} oro`}</title>
+                <title>{tr('{dia}: {n} oro', { dia: dias[i], n: `${v >= 0 ? '' : '-'}${Math.abs(Math.round(v / 100)) / 100}` })}</title>
               </rect>
               <text x={x + ancho * 0.35} y={H - 8} textAnchor="middle">{dias[i].slice(8)}/{dias[i].slice(5, 7)}</text>
             </g>
@@ -140,7 +141,7 @@ export default function Resultados({ datos, ahora }: { datos: Datos | null; ahor
   }, [movs, datos, ahora]);
 
   const borrar = async (id: number) => {
-    if (!window.confirm('¿Borrar este movimiento?')) return;
+    if (!window.confirm(tr('¿Borrar este movimiento?'))) return;
     const r = await supabase.from('movimiento').delete().eq('id', id);
     if (r.error) setError(r.error.message); else void cargar();
   };
@@ -150,40 +151,40 @@ export default function Resultados({ datos, ahora }: { datos: Datos | null; ahor
 
   return (
     <section>
-      <h2>Resultados</h2>
+      <h2>{tr('Resultados')}</h2>
       <BalanceBuzon buzon={buzon} datos={datos} ahora={ahora} error={errorBuzon} />
-      <h3 style={{ marginTop: 22 }}>Apuntes a mano</h3>
+      <h3 style={{ marginTop: 22 }}>{tr('Apuntes a mano')}</h3>
       <div className="nota">
-        Apunta lo que compras y vendes de verdad (desde Órdenes con "Marcar hecha", o a mano) y aquí verás cuánto ganas. El coste es la media ponderada de tus compras anteriores del objeto; las pociones fabricadas usan el coste de sus materiales.
+        {tr('Apunta lo que compras y vendes de verdad (desde Órdenes con "Marcar hecha", o a mano) y aquí verás cuánto ganas. El coste es la media ponderada de tus compras anteriores del objeto; las pociones fabricadas usan el coste de sus materiales.')}
       </div>
-      <p><button className="primario" onClick={() => setFormAbierto(true)} disabled={!datos}>Apuntar compra/venta</button></p>
+      <p><button className="primario" onClick={() => setFormAbierto(true)} disabled={!datos}>{tr('Apuntar compra/venta')}</button></p>
       {error && <div className="error" role="alert">{error}</div>}
-      {(!movs || !datos) && !error && <div className="cargando">Cargando...</div>}
+      {(!movs || !datos) && !error && <div className="cargando">{tr('Cargando...')}</div>}
       {res && datos && movs && (
         <>
           <div className="tarjetas">
-            <div className="tarjeta"><div className="muted">Oro ganado hoy</div><div className="valor"><Precio v={Math.round(res.hoy)} /></div></div>
-            <div className="tarjeta"><div className="muted">Últimos 7 días</div><div className="valor"><Precio v={Math.round(res.dias7)} /></div></div>
-            <div className="tarjeta"><div className="muted">Total</div><div className="valor"><Precio v={Math.round(res.total)} /></div></div>
-            <div className="tarjeta" title="Compras que aún no se han vendido ni consumido en una fabricación, a su coste medio."><div className="muted">Invertido en existencias</div><div className="valor"><Precio v={Math.round(res.invertido)} /></div></div>
+            <div className="tarjeta"><div className="muted">{tr('Oro ganado hoy')}</div><div className="valor"><Precio v={Math.round(res.hoy)} /></div></div>
+            <div className="tarjeta"><div className="muted">{tr('Últimos 7 días')}</div><div className="valor"><Precio v={Math.round(res.dias7)} /></div></div>
+            <div className="tarjeta"><div className="muted">{tr('Total')}</div><div className="valor"><Precio v={Math.round(res.total)} /></div></div>
+            <div className="tarjeta" title={tr('Compras que aún no se han vendido ni consumido en una fabricación, a su coste medio.')}><div className="muted">{tr('Invertido en existencias')}</div><div className="valor"><Precio v={Math.round(res.invertido)} /></div></div>
           </div>
 
           <div className="tarjeta">
-            <h3>Beneficio por día (14 días, hora de Madrid)</h3>
+            <h3>{tr('Beneficio por día (14 días, hora de Madrid)')}</h3>
             <Barras dias={dias} valores={dias.map((d) => res.porDia.get(d) ?? 0)} />
           </div>
 
-          <h3>Por objeto</h3>
-          {res.filas.length === 0 ? <p className="muted">Todavía no hay movimientos apuntados.</p> : (
+          <h3>{tr('Por objeto')}</h3>
+          {res.filas.length === 0 ? <p className="muted">{tr('Todavía no hay movimientos apuntados.')}</p> : (
             <div className="tabla-caja">
               <table className="sinclic">
                 <thead>
                   <tr>
-                    <th className="izq">Objeto</th><th>Comprado</th><th>Vendido</th>
-                    <th title="Coste medio ponderado de las compras apuntadas.">Coste medio</th>
-                    <th title="Precio medio de venta por unidad tras la comisión de la casa.">Venta media neta</th>
-                    <th>Beneficio</th>
-                    <th title="Beneficio dividido entre el coste de lo vendido.">Margen</th>
+                    <th className="izq">{tr('Objeto')}</th><th>{tr('Comprado')}</th><th>{tr('Vendido')}</th>
+                    <th title={tr('Coste medio ponderado de las compras apuntadas.')}>{tr('Coste medio')}</th>
+                    <th title={tr('Precio medio de venta por unidad tras la comisión de la casa.')}>{tr('Venta media neta')}</th>
+                    <th>{tr('Beneficio')}</th>
+                    <th title={tr('Beneficio dividido entre el coste de lo vendido.')}>{tr('Margen')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -191,7 +192,7 @@ export default function Resultados({ datos, ahora }: { datos: Datos | null; ahor
                     <tr key={f.item}>
                       <td className="izq">
                         <NombreObjeto id={f.item} objeto={datos.objetos.get(f.item)} />
-                        {f.incompleto && <span className="ambar" title="Hay ventas sin compras apuntadas del objeto ni de todos sus materiales: el beneficio puede estar inflado."> · coste incompleto</span>}
+                        {f.incompleto && <span className="ambar" title={tr('Hay ventas sin compras apuntadas del objeto ni de todos sus materiales: el beneficio puede estar inflado.')}> {tr('· coste incompleto')}</span>}
                       </td>
                       <td>{num(f.comprado)}</td>
                       <td>{num(f.vendido)}</td>
@@ -206,26 +207,26 @@ export default function Resultados({ datos, ahora }: { datos: Datos | null; ahor
             </div>
           )}
 
-          <h3 style={{ marginTop: 18 }}>Movimientos recientes</h3>
+          <h3 style={{ marginTop: 18 }}>{tr('Movimientos recientes')}</h3>
           <div className="tabla-caja">
             <table className="sinclic">
               <thead>
-                <tr><th className="izq">Fecha</th><th className="izq">Objeto</th><th className="izq">Operación</th><th className="izq">Dónde</th><th>Cantidad</th><th>Precio/u</th><th className="izq">Nota</th><th></th></tr>
+                <tr><th className="izq">{tr('Fecha')}</th><th className="izq">{tr('Objeto')}</th><th className="izq">{tr('Operación')}</th><th className="izq">{tr('Dónde')}</th><th>{tr('Cantidad')}</th><th>{tr('Precio/u')}</th><th className="izq">{tr('Nota')}</th><th></th></tr>
               </thead>
               <tbody>
                 {movs.slice(0, 50).map((m) => (
                   <tr key={m.id}>
                     <td className="izq">{horaMadrid.format(new Date(m.t))}</td>
                     <td className="izq"><NombreObjeto id={m.item} objeto={datos.objetos.get(m.item)} /></td>
-                    <td className="izq">{m.lado === 'comprar' ? 'Compra' : 'Venta'}</td>
-                    <td className="izq">{m.casa === null ? 'Vendedor' : CASAS[m.casa].nombre}</td>
+                    <td className="izq">{m.lado === 'comprar' ? tr('Compra') : tr('Venta')}</td>
+                    <td className="izq">{m.casa === null ? tr('Vendedor') : CASAS[m.casa].nombre}</td>
                     <td>{num(m.cantidad)}</td>
                     <td><Precio v={m.precio} /></td>
                     <td className="izq muted">{m.nota ?? ''}</td>
-                    <td><button className="peligro" onClick={() => void borrar(m.id)}>Borrar</button></td>
+                    <td><button className="peligro" onClick={() => void borrar(m.id)}>{tr('Borrar')}</button></td>
                   </tr>
                 ))}
-                {movs.length === 0 && <tr><td colSpan={8} className="izq muted">Sin movimientos.</td></tr>}
+                {movs.length === 0 && <tr><td colSpan={8} className="izq muted">{tr('Sin movimientos.')}</td></tr>}
               </tbody>
             </table>
           </div>

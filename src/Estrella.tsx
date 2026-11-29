@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSesion } from './contexto';
 import { supabase } from './datos';
 import type { Vigilado } from './tipos';
+import { tr } from './i18n';
 
 /** Estrella de favoritos: añade o quita el objeto de `vigilado` (sin precio). Optimista, con vuelta atrás si falla. */
 export default function Estrella({ item }: { item: number }) {
@@ -48,18 +49,18 @@ export default function Estrella({ item }: { item: number }) {
   return (
     <span className="estrella-raiz" onClick={(e) => e.stopPropagation()}>
       <button type="button" className="estrella" aria-pressed={!!fav} onClick={alternar}
-        aria-label={fav ? 'Quitar de favoritos' : 'Añadir a favoritos'}
-        title={fav ? (fav.precio !== null ? 'Vigilado con alerta de precio: pulsa para quitarlo (borra la alerta)' : 'Favorito: pulsa para quitarlo') : 'Añadir a favoritos'}>
+        aria-label={fav ? tr('Quitar de favoritos') : tr('Añadir a favoritos')}
+        title={fav ? (fav.precio !== null ? tr('Vigilado con alerta de precio: pulsa para quitarlo (borra la alerta)') : tr('Favorito: pulsa para quitarlo')) : tr('Añadir a favoritos')}>
         <span className={fav ? 'ambar' : 'muted'}>{fav ? '★' : '☆'}</span>
       </button>
       {confirmar && (
         <span className="estrella-conf" role="alert">
-          Esto borra la alerta.{' '}
-          <button type="button" className="peligro" onClick={() => fav && void quitar(fav)}>Quitar</button>{' '}
-          <button type="button" onClick={() => setConfirmar(false)}>No</button>
+          {tr('Esto borra la alerta.')}{' '}
+          <button type="button" className="peligro" onClick={() => fav && void quitar(fav)}>{tr('Quitar')}</button>{' '}
+          <button type="button" onClick={() => setConfirmar(false)}>{tr('No')}</button>
         </span>
       )}
-      {error && <span className="neg" title={error} role="alert"> No se pudo guardar</span>}
+      {error && <span className="neg" title={error} role="alert"> {tr('No se pudo guardar')}</span>}
     </span>
   );
 }

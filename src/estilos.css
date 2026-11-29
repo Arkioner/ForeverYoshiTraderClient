@@ -110,6 +110,12 @@ dl.metricas dd { margin: 0; text-align: right; font-variant-numeric: tabular-num
 .guia dt { font-weight: 600; margin-top: .6em; }
 .guia dd { margin: 0 0 0 0; color: #cfd3da; }
 
+.selector-idioma { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+.selector-idioma-opcion { display: inline-flex; align-items: center; gap: 2px; }
+.selector-idioma-sep { color: var(--suave); }
+.selector-idioma button { background: none; border: 1px solid transparent; padding: 2px 5px; font-size: 12.5px; font-weight: 600; color: var(--suave); }
+.selector-idioma button.on { color: var(--acento); border-color: var(--acento); }
+.entrada .selector-idioma { float: right; }
 .usuario { margin-left: auto; display: inline-flex; gap: 10px; align-items: center; }
 a.boton { color: var(--texto); background: var(--tarjeta2); border: 1px solid var(--borde); border-radius: 6px; padding: 4px 10px; text-decoration: none; }
 a.boton:hover { border-color: var(--acento); }

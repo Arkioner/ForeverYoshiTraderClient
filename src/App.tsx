@@ -17,6 +17,8 @@ import Vigilados from './Vigilados';
 import Actividad from './Actividad';
 import Cuentas from './Cuentas';
 import Entrar from './Entrar';
+import SelectorIdioma from './SelectorIdioma';
+import { tr, useIdioma } from './i18n';
 
 type Ruta = { pagina: 'inicio' | 'mercado' | 'fabricar' | 'oportunidades' | 'ordenes' | 'resultados' | 'vigilados' | 'guia' | 'actividad' | 'cuentas' } | { pagina: 'objeto'; id: number };
 
@@ -30,6 +32,8 @@ function leerRuta(): Ruta {
 }
 
 export default function App() {
+  // Al cambiar el idioma, App se vuelve a pintar y con ella todo el árbol; los datos cargados (estado de App) no se tocan.
+  useIdioma();
   const [ruta, setRuta] = useState<Ruta>(leerRuta);
   const [datos, setDatos] = useState<Datos | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -65,7 +69,7 @@ export default function App() {
       setRuta(leerRuta());
     };
     if (trajoError) {
-      setErrorEnlace(parametros.get('error_description')?.replace(/\+/g, ' ') ?? 'El enlace no es válido.');
+      setErrorEnlace(parametros.get('error_description')?.replace(/\+/g, ' ') ?? tr('El enlace no es válido.'));
       irAInicio('');
     }
     let limpiado = false;
@@ -105,7 +109,7 @@ export default function App() {
       })
       .catch((e: unknown) => {
         if (e instanceof ErrorPermisos) {
-          setAviso('Tu sesión ha caducado, vuelve a entrar.');
+          setAviso(tr('Tu sesión ha caducado, vuelve a entrar.'));
           void supabase.auth.signOut({ scope: 'local' });
         } else setError(e instanceof Error ? e.message : String(e));
       })
@@ -158,13 +162,13 @@ export default function App() {
     salir: () => { void supabase.auth.signOut(); },
   };
 
-  if (!listo) return <div className="cargando">Comprobando sesión...</div>;
+  if (!listo) return <div className="cargando">{tr('Comprobando sesión...')}</div>;
   if (!sesion) {
     return (
       <main className="entrada">
         {ruta.pagina === 'guia' ? (
           <>
-            <p><a href="#inicio">Volver a la entrada</a></p>
+            <p><SelectorIdioma /><a href="#inicio">{tr('Volver a la entrada')}</a></p>
             <Guia />
           </>
         ) : (
@@ -180,12 +184,12 @@ export default function App() {
       <main>
         {error && (
           <div className="error" role="alert">
-            No se pudieron cargar los datos: {error}{' '}
-            <button onClick={recargar}>Reintentar</button>
+            {tr('No se pudieron cargar los datos: {error}', { error })}{' '}
+            <button onClick={recargar}>{tr('Reintentar')}</button>
           </div>
         )}
-        {!datos && cargando && <div className="cargando">{ocupada ? 'La base de datos está ocupada, reintentando…' : 'Cargando datos del mercado...'}</div>}
-        {datos && cargando && ocupada && <div className="nota">La base de datos está ocupada, reintentando…</div>}
+        {!datos && cargando && <div className="cargando">{ocupada ? tr('La base de datos está ocupada, reintentando…') : tr('Cargando datos del mercado...')}</div>}
+        {datos && cargando && ocupada && <div className="nota">{tr('La base de datos está ocupada, reintentando…')}</div>}
         {ctx && (
           <DatosCtx.Provider value={ctx}>
             {ruta.pagina === 'inicio' && <Inicio />}

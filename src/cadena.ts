@@ -1,4 +1,4 @@
-import { capacidadVentaDia, fiabilidad, ventasDia, type Nivel } from './calculos';
+import { capacidadVentaDia, fiabilidad, precioVentaMedio, ventasDia, type Nivel } from './calculos';
 import { costeMaterial, RECETAS_ALQUIMIA, type Mercado } from './fabricar';
 import { costeReceta, type RecetaTodas } from './recetasTodas';
 import { CASAS, CASA_IDS, type CasaId, type Resumen } from './tipos';
@@ -132,6 +132,7 @@ export interface FilaTodas {
   incompleto: boolean;
   casa: CasaId;
   producto: Resumen;
+  /** precio de venta usado (prudente): el menor entre el mínimo actual y el precio de venta medio, si ambos existen */
   precioVenta: number;
   neto: number;
   beneficio: number;
@@ -155,14 +156,17 @@ export function rentabilidadTodas(recetas: RecetaTodas[], m: Mercado, vendedor: 
       if (!producto || producto.precio_min === null || producto.precio_min <= 0 || producto.listadas <= 0) continue;
       c ??= costeReceta(r, m, vendedor);
       const costeUnidad = c.porUnidadCasa[V] ?? c.porUnidad;
-      const neto = producto.precio_min * (1 - CASAS[V].comision);
+      // Prudente: si lo que se paga de media en las ventas es menos que el mínimo de ahora, se usa ese.
+      const medio = precioVentaMedio(producto);
+      const precioVenta = medio !== null && medio > 0 ? Math.min(producto.precio_min, medio) : producto.precio_min;
+      const neto = precioVenta * (1 - CASAS[V].comision);
       const beneficio = neto - costeUnidad;
       const transmutacion = TRANSMUTACIONES.has(r.hechizo);
       const cap = capacidadVentaDia(producto);
       const unidadesDia = transmutacion ? Math.min(cap, r.cantidad) : cap;
       const fila: FilaTodas = {
         receta: r, transmutacion, costeUnidad, incompleto: c.incompleto, casa: V, producto,
-        precioVenta: producto.precio_min, neto, beneficio, ventasDia: ventasDia(producto), unidadesDia,
+        precioVenta, neto, beneficio, ventasDia: ventasDia(producto), unidadesDia,
         oroDia: beneficio * unidadesDia, fiab: fiabilidad(producto).nivel,
       };
       if (!mejor || fila.oroDia > mejor.oroDia || (fila.oroDia === mejor.oroDia && fila.beneficio > mejor.beneficio)) mejor = fila;

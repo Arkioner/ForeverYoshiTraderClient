@@ -6,10 +6,11 @@ import { leerLS } from './almacen';
 import { CASAS, CASA_IDS, type CasaId } from './tipos';
 import { costeCadena, TRANSMUTACIONES, type ContextoCadena, type MatCadena } from './cadena';
 import { cargarRecetas, costeReceta, recetasQueProducen, recetasQueUsan, vendedorTodas, type RecetaTodas } from './recetasTodas';
+import { T, tr, trx } from './i18n';
 
 const LINEA_ALQUIMIA = 171;
 const MAX_USA = 30;
-const nombreOrigen = (o: OrigenMat) => (o === 'vendedor' ? 'Vendedor' : CASAS[o].nombre);
+const nombreOrigen = (o: OrigenMat) => (o === 'vendedor' ? tr('Vendedor') : CASAS[o].nombre);
 
 /** Secciones "Fabricarlo" y "Se usa para fabricar" de la página de un objeto. El JSON de recetas se carga aparte. */
 export default function Fabricarlo({ id }: { id: number }) {
@@ -22,7 +23,7 @@ export default function Fabricarlo({ id }: { id: number }) {
     cargarRecetas().then(() => vivo && setListo(true)).catch(() => vivo && setFallo(true));
     return () => { vivo = false; };
   }, [id]);
-  if (fallo) return <div className="tarjeta"><p className="muted">No se pudieron cargar las recetas.</p></div>;
+  if (fallo) return <div className="tarjeta"><p className="muted">{tr('No se pudieron cargar las recetas.')}</p></div>;
   if (!listo) return null;
   const producen = recetasQueProducen(id);
   const usan = recetasQueUsan(id);
@@ -30,7 +31,7 @@ export default function Fabricarlo({ id }: { id: number }) {
     <>
       {producen.length > 0 && (
         <div className="tarjeta">
-          <h3>Fabricarlo</h3>
+          <h3>{tr('Fabricarlo')}</h3>
           {producen.map((r) => <RecetaCard key={r.hechizo} r={r} />)}
         </div>
       )}
@@ -60,7 +61,7 @@ function RecetaCard({ r }: { r: RecetaTodas }) {
   if (r.linea === LINEA_ALQUIMIA) {
     const v = leerLS(`fyt.fab.tengo.${r.hechizo}`, '');
     const tengo = v === '1' ? true : v === '0' ? false : !r.objetoReceta;
-    etiqueta = tengo ? 'la tienes' : 'no la tienes';
+    etiqueta = tengo ? T('la tienes') : T('no la tienes');
   }
 
   const casas = CASA_IDS.map((k) => {
@@ -76,21 +77,21 @@ function RecetaCard({ r }: { r: RecetaTodas }) {
   return (
     <div className="receta-obj">
       <p className="receta-cab">
-        <b>{r.profesion} {r.skill}</b>
-        <span className="muted"> · da {num(r.cantidad, Number.isInteger(r.cantidad) ? 0 : 1)} {r.cantidad === 1 ? 'unidad' : 'unidades'} por fabricación</span>
-        {transm && <span className="muted"> (con tiempo de reutilización)</span>}
-        {etiqueta && <span className={`etiqueta-tengo ${etiqueta === 'la tienes' ? 'si' : ''}`}>{etiqueta}</span>}
+        <b>{tr(r.profesion)} {r.skill}</b>
+        <span className="muted"> · {r.cantidad === 1 ? tr('da {n} unidad por fabricación', { n: num(r.cantidad, Number.isInteger(r.cantidad) ? 0 : 1) }) : tr('da {n} unidades por fabricación', { n: num(r.cantidad, Number.isInteger(r.cantidad) ? 0 : 1) })}</span>
+        {transm && <span className="muted"> {tr('(con tiempo de reutilización)')}</span>}
+        {etiqueta && <span className={`etiqueta-tengo ${etiqueta === 'la tienes' ? 'si' : ''}`}>{tr(etiqueta)}</span>}
       </p>
       {r.objetoReceta > 0 && (
         <p className="muted receta-aprender">
-          Se aprende con <a href={`#objeto/${r.objetoReceta}`}>{nombreObjeto(r.objetoReceta, objRec)}</a>
-          {isFinite(minRec) && <> (en subasta desde <Precio v={minRec} />)</>}
+          {trx('Se aprende con {objeto}', { objeto: <a href={`#objeto/${r.objetoReceta}`}>{nombreObjeto(r.objetoReceta, objRec)}</a> })}
+          {isFinite(minRec) && <> {trx('(en subasta desde {precio})', { precio: <Precio v={minRec} /> })}</>}
         </p>
       )}
       <div className="tabla-caja">
         <table className="sinclic">
           <thead>
-            <tr><th className="izq">Material</th><th>Cant.</th><th>Precio u.</th><th>Subtotal</th></tr>
+            <tr><th className="izq">{tr('Material')}</th><th>{tr('Cant.')}</th><th>{tr('Precio u.')}</th><th>{tr('Subtotal')}</th></tr>
           </thead>
           <tbody>
             {c.mats.map((m) => (
@@ -106,40 +107,40 @@ function RecetaCard({ r }: { r: RecetaTodas }) {
                     <td><Precio v={Math.round(m.coste.precio * m.n)} /></td>
                   </>
                 ) : (
-                  <td colSpan={2} className="muted">sin precio</td>
+                  <td colSpan={2} className="muted">{tr('sin precio')}</td>
                 )}
               </tr>
             ))}
           </tbody>
           <tfoot>
             <tr>
-              <td className="izq" colSpan={3}><b>Total por fabricación{c.incompleto ? ' (incompleto)' : ''}</b></td>
-              <td><b><Precio v={Math.round(c.total)} /></b>{c.incompleto && <div className="neg origen-mat">faltan precios</div>}</td>
+              <td className="izq" colSpan={3}><b>{c.incompleto ? tr('Total por fabricación (incompleto)') : tr('Total por fabricación')}</b></td>
+              <td><b><Precio v={Math.round(c.total)} /></b>{c.incompleto && <div className="neg origen-mat">{tr('faltan precios')}</div>}</td>
             </tr>
           </tfoot>
         </table>
       </div>
       {cadena.hayAhorro && !c.incompleto && (
-        <p>Coste por unidad fabricando también los materiales que compensan: <b><Precio v={Math.round(cadena.porUnidadOptimo)} /></b>
-          <span className="muted"> (en vez de <Precio v={Math.round(cadena.porUnidadComprando)} /> comprándolos todos; sin contar correo)</span>
+        <p>{trx('Coste por unidad fabricando también los materiales que compensan: {precio}', { precio: <b><Precio v={Math.round(cadena.porUnidadOptimo)} /></b> })}
+          <span className="muted"> {trx('(en vez de {precio} comprándolos todos; sin contar correo)', { precio: <Precio v={Math.round(cadena.porUnidadComprando)} /> })}</span>
         </p>
       )}
       {c.mats.some((m) => m.coste?.origen === 'vendedor') && (
-        <p className="muted">Precio de vendedor según ForeverRecipes; algunos vendedores tienen existencias limitadas.</p>
+        <p className="muted">{tr('Precio de vendedor según ForeverRecipes; algunos vendedores tienen existencias limitadas.')}</p>
       )}
       <p>
-        Coste por unidad{c.incompleto ? ' (sin contar lo que no tiene precio)' : ''}: <b><Precio v={Math.round(c.porUnidad)} /></b>
+        {trx(c.incompleto ? 'Coste por unidad (sin contar lo que no tiene precio): {precio}' : 'Coste por unidad: {precio}', { precio: <b><Precio v={Math.round(c.porUnidad)} /></b> })}
       </p>
       <div className="tabla-caja">
         <table className="sinclic">
           <thead>
-            <tr><th className="izq">Venderlo en</th><th>Mín</th><th>Neto</th><th title="Venta neta menos coste por unidad">Benef./u</th></tr>
+            <tr><th className="izq">{tr('Venderlo en')}</th><th>{tr('Mín')}</th><th>{tr('Neto')}</th><th title={tr('Venta neta menos coste por unidad')}>{tr('Benef./u')}</th></tr>
           </thead>
           <tbody>
             {casas.map((x) => (
               <tr key={x.casa}>
                 <td className="izq" style={{ whiteSpace: 'normal' }}>{CASAS[x.casa].nombre} <span className="muted">({pct(CASAS[x.casa].comision)})</span></td>
-                <td>{x.pm === null ? <span className="muted">sin ventas</span> : <Precio v={x.pm} />}</td>
+                <td>{x.pm === null ? <span className="muted">{tr('sin ventas')}</span> : <Precio v={x.pm} />}</td>
                 <td>{x.neta === null ? <span className="muted">-</span> : <Precio v={Math.round(x.neta)} />}</td>
                 <td className={x.beneficio === null ? '' : x.beneficio >= 0 ? 'pos' : 'neg'}>
                   {x.beneficio === null ? <span className="muted">-</span> : <Precio v={Math.round(x.beneficio)} />}
@@ -149,9 +150,9 @@ function RecetaCard({ r }: { r: RecetaTodas }) {
           </tbody>
         </table>
       </div>
-      <p className="muted">El coste por casa suma el correo de lo que hay que traer de la otra casa; la tabla de materiales no lo cuenta.</p>
+      <p className="muted">{tr('El coste por casa suma el correo de lo que hay que traer de la otra casa; la tabla de materiales no lo cuenta.')}</p>
       {masBarato && (
-        <p className="neg">Ahora sale más barato comprarlo hecho en {CASAS[hecho.casa].nombre}.</p>
+        <p className="neg">{tr('Ahora sale más barato comprarlo hecho en {casa}.', { casa: CASAS[hecho.casa].nombre })}</p>
       )}
     </div>
   );
@@ -161,10 +162,10 @@ function RecetaCard({ r }: { r: RecetaTodas }) {
 function ConsejoMaterial({ m }: { m: MatCadena | undefined }) {
   if (!m || !m.fabricar || m.comprar === null) return null;
   const f = m.fabricar;
-  if (!m.compensa) return <div className="muted consejo-mat">Mejor comprarlo.</div>;
+  if (!m.compensa) return <div className="muted consejo-mat">{tr('Mejor comprarlo.')}</div>;
   return (
     <div className="consejo-mat">
-      Fabricarlo tú sale a <Precio v={Math.round(f.coste)} /> ({f.receta.profesion} {f.receta.skill}): ahorras <Precio v={Math.round(m.ahorro)} /> por unidad.
+      {trx('Fabricarlo tú sale a {coste} ({profesion} {skill}): ahorras {ahorro} por unidad.', { coste: <Precio v={Math.round(f.coste)} />, profesion: tr(f.receta.profesion), skill: f.receta.skill, ahorro: <Precio v={Math.round(m.ahorro)} /> })}
     </div>
   );
 }
@@ -182,16 +183,16 @@ function SeUsa({ recetas }: { recetas: RecetaTodas[] }) {
   }, [recetas]);
   return (
     <details className="tarjeta plegable">
-      <summary>Se usa para fabricar ({productos.length})</summary>
+      <summary>{tr('Se usa para fabricar ({n})', { n: productos.length })}</summary>
       <ul className="se-usa">
         {productos.slice(0, MAX_USA).map((r) => (
           <li key={r.hechizo}>
             <a href={`#objeto/${r.producto}`}><NombreObjeto id={r.producto} objeto={datos.objetos.get(r.producto)} /></a>
-            <span className="muted"> · {r.profesion} {r.skill}</span>
+            <span className="muted"> · {tr(r.profesion)} {r.skill}</span>
           </li>
         ))}
       </ul>
-      {productos.length > MAX_USA && <p className="muted">y {productos.length - MAX_USA} más</p>}
+      {productos.length > MAX_USA && <p className="muted">{tr('y {n} más', { n: productos.length - MAX_USA })}</p>}
     </details>
   );
 }

@@ -3,7 +3,7 @@
 Web (GitHub Pages) para analizar las subastas de WoW Forever (casas Horda 113 y Aguasnegras 116) que recoge Supabase,
 y más adelante dejar órdenes de compra/venta que el addon ForeverYoshiTrader ejecuta en el juego.
 
-- Interfaz y textos en **español**.
+- Interfaz en **español e inglés** (`src/i18n.ts`, `src/en.ts`): todo texto nuevo va con `tr()` y su traducción.
 - Vite + React + TypeScript. `npm run dev`, `npm run build`.
 - Datos: ver `docs/datos.md`. En el frontend solo la clave publicable; nunca la service key.
 - Fases: 1 lectura y análisis (ahora); 2 órdenes con login y límites (precio máximo, cantidad, aviso de dato viejo); 3 el addon muestra "lo que toca hoy".

@@ -5,6 +5,7 @@ import { supabase } from './datos';
 import FormVigilar from './FormVigilar';
 import { NombreObjeto, Precio, PrecioMin, nombreObjeto } from './formato';
 import { CASAS, type Vigilado } from './tipos';
+import { T, comparar, tr } from './i18n';
 import { DetalleMovil, TarjetaMovil, useEsMovil, useOrden } from './movil';
 
 export default function Vigilados() {
@@ -20,17 +21,17 @@ export default function Vigilados() {
   const nombre = (id: number) => nombreObjeto(id, datos.objetos.get(id));
   const base = vigilados
     .map((v) => estadoVigilado(v, datos.porCasa))
-    .sort((a, b) => nombre(a.v.item).localeCompare(nombre(b.v.item), 'es'));
+    .sort((a, b) => comparar(nombre(a.v.item), nombre(b.v.item)));
   const movil = useEsMovil();
   const { ordenados: filas, selector } = useOrden(base, [
-    { k: 'estado', titulo: 'Las que saltan primero', valor: (e: EstadoVigilado) => Number(e.salta) },
-    { k: 'nombre', titulo: 'Nombre', valor: (e: EstadoVigilado) => nombre(e.v.item).toLowerCase(), desc: false },
+    { k: 'estado', titulo: T('Las que saltan primero'), valor: (e: EstadoVigilado) => Number(e.salta) },
+    { k: 'nombre', titulo: T('Nombre'), valor: (e: EstadoVigilado) => nombre(e.v.item).toLowerCase(), desc: false },
   ], 'estado');
 
   return (
     <section>
-      <h2>Vigilados</h2>
-      <div className="nota">Marca objetos con la estrella (en Mercado, Oportunidades, Fabricar o su ficha; en la ficha también puedes poner una alerta). Si pones un precio, salta una alerta (campana de arriba) cuando el precio mínimo lo cruza. Sin precio, el objeto es solo un favorito.</div>
+      <h2>{tr('Vigilados')}</h2>
+      <div className="nota">{tr('Marca objetos con la estrella (en Mercado, Oportunidades, Fabricar o su ficha; en la ficha también puedes poner una alerta). Si pones un precio, salta una alerta (campana de arriba) cuando el precio mínimo lo cruza. Sin precio, el objeto es solo un favorito.')}</div>
       {error && <div className="error" role="alert">{error}</div>}
       {movil && selector}
       {movil ? (
@@ -41,31 +42,31 @@ export default function Vigilados() {
               cifras={[
                 { etiqueta: CASAS[113].nombre, valor: <PrecioMin r={datos.porCasa.get(113)?.get(v.item)} /> },
                 { etiqueta: CASAS[116].nombre, valor: <PrecioMin r={datos.porCasa.get(116)?.get(v.item)} /> },
-                { etiqueta: 'Estado', valor: v.precio === null ? <span className="muted">Favorito</span> : salta ? <b className="ambar">Salta</b> : <span className="muted">No salta</span> },
+                { etiqueta: tr('Estado'), valor: v.precio === null ? <span className="muted">{tr('Favorito')}</span> : salta ? <b className="ambar">{tr('Salta')}</b> : <span className="muted">{tr('No salta')}</span> },
               ]}
               acciones={<>
-                <button onClick={() => setEditando(v)}>Editar</button>
-                <button className="peligro" onClick={() => void quitar(v.item)}>Quitar</button>
+                <button onClick={() => setEditando(v)}>{tr('Editar')}</button>
+                <button className="peligro" onClick={() => void quitar(v.item)}>{tr('Quitar')}</button>
               </>}
               detalle={<DetalleMovil filas={[
-                { etiqueta: 'Objetivo', valor: v.precio === null ? <span className="muted">Favorito</span> : <>{v.sentido === 'baja' ? 'Baje de' : 'Suba de'} <Precio v={v.precio} /> <span className="muted">({v.casa ? CASAS[v.casa].nombre : 'cualquiera'})</span></> },
-                ...(v.nota ? [{ etiqueta: 'Nota', valor: v.nota }] : []),
+                { etiqueta: tr('Objetivo'), valor: v.precio === null ? <span className="muted">{tr('Favorito')}</span> : <>{v.sentido === 'baja' ? tr('Baje de') : tr('Suba de')} <Precio v={v.precio} /> <span className="muted">({v.casa ? CASAS[v.casa].nombre : tr('cualquiera')})</span></> },
+                ...(v.nota ? [{ etiqueta: tr('Nota'), valor: v.nota }] : []),
               ]} />}
             />
           ))}
-          {filas.length === 0 && <p className="muted">No vigilas ningún objeto todavía. Pulsa la estrella de un objeto en Mercado, Oportunidades o Fabricar.</p>}
+          {filas.length === 0 && <p className="muted">{tr('No vigilas ningún objeto todavía. Pulsa la estrella de un objeto en Mercado, Oportunidades o Fabricar.')}</p>}
         </div>
       ) : (
       <div className="tabla-caja">
         <table className="sinclic">
           <thead>
             <tr>
-              <th className="izq">Objeto</th>
+              <th className="izq">{tr('Objeto')}</th>
               <th>{CASAS[113].nombre}</th>
               <th>{CASAS[116].nombre}</th>
-              <th className="izq">Objetivo</th>
-              <th className="izq">Estado</th>
-              <th className="izq">Nota</th>
+              <th className="izq">{tr('Objetivo')}</th>
+              <th className="izq">{tr('Estado')}</th>
+              <th className="izq">{tr('Nota')}</th>
               <th></th>
             </tr>
           </thead>
@@ -76,19 +77,19 @@ export default function Vigilados() {
                 <td><PrecioMin r={datos.porCasa.get(113)?.get(v.item)} /></td>
                 <td><PrecioMin r={datos.porCasa.get(116)?.get(v.item)} /></td>
                 <td className="izq">
-                  {v.precio === null ? <span className="muted">Favorito</span> : (
-                    <>{v.sentido === 'baja' ? 'Baje de' : 'Suba de'} <Precio v={v.precio} /> <span className="muted">({v.casa ? CASAS[v.casa].nombre : 'cualquiera'})</span></>
+                  {v.precio === null ? <span className="muted">{tr('Favorito')}</span> : (
+                    <>{v.sentido === 'baja' ? tr('Baje de') : tr('Suba de')} <Precio v={v.precio} /> <span className="muted">({v.casa ? CASAS[v.casa].nombre : tr('cualquiera')})</span></>
                   )}
                 </td>
-                <td className="izq">{v.precio === null ? <span className="muted">-</span> : salta ? <b className="ambar">Salta</b> : <span className="muted">No salta</span>}</td>
+                <td className="izq">{v.precio === null ? <span className="muted">-</span> : salta ? <b className="ambar">{tr('Salta')}</b> : <span className="muted">{tr('No salta')}</span>}</td>
                 <td className="izq muted">{v.nota ?? ''}</td>
                 <td><span className="acciones">
-                  <button onClick={() => setEditando(v)}>Editar</button>
-                  <button className="peligro" onClick={() => void quitar(v.item)}>Quitar</button>
+                  <button onClick={() => setEditando(v)}>{tr('Editar')}</button>
+                  <button className="peligro" onClick={() => void quitar(v.item)}>{tr('Quitar')}</button>
                 </span></td>
               </tr>
             ))}
-            {filas.length === 0 && <tr><td colSpan={7} className="izq muted">No vigilas ningún objeto todavía. Abre la ficha de un objeto y pulsa la estrella.</td></tr>}
+            {filas.length === 0 && <tr><td colSpan={7} className="izq muted">{tr('No vigilas ningún objeto todavía. Abre la ficha de un objeto y pulsa la estrella.')}</td></tr>}
           </tbody>
         </table>
       </div>

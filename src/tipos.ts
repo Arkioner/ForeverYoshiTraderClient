@@ -1,3 +1,5 @@
+import { T, tr } from './i18n';
+
 export type CasaId = 113 | 116;
 
 export interface Casa {
@@ -6,9 +8,10 @@ export interface Casa {
   comision: number;
 }
 
+/** `nombre` se traduce al leerlo (getter), así que sirve tal cual en cualquier pantalla. */
 export const CASAS: Record<CasaId, Casa> = {
-  113: { id: 113, nombre: 'Horda', comision: 0.05 },
-  116: { id: 116, nombre: 'Aguasnegras', comision: 0.15 },
+  113: { id: 113, get nombre() { return tr(T('Horda')); }, comision: 0.05 },
+  116: { id: 116, get nombre() { return tr(T('Aguasnegras')); }, comision: 0.15 },
 };
 export const CASA_IDS: CasaId[] = [113, 116];
 
@@ -64,6 +67,8 @@ export type Calidad = 'POOR' | 'COMMON' | 'UNCOMMON' | 'RARE' | 'EPIC' | 'LEGEND
 export interface Objeto {
   id: number;
   nombre: string | null;
+  /** nombre en inglés (puede ser null) */
+  nombre_en?: string | null;
   calidad: Calidad | null;
   clase: string | null;
   subclase: string | null;

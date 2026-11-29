@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from './datos';
 import { horaMadrid } from './formato';
+import { tr, trx } from './i18n';
 
 interface EstadoClave {
   creada: string;
@@ -23,7 +24,7 @@ export default function ClaveAddon() {
   useEffect(() => { void cargar(); }, [cargar]);
 
   const generar = async () => {
-    if (estado && !window.confirm('Generar otra clave invalida la anterior: tendrás que ponerla de nuevo en config.txt. ¿Seguir?')) return;
+    if (estado && !window.confirm(tr('Generar otra clave invalida la anterior: tendrás que ponerla de nuevo en config.txt. ¿Seguir?'))) return;
     setError(null);
     setTrabajando(true);
     const { data, error: e } = await supabase.rpc('nueva_clave_addon');
@@ -39,7 +40,7 @@ export default function ClaveAddon() {
       await navigator.clipboard.writeText(`ORDENES_CLAVE=${clave}`);
       setCopiada(true);
     } catch {
-      setError('No se pudo copiar: selecciona la clave a mano.');
+      setError(tr('No se pudo copiar: selecciona la clave a mano.'));
     }
   };
 
@@ -47,30 +48,30 @@ export default function ClaveAddon() {
 
   return (
     <div className="tarjeta">
-      <h3>Conectar con el addon</h3>
-      <p>El addon no tiene internet. El programa <b>descargar.ps1</b> de tu PC usa esta clave para bajar tus órdenes y para que tus subidas de datos queden a tu nombre.</p>
-      {estado === undefined && !error && <p className="muted">Comprobando...</p>}
-      {estado === null && <p className="muted">Todavía no has creado ninguna clave.</p>}
+      <h3>{tr('Conectar con el addon')}</h3>
+      <p>{trx('El addon no tiene internet. El programa {prog} de tu PC usa esta clave para bajar tus órdenes y para que tus subidas de datos queden a tu nombre.', { prog: <b>descargar.ps1</b> })}</p>
+      {estado === undefined && !error && <p className="muted">{tr('Comprobando...')}</p>}
+      {estado === null && <p className="muted">{tr('Todavía no has creado ninguna clave.')}</p>}
       {estado && (
         <p>
-          Clave creada el {fecha(estado.creada)}.{' '}
-          {estado.usada ? <>Último uso: {fecha(estado.usada)}.</> : <span className="muted">Aún no se ha usado.</span>}
+          {tr('Clave creada el {fecha}.', { fecha: fecha(estado.creada) })}{' '}
+          {estado.usada ? <>{tr('Último uso: {fecha}.', { fecha: fecha(estado.usada) })}</> : <span className="muted">{tr('Aún no se ha usado.')}</span>}
         </p>
       )}
       {clave && (
         <div className="ok-msg">
-          <b>Tu clave (solo se muestra ahora, cópiala):</b>
+          <b>{tr('Tu clave (solo se muestra ahora, cópiala):')}</b>
           <div className="clave">{clave}</div>
           <p>
-            Añade esta línea al archivo <code>config.txt</code> de la carpeta del addon ForeverYoshiTrader_API:
+            {trx('Añade esta línea al archivo {archivo} de la carpeta del addon ForeverYoshiTrader_API:', { archivo: <code>config.txt</code> })}
           </p>
           <div className="clave">ORDENES_CLAVE={clave}</div>
-          <p><button onClick={copiar}>{copiada ? 'Copiada' : 'Copiar línea'}</button></p>
+          <p><button onClick={copiar}>{copiada ? tr('Copiada') : tr('Copiar línea')}</button></p>
         </div>
       )}
       {error && <div className="error">{error}</div>}
-      <button onClick={generar} disabled={trabajando}>{trabajando ? 'Generando...' : 'Generar clave nueva'}</button>
-      <p className="muted">Generar otra clave invalida la anterior.</p>
+      <button onClick={generar} disabled={trabajando}>{trabajando ? tr('Generando...') : tr('Generar clave nueva')}</button>
+      <p className="muted">{tr('Generar otra clave invalida la anterior.')}</p>
     </div>
   );
 }

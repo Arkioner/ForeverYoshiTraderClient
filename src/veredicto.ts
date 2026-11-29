@@ -1,6 +1,7 @@
 import { CASAS, CASA_IDS, type CasaId, type HistorialFila, type Resumen } from './tipos';
 import { capacidadVentaDia, edadMs, fiabilidad, precioVentaMedio, tasaVenta, ventasDia } from './calculos';
 import { num, pct, precioTexto, unas } from './formato';
+import { tr } from './i18n';
 
 // ---- Umbrales (todos aquí para poder ajustarlos) ----
 /** Se vende rápido: al menos estas ventas/día y este % vendido. */
@@ -87,13 +88,13 @@ export function compararPrecio(actual: number | null | undefined, habitual: Habi
 /** Porcentaje con signo: "−18 %" / "+22 %". */
 function difTexto(dif: number): string {
   const n = Math.round(Math.abs(dif) * 100);
-  return `${dif < 0 ? '−' : '+'}${n} %`;
+  return tr('{signo}{n} %', { signo: dif < 0 ? '−' : '+', n });
 }
 
 export function textoComparacion(c: Comparacion): string {
-  if (c.situacion === 'barato') return `Más barato de lo normal (${difTexto(c.dif)}): buen momento para comprar`;
-  if (c.situacion === 'caro') return `Más caro de lo normal (${difTexto(c.dif)}): buen momento para vender, malo para comprar`;
-  return 'En su precio habitual';
+  if (c.situacion === 'barato') return tr('Más barato de lo normal ({dif}): buen momento para comprar', { dif: difTexto(c.dif) });
+  if (c.situacion === 'caro') return tr('Más caro de lo normal ({dif}): buen momento para vender, malo para comprar', { dif: difTexto(c.dif) });
+  return tr('En su precio habitual');
 }
 
 // ---- Veredicto ----
@@ -123,11 +124,11 @@ export function veredicto(
   ahora: number,
 ): Veredicto {
   const rs = CASA_IDS.map((c) => filas[c]).filter((r): r is Resumen => !!r);
-  if (!rs.length) return { color: 'gris', titulo: 'Sin datos de este objeto', frases: ['Todavía no tenemos datos de este objeto en ninguna casa.'], motivos: ['No hay resumen en ninguna casa.'] };
+  if (!rs.length) return { color: 'gris', titulo: tr('Sin datos de este objeto'), frases: [tr('Todavía no tenemos datos de este objeto en ninguna casa.')], motivos: [tr('No hay resumen en ninguna casa.')] };
   const listadas = rs.reduce((s, r) => s + r.listadas, 0);
   const vendidas = rs.reduce((s, r) => s + r.vend_tot, 0);
   if (listadas <= 0 && vendidas <= 0) {
-    return { color: 'gris', titulo: 'Casi no hay mercado de este objeto', frases: ['Ahora mismo no hay nada a la venta y no se ha registrado ninguna venta.'], motivos: ['Sin unidades en venta ni ventas registradas.'] };
+    return { color: 'gris', titulo: tr('Casi no hay mercado de este objeto'), frases: [tr('Ahora mismo no hay nada a la venta y no se ha registrado ninguna venta.')], motivos: [tr('Sin unidades en venta ni ventas registradas.')] };
   }
 
   // Mejor casa para vender: la que deja más limpio por unidad (prefiere las que venden al menos 1 al día).
@@ -147,46 +148,50 @@ export function veredicto(
   type Vel = 'rapido' | 'normal' | 'poco';
   const vel: Vel = vd >= RAPIDO_VENTAS_DIA && (tasa ?? 0) >= RAPIDO_TASA ? 'rapido'
     : vd < POCO_VENTAS_DIA || (tasa ?? 0) < POCO_TASA ? 'poco' : 'normal';
-  motivos.push(`En ${nombre}: ${num(vd, 1)} ventas/día y ${tasa === null ? 'sin' : pct(tasa)} vendido (rápido: ${RAPIDO_VENTAS_DIA} o más y ${pct(RAPIDO_TASA)} o más; poco: menos de ${POCO_VENTAS_DIA} o menos de ${pct(POCO_TASA)}).`);
+  motivos.push(tr('En {casa}: {vd} ventas/día y {tasa} vendido (rápido: {rv} o más y {rt} o más; poco: menos de {pv} o menos de {pt}).', {
+    casa: nombre, vd: num(vd, 1), tasa: tasa === null ? tr('sin') : pct(tasa), rv: RAPIDO_VENTAS_DIA, rt: pct(RAPIDO_TASA), pv: POCO_VENTAS_DIA, pt: pct(POCO_TASA),
+  }));
 
   let color: ColorVeredicto;
   let titulo: string;
-  if (vel === 'rapido') { color = 'verde'; titulo = 'Se vende rápido'; }
-  else if (vel === 'normal') { color = 'verde'; titulo = 'Se vende a ritmo normal'; }
+  if (vel === 'rapido') { color = 'verde'; titulo = tr('Se vende rápido'); }
+  else if (vel === 'normal') { color = 'verde'; titulo = tr('Se vende a ritmo normal'); }
   else {
     color = vd < MUY_POCO_VENTAS_DIA || (tasa ?? 0) < MUY_POCO_TASA ? 'rojo' : 'ambar';
-    titulo = 'Se vende poco: no metas mucho';
+    titulo = tr('Se vende poco: no metas mucho');
   }
 
   const pocosDatos = fiab.nivel === 'baja';
   const viejo = edad > EDAD_MAX_MS;
   if (color === 'verde' && (pocosDatos || viejo)) {
     color = 'ambar';
-    motivos.push(pocosDatos ? 'Fiabilidad baja: nunca sale en verde.' : `Dato de más de ${horas(EDAD_MAX_MS)}: nunca sale en verde.`);
+    motivos.push(pocosDatos ? tr('Fiabilidad baja: nunca sale en verde.') : tr('Dato de más de {h}: nunca sale en verde.', { h: horas(EDAD_MAX_MS) }));
   }
 
   const frases: string[] = [];
   const cap = capacidadVentaDia(base);
   frases.push(
-    `En ${nombre} suelen venderse ${unas(vd, vd < 10 && vd % 1 !== 0 ? 1 : 0)} unidades al día` +
-    (tasa !== null ? ` y se vende cerca del ${pct(tasa)} de lo que se publica` : '') +
-    (cap >= 1 ? `; ${unas(cap)} al día es una cantidad prudente para ti.` : '; menos de una al día, así que pon pocas.'),
+    (vd === 1 ? tr('En {casa} suele venderse una unidad al día', { casa: nombre }) : tr('En {casa} suelen venderse {n} unidades al día', { casa: nombre, n: unas(vd, vd < 10 && vd % 1 !== 0 ? 1 : 0) })) +
+    (tasa !== null ? tr(' y se vende cerca del {p} de lo que se publica', { p: pct(tasa) }) : '') +
+    (cap >= 1 ? tr('; {n} al día es una cantidad prudente para ti.', { n: unas(cap) }) : tr('; menos de una al día, así que pon pocas.')),
   );
   if (mejor) {
     const otra = conPrecio.length > 1;
+    const params = { casa: CASAS[mejor.r.casa].nombre, precio: precioTexto(Math.round(mejor.limpio)), com: pct(CASAS[mejor.r.casa].comision) };
     frases.push(
-      `${otra ? `Donde más deja es ${CASAS[mejor.r.casa].nombre}` : `Se vende en ${CASAS[mejor.r.casa].nombre}`}: ` +
-      `unos ${precioTexto(Math.round(mejor.limpio))} limpios por unidad (tras la comisión del ${pct(CASAS[mejor.r.casa].comision)}).`,
+      (otra ? tr('Donde más deja es {casa}: ', params) : tr('Se vende en {casa}: ', params)) +
+      tr('unos {precio} limpios por unidad (tras la comisión del {com}).', params),
     );
   }
   const cmp = comparaciones[base.casa];
   if (cmp) {
-    if (cmp.situacion === 'barato') frases.push(`Ahora está más barato de lo normal en ${nombre} (${difTexto(cmp.dif)}): suele ser buen momento para comprar.`);
-    else if (cmp.situacion === 'caro') frases.push(`Ahora está más caro de lo normal en ${nombre} (${difTexto(cmp.dif)}): suele ser buen momento para vender y mal momento para comprar.`);
-    else frases.push(`El precio está en su nivel habitual en ${nombre}.`);
-    motivos.push(`Precio ahora ${precioTexto(cmp.actual)} frente a un habitual de ${precioTexto(Math.round(cmp.habitual.precio))} (${cmp.habitual.dias} días).`);
+    const dif = difTexto(cmp.dif);
+    if (cmp.situacion === 'barato') frases.push(tr('Ahora está más barato de lo normal en {casa} ({dif}): suele ser buen momento para comprar.', { casa: nombre, dif }));
+    else if (cmp.situacion === 'caro') frases.push(tr('Ahora está más caro de lo normal en {casa} ({dif}): suele ser buen momento para vender y mal momento para comprar.', { casa: nombre, dif }));
+    else frases.push(tr('El precio está en su nivel habitual en {casa}.', { casa: nombre }));
+    motivos.push(tr('Precio ahora {actual} frente a un habitual de {habitual} ({dias} días).', { actual: precioTexto(cmp.actual), habitual: precioTexto(Math.round(cmp.habitual.precio)), dias: cmp.habitual.dias }));
   }
-  if (pocosDatos) { frases.push('Hay pocos datos, tómalo con cuidado.'); motivos.push(fiab.motivo); }
-  if (viejo) { frases.push(`El dato tiene ${horas(edad)}: el precio puede haber cambiado.`); motivos.push(`Edad del dato: ${horas(edad)}.`); }
+  if (pocosDatos) { frases.push(tr('Hay pocos datos, tómalo con cuidado.')); motivos.push(fiab.motivo); }
+  if (viejo) { frases.push(tr('El dato tiene {h}: el precio puede haber cambiado.', { h: horas(edad) })); motivos.push(tr('Edad del dato: {h}.', { h: horas(edad) })); }
   return { color, titulo, frases, motivos };
 }

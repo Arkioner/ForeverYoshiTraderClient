@@ -6,6 +6,7 @@ import { vendedorConfirmado } from './fabricar';
 import { NombreObjeto, Precio } from './formato';
 import { cargarRecetas, recetasQueProducen, vendedorTodas } from './recetasTodas';
 import { CASAS, type Orden } from './tipos';
+import { tr, trx } from './i18n';
 
 /** Avisos de competencia de las órdenes activas. Carga las recetas (un fichero pequeño) para conocer el coste de fabricación. */
 export function useAvisosCompetencia(ordenes: Orden[] | null, datos: Datos | null, ahora: number): AvisoCompetencia[] {
@@ -39,14 +40,14 @@ export function TextoAviso({ a, datos, conNombre }: { a: AvisoCompetencia; datos
   if (a.tipo === 'comprable') {
     return (
       <>
-        <b>Ya puedes comprarlo:</b> {obj}{obj && ' '}está a <Precio v={a.minimo} /> en {CASAS[o.casa].nombre} (tu máximo era <Precio v={o.precio} />).
+        <b>{tr('Ya puedes comprarlo:')}</b> {obj}{obj && ' '}{trx('está a {precio} en {casa} (tu máximo era {max}).', { precio: <Precio v={a.minimo} />, casa: CASAS[o.casa].nombre, max: <Precio v={o.precio} /> })}
       </>
     );
   }
   const consejo = textoConsejo(a);
   return (
     <>
-      <b>Te han rebajado:</b> hay {obj ?? 'otro'} a <Precio v={a.minimo} /> en {CASAS[o.casa].nombre}, tu orden está a <Precio v={o.precio} />.
+      <b>{tr('Te han rebajado:')}</b> {obj ? trx('hay {obj} a {precio} en {casa}, tu orden está a {orden}.', { obj, precio: <Precio v={a.minimo} />, casa: CASAS[o.casa].nombre, orden: <Precio v={o.precio} /> }) : trx('hay otro a {precio} en {casa}, tu orden está a {orden}.', { precio: <Precio v={a.minimo} />, casa: CASAS[o.casa].nombre, orden: <Precio v={o.precio} /> })}
       {consejo && <> <span className="muted">{consejo}</span></>}
     </>
   );
@@ -58,7 +59,7 @@ export function AvisoOrden({ a, datos, onEditar }: { a: AvisoCompetencia; datos:
     <div className={`aviso-competencia ${a.tipo}`} role="status">
       <span><TextoAviso a={a} datos={datos} /></span>
       {a.tipo === 'rebajado' && a.sugerido !== null && (
-        <button onClick={() => onEditar({ ...(a.orden as Orden), precio: a.sugerido! })}>Cambiar precio a <Precio v={a.sugerido} /></button>
+        <button onClick={() => onEditar({ ...(a.orden as Orden), precio: a.sugerido! })}>{trx('Cambiar precio a {precio}', { precio: <Precio v={a.sugerido} /> })}</button>
       )}
     </div>
   );

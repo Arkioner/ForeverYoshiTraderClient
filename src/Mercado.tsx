@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { useDatosCtx } from './contexto';
-import { edadMs, fiabilidad, normalizar, oroDia, precioVentaMedio, tasaVenta, ventasDia } from './calculos';
+import { coincideNombre, edadMs, fiabilidad, normalizar, oroDia, precioVentaMedio, tasaVenta, ventasDia } from './calculos';
 import { Fiabilidad, NombreObjeto, Precio, PrecioMin, duracion, nombreObjeto, num, pct } from './formato';
 import { CASAS, type CasaId, type Objeto, type Resumen } from './tipos';
 import { Chispa, useChispas, type FilaChispa } from './Chispa';
@@ -8,6 +8,7 @@ import Estrella from './Estrella';
 import { DetalleMovil, SelectorOrden, TarjetaMovil, useEsMovil } from './movil';
 import { useSesion } from './contexto';
 import Ayuda from './Ayuda';
+import { T, comparar, tr } from './i18n';
 import type { ClaveGlosario } from './glosario';
 
 interface Col {
@@ -26,44 +27,44 @@ interface Col {
 const NIVEL = { alta: 3, media: 2, baja: 1 };
 
 const COLS: Col[] = [
-  { k: 'objeto', titulo: 'Objeto', izq: true, tip: 'Nombre del objeto. Si aún no lo conocemos aparece como "Objeto #número".',
+  { k: 'objeto', titulo: T('Objeto'), izq: true, tip: T('Nombre del objeto. Si aún no lo conocemos aparece como "Objeto #número".'),
     valor: (r, o) => normalizar(nombreObjeto(r.item, o)), ver: (r, o) => <><Estrella item={r.item} /><NombreObjeto id={r.item} objeto={o} /></> },
-  { k: 'precio_min', titulo: 'Precio mín', ayuda: 'precioMin', tip: 'El precio por unidad más barato que hay ahora en la subasta.',
+  { k: 'precio_min', titulo: T('Precio mín'), ayuda: 'precioMin', tip: T('El precio por unidad más barato que hay ahora en la subasta.'),
     valor: (r) => r.precio_min, ver: (r) => <PrecioMin r={r} /> },
-  { k: 'chispa', titulo: '24 h', sinOrden: true, tip: 'Precio mínimo de las últimas 24 horas. El punto es el precio de ahora: verde si está en el tercio bajo del rango, rojo si en el alto, gris si en medio.',
+  { k: 'chispa', titulo: T('24 h'), sinOrden: true, tip: T('Precio mínimo de las últimas 24 horas. El punto es el precio de ahora: verde si está en el tercio bajo del rango, rojo si en el alto, gris si en medio.'),
     valor: () => null, ver: (r, _o, a, ch) => <Chispa fila={ch} actual={r.precio_min} ahora={a} /> },
-  { k: 'mediana', titulo: 'Mediana', ayuda: 'mediana', tip: 'El precio "normal" ahora: la mitad de las unidades en venta cuestan menos y la otra mitad más.',
+  { k: 'mediana', titulo: T('Mediana'), ayuda: 'mediana', tip: T('El precio "normal" ahora: la mitad de las unidades en venta cuestan menos y la otra mitad más.'),
     valor: (r) => r.mediana, ver: (r) => <Precio v={r.mediana} /> },
-  { k: 'listadas', titulo: 'En venta', ayuda: 'enVenta', tip: 'Unidades que hay a la venta ahora mismo.',
+  { k: 'listadas', titulo: T('En venta'), ayuda: 'enVenta', tip: T('Unidades que hay a la venta ahora mismo.'),
     valor: (r) => r.listadas, ver: (r) => num(r.listadas) },
-  { k: 'ventasDia', titulo: 'Ventas/día', ayuda: 'ventasDia', tip: 'Unidades que se venden de media cada día, según todas las horas de datos que tenemos.',
+  { k: 'ventasDia', titulo: T('Ventas/día'), ayuda: 'ventasDia', tip: T('Unidades que se venden de media cada día, según todas las horas de datos que tenemos.'),
     valor: (r) => ventasDia(r), ver: (r) => num(ventasDia(r), 1) },
-  { k: 'tasa', titulo: '% vendido', ayuda: 'tasa', tip: 'De lo que termina (vendido, caducado o cancelado), qué parte se vende. Bajo = mucha gente publica y no vende.',
+  { k: 'tasa', titulo: T('% vendido'), ayuda: 'tasa', tip: T('De lo que termina (vendido, caducado o cancelado), qué parte se vende. Bajo = mucha gente publica y no vende.'),
     valor: (r) => tasaVenta(r), ver: (r) => pct(tasaVenta(r)) },
-  { k: 'oroDia', titulo: 'Oro/día', ayuda: 'oroDia', tip: 'Lo que ganaría un vendedor al día: ventas por día × precio medio de venta, menos la comisión de la casa.',
+  { k: 'oroDia', titulo: T('Oro/día'), ayuda: 'oroDia', tip: T('Lo que ganaría un vendedor al día: ventas por día × precio medio de venta, menos la comisión de la casa.'),
     valor: (r) => oroDia(r), ver: (r) => <Precio v={Math.round(oroDia(r))} /> },
-  { k: 'fiab', titulo: 'Fiabilidad', ayuda: 'fiabilidad', tip: 'Cuánto te puedes fiar de las cifras de esta fila. Pasa el ratón por el punto para ver el motivo.',
+  { k: 'fiab', titulo: T('Fiabilidad'), ayuda: 'fiabilidad', tip: T('Cuánto te puedes fiar de las cifras de esta fila. Pasa el ratón por el punto para ver el motivo.'),
     valor: (r) => NIVEL[fiabilidad(r).nivel], ver: (r) => <Fiabilidad r={r} /> },
-  { k: 'edad', titulo: 'Edad', ayuda: 'edad', tip: 'Hace cuánto se actualizó el dato de este objeto. Más de 3 horas: no te fíes.',
+  { k: 'edad', titulo: T('Edad'), ayuda: 'edad', tip: T('Hace cuánto se actualizó el dato de este objeto. Más de 3 horas: no te fíes.'),
     valor: (r, _o, a) => edadMs(r, a), ver: (r, _o, a) => duracion(edadMs(r, a)) },
   // extras
-  { k: 'p25', titulo: 'p25', extra: true, tip: 'Precio por unidad por debajo del cual está el 25 % de lo que hay en venta.',
+  { k: 'p25', titulo: T('p25'), extra: true, tip: T('Precio por unidad por debajo del cual está el 25 % de lo que hay en venta.'),
     valor: (r) => r.p25, ver: (r) => <Precio v={r.p25} /> },
-  { k: 'profundidad', titulo: 'Profundidad', extra: true, ayuda: 'profundidad', tip: 'Unidades que puedes comprar a menos de un 10 % por encima del precio mínimo.',
+  { k: 'profundidad', titulo: T('Profundidad'), extra: true, ayuda: 'profundidad', tip: T('Unidades que puedes comprar a menos de un 10 % por encima del precio mínimo.'),
     valor: (r) => r.profundidad, ver: (r) => num(r.profundidad) },
-  { k: 'ofertas', titulo: 'Ofertas', extra: true, tip: 'Número de subastas distintas que hay ahora (una subasta puede tener varias unidades).',
+  { k: 'ofertas', titulo: T('Ofertas'), extra: true, tip: T('Número de subastas distintas que hay ahora (una subasta puede tener varias unidades).'),
     valor: (r) => r.ofertas, ver: (r) => num(r.ofertas) },
-  { k: 'vend24', titulo: 'Vendidas 24 h', extra: true, tip: 'Unidades vendidas en las últimas 24 horas.',
+  { k: 'vend24', titulo: T('Vendidas 24 h'), extra: true, tip: T('Unidades vendidas en las últimas 24 horas.'),
     valor: (r) => r.vend_24h, ver: (r) => num(r.vend_24h) },
-  { k: 'cad24', titulo: 'Caducadas 24 h', extra: true, tip: 'Unidades que terminaron sin venderse en las últimas 24 horas.',
+  { k: 'cad24', titulo: T('Caducadas 24 h'), extra: true, tip: T('Unidades que terminaron sin venderse en las últimas 24 horas.'),
     valor: (r) => r.cad_24h, ver: (r) => num(r.cad_24h) },
-  { k: 'canc24', titulo: 'Canceladas 24 h', extra: true, tip: 'Unidades retiradas por su dueño en las últimas 24 horas.',
+  { k: 'canc24', titulo: T('Canceladas 24 h'), extra: true, tip: T('Unidades retiradas por su dueño en las últimas 24 horas.'),
     valor: (r) => r.canc_24h, ver: (r) => num(r.canc_24h) },
-  { k: 'pvm', titulo: 'Precio venta medio', extra: true, ayuda: 'precioVentaMedio', tip: 'Lo que se pagó de media por unidad en las ventas registradas.',
+  { k: 'pvm', titulo: T('Precio venta medio'), extra: true, ayuda: 'precioVentaMedio', tip: T('Lo que se pagó de media por unidad en las ventas registradas.'),
     valor: (r) => precioVentaMedio(r), ver: (r) => <Precio v={precioVentaMedio(r) === null ? null : Math.round(precioVentaMedio(r)!)} /> },
-  { k: 'rango', titulo: 'Rango precio', extra: true, tip: 'Precio unitario más bajo y más alto al que se ha vendido en las últimas 24 horas.',
+  { k: 'rango', titulo: T('Rango precio'), extra: true, tip: T('Precio unitario más bajo y más alto al que se ha vendido en las últimas 24 horas.'),
     valor: (r) => r.venta_min_24h, ver: (r) => r.venta_min_24h === null ? '-' : <><Precio v={r.venta_min_24h} /> - <Precio v={r.venta_max_24h} /></> },
-  { k: 'vendedor', titulo: 'Vendedor', extra: true, tip: 'Lo que paga el vendedor del juego por este objeto.',
+  { k: 'vendedor', titulo: T('Vendedor'), extra: true, tip: T('Lo que paga el vendedor del juego por este objeto.'),
     valor: (_r, o) => o?.vendedor ?? null, ver: (_r, o) => <Precio v={o?.vendedor} /> },
 ];
 
@@ -92,7 +93,7 @@ export default function Mercado({ activo }: { activo: boolean }) {
       const c = datos.objetos.get(r.item)?.clase;
       if (c) s.add(c);
     }
-    return [...s].sort((a, b) => a.localeCompare(b, 'es'));
+    return [...s].sort(comparar);
   }, [filasCasa, datos]);
 
   const filtradas = useMemo(() => {
@@ -101,7 +102,7 @@ export default function Mercado({ activo }: { activo: boolean }) {
     return filasCasa.filter((r) => {
       if (soloFavoritos && !favs.has(r.item)) return false;
       const o = datos.objetos.get(r.item);
-      if (q && !normalizar(nombreObjeto(r.item, o)).includes(q) && !String(r.item).includes(q)) return false;
+      if (q && !coincideNombre(o, q) && !String(r.item).includes(q)) return false;
       if (clase && o?.clase !== clase) return false;
       if (sinBasura && o?.calidad === 'POOR') return false;
       if (minVentas > 0 && ventasDia(r) < minVentas) return false;
@@ -121,7 +122,7 @@ export default function Mercado({ activo }: { activo: boolean }) {
       if (a.v === null && b.v === null) return 0;
       if (a.v === null) return 1;
       if (b.v === null) return -1;
-      if (typeof a.v === 'string' || typeof b.v === 'string') return String(a.v).localeCompare(String(b.v), 'es') * dir;
+      if (typeof a.v === 'string' || typeof b.v === 'string') return comparar(String(a.v), String(b.v)) * dir;
       return (a.v - b.v) * dir;
     });
     return con.map((x) => x.r);
@@ -143,9 +144,9 @@ export default function Mercado({ activo }: { activo: boolean }) {
 
   return (
     <section>
-      <h2>Mercado</h2>
+      <h2>{tr('Mercado')}</h2>
       <div className="filtros">
-        <label>Casa
+        <label>{tr('Casa')}
           <span className="seg">
             {([113, 116] as CasaId[]).map((c) => (
               <button key={c} className={casa === c ? 'on' : ''} onClick={() => { setCasa(c); setClase(''); setPagina(0); }}>
@@ -154,44 +155,44 @@ export default function Mercado({ activo }: { activo: boolean }) {
             ))}
           </span>
         </label>
-        <label>Buscar (nombre o id)
-          <input type="search" value={busca} placeholder="Ej. hierro, 2589" onChange={(e) => cambia(setBusca)(e.target.value)} />
+        <label>{tr('Buscar (nombre o id)')}
+          <input type="search" value={busca} placeholder={tr('Ej. hierro, 2589')} onChange={(e) => cambia(setBusca)(e.target.value)} />
         </label>
-        <label>Clase
+        <label>{tr('Clase')}
           <select value={clase} onChange={(e) => cambia(setClase)(e.target.value)}>
-            <option value="">Todas</option>
-            {clases.map((c) => <option key={c} value={c}>{c}</option>)}
+            <option value="">{tr('Todas')}</option>
+            {clases.map((c) => <option key={c} value={c}>{tr(c)}</option>)}
           </select>
         </label>
-        <label>Mínimo ventas/día
+        <label>{tr('Mínimo ventas/día')}
           <input type="number" min={0} step={0.5} value={minVentas} onChange={(e) => cambia(setMinVentas)(Math.max(0, Number(e.target.value) || 0))} />
         </label>
         <label className="check">
           <input type="checkbox" checked={soloFiable} onChange={(e) => cambia(setSoloFiable)(e.target.checked)} />
-          Solo fiabilidad media o alta
+          {tr('Solo fiabilidad media o alta')}
         </label>
         <label className="check">
           <input type="checkbox" checked={sinBasura} onChange={(e) => cambia(setSinBasura)(e.target.checked)} />
-          Ocultar basura (calidad POOR)
+          {tr('Ocultar basura (calidad POOR)')}
         </label>
         <label className="check">
           <input type="checkbox" checked={soloFavoritos} onChange={(e) => cambia(setSoloFavoritos)(e.target.checked)} />
-          Solo favoritos
+          {tr('Solo favoritos')}
         </label>
-        <button onClick={() => setVerExtras((v) => !v)}>Columnas {verExtras ? '▲' : '▼'}</button>
+        <button onClick={() => setVerExtras((v) => !v)}>{tr('Columnas')} {verExtras ? '▲' : '▼'}</button>
       </div>
       {verExtras && (
         <div className="cols-menu">
           {COLS.filter((c) => c.extra).map((c) => (
-            <label key={c.k} title={c.tip}>
+            <label key={c.k} title={tr(c.tip)}>
               <input type="checkbox" checked={!!extrasOn[c.k]} onChange={(e) => setExtrasOn((m) => ({ ...m, [c.k]: e.target.checked }))} />
-              {c.titulo}
+              {tr(c.titulo)}
             </label>
           ))}
         </div>
       )}
       <div className="pie-tabla">
-        <span>{num(ordenadas.length)} objetos</span>
+        <span>{tr('{n} objetos', { n: num(ordenadas.length) })}</span>
       </div>
       {movil && (
         <SelectorOrden opciones={colsVisibles.filter((c) => !c.sinOrden)} k={orden.k} desc={orden.desc}
@@ -208,16 +209,16 @@ export default function Mercado({ activo }: { activo: boolean }) {
               <TarjetaMovil key={r.item}
                 titulo={<><Estrella item={r.item} /><a href={`#objeto/${r.item}`} className="enlace-objeto"><NombreObjeto id={r.item} objeto={o} /></a></>}
                 cifras={[
-                  { etiqueta: 'Precio mín', valor: ver('precio_min') },
-                  { etiqueta: 'Ventas/día', valor: ver('ventasDia') },
-                  { etiqueta: 'Oro/día', valor: ver('oroDia') },
+                  { etiqueta: tr('Precio mín'), valor: ver('precio_min') },
+                  { etiqueta: tr('Ventas/día'), valor: ver('ventasDia') },
+                  { etiqueta: tr('Oro/día'), valor: ver('oroDia') },
                 ]}
                 extra={<>{ver('chispa')} {ver('fiab')}</>}
-                detalle={<DetalleMovil filas={colsVisibles.filter((c) => !ya.includes(c.k)).map((c) => ({ etiqueta: c.titulo, valor: c.ver(r, o, ahora, undefined) }))} />}
+                detalle={<DetalleMovil filas={colsVisibles.filter((c) => !ya.includes(c.k)).map((c) => ({ etiqueta: tr(c.titulo), valor: c.ver(r, o, ahora, undefined) }))} />}
               />
             );
           })}
-          {visibles.length === 0 && <p className="muted">Ningún objeto cumple los filtros. Prueba a quitar "Solo fiabilidad media o alta".</p>}
+          {visibles.length === 0 && <p className="muted">{tr('Ningún objeto cumple los filtros. Prueba a quitar "Solo fiabilidad media o alta".')}</p>}
         </div>
       ) : (
       <div className="tabla-caja">
@@ -225,8 +226,8 @@ export default function Mercado({ activo }: { activo: boolean }) {
           <thead>
             <tr>
               {colsVisibles.map((c) => (
-                <th key={c.k} title={c.ayuda ? undefined : c.tip} className={`${c.sinOrden ? '' : 'orden'} ${c.izq ? 'izq' : ''} ${orden.k === c.k ? 'activa' : ''}`} onClick={() => clicOrden(c.k)}>
-                  {c.titulo}{orden.k === c.k ? (orden.desc ? ' ▼' : ' ▲') : ''}{c.ayuda && <> <Ayuda t={c.ayuda} /></>}
+                <th key={c.k} title={c.ayuda ? undefined : tr(c.tip)} className={`${c.sinOrden ? '' : 'orden'} ${c.izq ? 'izq' : ''} ${orden.k === c.k ? 'activa' : ''}`} onClick={() => clicOrden(c.k)}>
+                  {tr(c.titulo)}{orden.k === c.k ? (orden.desc ? ' ▼' : ' ▲') : ''}{c.ayuda && <> <Ayuda t={c.ayuda} /></>}
                 </th>
               ))}
             </tr>
@@ -241,17 +242,17 @@ export default function Mercado({ activo }: { activo: boolean }) {
               );
             })}
             {visibles.length === 0 && (
-              <tr><td colSpan={colsVisibles.length} className="izq muted">Ningún objeto cumple los filtros. Prueba a quitar "Solo fiabilidad media o alta".</td></tr>
+              <tr><td colSpan={colsVisibles.length} className="izq muted">{tr('Ningún objeto cumple los filtros. Prueba a quitar "Solo fiabilidad media o alta".')}</td></tr>
             )}
           </tbody>
         </table>
       </div>
       )}
       <div className="pie-tabla">
-        <span>Página {pag + 1} de {paginas}</span>
+        <span>{tr('Página {a} de {b}', { a: pag + 1, b: paginas })}</span>
         <span>
-          <button disabled={pag === 0} onClick={() => setPagina(pag - 1)}>Anterior</button>{' '}
-          <button disabled={pag >= paginas - 1} onClick={() => setPagina(pag + 1)}>Siguiente</button>
+          <button disabled={pag === 0} onClick={() => setPagina(pag - 1)}>{tr('Anterior')}</button>{' '}
+          <button disabled={pag >= paginas - 1} onClick={() => setPagina(pag + 1)}>{tr('Siguiente')}</button>
         </span>
       </div>
     </section>

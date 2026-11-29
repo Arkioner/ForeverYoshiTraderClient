@@ -1,5 +1,7 @@
 import type { CasaId, HistorialFila } from './tipos';
 
+import { T, locale, tr } from './i18n';
+
 const H = 3600000;
 
 /** Ventas mínimas y horas mínimas de datos para opinar sobre la mejor hora. */
@@ -24,7 +26,8 @@ const fmt = new Intl.DateTimeFormat('en-GB', {
   day: '2-digit',
 });
 const DIAS: Record<string, number> = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
-export const NOMBRES_DIA = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+/** Nombres de los días en español (claves de traducción): se muestran con `tr(NOMBRES_DIA[i])`. */
+export const NOMBRES_DIA = [T('lunes'), T('martes'), T('miércoles'), T('jueves'), T('viernes'), T('sábado'), T('domingo')];
 
 /** Hora (0-23), día de la semana (0 = lunes) y fecha en horario de Madrid de un instante. */
 export function relojMadrid(ms: number): { hora: number; dia: number; fecha: string } {
@@ -199,14 +202,16 @@ const hh = (n: number) => String(n);
 
 /** Frase para el jugador. */
 export function fraseHoras(a: AnalisisHoras): string {
-  if (a.estado !== 'ok') return 'Aún no hay datos suficientes para decir cuándo se vende mejor.';
-  if (!a.tramo) return 'No se nota una hora mejor: se vende parecido a todas horas.';
-  return `Se vende más entre las ${hh(a.tramo.desde)} y las ${hh(a.tramo.hasta)} h. Pon tus subastas un poco antes.`;
+  if (a.estado !== 'ok') return tr('Aún no hay datos suficientes para decir cuándo se vende mejor.');
+  if (!a.tramo) return tr('No se nota una hora mejor: se vende parecido a todas horas.');
+  return tr('Se vende más entre las {desde} y las {hasta} h. Pon tus subastas un poco antes.', { desde: hh(a.tramo.desde), hasta: hh(a.tramo.hasta) });
 }
 
 export function avisoPocosDias(a: AnalisisHoras): string | null {
   if (a.estado !== 'ok' || !a.orientativo) return null;
   const d = a.dias;
-  const txt = d < 10 ? d.toLocaleString('es-ES', { maximumFractionDigits: 1 }) : String(Math.round(d));
-  return `Solo hay ${txt} ${txt === '1' ? 'día' : 'días'} de datos: tómalo como orientación; mejorará con los días.`;
+  const txt = d < 10 ? d.toLocaleString(locale(), { maximumFractionDigits: 1 }) : String(Math.round(d));
+  return txt === '1'
+    ? tr('Solo hay {n} día de datos: tómalo como orientación; mejorará con los días.', { n: txt })
+    : tr('Solo hay {n} días de datos: tómalo como orientación; mejorará con los días.', { n: txt });
 }

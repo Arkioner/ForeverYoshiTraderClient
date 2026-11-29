@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { avisoPocosDias, analizarHoras, fraseHoras, NOMBRES_DIA, type AnalisisHoras } from './horas';
 import { Precio, num, precioTexto } from './formato';
 import { CASAS, CASA_IDS, type CasaId, type HistorialFila } from './tipos';
+import { tr, trx } from './i18n';
 
 const COLOR: Record<CasaId, string> = { 113: '#e5604d', 116: '#4aa3df' };
 const W = 288;
@@ -16,19 +17,19 @@ function Barras({ a }: { a: AnalisisHoras }) {
   const max = Math.max(...vals, 0.0001);
   const dentro = new Set<number>();
   if (a.tramo) for (let i = 0; i < a.tramo.n; i++) dentro.add((a.tramo.desde + i) % 24);
-  const aria = `Ventas por hora del día en ${CASAS[a.casa].nombre}. ${fraseHoras(a)}`;
+  const aria = tr('Ventas por hora del día en {casa}. {frase}', { casa: CASAS[a.casa].nombre, frase: fraseHoras(a) });
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={aria} className="barras-horas">
       <line x1={0} x2={W} y1={BASE} y2={BASE} stroke="#2a2f3a" />
       {a.franjas.map((f, i) => {
         const h = (vals[i] / max) * ALTO;
         const x = i * (BW + GAP);
-        const precio = f.precioMedio !== null ? ` · precio medio ${precioTexto(Math.round(f.precioMedio))}` : '';
+        const precio = f.precioMedio !== null ? tr(' · precio medio {p}', { p: precioTexto(Math.round(f.precioMedio)) }) : '';
         return (
           <g key={i}>
             <rect x={x} y={BASE - h} width={BW} height={Math.max(h, vals[i] > 0 ? 1 : 0)} rx={1.5}
               fill={COLOR[a.casa]} opacity={dentro.has(i) ? 1 : 0.45}>
-              <title>{`${i}:00 h · ${f.ventasHora === null ? 'sin datos' : `${num(f.ventasHora, 2)} ventas por hora`}${precio}`}</title>
+              <title>{`${i}:00 h · ${f.ventasHora === null ? tr('sin datos') : tr('{n} ventas por hora', { n: num(f.ventasHora, 2) })}${precio}`}</title>
             </rect>
             {dentro.has(i) && <rect x={x} y={BASE + 3} width={BW} height={2.5} rx={1} fill="#d4a64a" />}
           </g>
@@ -45,7 +46,7 @@ function BarrasSemana({ a }: { a: AnalisisHoras }) {
   const sem = a.semana!;
   const max = Math.max(...sem.map((d) => d.ventasHora ?? 0), 0.0001);
   return (
-    <svg viewBox="0 0 288 70" width="100%" role="img" aria-label="Ventas por día de la semana" className="barras-horas">
+    <svg viewBox="0 0 288 70" width="100%" role="img" aria-label={tr('Ventas por día de la semana')} className="barras-horas">
       <line x1={0} x2={288} y1={50} y2={50} stroke="#2a2f3a" />
       {sem.map((d, i) => {
         const h = ((d.ventasHora ?? 0) / max) * 44;
@@ -53,9 +54,9 @@ function BarrasSemana({ a }: { a: AnalisisHoras }) {
         return (
           <g key={i}>
             <rect x={x} y={50 - h} width={33} height={h} rx={2} fill={COLOR[a.casa]} opacity={d.dia === a.mejorDia ? 1 : 0.45}>
-              <title>{`${NOMBRES_DIA[d.dia]}: ${d.ventasHora === null ? 'sin datos' : `${num(d.ventasHora, 2)} ventas por hora`}`}</title>
+              <title>{`${tr(NOMBRES_DIA[d.dia])}: ${d.ventasHora === null ? tr('sin datos') : tr('{n} ventas por hora', { n: num(d.ventasHora, 2) })}`}</title>
             </rect>
-            <text x={x + 16.5} y={64} textAnchor="middle" fontSize="10" fill="#9aa1ad">{NOMBRES_DIA[d.dia].slice(0, 3)}</text>
+            <text x={x + 16.5} y={64} textAnchor="middle" fontSize="10" fill="#9aa1ad">{tr(NOMBRES_DIA[d.dia]).slice(0, 3)}</text>
           </g>
         );
       })}
@@ -68,20 +69,20 @@ function Casa({ a }: { a: AnalisisHoras }) {
   return (
     <div className="cuando-casa">
       <h4 style={{ color: COLOR[a.casa] }}>{CASAS[a.casa].nombre}</h4>
-      {a.estado === 'sin-datos' && <p className="muted">Aún no hay datos suficientes.</p>}
-      {a.estado === 'insuficiente' && <p className="muted">Aún no hay datos suficientes: hacen falta al menos 24 horas de datos y unas 20 ventas.</p>}
+      {a.estado === 'sin-datos' && <p className="muted">{tr('Aún no hay datos suficientes.')}</p>}
+      {a.estado === 'insuficiente' && <p className="muted">{tr('Aún no hay datos suficientes: hacen falta al menos 24 horas de datos y unas 20 ventas.')}</p>}
       {a.estado === 'ok' && (
         <>
           <Barras a={a} />
           <p><b>{fraseHoras(a)}</b></p>
           {a.tramo && a.tramo.precioTramo !== null && a.tramo.precioResto !== null && (
-            <p className="muted">En ese tramo se ha vendido a <Precio v={Math.round(a.tramo.precioTramo)} /> de media; el resto del día, a <Precio v={Math.round(a.tramo.precioResto)} />.</p>
+            <p className="muted">{trx('En ese tramo se ha vendido a {a} de media; el resto del día, a {b}.', { a: <Precio v={Math.round(a.tramo.precioTramo)} />, b: <Precio v={Math.round(a.tramo.precioResto)} /> })}</p>
           )}
           {aviso && <p className="ambar">{aviso}</p>}
           {a.semana && (
             <>
               <BarrasSemana a={a} />
-              <p>{a.mejorDia !== null ? <>El día que más se vende es el <b>{NOMBRES_DIA[a.mejorDia]}</b>.</> : 'No se nota un día de la semana mejor que otro.'}</p>
+              <p>{a.mejorDia !== null ? trx('El día que más se vende es el {dia}.', { dia: <b>{tr(NOMBRES_DIA[a.mejorDia])}</b> }) : tr('No se nota un día de la semana mejor que otro.')}</p>
             </>
           )}
         </>
@@ -96,11 +97,11 @@ export default function CuandoSeVende({ hist }: { hist: HistorialFila[] }) {
   if (analisis.every((a) => a.estado === 'sin-datos')) return null;
   return (
     <div className="tarjeta">
-      <h3>¿Cuándo se vende mejor?</h3>
+      <h3>{tr('¿Cuándo se vende mejor?')}</h3>
       <div className="cuando">
         {analisis.map((a) => <Casa key={a.casa} a={a} />)}
       </div>
-      <p className="muted" style={{ fontSize: 12 }}>Ventas por hora del día, en horario de Madrid. Barras más altas = se vende más a esa hora. Es una media de los días con datos, no una promesa.</p>
+      <p className="muted" style={{ fontSize: 12 }}>{tr('Ventas por hora del día, en horario de Madrid. Barras más altas = se vende más a esa hora. Es una media de los días con datos, no una promesa.')}</p>
     </div>
   );
 }

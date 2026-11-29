@@ -1,6 +1,7 @@
 import { correoUnidad, edadMs, fiabilidad, precioVentaMedio, ventasDia, type Nivel } from './calculos';
 import { CASAS, CASA_IDS, type CasaId, type Objeto, type Resumen } from './tipos';
 import rawRecetas from './recetas/alquimia.json';
+import { tr } from './i18n';
 
 export const FRACCION_VENTAS = 0.25; // parte de las ventas diarias que intentamos llevarnos
 export const MARGEN_PRECIO_COMPRA = 1.05; // las órdenes de compra admiten un 5 % más que el precio visto
@@ -280,12 +281,12 @@ export function construirOrdenes(filas: FilaPlan[], nombre: (id: number) => stri
       const precio = precioMaxCompra(mat.precio);
       ordenes.push({
         item: mat.id, casa: mat.origen, lado: 'comprar', precio, cantidad, oro_max: precio * cantidad,
-        caduca, nota: `Para ${nom}`.slice(0, 200), precio_ref: mat.resumen?.precio_min ?? null, t_ref: mat.resumen?.t_foto ?? null,
+        caduca, nota: tr('Para {nom}', { nom }).slice(0, 200), precio_ref: mat.resumen?.precio_min ?? null, t_ref: mat.resumen?.t_foto ?? null,
       });
     }
     ordenes.push({
       item: f.receta.producto, casa: f.opcion.casa, lado: 'vender', precio: Math.max(1, Math.round(f.opcion.precioVenta * FACTOR_VENTA_MIN)),
-      cantidad: f.unidades, oro_max: null, caduca, nota: 'Fabricada',
+      cantidad: f.unidades, oro_max: null, caduca, nota: tr('Fabricada'),
       precio_ref: f.opcion.producto.precio_min, t_ref: f.opcion.producto.t_foto,
     });
   }

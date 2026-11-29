@@ -1,4 +1,5 @@
 import { ordenEstaActiva } from './calculos';
+import { tr } from './i18n';
 import { CASAS, type CasaId, type Resumen } from './tipos';
 
 /** Si el mínimo está más de este % por debajo de tu precio, mejor esperar que rebajar. */
@@ -93,10 +94,10 @@ export function avisosCompetencia(
 /** Frase corta del consejo (sin precios). */
 export function textoConsejo(a: AvisoCompetencia): string | null {
   switch (a.consejo) {
-    case 'esperar': return `El precio ha bajado mucho (un ${Math.round(a.bajada * 100)} % menos que el tuyo); quizá conviene esperar.`;
-    case 'comprobar': return 'Comprueba que te sigue saliendo a cuenta.';
-    case 'poco-margen': return 'Con ese precio te queda poco margen (menos de un 10 % sobre lo que te cuesta fabricarlo).';
-    case 'perdidas': return 'A ese precio no cubrirías lo que te cuesta fabricarlo: mejor no rebajar.';
+    case 'esperar': return tr('El precio ha bajado mucho (un {n} % menos que el tuyo); quizá conviene esperar.', { n: Math.round(a.bajada * 100) });
+    case 'comprobar': return tr('Comprueba que te sigue saliendo a cuenta.');
+    case 'poco-margen': return tr('Con ese precio te queda poco margen (menos de un 10 % sobre lo que te cuesta fabricarlo).');
+    case 'perdidas': return tr('A ese precio no cubrirías lo que te cuesta fabricarlo: mejor no rebajar.');
     default: return null;
   }
 }

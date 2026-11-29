@@ -2,18 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 import type { Datos } from './datos';
 import { useSesion } from './contexto';
 import { CASAS } from './tipos';
-import { Precio, duracion, nombreObjeto, num } from './formato';
+import { Precio, duracion, fechaLarga, nombreObjeto, num } from './formato';
+import SelectorIdioma from './SelectorIdioma';
 import { alertasQueSaltan, claseEdad, estadoDatos } from './calculos';
+import { T, tr, trx } from './i18n';
 
 const PESTANAS = [
-  ['inicio', 'Inicio'],
-  ['mercado', 'Mercado'],
-  ['fabricar', 'Fabricar'],
-  ['oportunidades', 'Oportunidades'],
-  ['ordenes', 'Órdenes'],
-  ['resultados', 'Resultados'],
-  ['vigilados', 'Vigilados'],
-  ['guia', 'Guía'],
+  ['inicio', T('Inicio')],
+  ['mercado', T('Mercado')],
+  ['fabricar', T('Fabricar')],
+  ['oportunidades', T('Oportunidades')],
+  ['ordenes', T('Órdenes')],
+  ['resultados', T('Resultados')],
+  ['vigilados', T('Vigilados')],
+  ['guia', T('Guía')],
 ] as const;
 
 interface Props {
@@ -46,20 +48,20 @@ function Campana({ datos, ahora }: { datos: Datos; ahora: number }) {
   return (
     <span className="campana-raiz" ref={raiz}>
       <button type="button" className="estado-boton" aria-expanded={abierto} aria-haspopup="true" onClick={() => setAbierto((a) => !a)}
-        title="Alertas de precio de tus objetos vigilados que saltan ahora.">
+        title={tr('Alertas de precio de tus objetos vigilados que saltan ahora.')}>
         <span aria-hidden="true">🔔</span>
         {saltan.length > 0 && <span className="insignia">{saltan.length}</span>}
       </button>
       {abierto && (
-        <div className="campana-pop" role="region" aria-label="Alertas que saltan">
-          {saltan.length === 0 ? <p className="muted" style={{ margin: 0 }}>Ninguna alerta salta ahora. <a href="#vigilados" onClick={() => setAbierto(false)}>Ver vigilados</a></p> : (
+        <div className="campana-pop" role="region" aria-label={tr('Alertas que saltan')}>
+          {saltan.length === 0 ? <p className="muted" style={{ margin: 0 }}>{tr('Ninguna alerta salta ahora.')} <a href="#vigilados" onClick={() => setAbierto(false)}>{tr('Ver vigilados')}</a></p> : (
             <ul>
               {saltan.map((e) => (
                 <li key={e.v.item}>
                   <a href={`#objeto/${e.v.item}`} onClick={() => setAbierto(false)}>{nombreObjeto(e.v.item, datos.objetos.get(e.v.item))}</a>{' '}
-                  <span className="muted">({e.casa ? CASAS[e.casa].nombre : '-'}, dato de hace {e.t ? duracion(ahora - new Date(e.t).getTime()) : '?'})</span>
+                  <span className="muted">({tr('{casa}, dato de hace {t}', { casa: e.casa ? CASAS[e.casa].nombre : '-', t: e.t ? duracion(ahora - new Date(e.t).getTime()) : '?' })})</span>
                   <div>
-                    Ahora <Precio v={e.actual} /> · objetivo {e.v.sentido === 'baja' ? 'bajar de' : 'subir de'} <Precio v={e.v.precio} />
+                    {trx(e.v.sentido === 'baja' ? 'Ahora {actual} · objetivo bajar de {precio}' : 'Ahora {actual} · objetivo subir de {precio}', { actual: <Precio v={e.actual} />, precio: <Precio v={e.v.precio} /> })}
                   </div>
                 </li>
               ))}
@@ -103,21 +105,21 @@ function CasaFuentes({ id, ms, datos, ahora }: { id: number; ms: number; datos: 
         aria-expanded={abierto}
         aria-haspopup="true"
         onClick={() => setAbierto((a) => !a)}
-        title="Cuándo se tomó la última foto de la casa. Si es vieja, los precios pueden haber cambiado. Pulsa para ver las fuentes de datos."
+        title={tr('Cuándo se tomó la última foto de la casa. Si es vieja, los precios pueden haber cambiado. Pulsa para ver las fuentes de datos.')}
       >
         <span className={`punto ${claseEdad(ms)}`} />
-        {CASAS[id as 113 | 116].nombre}: <span className="solo-ancho">última foto hace </span>{duracion(ms)} <span className="solo-ancho" aria-hidden="true">▾</span>
+        {CASAS[id as 113 | 116].nombre}: <span className="solo-ancho">{tr('última foto hace {t}', { t: duracion(ms) })}</span><span className="solo-estrecho">{duracion(ms)}</span> <span className="solo-ancho" aria-hidden="true">▾</span>
       </button>
       {abierto && (
-        <div className="fuentes-pop" role="region" aria-label={`Fuentes de datos de ${CASAS[id as 113 | 116].nombre}`}>
+        <div className="fuentes-pop" role="region" aria-label={tr('Fuentes de datos de {casa}', { casa: CASAS[id as 113 | 116].nombre })}>
           {!filas ? (
-            <p className="muted">No se pudieron cargar las fuentes</p>
+            <p className="muted">{tr('No se pudieron cargar las fuentes')}</p>
           ) : filas.length === 0 ? (
-            <p className="muted">Sin fuentes registradas.</p>
+            <p className="muted">{tr('Sin fuentes registradas.')}</p>
           ) : (
             <table>
               <thead>
-                <tr><th>Fuente</th><th>Última actualización</th><th className="num">Objetos</th><th className="num">Subastas</th></tr>
+                <tr><th>{tr('Fuente')}</th><th>{tr('Última actualización')}</th><th className="num">{tr('Objetos')}</th><th className="num">{tr('Subastas')}</th></tr>
               </thead>
               <tbody>
                 {filas.map((f, i) => {
@@ -125,11 +127,11 @@ function CasaFuentes({ id, ms, datos, ahora }: { id: number; ms: number; datos: 
                   return (
                     <tr key={i}>
                       <td>
-                        <span className={`etiqueta-origen ${f.origen}`}>{f.origen === 'api' ? 'API' : 'Juego'}</span>{' '}
+                        <span className={`etiqueta-origen ${f.origen}`}>{f.origen === 'api' ? 'API' : tr('Juego')}</span>{' '}
                         {f.quien} <span className="muted">{f.detalle}</span>
                       </td>
-                      <td title={new Date(t).toLocaleString('es-ES')}>
-                        <span className={`punto ${claseEdad(ahora - t)}`} /> hace {duracion(ahora - t)}
+                      <td title={fechaLarga(t)}>
+                        <span className={`punto ${claseEdad(ahora - t)}`} /> {tr('hace {t}', { t: duracion(ahora - t) })}
                       </td>
                       <td className="num">{num(f.objetos, 0)}</td>
                       <td className="num">{f.subastas === null ? '—' : num(f.subastas, 0)}</td>
@@ -139,7 +141,7 @@ function CasaFuentes({ id, ms, datos, ahora }: { id: number; ms: number; datos: 
               </tbody>
             </table>
           )}
-          <p className="muted fuentes-pie">La API de Blizzard publica una foto cada hora. Los escaneos del juego los sube el programa del PC de cada jugador.</p>
+          <p className="muted fuentes-pie">{tr('La API de Blizzard publica una foto cada hora. Los escaneos del juego los sube el programa del PC de cada jugador.')}</p>
         </div>
       )}
     </span>
@@ -159,19 +161,20 @@ export default function Cabecera({ admin, pagina, datos, ahora, cargando, onReca
   return (
     <header className="cabecera">
       <div className="cabecera-fila">
-        <h1 className="titulo">Forever Yoshi Trader</h1>
+        <h1 className="titulo">{tr('Forever Yoshi Trader')}</h1>
         <nav className="pestanas" ref={nav}>
-          {(admin ? [...PESTANAS, ['actividad', 'Actividad'] as const, ['cuentas', 'Cuentas'] as const] : PESTANAS).map(([k, t]) => (
+          {(admin ? [...PESTANAS, ['actividad', T('Actividad')] as const, ['cuentas', T('Cuentas')] as const] : PESTANAS).map(([k, t]) => (
             <a key={k} href={`#${k}`} className={pagina === k || (k === 'mercado' && pagina === 'objeto') ? 'activa' : ''}>
-              {t}
+              {tr(t)}
             </a>
           ))}
         </nav>
         <span className="usuario">
           {sesion && (
             <>
-              <span className="muted" title="Sesión iniciada">{sesion.user.email}</span>
-              <button onClick={salir}>Salir</button>
+              <SelectorIdioma />
+              <span className="muted" title={tr('Sesión iniciada')}>{sesion.user.email}</span>
+              <button onClick={salir}>{tr('Salir')}</button>
             </>
           )}
         </span>
@@ -180,13 +183,13 @@ export default function Cabecera({ admin, pagina, datos, ahora, cargando, onReca
         {datos && fotos.map((f) => <CasaFuentes key={f.id} id={f.id} ms={f.ms} datos={datos} ahora={ahora} />)}
         {datos && <Campana datos={datos} ahora={ahora} />}
         {historicoH !== null && (
-          <span title="Cuánto tiempo llevamos guardando datos."><span className="solo-ancho">Histórico</span><span className="solo-estrecho">Hist.</span><span className="solo-ancho">:</span> {Math.round(historicoH)} h</span>
+          <span title={tr('Cuánto tiempo llevamos guardando datos.')}><span className="solo-ancho">{tr('Histórico')}</span><span className="solo-estrecho">{tr('Hist.')}</span><span className="solo-ancho">:</span> {tr('{n} h', { n: Math.round(historicoH) })}</span>
         )}
         {historicoH !== null && historicoH < 72 && (
-          <span className="aviso" title="Hay pocos datos todavía: las cifras por día pueden variar mucho"><span className="solo-ancho">Hay pocos datos todavía: las cifras por día pueden variar mucho</span><span className="solo-estrecho">⚠ pocos datos</span></span>
+          <span className="aviso" title={tr('Hay pocos datos todavía: las cifras por día pueden variar mucho')}><span className="solo-ancho">{tr('Hay pocos datos todavía: las cifras por día pueden variar mucho')}</span><span className="solo-estrecho">{tr('⚠ pocos datos')}</span></span>
         )}
-        <button onClick={onRecargar} disabled={cargando} aria-label="Recargar datos" title="Recargar datos">
-          <span className="solo-ancho">{cargando ? 'Cargando...' : 'Recargar'}</span><span className="solo-estrecho" aria-hidden="true">{cargando ? '…' : '↻'}</span>
+        <button onClick={onRecargar} disabled={cargando} aria-label={tr('Recargar datos')} title={tr('Recargar datos')}>
+          <span className="solo-ancho">{cargando ? tr('Cargando...') : tr('Recargar')}</span><span className="solo-estrecho" aria-hidden="true">{cargando ? '…' : '↻'}</span>
         </button>
       </div>
     </header>

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { filtrarTodas, rentabilidadTodas, resumenPorProfesion, type FilaTodas } from './cadena';
 import { useDatosCtx } from './contexto';
 import { vendedorConfirmado } from './fabricar';
+import { T, comparar, tr, trx } from './i18n';
 import { Fiabilidad, NombreObjeto, Precio, num } from './formato';
 import { DetalleMovil, TarjetaMovil, useEsMovil, useOrden } from './movil';
 import { cargarRecetas, vendedorTodas, type RecetaTodas } from './recetasTodas';
@@ -34,7 +35,8 @@ export default function FabricarTodas() {
     return rentabilidadTodas(recetas, datos, vendedor);
   }, [recetas, datos]);
 
-  const profesiones = useMemo(() => (recetas ? [...new Set(recetas.map((r) => r.profesion))].sort((a, b) => a.localeCompare(b, 'es')) : []), [recetas]);
+  const profesionesBase = useMemo(() => (recetas ? [...new Set(recetas.map((r) => r.profesion))] : []), [recetas]);
+  const profesiones = [...profesionesBase].sort((a, b) => comparar(tr(a), tr(b)));
   const sinProfesion = useMemo(
     () => (todas ? filtrarTodas(todas, { profesion: '', ventasMin, ocultarIncompletas, soloFiable }) : []),
     [todas, ventasMin, ocultarIncompletas, soloFiable],
@@ -43,11 +45,11 @@ export default function FabricarTodas() {
   const filtradas = useMemo(() => (profesion ? sinProfesion.filter((f) => f.receta.profesion === profesion) : sinProfesion), [sinProfesion, profesion]);
 
   const { ordenados: filas, selector } = useOrden(filtradas, [
-    { k: 'oro', titulo: 'Oro/día prudente', valor: (f: FilaTodas) => f.oroDia },
-    { k: 'benef', titulo: 'Beneficio por unidad', valor: (f: FilaTodas) => f.beneficio },
-    { k: 'ventas', titulo: 'Ventas/día', valor: (f: FilaTodas) => f.ventasDia },
-    { k: 'coste', titulo: 'Coste por unidad', valor: (f: FilaTodas) => f.costeUnidad, desc: false },
-    { k: 'nivel', titulo: 'Nivel de profesión', valor: (f: FilaTodas) => f.receta.skill, desc: false },
+    { k: 'oro', titulo: T('Oro/día prudente'), valor: (f: FilaTodas) => f.oroDia },
+    { k: 'benef', titulo: T('Beneficio por unidad'), valor: (f: FilaTodas) => f.beneficio },
+    { k: 'ventas', titulo: T('Ventas/día'), valor: (f: FilaTodas) => f.ventasDia },
+    { k: 'coste', titulo: T('Coste por unidad'), valor: (f: FilaTodas) => f.costeUnidad, desc: false },
+    { k: 'nivel', titulo: T('Nivel de profesión'), valor: (f: FilaTodas) => f.receta.skill, desc: false },
   ], 'oro');
 
   const paginas = Math.max(1, Math.ceil(filas.length / POR_PAGINA));
@@ -55,34 +57,35 @@ export default function FabricarTodas() {
   const visibles = filas.slice(pag * POR_PAGINA, (pag + 1) * POR_PAGINA);
   const cambia = <T,>(set: (v: T) => void) => (v: T) => { set(v); setPagina(0); };
 
-  if (fallo) return <p className="error">No se pudieron cargar las recetas.</p>;
-  if (!todas) return <div className="cargando">Cargando recetas...</div>;
+  if (fallo) return <p className="error">{tr('No se pudieron cargar las recetas.')}</p>;
+  if (!todas) return <div className="cargando">{tr('Cargando recetas...')}</div>;
 
   const nombreProd = (f: FilaTodas) => (
     <a href={`#objeto/${f.receta.producto}`} className="enlace-objeto"><NombreObjeto id={f.receta.producto} objeto={datos.objetos.get(f.receta.producto)} /></a>
   );
   const marcas = (f: FilaTodas) => (
     <>
-      {f.incompleto && <span className="neg" title="Algún material no tiene precio: el coste real es mayor."> · incompleta</span>}
-      {f.transmutacion && <span className="muted"> · con tiempo de reutilización</span>}
+      {f.incompleto && <span className="neg" title={tr('Algún material no tiene precio: el coste real es mayor.')}> {tr('· incompleta')}</span>}
+      {f.transmutacion && <span className="muted"> {tr('· con tiempo de reutilización')}</span>}
     </>
   );
 
   return (
     <div>
       <div className="nota">
-        <b>Para fabricarlas necesitas la profesión y la receta; el oro/día supone que vendes al precio actual.</b>
-        {' '}El "oro/día prudente" es el beneficio por unidad por el 25 % de lo que se vende al día. Es una guía para comparar, no una promesa de ganancia.
+        <b>{tr('Para fabricarlas necesitas la profesión y la receta; el oro/día supone que vendes al precio actual.')}</b>
+        {' '}{tr('El "oro/día prudente" es el beneficio por unidad por el 25 % de lo que se vende al día. Es una guía para comparar, no una promesa de ganancia.')}
+        {' '}{tr('El precio de venta es prudente: el menor entre el precio mínimo actual y el precio medio al que se ha vendido (si ya hay ventas).')}
       </div>
 
       <div className="resumen-prof">
-        <h3>Qué profesión compensa subir</h3>
-        {resumen.length === 0 ? <p className="muted">Ninguna receta cumple los filtros ahora mismo.</p> : (
+        <h3>{tr('Qué profesión compensa subir')}</h3>
+        {resumen.length === 0 ? <p className="muted">{tr('Ninguna receta cumple los filtros ahora mismo.')}</p> : (
           <ul className="lista-simple">
             {resumen.map((p) => (
               <li key={p.profesion}>
-                <button type="button" className={`enlace-boton ${profesion === p.profesion ? 'on' : ''}`} onClick={() => cambia(setProfesion)(profesion === p.profesion ? '' : p.profesion)}>{p.profesion}</button>
-                : {num(p.recetas)} {p.recetas === 1 ? 'receta rentable' : 'recetas rentables'}, hasta unos <Precio v={Math.round(p.mejorOroDia)} />/día
+                <button type="button" className={`enlace-boton ${profesion === p.profesion ? 'on' : ''}`} onClick={() => cambia(setProfesion)(profesion === p.profesion ? '' : p.profesion)}>{tr(p.profesion)}</button>
+                : {trx(p.recetas === 1 ? '{n} receta rentable, hasta unos {precio}/día' : '{n} recetas rentables, hasta unos {precio}/día', { n: num(p.recetas), precio: <Precio v={Math.round(p.mejorOroDia)} /> })}
               </li>
             ))}
           </ul>
@@ -90,69 +93,69 @@ export default function FabricarTodas() {
       </div>
 
       <div className="filtros">
-        <label>Profesión
+        <label>{tr('Profesión')}
           <select value={profesion} onChange={(e) => cambia(setProfesion)(e.target.value)}>
-            <option value="">Todas</option>
-            {profesiones.map((p) => <option key={p} value={p}>{p}</option>)}
+            <option value="">{tr('Todas')}</option>
+            {profesiones.map((p) => <option key={p} value={p}>{tr(p)}</option>)}
           </select>
         </label>
-        <label>Ventas/día mínimas
+        <label>{tr('Ventas/día mínimas')}
           <input type="number" min={0} step={0.5} value={ventasMin} onChange={(e) => cambia(setVentasMin)(Number(e.target.value) || 0)} />
         </label>
         <label className="check">
           <input type="checkbox" checked={ocultarIncompletas} onChange={(e) => cambia(setOcultarIncompletas)(e.target.checked)} />
-          Ocultar incompletas (materiales sin precio)
+          {tr('Ocultar incompletas (materiales sin precio)')}
         </label>
         <label className="check">
           <input type="checkbox" checked={soloFiable} onChange={(e) => cambia(setSoloFiable)(e.target.checked)} />
-          Solo fiabilidad media o alta
+          {tr('Solo fiabilidad media o alta')}
         </label>
       </div>
-      <div className="pie-tabla"><span>{num(filas.length)} recetas rentables</span></div>
+      <div className="pie-tabla"><span>{tr('{n} recetas rentables', { n: num(filas.length) })}</span></div>
       {movil && selector}
       {movil ? (
         <div>
           {visibles.map((f) => (
             <TarjetaMovil key={f.receta.hechizo}
-              titulo={<>{nombreProd(f)}<span className="muted"> · {f.receta.profesion} {f.receta.skill}</span>{marcas(f)}</>}
+              titulo={<>{nombreProd(f)}<span className="muted"> · {tr(f.receta.profesion)} {f.receta.skill}</span>{marcas(f)}</>}
               cifras={[
-                { etiqueta: 'Coste/u', valor: <Precio v={Math.round(f.costeUnidad)} /> },
-                { etiqueta: 'Beneficio/u', valor: <Precio v={Math.round(f.beneficio)} /> },
-                { etiqueta: 'Oro/día', valor: <Precio v={Math.round(f.oroDia)} /> },
+                { etiqueta: tr('Coste/u'), valor: <Precio v={Math.round(f.costeUnidad)} /> },
+                { etiqueta: tr('Beneficio/u'), valor: <Precio v={Math.round(f.beneficio)} /> },
+                { etiqueta: tr('Oro/día'), valor: <Precio v={Math.round(f.oroDia)} /> },
               ]}
               detalle={<DetalleMovil filas={[
-                { etiqueta: 'Mejor casa de venta', valor: CASAS[f.casa].nombre },
-                { etiqueta: 'Precio mínimo', valor: <Precio v={f.precioVenta} /> },
-                { etiqueta: 'Neto/u', valor: <Precio v={Math.round(f.neto)} /> },
-                { etiqueta: 'Ventas/día', valor: num(f.ventasDia, 1) },
-                { etiqueta: 'Unidades/día prudentes', valor: num(f.unidadesDia) },
-                { etiqueta: 'Fiabilidad', valor: <Fiabilidad r={f.producto} /> },
+                { etiqueta: tr('Mejor casa de venta'), valor: CASAS[f.casa].nombre },
+                { etiqueta: tr('Precio de venta usado'), valor: <Precio v={f.precioVenta} /> },
+                { etiqueta: tr('Neto/u'), valor: <Precio v={Math.round(f.neto)} /> },
+                { etiqueta: tr('Ventas/día'), valor: num(f.ventasDia, 1) },
+                { etiqueta: tr('Unidades/día prudentes'), valor: num(f.unidadesDia) },
+                { etiqueta: tr('Fiabilidad'), valor: <Fiabilidad r={f.producto} /> },
               ]} />}
             />
           ))}
-          {visibles.length === 0 && <p className="muted">No hay recetas con estos filtros.</p>}
+          {visibles.length === 0 && <p className="muted">{tr('No hay recetas con estos filtros.')}</p>}
         </div>
       ) : (
         <div className="tabla-caja">
           <table>
             <thead>
               <tr>
-                <th className="izq">Producto</th>
-                <th className="izq" title="Profesión y nivel de profesión que pide la receta.">Profesión</th>
-                <th title="Lo que cuestan los materiales por unidad fabricada (con el correo de lo que viene de la otra casa).">Coste/u</th>
-                <th className="izq" title="Casa donde sale más oro al día.">Vender en</th>
-                <th title="Precio mínimo actual menos la comisión de la casa.">Neto/u</th>
-                <th title="Neto menos coste por unidad.">Beneficio/u</th>
-                <th title="Unidades que se venden de media cada día.">Ventas/día</th>
-                <th title="Beneficio por unidad × el 25 % de las ventas diarias.">Oro/día prudente</th>
-                <th>Fiabilidad</th>
+                <th className="izq">{tr('Producto')}</th>
+                <th className="izq" title={tr('Profesión y nivel de profesión que pide la receta.')}>{tr('Profesión')}</th>
+                <th title={tr('Lo que cuestan los materiales por unidad fabricada (con el correo de lo que viene de la otra casa).')}>{tr('Coste/u')}</th>
+                <th className="izq" title={tr('Casa donde sale más oro al día.')}>{tr('Vender en')}</th>
+                <th title={tr('Precio de venta prudente (el menor entre el mínimo actual y el precio medio de venta) menos la comisión de la casa.')}>{tr('Neto/u')}</th>
+                <th title={tr('Neto menos coste por unidad.')}>{tr('Beneficio/u')}</th>
+                <th title={tr('Unidades que se venden de media cada día.')}>{tr('Ventas/día')}</th>
+                <th title={tr('Beneficio por unidad × el 25 % de las ventas diarias.')}>{tr('Oro/día prudente')}</th>
+                <th>{tr('Fiabilidad')}</th>
               </tr>
             </thead>
             <tbody>
               {visibles.map((f) => (
                 <tr key={f.receta.hechizo} onClick={() => { window.location.hash = `#objeto/${f.receta.producto}`; }}>
                   <td className="izq">{nombreProd(f)}{marcas(f)}</td>
-                  <td className="izq">{f.receta.profesion} {f.receta.skill}</td>
+                  <td className="izq">{tr(f.receta.profesion)} {f.receta.skill}</td>
                   <td><Precio v={Math.round(f.costeUnidad)} /></td>
                   <td className="izq">{CASAS[f.casa].nombre}</td>
                   <td><Precio v={Math.round(f.neto)} /></td>
@@ -162,16 +165,16 @@ export default function FabricarTodas() {
                   <td><Fiabilidad r={f.producto} /></td>
                 </tr>
               ))}
-              {visibles.length === 0 && <tr><td colSpan={9} className="izq muted">No hay recetas con estos filtros.</td></tr>}
+              {visibles.length === 0 && <tr><td colSpan={9} className="izq muted">{tr('No hay recetas con estos filtros.')}</td></tr>}
             </tbody>
           </table>
         </div>
       )}
       <div className="pie-tabla">
-        <span>Página {pag + 1} de {paginas}</span>
+        <span>{tr('Página {a} de {b}', { a: pag + 1, b: paginas })}</span>
         <span>
-          <button disabled={pag === 0} onClick={() => setPagina(pag - 1)}>Anterior</button>{' '}
-          <button disabled={pag >= paginas - 1} onClick={() => setPagina(pag + 1)}>Siguiente</button>
+          <button disabled={pag === 0} onClick={() => setPagina(pag - 1)}>{tr('Anterior')}</button>{' '}
+          <button disabled={pag >= paginas - 1} onClick={() => setPagina(pag + 1)}>{tr('Siguiente')}</button>
         </span>
       </div>
     </div>

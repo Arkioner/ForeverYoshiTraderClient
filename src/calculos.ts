@@ -1,3 +1,4 @@
+import { tr } from './i18n';
 import { CASAS, CASA_IDS, type CasaId, type Objeto, type Resumen, type Vigilado } from './tipos';
 
 export const CORREO_POR_PILA = 30; // cobre
@@ -48,11 +49,13 @@ export function fiabilidad(r: Resumen): { nivel: Nivel; motivo: string } {
   let nivel: Nivel = 'baja';
   if (r.horas_tot >= 72 && r.of_vend_tot >= 20 && r.dud_tot <= 0.2 * totalDud) nivel = 'alta';
   else if (r.horas_tot >= 12 && r.of_vend_tot >= 5) nivel = 'media';
-  const motivo =
-    `${nivel === 'alta' ? 'Fiabilidad alta' : nivel === 'media' ? 'Fiabilidad media' : 'Fiabilidad baja'}. ` +
-    `Horas de datos: ${r.horas_tot.toFixed(0)} (alta pide 72 o más, media 12 o más). ` +
-    `Subastas vendidas: ${r.of_vend_tot} (alta pide 20 o más, media 5 o más). ` +
-    `Ventas dudosas: ${(pctDud * 100).toFixed(0)} % (alta pide 20 % o menos).`;
+  const etiqueta = nivel === 'alta' ? tr('Fiabilidad alta') : nivel === 'media' ? tr('Fiabilidad media') : tr('Fiabilidad baja');
+  const motivo = [
+    `${etiqueta}.`,
+    tr('Horas de datos: {n} (alta pide 72 o más, media 12 o más).', { n: r.horas_tot.toFixed(0) }),
+    tr('Subastas vendidas: {n} (alta pide 20 o más, media 5 o más).', { n: r.of_vend_tot }),
+    tr('Ventas dudosas: {n} % (alta pide 20 % o menos).', { n: (pctDud * 100).toFixed(0) }),
+  ].join(' ');
   return { nivel, motivo };
 }
 
@@ -122,6 +125,12 @@ export function precioMaximoCompra(
 
 export function normalizar(s: string): string {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
+/** ¿El nombre del objeto (en español o en inglés, sea cual sea el idioma activo) contiene el texto ya normalizado? */
+export function coincideNombre(o: { nombre: string | null; nombre_en?: string | null } | null | undefined, q: string): boolean {
+  if (!o) return false;
+  return (!!o.nombre && normalizar(o.nombre).includes(q)) || (!!o.nombre_en && normalizar(o.nombre_en).includes(q));
 }
 
 export interface VentaAlVendedor {

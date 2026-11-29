@@ -5,13 +5,14 @@ import { supabase, type Datos } from './datos';
 import { NombreObjeto, num, unas, partesPrecio, precioTexto } from './formato';
 import { ventasDia } from './calculos';
 import { CASAS, CASA_IDS, type CasaId, type Lado, type Orden, type ParamsOrden } from './tipos';
+import { T, tr, useIdioma } from './i18n';
 
 const TOPE_ORO_AVISO = 10_000_000; // 1000 oro en cobre
 const HORAS = [
-  [12, '12 horas'],
-  [24, '24 horas'],
-  [48, '2 días'],
-  [168, '7 días'],
+  [12, T('12 horas')],
+  [24, T('24 horas')],
+  [48, T('2 días')],
+  [168, T('7 días')],
 ] as const;
 
 function otraCasa(c: CasaId): CasaId {
@@ -63,6 +64,7 @@ export default function FormOrden({ datos, ahora, params, editar, onCerrar, onGu
   const [error, setError] = useState<string | null>(null);
   const [guardando, setGuardando] = useState(false);
 
+  const idiomaActual = useIdioma();
   const obj = datos.objetos.get(item);
   const filas = { 113: datos.porCasa.get(113)?.get(item), 116: datos.porCasa.get(116)?.get(item) };
   const r = filas[casa];
@@ -92,31 +94,31 @@ export default function FormOrden({ datos, ahora, params, editar, onCerrar, onGu
     if (lado === 'comprar') {
       const max = precioMaximoCompra(filas, !!apilable);
       if (max && precio > 1.1 * max.precio)
-        a.push(`El precio límite (${precioTexto(precio)}) supera en más de un 10 % el precio máximo de compra recomendado (${precioTexto(Math.floor(max.precio))}). Podrías comprar sin margen.`);
+        a.push(tr('El precio límite ({precio}) supera en más de un 10 % el precio máximo de compra recomendado ({max}). Podrías comprar sin margen.', { precio: precioTexto(precio), max: precioTexto(Math.floor(max.precio)) }));
       if (r?.precio_min && precio > 1.5 * r.precio_min)
-        a.push(`El precio límite (${precioTexto(precio)}) es más de 1,5 veces el precio mínimo actual (${precioTexto(r.precio_min)}): estás dispuesto a pagar mucho más de lo que cuesta ahora.`);
+        a.push(tr('El precio límite ({precio}) es más de 1,5 veces el precio mínimo actual ({min}): estás dispuesto a pagar mucho más de lo que cuesta ahora.', { precio: precioTexto(precio), min: precioTexto(r.precio_min) }));
     }
-    if (!r) a.push(`No hay datos de este objeto en ${CASAS[casa].nombre}.`);
+    if (!r) a.push(tr('No hay datos de este objeto en {casa}.', { casa: CASAS[casa].nombre }));
     else if (edadMs(r, ahora) > 3 * 3600000)
-      a.push(`El dato de ${CASAS[casa].nombre} tiene más de 3 horas (${Math.round(edadMs(r, ahora) / 3600000)} h): el precio puede haber cambiado.`);
+      a.push(tr('El dato de {casa} tiene más de 3 horas ({n} h): el precio puede haber cambiado.', { casa: CASAS[casa].nombre, n: Math.round(edadMs(r, ahora) / 3600000) }));
     if (lado === 'comprar') {
       const dest = filas[otraCasa(casa)];
-      if (!dest) a.push(`No hay datos de este objeto en ${CASAS[otraCasa(casa)].nombre}, donde se pensaría vender.`);
+      if (!dest) a.push(tr('No hay datos de este objeto en {casa}, donde se pensaría vender.', { casa: CASAS[otraCasa(casa)].nombre }));
       else if (fiabilidad(dest).nivel === 'baja')
-        a.push(`La fiabilidad de los datos en ${CASAS[otraCasa(casa)].nombre} (donde venderías) es baja.`);
+        a.push(tr('La fiabilidad de los datos en {casa} (donde venderías) es baja.', { casa: CASAS[otraCasa(casa)].nombre }));
     } else if (r && fiabilidad(r).nivel === 'baja') {
-      a.push(`La fiabilidad de los datos en ${CASAS[casa].nombre} (donde vendes) es baja.`);
+      a.push(tr('La fiabilidad de los datos en {casa} (donde vendes) es baja.', { casa: CASAS[casa].nombre }));
     }
     if (topeCobre !== null && topeCobre > TOPE_ORO_AVISO)
-      a.push(`El tope de oro (${precioTexto(topeCobre)}) supera los 1000 oro.`);
+      a.push(tr('El tope de oro ({precio}) supera los 1000 oro.', { precio: precioTexto(topeCobre) }));
     if (lado === 'vender' && r) {
       const medio = precioVentaMedio(r);
       if (medio !== null && precio < 0.8 * medio)
-        a.push(`El precio mínimo de venta (${precioTexto(precio)}) es menos del 80 % del precio de venta medio (${precioTexto(Math.round(medio))}): venderías muy barato.`);
+        a.push(tr('El precio mínimo de venta ({precio}) es menos del 80 % del precio de venta medio ({medio}): venderías muy barato.', { precio: precioTexto(precio), medio: precioTexto(Math.round(medio)) }));
     }
     return a;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [precio, lado, casa, topeCobre, r, ahora, datos]);
+  }, [precio, lado, casa, topeCobre, r, ahora, datos, idiomaActual]);
 
   /** Sugerencias de cantidad: ámbar, no bloquean ni piden confirmación. */
   const sugerencias: string[] = [];
@@ -124,11 +126,11 @@ export default function FormOrden({ datos, ahora, params, editar, onCerrar, onGu
     if (lado === 'vender') {
       const n = capacidadVentaDia(r);
       if (n >= 1 && cant > n)
-        sugerencias.push(`Es más de lo que el mercado suele absorber sin bajar el precio (${unas(n)} al día; se venden ${unas(ventasDia(r), 1)} al día en total): tardará o tendrás que bajar el precio.`);
+        sugerencias.push(tr('Es más de lo que el mercado suele absorber sin bajar el precio ({n} al día; se venden {total} al día en total): tardará o tendrás que bajar el precio.', { n: unas(n), total: unas(ventasDia(r), 1) }));
       else if (n < 1 && ventasDia(r) > 0 && cant > 1)
-        sugerencias.push(`Aquí se vende menos de una unidad al día (${unas(ventasDia(r), 1)}): ${num(cant)} unidades tardarán en venderse.`);
+        sugerencias.push(tr('Aquí se vende menos de una unidad al día ({n}): {cant} unidades tardarán en venderse.', { n: unas(ventasDia(r), 1), cant: num(cant) }));
     } else if (cant > r.listadas) {
-      sugerencias.push(`Pides más de lo que hay a la venta ahora (${num(r.listadas)} unidades): no podrás completar la compra de golpe.`);
+      sugerencias.push(tr('Pides más de lo que hay a la venta ahora ({n} unidades): no podrás completar la compra de golpe.', { n: num(r.listadas) }));
     }
   }
 
@@ -164,58 +166,58 @@ export default function FormOrden({ datos, ahora, params, editar, onCerrar, onGu
 
   return (
     <div className="fondo-modal" onMouseDown={(e) => { if (e.target === e.currentTarget) onCerrar(); }}>
-      <div className="modal" role="dialog" aria-label={editar ? 'Editar orden' : 'Crear orden'}>
-        <h2>{editar ? 'Editar orden' : 'Crear orden'}</h2>
+      <div className="modal" role="dialog" aria-label={editar ? tr('Editar orden') : tr('Crear orden')}>
+        <h2>{editar ? tr('Editar orden') : tr('Crear orden')}</h2>
         <p><NombreObjeto id={item} objeto={obj} /></p>
 
         <div className="fila-campos">
-          <label className="campo">Casa
+          <label className="campo">{tr('Casa')}
             <select value={casa} disabled={!!editar} onChange={(e) => { const c = Number(e.target.value) as CasaId; setCasa(c); aplicarDefectos(c, lado); }}>
               {CASA_IDS.map((c) => <option key={c} value={c}>{CASAS[c].nombre}</option>)}
             </select>
           </label>
-          <label className="campo">Operación
+          <label className="campo">{tr('Operación')}
             <select value={lado} disabled={!!editar} onChange={(e) => { const l = e.target.value as Lado; setLado(l); aplicarDefectos(casa, l); }}>
-              <option value="comprar">Compro</option>
-              <option value="vender">Vendo</option>
+              <option value="comprar">{tr('Compro')}</option>
+              <option value="vender">{tr('Vendo')}</option>
             </select>
           </label>
-          <label className="campo">Cantidad
+          <label className="campo">{tr('Cantidad')}
             <input type="number" min={minCantidad} max={100000} value={cantidad} onChange={(e) => setCantidad(e.target.value)} />
           </label>
         </div>
 
         <div className="campo">
-          {lado === 'comprar' ? 'Precio límite (máximo por unidad)' : 'Precio límite (mínimo por unidad)'}
+          {lado === 'comprar' ? tr('Precio límite (máximo por unidad)') : tr('Precio límite (mínimo por unidad)')}
           <div className="precio-input">
-            <input type="number" min={0} aria-label="Oro" value={oro} onChange={(e) => setOro(e.target.value)} /><span className="oro">oro</span>
-            <input type="number" min={0} max={99} aria-label="Plata" value={plata} onChange={(e) => setPlata(e.target.value)} /><span className="plata">plata</span>
-            <input type="number" min={0} max={99} aria-label="Cobre" value={cobre} onChange={(e) => setCobre(e.target.value)} /><span className="cobre">cobre</span>
+            <input type="number" min={0} aria-label={tr('Oro')} value={oro} onChange={(e) => setOro(e.target.value)} /><span className="oro">{tr('oro')}</span>
+            <input type="number" min={0} max={99} aria-label={tr('Plata')} value={plata} onChange={(e) => setPlata(e.target.value)} /><span className="plata">{tr('plata')}</span>
+            <input type="number" min={0} max={99} aria-label={tr('Cobre')} value={cobre} onChange={(e) => setCobre(e.target.value)} /><span className="cobre">{tr('cobre')}</span>
           </div>
           <span className="muted">
-            Ahora en {CASAS[casa].nombre}: mínimo {precioTexto(r?.precio_min)}
-            {r && precioVentaMedio(r) !== null ? `, venta media ${precioTexto(Math.round(precioVentaMedio(r)!))}` : ''}
+            {tr('Ahora en {casa}: mínimo {min}', { casa: CASAS[casa].nombre, min: precioTexto(r?.precio_min) })}
+            {r && precioVentaMedio(r) !== null ? tr(', venta media {medio}', { medio: precioTexto(Math.round(precioVentaMedio(r)!)) }) : ''}
           </span>
         </div>
 
         {lado === 'comprar' && (
-          <label className="campo">Tope de oro (gasto total máximo, en oro)
+          <label className="campo">{tr('Tope de oro (gasto total máximo, en oro)')}
             <input type="number" min={0} step="any" value={topeTxt} onChange={(e) => { setTope(e.target.value); setTopeManual(true); }} />
             {topeCobre !== null && topeCobre < precio * cant && (
-              <span className="muted">El tope es menor que precio × cantidad: el addon comprará menos unidades.</span>
+              <span className="muted">{tr('El tope es menor que precio × cantidad: el addon comprará menos unidades.')}</span>
             )}
           </label>
         )}
 
-        <label className="campo">Caduca en
+        <label className="campo">{tr('Caduca en')}
           <select value={horas} onChange={(e) => setHoras(Number(e.target.value))}>
-            {editar && <option value={0}>Dejar como está</option>}
-            {HORAS.map(([h, t]) => <option key={h} value={h}>{t}</option>)}
+            {editar && <option value={0}>{tr('Dejar como está')}</option>}
+            {HORAS.map(([h, t]) => <option key={h} value={h}>{tr(t)}</option>)}
           </select>
         </label>
 
         {!editar && (
-          <label className="campo">Nota (opcional)
+          <label className="campo">{tr('Nota (opcional)')}
             <input type="text" maxLength={200} value={nota} onChange={(e) => setNota(e.target.value)} />
           </label>
         )}
@@ -227,21 +229,21 @@ export default function FormOrden({ datos, ahora, params, editar, onCerrar, onGu
         )}
         {avisos.length > 0 && (
           <div className="avisos" role="alert">
-            <b>Ojo, revisa esto antes de guardar:</b>
+            <b>{tr('Ojo, revisa esto antes de guardar:')}</b>
             <ul>{avisos.map((a) => <li key={a}>{a}</li>)}</ul>
             <label>
               <input type="checkbox" checked={riesgoDe === clave} onChange={(e) => setRiesgoDe(e.target.checked ? clave : null)} />
-              Entiendo el riesgo
+              {tr('Entiendo el riesgo')}
             </label>
           </div>
         )}
-        {error && <div className="error">No se pudo guardar: {error}</div>}
-        {!sesion && <p className="muted">Para guardar la orden tienes que entrar con tu email.</p>}
+        {error && <div className="error">{tr('No se pudo guardar: {error}', { error })}</div>}
+        {!sesion && <p className="muted">{tr('Para guardar la orden tienes que entrar con tu email.')}</p>}
 
         <div className="modal-pie">
-          <button onClick={onCerrar}>Cancelar</button>
+          <button onClick={onCerrar}>{tr('Cancelar')}</button>
           <button className="primario" onClick={guardar} disabled={guardando || (!!sesion && (!valido || !confirmado))}>
-            {guardando ? 'Guardando...' : sesion ? 'Guardar' : 'Guardar (entrar primero)'}
+            {guardando ? tr('Guardando...') : sesion ? tr('Guardar') : tr('Guardar (entrar primero)')}
           </button>
         </div>
       </div>

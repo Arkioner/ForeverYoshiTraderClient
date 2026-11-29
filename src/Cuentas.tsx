@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { useSesion } from './contexto';
 import { supabase } from './datos';
 import { duracion, horaMadrid, num } from './formato';
+import { tr } from './i18n';
 
 interface Cuenta {
   email: string;
@@ -16,11 +17,11 @@ const URL_WEB = () => window.location.origin + import.meta.env.BASE_URL;
 
 export function textoInvitacion(email: string, url: string): string {
   return [
-    'Ya tienes acceso a Forever Yoshi Trader (análisis de las subastas de WoW Forever).',
-    `1. Abre ${url}`,
-    `2. Escribe tu email (${email}), pulsa "Enviar enlace" y abre en ese mismo navegador el enlace que te llegue por correo (mira en spam si tarda).`,
-    '3. En la pestaña Órdenes, sección "Conectar con el addon", genera tu clave.',
-    '4. Pon esa clave en el config.txt del programa del PC, en la línea ORDENES_CLAVE=tu_clave.',
+    tr('Ya tienes acceso a Forever Yoshi Trader (análisis de las subastas de WoW Forever).'),
+    tr('1. Abre {url}', { url }),
+    tr('2. Escribe tu email ({email}), pulsa "Enviar enlace" y abre en ese mismo navegador el enlace que te llegue por correo (mira en spam si tarda).', { email }),
+    tr('3. En la pestaña Órdenes, sección "Conectar con el addon", genera tu clave.'),
+    tr('4. Pon esa clave en el config.txt del programa del PC, en la línea ORDENES_CLAVE=tu_clave.'),
   ].join('\n');
 }
 
@@ -64,11 +65,11 @@ export default function Cuentas({ ahora }: { ahora: number }) {
     const r = await supabase.rpc('web_invitar', { p_email: limpio });
     setInvitando(false);
     if (r.error) {
-      setMsg({ tipo: 'error', texto: `No se pudo invitar: ${r.error.message}` });
+      setMsg({ tipo: 'error', texto: tr('No se pudo invitar: {m}', { m: r.error.message }) });
       return;
     }
     if (r.data === 'invitado') {
-      setMsg({ tipo: 'ok', texto: `${limpio} ya puede entrar.` });
+      setMsg({ tipo: 'ok', texto: tr('{email} ya puede entrar.', { email: limpio }) });
       setInvitacion(textoInvitacion(limpio, URL_WEB()));
       setEmail('');
       void cargar();
@@ -95,7 +96,7 @@ export default function Cuentas({ ahora }: { ahora: number }) {
     setConfirmando(null);
     setMsg(null);
     const r = await supabase.rpc('web_quitar_cuenta', { p_email: c.email });
-    if (r.error) setMsg({ tipo: 'error', texto: `No se pudo quitar el acceso: ${r.error.message}` });
+    if (r.error) setMsg({ tipo: 'error', texto: tr('No se pudo quitar el acceso: {m}', { m: r.error.message }) });
     else {
       setMsg({ tipo: 'ok', texto: `${c.email}: ${String(r.data)}.` });
       void cargar();
@@ -104,62 +105,62 @@ export default function Cuentas({ ahora }: { ahora: number }) {
 
   return (
     <section>
-      <h2>Cuentas</h2>
+      <h2>{tr('Cuentas')}</h2>
       <div className="tarjeta">
-        <h3>Invitar por email</h3>
+        <h3>{tr('Invitar por email')}</h3>
         <form className="formulario" onSubmit={invitar}>
-          <label>Email
-            <input type="text" inputMode="email" autoComplete="off" placeholder="colega@email.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <label>{tr('Email')}
+            <input type="text" inputMode="email" autoComplete="off" placeholder={tr('colega@email.com')} value={email} onChange={(e) => setEmail(e.target.value)} />
           </label>
-          <div><button className="primario" type="submit" disabled={invitando || !/^\S+@\S+\.\S+$/.test(email.trim())}>{invitando ? 'Invitando...' : 'Invitar'}</button></div>
+          <div><button className="primario" type="submit" disabled={invitando || !/^\S+@\S+\.\S+$/.test(email.trim())}>{invitando ? tr('Invitando...') : tr('Invitar')}</button></div>
         </form>
-        <p className="muted">Al invitar, esa persona ya puede entrar: dile que abra la web, escriba su email y pulse el enlace que le llegue. El correo de Supabase permite pocos envíos por hora.</p>
+        <p className="muted">{tr('Al invitar, esa persona ya puede entrar: dile que abra la web, escriba su email y pulse el enlace que le llegue. El correo de Supabase permite pocos envíos por hora.')}</p>
         {msg && <div className={msg.tipo === 'ok' ? 'ok-msg' : 'error'} role="alert">{msg.texto}</div>}
         {invitacion && (
           <div>
-            <p className="muted">Texto listo para mandárselo:</p>
+            <p className="muted">{tr('Texto listo para mandárselo:')}</p>
             <textarea ref={area} className="nota-in" readOnly rows={7} value={invitacion} onFocus={(e) => e.currentTarget.select()} />
-            <p><button onClick={() => void copiar()}>{copiado ? 'Copiado' : 'Copiar texto'}</button></p>
+            <p><button onClick={() => void copiar()}>{copiado ? tr('Copiado') : tr('Copiar texto')}</button></p>
           </div>
         )}
       </div>
 
-      <p><button onClick={() => void cargar()} disabled={cargando}>{cargando ? 'Cargando...' : 'Recargar'}</button></p>
-      {error && <div className="error" role="alert">No se pudo cargar: {error}</div>}
+      <p><button onClick={() => void cargar()} disabled={cargando}>{cargando ? tr('Cargando...') : tr('Recargar')}</button></p>
+      {error && <div className="error" role="alert">{tr('No se pudo cargar: {error}', { error })}</div>}
       <div className="tabla-caja">
         <table className="sinclic">
           <thead>
             <tr>
-              <th className="izq">Email</th>
-              <th title="Cuándo se creó la cuenta.">Creada</th>
-              <th title="Última vez que entró en la web.">Última entrada</th>
-              <th title="Si ya ha usado su clave del addon (ORDENES_CLAVE) para subir datos o bajar órdenes.">Clave del addon</th>
-              <th>Órdenes</th>
+              <th className="izq">{tr('Email')}</th>
+              <th title={tr('Cuándo se creó la cuenta.')}>{tr('Creada')}</th>
+              <th title={tr('Última vez que entró en la web.')}>{tr('Última entrada')}</th>
+              <th title={tr('Si ya ha usado su clave del addon (ORDENES_CLAVE) para subir datos o bajar órdenes.')}>{tr('Clave del addon')}</th>
+              <th>{tr('Órdenes')}</th>
               <th className="izq"></th>
             </tr>
           </thead>
           <tbody>
             {(filas ?? []).map((c) => (
               <tr key={c.email}>
-                <td className="izq">{c.email} {c.admin && <span className="etiqueta-origen api">admin</span>}</td>
+                <td className="izq">{c.email} {c.admin && <span className="etiqueta-origen api">{tr('admin')}</span>}</td>
                 <td>{horaMadrid.format(new Date(c.creada))}</td>
-                <td>{c.ultima_entrada ? `hace ${duracion(ahora - new Date(c.ultima_entrada).getTime())}` : <span className="muted">nunca</span>}</td>
-                <td>{c.clave_addon_usada ? `usada hace ${duracion(ahora - new Date(c.clave_addon_usada).getTime())}` : <span className="muted">sin usar</span>}</td>
+                <td>{c.ultima_entrada ? tr('hace {t}', { t: duracion(ahora - new Date(c.ultima_entrada).getTime()) }) : <span className="muted">{tr('nunca')}</span>}</td>
+                <td>{c.clave_addon_usada ? tr('usada hace {t}', { t: duracion(ahora - new Date(c.clave_addon_usada).getTime()) }) : <span className="muted">{tr('sin usar')}</span>}</td>
                 <td>{num(c.ordenes)}</td>
                 <td className="izq">
                   {!c.admin && (
                     <button className="peligro" onClick={() => void quitar(c)}>
-                      {confirmando === c.email ? 'Pulsa otra vez para confirmar' : 'Quitar acceso'}
+                      {confirmando === c.email ? tr('Pulsa otra vez para confirmar') : tr('Quitar acceso')}
                     </button>
                   )}
                 </td>
               </tr>
             ))}
-            {filas && filas.length === 0 && <tr><td colSpan={6} className="izq muted">Sin cuentas.</td></tr>}
+            {filas && filas.length === 0 && <tr><td colSpan={6} className="izq muted">{tr('Sin cuentas.')}</td></tr>}
           </tbody>
         </table>
       </div>
-      <p className="muted">Quitar el acceso borra la cuenta y sus datos (órdenes, vigilados, movimientos). No se puede quitar a un administrador.</p>
+      <p className="muted">{tr('Quitar el acceso borra la cuenta y sus datos (órdenes, vigilados, movimientos). No se puede quitar a un administrador.')}</p>
     </section>
   );
 }

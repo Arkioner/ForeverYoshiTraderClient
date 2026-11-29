@@ -10,6 +10,7 @@ import Ayuda from './Ayuda';
 import { compararPrecio, precioHabitual, textoComparacion, veredicto, type Comparacion } from './veredicto';
 import { Fiabilidad, Precio, PrecioMin, duracion, enlaceWowhead, COLOR_CALIDAD, nombreObjeto, num, pct, unas } from './formato';
 import { CASAS, CASA_IDS, type CasaId, type HistorialFila } from './tipos';
+import { T, tr, trx } from './i18n';
 
 export default function PaginaObjeto({ id }: { id: number }) {
   const { datos, ahora } = useDatosCtx();
@@ -55,33 +56,33 @@ export default function PaginaObjeto({ id }: { id: number }) {
 
   return (
     <section>
-      <p><a href="#mercado">&larr; Volver al mercado</a></p>
+      <p><a href="#mercado">&larr; {tr('Volver al mercado')}</a></p>
       <div className="cab-objeto">
         <span className="grande">
           {obj?.icono && <img src={obj.icono} alt="" />}
           <span style={{ color: obj?.calidad ? COLOR_CALIDAD[obj.calidad] : undefined }}>{nombreObjeto(id, obj)}</span>
         </span>
-        <span className="muted">{[obj?.clase, obj?.subclase].filter(Boolean).join(' / ') || 'Clase desconocida'}</span>
-        <span>Vendedor: <Precio v={obj?.vendedor} /></span>
-        <a href={enlaceWowhead(id)} target="_blank" rel="noreferrer">Ver en Wowhead</a>
+        <span className="muted">{[obj?.clase, obj?.subclase].filter(Boolean).map((c) => tr(c!)).join(' / ') || tr('Clase desconocida')}</span>
+        <span>{trx('Vendedor: {precio}', { precio: <Precio v={obj?.vendedor} /> })}</span>
+        <a href={enlaceWowhead(id)} target="_blank" rel="noreferrer">{tr('Ver en Wowhead')}</a>
         <button className="primario" onClick={() => {
           const p113 = filas[113]?.precio_min ?? Infinity;
           const p116 = filas[116]?.precio_min ?? Infinity;
           abrirOrden({ item: id, casa: p116 < p113 ? 116 : 113, lado: 'comprar' });
-        }}>Crear orden</button>
-        <button onClick={() => setVigilar(true)} title={vigilado ? 'Editar o quitar la vigilancia' : 'Vigilar este objeto: favorito o alerta de precio'}>
-          <span className={vigilado ? 'ambar' : ''}>{vigilado ? '★' : '☆'}</span> {vigilado ? 'Vigilado' : 'Vigilar'}
+        }}>{tr('Crear orden')}</button>
+        <button onClick={() => setVigilar(true)} title={vigilado ? tr('Editar o quitar la vigilancia') : tr('Vigilar este objeto: favorito o alerta de precio')}>
+          <span className={vigilado ? 'ambar' : ''}>{vigilado ? '★' : '☆'}</span> {vigilado ? tr('Vigilado') : tr('Vigilar')}
         </button>
       </div>
       {vigilar && <FormVigilar datos={datos} item={id} existente={vigilado} onCerrar={() => setVigilar(false)} />}
 
       <div className={`tarjeta resumen-veredicto c-${vered.color}`}>
-        <span className="semaforo" role="img" aria-label={{ verde: 'Semáforo verde', ambar: 'Semáforo ámbar', rojo: 'Semáforo rojo', gris: 'Semáforo gris' }[vered.color]} />
+        <span className="semaforo" role="img" aria-label={tr({ verde: T('Semáforo verde'), ambar: T('Semáforo ámbar'), rojo: T('Semáforo rojo'), gris: T('Semáforo gris') }[vered.color])} />
         <div>
-          <h3>En resumen: {vered.titulo}</h3>
+          <h3>{tr('En resumen: {titulo}', { titulo: vered.titulo })}</h3>
           {vered.frases.map((f) => <p key={f}>{f}</p>)}
-          <details className="vered-motivos"><summary>Por qué</summary><ul>{vered.motivos.map((m) => <li key={m}>{m}</li>)}</ul></details>
-          {!hist && !error && <p className="muted">Calculando si está caro o barato...</p>}
+          <details className="vered-motivos"><summary>{tr('Por qué')}</summary><ul>{vered.motivos.map((m) => <li key={m}>{m}</li>)}</ul></details>
+          {!hist && !error && <p className="muted">{tr('Calculando si está caro o barato...')}</p>}
         </div>
       </div>
 
@@ -90,35 +91,35 @@ export default function PaginaObjeto({ id }: { id: number }) {
           const r = filas[c];
           return (
             <div className="tarjeta" key={c}>
-              <h3>{CASAS[c].nombre} <span className="muted" style={{ fontWeight: 400 }}>(comisión {pct(CASAS[c].comision)}) <Ayuda t="comision" /></span></h3>
-              <p><button onClick={() => abrirOrden({ item: id, casa: c, lado: 'comprar' })}>Crear orden</button></p>
-              {!r ? <p className="muted">Sin datos de este objeto en esta casa.</p> : (
+              <h3>{CASAS[c].nombre} <span className="muted" style={{ fontWeight: 400 }}>({tr('comisión {p}', { p: pct(CASAS[c].comision) })}) <Ayuda t="comision" /></span></h3>
+              <p><button onClick={() => abrirOrden({ item: id, casa: c, lado: 'comprar' })}>{tr('Crear orden')}</button></p>
+              {!r ? <p className="muted">{tr('Sin datos de este objeto en esta casa.')}</p> : (
                 <>
                 {hist && (comps[c] ? (
                   <p className={`etiqueta-precio ${comps[c]!.situacion}`}>
                     {textoComparacion(comps[c]!)}
-                    <span className="habitual">Habitual: <Precio v={Math.round(comps[c]!.habitual.precio)} /> <Ayuda t="habitual" /></span>
+                    <span className="habitual">{tr('Habitual:')} <Precio v={Math.round(comps[c]!.habitual.precio)} /> <Ayuda t="habitual" /></span>
                   </p>
-                ) : <p className="muted etiqueta-sin">Pocos datos para saber si está caro o barato.</p>)}
+                ) : <p className="muted etiqueta-sin">{tr('Pocos datos para saber si está caro o barato.')}</p>)}
                 <dl className="metricas">
-                  <dt>Precio mín <Ayuda t="precioMin" /></dt><dd><PrecioMin r={r} /></dd>
-                  <dt>Mediana <Ayuda t="mediana" /></dt><dd><Precio v={r.mediana} /></dd>
-                  <dt>En venta <Ayuda t="enVenta" /></dt><dd>{num(r.listadas)} ({num(r.ofertas)} subastas)</dd>
-                  <dt>Profundidad <Ayuda t="profundidad" /></dt><dd>{num(r.profundidad)}</dd>
-                  <dt>Ventas/día <Ayuda t="ventasDia" /></dt><dd>{num(ventasDia(r), 1)}</dd>
-                  <dt>Precio venta medio <Ayuda t="precioVentaMedio" /></dt><dd><Precio v={precioVentaMedio(r) === null ? null : Math.round(precioVentaMedio(r)!)} /></dd>
-                  <dt>% vendido <Ayuda t="tasa" /></dt><dd>{pct(tasaVenta(r))}</dd>
-                  <dt>Oro/día <Ayuda t="oroDia" /></dt><dd><Precio v={Math.round(oroDia(r))} /></dd>
-                  <dt>Fiabilidad <Ayuda t="fiabilidad" /></dt><dd><Fiabilidad r={r} /></dd>
-                  <dt>Edad del dato <Ayuda t="edad" /></dt><dd>{duracion(edadMs(r, ahora))}</dd>
+                  <dt>{tr('Precio mín')} <Ayuda t="precioMin" /></dt><dd><PrecioMin r={r} /></dd>
+                  <dt>{tr('Mediana')} <Ayuda t="mediana" /></dt><dd><Precio v={r.mediana} /></dd>
+                  <dt>{tr('En venta')} <Ayuda t="enVenta" /></dt><dd>{tr('{n} ({o} subastas)', { n: num(r.listadas), o: num(r.ofertas) })}</dd>
+                  <dt>{tr('Profundidad')} <Ayuda t="profundidad" /></dt><dd>{num(r.profundidad)}</dd>
+                  <dt>{tr('Ventas/día')} <Ayuda t="ventasDia" /></dt><dd>{num(ventasDia(r), 1)}</dd>
+                  <dt>{tr('Precio venta medio')} <Ayuda t="precioVentaMedio" /></dt><dd><Precio v={precioVentaMedio(r) === null ? null : Math.round(precioVentaMedio(r)!)} /></dd>
+                  <dt>{tr('% vendido')} <Ayuda t="tasa" /></dt><dd>{pct(tasaVenta(r))}</dd>
+                  <dt>{tr('Oro/día')} <Ayuda t="oroDia" /></dt><dd><Precio v={Math.round(oroDia(r))} /></dd>
+                  <dt>{tr('Fiabilidad')} <Ayuda t="fiabilidad" /></dt><dd><Fiabilidad r={r} /></dd>
+                  <dt>{tr('Edad del dato')} <Ayuda t="edad" /></dt><dd>{duracion(edadMs(r, ahora))}</dd>
                 </dl>
                 <div className="capacidad">
                   <p>{capacidadVentaDia(r) >= 1
-                    ? <>Puedes vender <b>{unas(capacidadVentaDia(r))}</b> al día sin hundir el precio. <Ayuda t="capacidad" /></>
-                    : <>Se vende menos de una al día: pon pocas unidades. <Ayuda t="capacidad" /></>}</p>
+                    ? <>{trx('Puedes vender {n} al día sin hundir el precio.', { n: <b>{unas(capacidadVentaDia(r))}</b> })} <Ayuda t="capacidad" /></>
+                    : <>{tr('Se vende menos de una al día: pon pocas unidades.')} <Ayuda t="capacidad" /></>}</p>
                   <p>{capacidadCompra(r) >= 1
-                    ? <>Puedes comprar <b>{unas(capacidadCompra(r))}</b> sin que el precio suba más de un 10 %.</>
-                    : <>No hay unidades baratas ahora mismo para comprar.</>}</p>
+                    ? <>{trx('Puedes comprar {n} sin que el precio suba más de un 10 %.', { n: <b>{unas(capacidadCompra(r))}</b> })}</>
+                    : <>{tr('No hay unidades baratas ahora mismo para comprar.')}</>}</p>
                 </div>
                 </>
               )}
@@ -128,9 +129,9 @@ export default function PaginaObjeto({ id }: { id: number }) {
       </div>
 
       <div className="tarjeta">
-        <h3>Historial (30 días)</h3>
-        {!hist && !error && <div className="cargando">Cargando historial...</div>}
-        {error && <div className="error">No se pudo cargar el historial: {error}</div>}
+        <h3>{tr('Historial (30 días)')}</h3>
+        {!hist && !error && <div className="cargando">{tr('Cargando historial...')}</div>}
+        {error && <div className="error">{tr('No se pudo cargar el historial: {error}', { error })}</div>}
         {hist && <Grafico filas={hist} finMs={finMs} habitual={habituales} />}
       </div>
 
@@ -139,31 +140,30 @@ export default function PaginaObjeto({ id }: { id: number }) {
       <Fabricarlo id={id} />
 
       <div className="tarjeta">
-        <h3>¿Merece la pena?</h3>
-        {arbs.length === 0 && <p className="muted">Hace falta que el objeto tenga datos y esté a la venta en una casa y tenga precio de venta esperado en la otra.</p>}
+        <h3>{tr('¿Merece la pena?')}</h3>
+        {arbs.length === 0 && <p className="muted">{tr('Hace falta que el objeto tenga datos y esté a la venta en una casa y tenga precio de venta esperado en la otra.')}</p>}
         {arbs.map((a) => {
           const fiab = fiabilidad(a.destino).nivel;
           const bien = a.neto > 0 && a.margen >= 0.2 && a.unidades >= 1 && fiab !== 'baja';
           return (
             <div key={a.origen.casa} className={`veredicto ${bien ? 'bien' : 'mal'}`}>
-              <b>{CASAS[a.origen.casa].nombre} &rarr; {CASAS[a.destino.casa].nombre}: {bien ? 'puede merecer la pena' : 'no compensa o no es fiable'}</b>
+              <b>{CASAS[a.origen.casa].nombre} &rarr; {CASAS[a.destino.casa].nombre}: {bien ? tr('puede merecer la pena') : tr('no compensa o no es fiable')}</b>
               <div>
-                Comprar a <Precio v={a.compra} />, vender a <Precio v={Math.round(a.venta)} />{a.ventaPorMediana ? ' (mediana, aún sin ventas)' : ''}.
-                {' '}Neto por unidad: <Precio v={Math.round(a.neto)} /> (margen {pct(a.margen)}, correo {num(a.correo, 1)} c/u).
+                {trx('Comprar a {compra}, vender a {venta}{med}.', { compra: <Precio v={a.compra} />, venta: <Precio v={Math.round(a.venta)} />, med: a.ventaPorMediana ? tr(' (mediana, aún sin ventas)') : '' })}
+                {' '}{trx('Neto por unidad: {neto} (margen {margen}, correo {correo} c/u).', { neto: <Precio v={Math.round(a.neto)} />, margen: pct(a.margen), correo: num(a.correo, 1) })}
               </div>
               <div>
-                Unidades sugeridas: {num(a.unidades)} · Beneficio estimado: <Precio v={Math.round(a.beneficio)} /> · Fiabilidad en destino: <Fiabilidad r={a.destino} />
+                {trx('Unidades sugeridas: {n} · Beneficio estimado: {beneficio} · Fiabilidad en destino: {fiab}', { n: num(a.unidades), beneficio: <Precio v={Math.round(a.beneficio)} />, fiab: <Fiabilidad r={a.destino} /> })}
               </div>
             </div>
           );
         })}
         {max && (
           <p>
-            <b>Precio máximo de compra recomendado: <Precio v={Math.floor(max.precio)} /></b>
+            <b>{trx('Precio máximo de compra recomendado: {precio}', { precio: <Precio v={Math.floor(max.precio)} /> })}</b>
             <br />
             <span className="muted">
-              Calculado vendiendo en {CASAS[max.casa].nombre} a <Precio v={Math.round(max.venta)} />: (venta × (1 − comisión) − correo {num(correoUnidad(!!apilable), 1)} c) / 1,10.
-              Si en el juego está más caro, no compres.
+              {trx('Calculado vendiendo en {casa} a {venta}: (venta × (1 − comisión) − correo {correo} c) / 1,10. Si en el juego está más caro, no compres.', { casa: CASAS[max.casa].nombre, venta: <Precio v={Math.round(max.venta)} />, correo: num(correoUnidad(!!apilable), 1) })}
             </span>
           </p>
         )}

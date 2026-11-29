@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { puntosChispa, zonaPrecio } from './chispas';
 import { supabase } from './datos';
 import { precioTexto } from './formato';
+import { tr } from './i18n';
 
 export interface FilaChispa {
   item: number;
@@ -69,7 +70,7 @@ export function Chispa({ fila, actual, ahora }: { fila: FilaChispa | null | unde
   const py = (y: number) => (max > min ? PAD + (1 - (y - min) / (max - min)) * (H - 2 * PAD) : H / 2);
   const zona = zonaPrecio(actual && actual > 0 ? actual : c.ultimo, min, max);
   const color = zona === 'bajo' ? 'var(--ok)' : zona === 'alto' ? 'var(--mal)' : 'var(--suave)';
-  const titulo = `Últimas 24 h: mín ${precioTexto(min)}, máx ${precioTexto(max)}`;
+  const titulo = tr('Últimas 24 h: mín {min}, máx {max}', { min: precioTexto(min), max: precioTexto(max) });
   return (
     <span className="chispa" title={titulo}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={titulo}>

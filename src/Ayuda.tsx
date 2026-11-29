@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { GLOSARIO, type ClaveGlosario } from './glosario';
+import { tr } from './i18n';
 
 const ANCHO = 280;
 const MARGEN = 8;
@@ -48,15 +49,15 @@ export default function Ayuda({ t }: { t: ClaveGlosario }) {
     <span className="ayuda-raiz" ref={raiz} onClick={(ev) => ev.stopPropagation()}
       onPointerEnter={(ev) => { if (ev.pointerType === 'mouse') { porRaton.current = true; setAbierto(true); } }}
       onPointerLeave={(ev) => { if (ev.pointerType === 'mouse') { porRaton.current = false; setAbierto(false); } }}>
-      <button ref={boton} type="button" className="ayuda-boton" aria-label={`Qué significa: ${e.titulo}`} aria-expanded={abierto} aria-describedby={abierto ? id : undefined}
+      <button ref={boton} type="button" className="ayuda-boton" aria-label={tr('Qué significa: {titulo}', { titulo: tr(e.titulo) })} aria-expanded={abierto} aria-describedby={abierto ? id : undefined}
         onClick={() => setAbierto((a) => (porRaton.current ? true : !a))}
         onFocus={(ev) => { if (ev.currentTarget.matches(':focus-visible')) setAbierto(true); }}>?</button>
       {abierto && (
         <span ref={pop} id={id} role="tooltip" className="ayuda-pop"
           style={{ left: pos?.left ?? 0, top: pos?.top ?? 0, width: pos?.ancho ?? ANCHO, visibility: pos ? 'visible' : 'hidden' }}>
-          <b>{e.titulo}</b>
-          <span>{e.texto}</span>
-          {e.ejemplo && <span className="ayuda-ej">Ejemplo: {e.ejemplo}</span>}
+          <b>{tr(e.titulo)}</b>
+          <span>{tr(e.texto)}</span>
+          {e.ejemplo && <span className="ayuda-ej">{tr('Ejemplo:')} {tr(e.ejemplo)}</span>}
         </span>
       )}
     </span>

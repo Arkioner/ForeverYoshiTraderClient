@@ -4,6 +4,7 @@ import { supabase, type Datos } from './datos';
 import EntradaPrecio from './EntradaPrecio';
 import { NombreObjeto } from './formato';
 import { CASAS, CASA_IDS, type CasaId, type Sentido, type Vigilado } from './tipos';
+import { tr } from './i18n';
 
 /** Mini-formulario para vigilar un objeto: favorito (sin precio) o alerta de precio. */
 export default function FormVigilar({ datos, item, existente, onCerrar }: { datos: Datos; item: number; existente?: Vigilado; onCerrar: () => void }) {
@@ -37,30 +38,30 @@ export default function FormVigilar({ datos, item, existente, onCerrar }: { dato
 
   return (
     <div className="fondo-modal" onMouseDown={(e) => { if (e.target === e.currentTarget) onCerrar(); }}>
-      <div className="modal" role="dialog" aria-label="Vigilar objeto">
-        <h2>Vigilar</h2>
+      <div className="modal" role="dialog" aria-label={tr('Vigilar objeto')}>
+        <h2>{tr('Vigilar')}</h2>
         <p><NombreObjeto id={item} objeto={datos.objetos.get(item)} /></p>
-        <label className="campo">Casa
+        <label className="campo">{tr('Casa')}
           <select value={casa} onChange={(e) => setCasa(Number(e.target.value) as CasaId | 0)}>
-            <option value={0}>Cualquiera</option>
+            <option value={0}>{tr('Cualquiera')}</option>
             {CASA_IDS.map((c) => <option key={c} value={c}>{CASAS[c].nombre}</option>)}
           </select>
         </label>
-        <label className="campo">Avísame cuando el precio mínimo
+        <label className="campo">{tr('Avísame cuando el precio mínimo')}
           <select value={sentido} onChange={(e) => setSentido(e.target.value as Sentido)}>
-            <option value="baja">baje de</option>
-            <option value="sube">suba de</option>
+            <option value="baja">{tr('baje de')}</option>
+            <option value="sube">{tr('suba de')}</option>
           </select>
         </label>
-        <EntradaPrecio inicial={existente?.precio ?? 0} onCambio={setPrecio} etiqueta="Precio (vacío o 0 = solo favorito, sin alerta)" />
-        <label className="campo">Nota (opcional)
+        <EntradaPrecio inicial={existente?.precio ?? 0} onCambio={setPrecio} etiqueta={tr('Precio (vacío o 0 = solo favorito, sin alerta)')} />
+        <label className="campo">{tr('Nota (opcional)')}
           <input type="text" maxLength={200} value={nota} onChange={(e) => setNota(e.target.value)} />
         </label>
         {error && <div className="error">{error}</div>}
         <div className="modal-pie">
-          {existente && <button className="peligro" onClick={quitar} disabled={guardando}>Quitar</button>}
-          <button onClick={onCerrar}>Cancelar</button>
-          <button className="primario" onClick={guardar} disabled={guardando}>{guardando ? 'Guardando...' : 'Guardar'}</button>
+          {existente && <button className="peligro" onClick={quitar} disabled={guardando}>{tr('Quitar')}</button>}
+          <button onClick={onCerrar}>{tr('Cancelar')}</button>
+          <button className="primario" onClick={guardar} disabled={guardando}>{guardando ? tr('Guardando...') : tr('Guardar')}</button>
         </div>
       </div>
     </div>
