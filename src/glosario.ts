@@ -84,6 +84,11 @@ export const GLOSARIO = {
     texto: T('Lo que pagas por adelantado al publicar una subasta. Si se vende, te lo devuelven en el correo; si caduca o la cancelas, lo pierdes.'),
     ejemplo: T('Publicas con 2 plata de depósito: si vendes, vuelve; si caduca, esas 2 plata se pierden.'),
   },
+  prorrateo: {
+    titulo: T('Beneficio de lo ya vendido'),
+    texto: T('Comparar el beneficio total previsto con lo que llevas cuando aún no has vendido todo no sería justo. Aquí se compara solo la parte ya vendida: del beneficio previsto y del gasto real en materiales se cuenta la misma proporción, según lo que llevas vendido del total previsto.'),
+    ejemplo: T('Si has vendido la mitad de lo previsto, se compara con la mitad del beneficio previsto y con la mitad de lo que te costaron los materiales.'),
+  },
 } satisfies Record<string, Entrada>;
 
 export type ClaveGlosario = keyof typeof GLOSARIO;

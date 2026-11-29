@@ -8,6 +8,8 @@ import {
 import { agruparExistencias, antiguedadExistencias, conLoQueTienes, productosTerminados, textoDetalle, type Existencias, type FilaInventario, type FilaYaTienes, type ProductoTerminado } from './existencias';
 import { crearFijado, guardarFijado, leerFijado, progresoFijado, restaurarFilas, type PlanFijado, type ProgresoMaterial } from './planFijado';
 import { correoUnidad } from './calculos';
+import { planATanda } from './tandas';
+import { enlazarFijadoAntiguo, registrarTanda } from './tandasDatos';
 import type { Libro } from './libro';
 import { Fiabilidad, NombreObjeto, Precio, PrecioMin, duracion, nombreObjeto, num, pct, precioTexto, soloHoraMadrid } from './formato';
 import { CASAS, CASA_IDS, type CasaId, type Objeto } from './tipos';
@@ -69,6 +71,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
   const [errorInv, setErrorInv] = useState<string | null>(null);
   const [usarExist, setUsarExist] = useState(() => leerLS('fyt.fab.existencias', '1') !== '0');
   const [fijado, setFijado] = useState<PlanFijado | null>(leerFijado);
+  const [avisoTanda, setAvisoTanda] = useState<string | null>(null);
   const [refrescando, setRefrescando] = useState(false);
   const [mensajeRef, setMensajeRef] = useState<{ texto: string; error: boolean } | null>(null);
   const empezado = useRef(false);
@@ -128,6 +131,25 @@ export default function Fabricar({ activo }: { activo: boolean }) {
     } finally {
       setRefrescando(false);
     }
+  };
+
+  // Plan fijado antes de que existieran las tandas: crea la suya con la hora en que se fijó.
+  useEffect(() => {
+    if (!uid || !fijado || fijado.tanda !== undefined) return;
+    void enlazarFijadoAntiguo(datos, Date.now()).then((creada) => { if (creada) setFijado(leerFijado()); });
+  }, [uid, fijado, datos]);
+
+  const fijarPlan = (p: Plan) => {
+    const f = crearFijado(p, Date.now());
+    guardarFijado(f);
+    setFijado(f);
+    setAvisoTanda(null);
+    if (!uid) return;
+    // La tanda guarda la previsión completa; si falla, el plan queda fijado igualmente.
+    const nombre = (id: number) => nombreObjeto(id, datos.objetos.get(id));
+    registrarTanda(f, planATanda(p, f.t, nombre))
+      .then((id) => { if (id !== null) setFijado(leerFijado()); })
+      .catch((e) => setAvisoTanda(mensajeError(e)));
   };
 
   const mercado = useMemo<Mercado>(() => ({ porCasa: datos.porCasa, objetos: datos.objetos, libro }), [datos, libro]);
@@ -275,6 +297,8 @@ export default function Fabricar({ activo }: { activo: boolean }) {
               <button type="button" onClick={() => { guardarFijado(null); setFijado(null); }}>{tr('Soltar plan y recalcular')}</button>{' '}
               {botonActualizar}
             </p>
+            {fijado.tanda !== undefined && <p className="muted">{trx('Este plan tiene su tanda: en {enlace} verás cómo va frente a lo previsto.', { enlace: <a href="#resultados">{tr('Resultados')}</a> })}</p>}
+            {avisoTanda && <p className="muted">{tr('No se pudo guardar la tanda ({error}). El plan sí está fijado.', { error: avisoTanda })}</p>}
             {planFijado.filas.length === 0 ? (
               <p className="muted">{tr('Ya no se puede calcular este plan (faltan datos de sus recetas). Suéltalo y recalcula.')}</p>
             ) : (
@@ -295,7 +319,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
             <>
               <PlanVista {...ctxVista(plan, usarExist && hayExist)} progreso={null} onCrear={() => setConfirmar({ filas: plan.filas, ctx: ctxCompra })} />
               <p className="muted">{tr('Si vas a seguir este plan, fíjalo: así no cambia cuando cambien los precios y la web te dice cuánto te falta de cada material.')}</p>
-              <p><button type="button" onClick={() => { const f = crearFijado(plan, Date.now()); guardarFijado(f); setFijado(f); }}>{tr('Fijar este plan')}</button> {botonActualizar}</p>
+              <p><button type="button" onClick={() => fijarPlan(plan)}>{tr('Fijar este plan')}</button> {botonActualizar}</p>
             </>
           )}
         </div>

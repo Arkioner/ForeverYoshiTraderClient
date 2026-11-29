@@ -7,6 +7,10 @@ import { RECETAS_ALQUIMIA } from './fabricar';
 import { NombreObjeto, Precio, horaMadrid, num, pct } from './formato';
 import { calcularResultados, ultimosDias } from './resultados';
 import BalanceBuzon from './BalanceBuzon';
+import Tandas, { type CtxTandas } from './TandasFabricacion';
+import { referenciasDeposito } from './balance';
+import { asignar, type Tanda } from './tandas';
+import { asignarManual, cargarManuales, cargarTandas, enlazarFijadoAntiguo } from './tandasDatos';
 import { CASAS, CASA_IDS, type Buzon, type CasaId, type Lado, type Movimiento } from './tipos';
 import { tr } from './i18n';
 
@@ -134,6 +138,49 @@ export default function Resultados({ datos, ahora }: { datos: Datos | null; ahor
     return () => { vivo = false; };
   }, [uid, versionBuzon]);
 
+  // Tandas de fabricación y asignaciones hechas a mano
+  const [tandas, setTandas] = useState<Tanda[] | null>(null);
+  const [manuales, setManuales] = useState<Map<number, number | null>>(new Map());
+  const [errorTandas, setErrorTandas] = useState<string | null>(null);
+  const [versionTandas, setVersionTandas] = useState(0);
+  useEffect(() => {
+    if (!uid) { setTandas(null); return; }
+    let vivo = true;
+    void (async () => {
+      try {
+        const [t, m] = await Promise.all([cargarTandas(), cargarManuales()]);
+        if (!vivo) return;
+        setErrorTandas(null); setTandas(t); setManuales(m);
+      } catch (e) {
+        if (vivo) setErrorTandas(e instanceof Error ? e.message : String(e));
+      }
+    })();
+    return () => { vivo = false; };
+  }, [uid, versionTandas]);
+  // Un plan fijado antes de que existieran las tandas crea la suya al abrir Resultados.
+  useEffect(() => {
+    if (uid && datos) void enlazarFijadoAntiguo(datos, Date.now()).then((creada) => { if (creada) setVersionTandas((v) => v + 1); });
+  }, [uid, datos]);
+  const idPorNombre = useMemo(() => {
+    const m = new Map<string, number>();
+    if (datos) for (const o of datos.objetos.values()) {
+      if (o.nombre) m.set(o.nombre.trim().toLowerCase(), o.id);
+      if (o.nombre_en) m.set(o.nombre_en.trim().toLowerCase(), o.id);
+    }
+    return (n: string) => m.get(n.trim().toLowerCase()) ?? null;
+  }, [datos]);
+  const asig = useMemo(() => (tandas && (buzon || errorBuzon) ? asignar(tandas, buzon ?? [], manuales, idPorNombre) : null), [tandas, buzon, errorBuzon, manuales, idPorNombre]);
+  const ctxTandas = useMemo<CtxTandas | null>(() => (tandas && asig ? {
+    tandas, asig, manuales,
+    asignar: async (id, v) => {
+      if (!uid) return;
+      await asignarManual(uid, id, v);
+      setManuales((m) => { const n = new Map(m); if (v === 'auto') n.delete(id); else n.set(id, v === 'ninguna' ? null : v); return n; });
+    },
+  } : null), [tandas, asig, manuales, uid]);
+  const estimar = useMemo(() => referenciasDeposito(buzon ?? []), [buzon]);
+  const recargarTandas = useCallback(() => setVersionTandas((v) => v + 1), []);
+
   const res = useMemo(() => {
     if (!movs || !datos) return null;
     const vendedor: Record<string, number> = { ...RECETAS_ALQUIMIA.vendedor };
@@ -153,7 +200,8 @@ export default function Resultados({ datos, ahora }: { datos: Datos | null; ahor
   return (
     <section>
       <h2>{tr('Resultados')}</h2>
-      <BalanceBuzon buzon={buzon} datos={datos} ahora={ahora} error={errorBuzon} onRecargar={() => setVersionBuzon((v) => v + 1)} />
+      <Tandas ctx={ctxTandas} datos={datos} cargando={(!tandas || !ctxTandas) && !errorTandas} error={errorTandas} estimar={estimar} onRecargar={recargarTandas} />
+      <BalanceBuzon ctxTandas={ctxTandas} buzon={buzon} datos={datos} ahora={ahora} error={errorBuzon} onRecargar={() => setVersionBuzon((v) => v + 1)} />
       <h3 style={{ marginTop: 22 }}>{tr('Apuntes a mano')}</h3>
       <div className="nota">
         {tr('Apunta lo que compras y vendes de verdad (desde Órdenes con "Marcar hecha", o a mano) y aquí verás cuánto ganas. El coste es la media ponderada de tus compras anteriores del objeto; las pociones fabricadas usan el coste de sus materiales.')}

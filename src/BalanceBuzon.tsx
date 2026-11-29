@@ -6,6 +6,7 @@ import { DetalleMovil, SelectorOrden, TarjetaMovil, ordenarPor, useEsMovil } fro
 import { T, nombreObjeto as nombreIdioma, tr, trx } from './i18n';
 import { calcularBalance, personajes, type FilaBalance, type Periodo } from './balance';
 import type { Buzon } from './tipos';
+import { FilaOperacion, type CtxTandas } from './TandasFabricacion';
 
 interface Col {
   k: string;
@@ -27,21 +28,28 @@ const COLS: Col[] = [
   { k: 'balance', titulo: T('Balance'), tip: T('Ingresado - gastado - depósito perdido'), valor: (f) => f.balance },
 ];
 
-const PERIODOS: { k: Periodo; t: string }[] = [{ k: '7', t: T('7 días') }, { k: '30', t: T('30 días') }, { k: 'todo', t: T('Todo') }];
+const PERIODOS: { k: Periodo; t: string }[] = [{ k: '24h', t: T('24 horas') }, { k: '7', t: T('7 días') }, { k: '30', t: T('30 días') }, { k: 'todo', t: T('Todo') }];
 
 function Balanceo({ v }: { v: number }) {
   return <span className={v >= 0 ? 'pos' : 'neg'}><Precio v={v} /></span>;
 }
 
-export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }: { buzon: Buzon[] | null; datos: Datos | null; ahora: number; error: string | null; onRecargar: () => void }) {
+export default function BalanceBuzon({ ctxTandas, buzon, datos, ahora, error, onRecargar }: { ctxTandas?: CtxTandas | null; buzon: Buzon[] | null; datos: Datos | null; ahora: number; error: string | null; onRecargar: () => void }) {
   const movil = useEsMovil();
   const [periodo, setPeriodo] = useState<Periodo>('30');
   const [pj, setPj] = useState('');
   const [orden, setOrden] = useState({ k: 'balance', desc: true });
   const [ocultando, setOcultando] = useState(false);
   const [errorOcultar, setErrorOcultar] = useState<string | null>(null);
+  const [errorOp, setErrorOp] = useState<string | null>(null);
   const pjs = useMemo(() => (buzon ? personajes(buzon) : []), [buzon]);
   const b = useMemo(() => (buzon ? calcularBalance(buzon, ahora, periodo, pjs.length > 1 && pj ? pj : null) : null), [buzon, ahora, periodo, pj, pjs.length]);
+  const operaciones = useMemo(() => {
+    if (!buzon) return [];
+    const desde = periodo === 'todo' ? -Infinity : ahora - (periodo === '24h' ? 1 : Number(periodo)) * 86400000;
+    return buzon.filter((f) => (!(pjs.length > 1 && pj) || f.pj === pj) && new Date(f.t).getTime() >= desde)
+      .sort((a, b) => new Date(b.t).getTime() - new Date(a.t).getTime()).slice(0, 100);
+  }, [buzon, periodo, pj, pjs.length, ahora]);
   const nombreDe = (f: FilaBalance) => (f.item !== null ? nombreIdioma(datos?.objetos.get(f.item)) : null) ?? f.nombre;
   const filas = useMemo(() => {
     if (!b) return [];
@@ -172,6 +180,15 @@ export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }:
                 </tbody>
               </table>
             </div>
+          )}
+
+          {ctxTandas && (
+            <details className="plegable">
+              <summary>{tr('Operaciones ({n})', { n: num(operaciones.length) })}</summary>
+              <p className="muted">{tr('Las más recientes del periodo. Si la tanda automática no cogió una, asígnala a mano aquí.')}</p>
+              {errorOp && <div className="error" role="alert">{errorOp}</div>}
+              {operaciones.map((f) => <FilaOperacion key={f.id} fila={f} datos={datos} ctx={ctxTandas} onError={setErrorOp} />)}
+            </details>
           )}
         </>
       )}

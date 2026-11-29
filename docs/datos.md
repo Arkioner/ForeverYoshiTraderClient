@@ -71,3 +71,25 @@ Existencias de cada personaje, que el addon (0.10.2+, `Existencias.lua`) deja en
 | t | cuándo se miró ese sitio en el juego |
 
 Clave primaria `(usuario, pj, sitio, item)`. Para cada (pj, sitio) del fichero: si su `t` es más nueva que la guardada (o no hay nada) se borran las filas anteriores y se insertan las nuevas (una foto vacía también borra); si no, se ignora. Límites: 20 personajes, 5000 objetos por sitio, item 1..2147483646, n 1..10000000. La respuesta de `subir` lleva `inv: {pjs, filas, sin_cambios?}`, `{error}` o `{omitido}` sin romper la subida de escaneos. RLS: lectura solo de lo propio.
+
+## Tandas (`tanda`, `buzon_tanda`; privadas: cada usuario lo suyo)
+SQL en `supabase/web_tandas.sql`. Una tanda es un plan de Fabricar que se siguió, con su previsión, para compararla con lo que pasó de verdad en el buzón.
+
+- `tanda(id, usuario, creada, nombre, plan jsonb, cerrada)`: la crea la web al pulsar "Fijar este plan" (`creada` = cuándo se fijó). `cerrada` null = abierta (sigue recibiendo operaciones). Un plan fijado antes de que existieran las tandas crea la suya al abrir Fabricar o Resultados (`plan.aproximado = true`). "Nueva tanda vacía" crea una sin previsión (`plan.vacia = true`).
+- `buzon.id`: identificador de cada fila del buzón.
+- `buzon_tanda(usuario, buzon_id, tanda)`: solo asignaciones hechas a mano. `tanda` null = "no es de ninguna tanda". Sin fila = automático.
+
+Formato de `plan` (tipo `PlanTanda` en `src/tandas.ts`; dinero en cobre, precios por unidad):
+
+```
+{ v: 1, t: <ms en que se fijó>,
+  productos: [{ hechizo, item, nombre, casa, unidades, precioVenta, netoUnidad, costeUnidad, beneficio }],
+  mats:      [{ item, nombre, necesaria, yaTenias, comprar, precioMedio, coste, noPagues }],
+  inversion,    // oro a gastar en comprar lo que falta
+  ingresoNeto,  // ventas previstas sin comisión
+  beneficio,    // beneficio del plan (descuenta también el valor de lo que ya tenías)
+  aproximado?: true, vacia?: true }
+```
+`precioVenta` es el precio antes de comisión, `netoUnidad` lo que queda tras la comisión, `precioMedio` el medio previsto por unidad comprada (con correo) y `beneficio` el de la fila entera.
+
+Asignación automática (`asignar` en `src/tandas.ts`, se calcula en la web): primero mandan las manuales. Después, por orden de tiempo y empezando por la tanda más antigua: solo operaciones con `t >= creada - 10 min` (y `t <= cerrada` si está cerrada); una `comprada` de un material de la tanda cuenta hasta cubrir `comprar` unidades (una compra que solo cabe en parte se asigna entera, marcada como exceso); una `vendida` de un producto, hasta cubrir sus `unidades`; `caducada`/`cancelada` no gastan cupo y se asignan mientras queden unidades sin vender. Se empareja por `item` o, si falta, por nombre (español o inglés).

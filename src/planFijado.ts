@@ -9,6 +9,8 @@ export interface PlanFijado {
   filas: { hechizo: number; casa: CasaId; unidades: number }[];
   /** materiales con el precio de referencia de cuando se fijó */
   mats: { id: number; necesaria: number; precioRef: number | null; noPagues: number | null }[];
+  /** id de la tanda (tabla `tanda`) creada al fijar el plan */
+  tanda?: number;
 }
 
 const CLAVE = 'fyt.fab.fijado';

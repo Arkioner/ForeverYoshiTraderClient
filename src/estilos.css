@@ -326,3 +326,33 @@ tr.fila-aviso td { padding-top: 0; border-top: 0; white-space: normal; }
 .barra-precios p { margin: 6px 0; }
 .mat-plan p { margin: 4px 0; }
 .ya-tienes h4 { margin: 14px 0 8px; }
+
+/* Tandas de fabricación */
+.tandas h4 { margin: 14px 0 6px; font-size: .95rem; }
+.tanda-cab { display: flex; gap: 8px; align-items: center; }
+.tanda-nombre { flex: 1; min-width: 0; font-weight: 700; font-size: 1rem; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 3px 6px; margin-left: -6px; color: var(--texto); }
+.tanda-nombre:hover, .tanda-nombre:focus { border-color: var(--borde); background: var(--tarjeta2); }
+.tanda-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; margin-top: 2px; }
+.tanda-meta .verde { color: var(--ok); font-weight: 600; }
+.tanda.cerrada { opacity: .85; }
+.tanda-frase { font-weight: 600; overflow-wrap: anywhere; }
+.tanda-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.tanda tr.prorrateo td { border-top: 2px solid var(--borde); }
+.op-fila { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--borde); min-width: 0; }
+.op-linea { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; min-width: 0; overflow-wrap: anywhere; }
+.op-nombre { font-weight: 600; }
+.op-tipo { font-size: 11px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--borde); }
+.op-tipo.vendida { color: var(--ok); } .op-tipo.comprada { color: var(--agua); } .op-tipo.caducada, .op-tipo.cancelada { color: var(--aviso); }
+.sel-tanda { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--suave); min-width: 0; max-width: 100%; }
+.sel-tanda select { min-width: 0; max-width: 100%; }
+@media (max-width: 639.98px) {
+  .sel-tanda { width: 100%; }
+  .sel-tanda select { flex: 1; }
+}
+@media (max-width: 639.98px) {
+  .tanda td, .tanda th { padding: 6px 5px; white-space: normal; }
+  .tanda td.izq { overflow-wrap: anywhere; }
+  .tanda td .precio, .tanda td .oro, .tanda td .plata, .tanda td .cobre { font-size: 12px; }
+  .tanda td:not(.izq) { white-space: nowrap; }
+  .tanda th { position: static; }
+}

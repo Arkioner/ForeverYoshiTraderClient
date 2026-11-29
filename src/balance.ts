@@ -1,7 +1,7 @@
 import { comparar } from './i18n';
 import type { Buzon } from './tipos';
 
-export type Periodo = '7' | '30' | 'todo';
+export type Periodo = '24h' | '7' | '30' | 'todo';
 
 export interface FilaBalance {
   clave: string;
@@ -75,7 +75,7 @@ export function referenciasDeposito(filas: Buzon[]) {
 
 export function calcularBalance(todas: Buzon[], ahoraMs: number, periodo: Periodo, pj: string | null): Balance {
   const delPj = pj ? todas.filter((f) => f.pj === pj) : todas;
-  const desde = periodo === 'todo' ? -Infinity : ahoraMs - Number(periodo) * 86400000;
+  const desde = periodo === 'todo' ? -Infinity : ahoraMs - (periodo === '24h' ? 3600000 * 24 : Number(periodo) * 86400000);
   const filas = delPj.filter((f) => new Date(f.t).getTime() >= desde);
   const estimar = referenciasDeposito(delPj);
   // el id del objeto solo viene en algunos correos: se reparte a todos los del mismo nombre
