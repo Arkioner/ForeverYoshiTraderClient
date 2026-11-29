@@ -122,6 +122,7 @@ export default function Resultados({ datos, ahora }: { datos: Datos | null; ahor
     else { setError(null); setMovs((r.data ?? []) as Movimiento[]); }
   }, []);
   useEffect(() => { if (uid) void cargar(); else setMovs(null); }, [uid, cargar]);
+  const [versionBuzon, setVersionBuzon] = useState(0);
   useEffect(() => {
     if (!uid) { setBuzon(null); return; }
     let vivo = true;
@@ -131,7 +132,7 @@ export default function Resultados({ datos, ahora }: { datos: Datos | null; ahor
       else { setErrorBuzon(null); setBuzon((r.data ?? []) as Buzon[]); }
     });
     return () => { vivo = false; };
-  }, [uid]);
+  }, [uid, versionBuzon]);
 
   const res = useMemo(() => {
     if (!movs || !datos) return null;
@@ -152,7 +153,7 @@ export default function Resultados({ datos, ahora }: { datos: Datos | null; ahor
   return (
     <section>
       <h2>{tr('Resultados')}</h2>
-      <BalanceBuzon buzon={buzon} datos={datos} ahora={ahora} error={errorBuzon} />
+      <BalanceBuzon buzon={buzon} datos={datos} ahora={ahora} error={errorBuzon} onRecargar={() => setVersionBuzon((v) => v + 1)} />
       <h3 style={{ marginTop: 22 }}>{tr('Apuntes a mano')}</h3>
       <div className="nota">
         {tr('Apunta lo que compras y vendes de verdad (desde Órdenes con "Marcar hecha", o a mano) y aquí verás cuánto ganas. El coste es la media ponderada de tus compras anteriores del objeto; las pociones fabricadas usan el coste de sus materiales.')}

@@ -1,4 +1,8 @@
 import { correoUnidad, edadMs, fiabilidad, precioVentaMedio, ventasDia, type Nivel } from './calculos';
+import {
+  costeComprar, costesPorBloque, minimoLibro, ofertasMaterial, precioMaximoRentable, unidadesHasta,
+  type Libro, type Oferta, type OrigenCompra, type ResultadoCompra, type Tramo,
+} from './libro';
 import { CASAS, CASA_IDS, type CasaId, type Objeto, type Resumen } from './tipos';
 import rawRecetas from './recetas/alquimia.json';
 import { tr } from './i18n';
@@ -34,9 +38,16 @@ export const RECETAS_ALQUIMIA = rawRecetas as unknown as DatosRecetas;
 export interface Mercado {
   porCasa: Map<number, Map<number, Resumen>>;
   objetos: Map<number, Objeto>;
+  /** ofertas reales de la última foto (si ya se cargaron): con ellas el coste de comprar N unidades es exacto */
+  libro?: Libro | null;
 }
 
-export type OrigenMat = 'vendedor' | CasaId;
+export type OrigenMat = OrigenCompra;
+
+function esApilable(m: Mercado, id: number): boolean {
+  const r = m.porCasa.get(113)?.get(id) ?? m.porCasa.get(116)?.get(id);
+  return !!(m.objetos.get(id)?.apilable ?? (r ? r.tipo === 'c' : true));
+}
 
 export interface CosteMat {
   id: number;
@@ -49,6 +60,12 @@ export interface CosteMat {
   /** unidades disponibles a ese precio (vendedor: infinito) */
   profundidad: number;
   resumen: Resumen | null;
+  /** coste real de comprar las unidades de la opción recorriendo el libro; ausente = precio orientativo */
+  real?: ResultadoCompra | null;
+  /** "no pagues más de": coste por unidad (con correo) con el que la receta deja de dar beneficio; ausente si lo da el vendedor */
+  noPagues?: number | null;
+  /** precio de vendedor de este material, si lo vende un vendedor */
+  vendedorPrecio?: number;
 }
 
 export interface OpcionVenta {
@@ -69,6 +86,8 @@ export interface OpcionVenta {
   fiab: Nivel;
   /** algún dato (material o producto) tiene más de 3 h */
   viejo: boolean;
+  /** true = el coste sale del precio mínimo (resumen), no de recorrer las ofertas reales */
+  orientativo: boolean;
 }
 
 export interface ResultadoReceta {
@@ -105,25 +124,67 @@ export function calcularReceta(receta: Receta, m: Mercado, ahora: number, vended
   for (const V of CASA_IDS) {
     const producto = m.porCasa.get(V)?.get(receta.producto);
     if (!producto) continue;
-    const pv = precioVentaMedio(producto);
-    if (pv === null || pv <= 0) continue;
-    const mats = receta.mats.map(([id, n]) => costeMaterial(id, n, V, m, vendedor)!);
-    const costeUnidad = mats.reduce((s, x) => s + x.n * x.coste, 0) / receta.cantidad;
+    const vm = precioVentaMedio(producto);
+    if (vm === null || vm <= 0) continue;
+    // Precio de venta prudente: el menor entre el mínimo actual del libro y el precio medio de venta.
+    const minLib = m.libro?.items.has(receta.producto) ? minimoLibro(m.libro, receta.producto, V) : null;
+    const pv = minLib !== null ? Math.min(vm, minLib) : vm;
+    let mats = receta.mats.map(([id, n]) => costeMaterial(id, n, V, m, vendedor)!);
+    const ofs = m.libro ? receta.mats.map(([id]) => ofertasMaterial(m.libro!, id, V, esApilable(m, id), vendedor[String(id)])) : null;
+    const real = ofs !== null && ofs.every((o) => o !== null);
     const ventaNeta = pv * (1 - CASAS[V].comision);
-    const beneficioUnidad = ventaNeta - costeUnidad;
     const vd = ventasDia(producto);
     const maxDia = Math.floor(vd * FRACCION_VENTAS);
-    const topeMat = Math.min(...mats.map((x) => Math.floor(x.profundidad / x.n) * receta.cantidad));
-    // Las transmutaciones comparten tiempo de reutilización: una fabricación (1 × cantidad) al día.
-    const tope = receta.transmutacion ? Math.min(maxDia, topeMat, receta.cantidad) : Math.min(maxDia, topeMat);
-    const unidades = Math.max(0, Math.floor(tope / receta.cantidad) * receta.cantidad);
+    let unidades: number;
+    let topeMat: number;
+    if (real) {
+      // Recorremos el libro fabricación a fabricación: seguimos mientras la siguiente deje beneficio.
+      const lista = ofs as Oferta[][];
+      const topeMercado = receta.transmutacion ? Math.min(maxDia, receta.cantidad) : maxDia;
+      const cmax = Math.floor(topeMercado / receta.cantidad);
+      const bloques = lista.map((o, i) => costesPorBloque(o, receta.mats[i][1], cmax));
+      const posibles = Math.min(...bloques.map((b) => b.length));
+      let crafts = 0;
+      for (let c = 0; c < posibles; c++) {
+        const coste = bloques.reduce((s, b) => s + b[c], 0);
+        if (ventaNeta * receta.cantidad - coste <= 0) break;
+        crafts++;
+      }
+      unidades = crafts * receta.cantidad;
+      topeMat = Math.min(...lista.map((o, i) => Math.floor(o.reduce((s, x) => s + x.cantidad, 0) / receta.mats[i][1]) * receta.cantidad));
+      mats = mats.map((b, i) => {
+        const n = receta.mats[i][1];
+        const res = costeComprar(lista[i], n * crafts);
+        const principal = [...res.tramos].sort((x, y) => y.n - x.n)[0];
+        const primera = lista[i][0];
+        const origen = principal?.origen ?? primera?.origen ?? b.origen;
+        const precio = principal?.desde ?? primera?.precio ?? b.precio;
+        const coste = crafts > 0 ? res.total / (n * crafts) : (primera?.coste ?? b.coste);
+        const disp = lista[i].reduce((s, x) => s + x.cantidad, 0);
+        const resumen = origen === 'vendedor' ? null : (m.porCasa.get(origen)?.get(b.id) ?? b.resumen);
+        return { ...b, origen, precio, coste, profundidad: disp, resumen, real: res, vendedorPrecio: vendedor[String(b.id)] };
+      });
+    } else {
+      topeMat = Math.min(...mats.map((x) => Math.floor(x.profundidad / x.n) * receta.cantidad));
+      // Las transmutaciones comparten tiempo de reutilización: una fabricación (1 × cantidad) al día.
+      const tope = receta.transmutacion ? Math.min(maxDia, topeMat, receta.cantidad) : Math.min(maxDia, topeMat);
+      unidades = Math.max(0, Math.floor(tope / receta.cantidad) * receta.cantidad);
+    }
+    const costeCraft = mats.reduce((s, x) => s + x.n * x.coste, 0);
+    mats = mats.map((x, i) => {
+      if (x.origen === 'vendedor') return { ...x, noPagues: null };
+      const otros = costeCraft - x.n * x.coste;
+      return { ...x, noPagues: precioMaximoRentable(ventaNeta * receta.cantidad, otros, receta.mats[i][1]) };
+    });
+    const costeUnidad = costeCraft / receta.cantidad;
+    const beneficioUnidad = ventaNeta - costeUnidad;
     const viejo = edadMs(producto, ahora) > EDAD_AVISO_MS || mats.some((x) => x.resumen !== null && edadMs(x.resumen, ahora) > EDAD_AVISO_MS);
     opciones.push({
       casa: V, mats, costeUnidad, precioVenta: pv, ventaNeta, beneficioUnidad,
       margen: costeUnidad > 0 ? beneficioUnidad / costeUnidad : 0,
       ventasDia: vd, maxDia, topeMat, unidades,
       oroDia: beneficioUnidad * unidades, inversion: costeUnidad * unidades,
-      producto, fiab: fiabilidad(producto).nivel, viejo,
+      producto, fiab: fiabilidad(producto).nivel, viejo, orientativo: !real,
     });
   }
   return { receta, opciones, motivo: opciones.length ? null : 'sin-ventas', faltan: [] };
@@ -156,63 +217,165 @@ export interface FilaPlan {
   unidades: number;
 }
 
-export interface LineaCompra {
+/** Para cada material, lo que hay que hacer: cuánto necesitas, cuánto tienes, cuánto comprar y a qué precio. */
+export interface LineaMaterial {
   id: number;
+  necesaria: number;
+  /** unidades que cubres con tus existencias */
+  tienes: number;
+  comprar: number;
+  usos: { producto: number; cantidad: number }[];
+  /** compra de las unidades que faltan, recorriendo el libro (tramos por casa); null si no hay que comprar */
+  compra: ResultadoCompra;
+  /** true = sin libro: el precio sale del mínimo y es orientativo */
+  orientativo: boolean;
+  /** de dónde sale la mayor parte */
   origen: OrigenMat;
-  cantidad: number;
-  /** precio máximo por unidad (precio usado × 1,05; vendedor: su precio) */
-  precioMax: number;
-}
-
-/** Para cada material (clave `id:origen`), cuántas unidades consume cada receta del plan. */
-export function desgloseCompra(filas: FilaPlan[]): Map<string, { producto: number; cantidad: number }[]> {
-  const mapa = new Map<string, { producto: number; cantidad: number }[]>();
-  for (const f of filas) {
-    for (const { mat, cantidad } of materialesNecesarios(f.receta, f.opcion, f.unidades)) {
-      const k = `${mat.id}:${mat.origen}`;
-      const l = mapa.get(k) ?? [];
-      const e = l.find((x) => x.producto === f.receta.producto);
-      if (e) e.cantidad += cantidad;
-      else l.push({ producto: f.receta.producto, cantidad });
-      mapa.set(k, l);
-    }
-  }
-  return mapa;
+  /** "no pagues más de" por unidad, en el sitio de compra principal; null si compra al vendedor o no hay cálculo */
+  noPagues: number | null;
+  /** unidades a ese precio o menos (con correo si hay que moverlas) */
+  hayHasta: number | null;
+  /** valor (a precio de mercado) de lo que ya tienes y usas */
+  valorTenido: number;
+  /** ha subido mucho respecto a lo que enseñaba la web antes */
+  suba: { origen: CasaId; de: number; a: number } | null;
 }
 
 export interface Plan {
   filas: FilaPlan[];
+  /** oro a gastar hoy en comprar lo que falta (no cuenta lo que ya tienes) */
   inversion: number;
   beneficio: number;
-  compra: LineaCompra[];
+  compra: LineaMaterial[];
+  /** valor a precio de mercado de los materiales que ya tienes y gasta el plan */
+  yaTienes: number;
 }
+
+/** Con qué datos se calcula la compra del plan. Todo opcional: sin nada, se usan los precios mínimos. */
+export interface CtxCompra {
+  mercado?: Mercado;
+  /** lo que la web enseñaba antes de actualizar (para avisar si un material ha subido mucho) */
+  anterior?: Mercado;
+  /** unidades que tienes de cada objeto (null = no contar existencias) */
+  existencias?: Map<number, number> | null;
+}
+
+export const SUBA_AVISO = 0.3; // un material que sube más de un 30 % respecto a lo que decía el resumen
 
 export function precioMaxCompra(precio: number): number {
   return Math.ceil(precio * MARGEN_PRECIO_COMPRA - 1e-9);
 }
 
-/** Lista de la compra agregada por material y lugar. */
-export function listaCompra(filas: FilaPlan[]): LineaCompra[] {
-  const mapa = new Map<string, LineaCompra>();
+/**
+ * Lista de la compra del plan por material. Recorre el libro de ofertas fila a fila (lo que compra una receta ya
+ * no está disponible para la siguiente) y descuenta primero lo que ya tienes.
+ */
+export function lineasCompra(filas: FilaPlan[], ctx: CtxCompra = {}): LineaMaterial[] {
+  const m = ctx.mercado;
+  const tieneRest = new Map(ctx.existencias ?? []);
+  const consumido = new Map<number, Map<string, number>>();
+  const lineas = new Map<number, LineaMaterial>();
   for (const f of filas) {
-    for (const { mat, cantidad } of materialesNecesarios(f.receta, f.opcion, f.unidades)) {
-      const k = `${mat.id}:${mat.origen}`;
-      const pmax = mat.origen === 'vendedor' ? mat.precio : precioMaxCompra(mat.precio);
-      const l = mapa.get(k);
-      if (l) {
-        l.cantidad += cantidad;
-        l.precioMax = Math.max(l.precioMax, pmax);
-      } else mapa.set(k, { id: mat.id, origen: mat.origen, cantidad, precioMax: pmax });
+    if (f.unidades <= 0) continue;
+    const crafts = Math.ceil(f.unidades / f.receta.cantidad);
+    const venta = f.opcion.casa;
+    for (const mat of f.opcion.mats) {
+      const necesaria = mat.n * crafts;
+      const tiene = tieneRest.get(mat.id) ?? 0;
+      const usa = Math.min(tiene, necesaria);
+      tieneRest.set(mat.id, tiene - usa);
+      const comprar = necesaria - usa;
+      let res: ResultadoCompra;
+      let orientativo = true;
+      let ofertas: Oferta[] | null = null;
+      if (m?.libro && mat.real) {
+        ofertas = ofertasMaterial(m.libro, mat.id, venta, esApilable(m, mat.id), mat.vendedorPrecio);
+      }
+      if (ofertas) {
+        orientativo = false;
+        const gastado = consumido.get(mat.id) ?? new Map<string, number>();
+        const restantes = ofertas
+          .map((o) => ({ ...o, cantidad: o.cantidad - (gastado.get(`${o.origen}|${o.precio}`) ?? 0) }))
+          .filter((o) => o.cantidad > 0);
+        res = costeComprar(restantes, comprar);
+        for (const u of res.usadas) {
+          const k = `${u.origen}|${u.precio}`;
+          gastado.set(k, (gastado.get(k) ?? 0) + u.q);
+        }
+        consumido.set(mat.id, gastado);
+      } else {
+        const t: Tramo[] = comprar > 0
+          ? [{ origen: mat.origen, n: comprar, desde: mat.precio, hasta: mat.precio, sinCorreo: mat.precio * comprar, total: mat.coste * comprar }]
+          : [];
+        res = { total: mat.coste * comprar, medio: comprar > 0 ? mat.coste : 0, hastaPrecio: mat.coste, disponibles: mat.profundidad, falta: 0, n: comprar, tramos: t, usadas: [] };
+      }
+      let l = lineas.get(mat.id);
+      if (!l) {
+        l = { id: mat.id, necesaria: 0, tienes: 0, comprar: 0, usos: [], compra: { total: 0, medio: 0, hastaPrecio: 0, disponibles: res.disponibles, falta: 0, n: 0, tramos: [], usadas: [] }, orientativo, origen: mat.origen, noPagues: null, hayHasta: null, valorTenido: 0, suba: null };
+        lineas.set(mat.id, l);
+      }
+      l.necesaria += necesaria;
+      l.tienes += usa;
+      l.comprar += comprar;
+      l.orientativo = l.orientativo && orientativo;
+      l.valorTenido += usa * mat.coste;
+      const u = l.usos.find((x) => x.producto === f.receta.producto);
+      if (u) u.cantidad += necesaria;
+      else l.usos.push({ producto: f.receta.producto, cantidad: necesaria });
+      const c = l.compra;
+      c.total += res.total;
+      c.n += res.n;
+      c.falta += res.falta;
+      c.disponibles = res.disponibles;
+      c.hastaPrecio = Math.max(c.hastaPrecio, res.hastaPrecio);
+      for (const t of res.tramos) {
+        const e = c.tramos.find((x) => x.origen === t.origen);
+        if (e) { e.n += t.n; e.desde = Math.min(e.desde, t.desde); e.hasta = Math.max(e.hasta, t.hasta); e.sinCorreo += t.sinCorreo; e.total += t.total; }
+        else c.tramos.push({ ...t });
+      }
+      // "No pagues más de": el más estricto de las recetas que lo usan (en el sitio de compra principal).
+      if (mat.noPagues !== null && mat.noPagues !== undefined) {
+        const principal = [...c.tramos].sort((x, y) => y.n - x.n)[0]?.origen ?? mat.origen;
+        const correo = principal !== 'vendedor' && principal !== venta && m ? correoUnidad(esApilable(m, mat.id)) : 0;
+        const enCasa = mat.noPagues - correo;
+        if (l.noPagues === null || enCasa < l.noPagues) {
+          l.noPagues = enCasa;
+          l.hayHasta = ofertas ? unidadesHasta(ofertas, mat.noPagues) : null;
+        }
+      }
     }
   }
-  return [...mapa.values()];
+  for (const l of lineas.values()) {
+    l.compra.medio = l.compra.n > 0 ? l.compra.total / l.compra.n : 0;
+    const principal = [...l.compra.tramos].sort((x, y) => y.n - x.n)[0];
+    if (principal) l.origen = principal.origen;
+    if (principal && principal.origen !== 'vendedor' && !l.orientativo) {
+      const antes = ctx.anterior?.porCasa.get(principal.origen)?.get(l.id)?.precio_min;
+      if (typeof antes === 'number' && antes > 0 && principal.desde > antes * (1 + SUBA_AVISO)) {
+        l.suba = { origen: principal.origen, de: antes, a: principal.desde };
+      }
+    }
+  }
+  return [...lineas.values()];
+}
+
+/** Resumen del plan de unas filas ya elegidas (sirve también para un plan fijado). */
+export function planDeFilas(filas: FilaPlan[], ctx: CtxCompra = {}): Plan {
+  const compra = lineasCompra(filas, ctx);
+  return {
+    filas,
+    inversion: compra.reduce((s, l) => s + l.compra.total, 0),
+    beneficio: filas.reduce((s, f) => s + f.opcion.beneficioUnidad * f.unidades, 0),
+    compra,
+    yaTienes: compra.reduce((s, l) => s + l.valorTenido, 0),
+  };
 }
 
 /**
  * Reparto voraz por margen descendente. Las recetas comparten materiales: se descuenta de cada
- * material y casa lo ya asignado. No modela precios escalonados (si se acaba lo barato, esa receta para).
+ * material lo ya asignado, y primero se usa lo que ya tienes (`ctx.existencias`).
  */
-export function planificar(candidatas: { receta: Receta; opcion: OpcionVenta }[], presupuesto: number): Plan {
+export function planificar(candidatas: { receta: Receta; opcion: OpcionVenta }[], presupuesto: number, ctx: CtxCompra = {}): Plan {
   const validas = candidatas.filter((c) => c.opcion.beneficioUnidad > 0 && c.opcion.unidades > 0);
   // Como mucho una transmutación en total: la de mayor beneficio por unidad.
   let mejorT: (typeof validas)[number] | null = null;
@@ -221,33 +384,40 @@ export function planificar(candidatas: { receta: Receta; opcion: OpcionVenta }[]
     .filter((c) => !c.receta.transmutacion || c === mejorT)
     .sort((a, b) => b.opcion.margen - a.opcion.margen);
   const restante = new Map<string, number>();
+  const tieneRest = new Map(ctx.existencias ?? []);
   let dinero = presupuesto;
   const filas: FilaPlan[] = [];
   for (const { receta, opcion } of orden) {
-    const porCraft = opcion.costeUnidad * receta.cantidad;
     let crafts = Math.floor(opcion.unidades / receta.cantidad);
-    if (porCraft > 0) crafts = Math.min(crafts, Math.floor(dinero / porCraft));
+    const clave = (mat: CosteMat) => (mat.real ? `${mat.id}` : `${mat.id}:${mat.origen}`);
     for (const mat of opcion.mats) {
-      if (mat.origen === 'vendedor') continue;
-      const k = `${mat.id}:${mat.origen}`;
-      const rest = restante.get(k) ?? mat.profundidad;
-      crafts = Math.min(crafts, Math.floor(rest / mat.n));
+      const rest = restante.get(clave(mat)) ?? mat.profundidad;
+      crafts = Math.min(crafts, Math.floor((rest + (tieneRest.get(mat.id) ?? 0)) / mat.n));
+    }
+    // Lo que cuesta de verdad: solo lo que falta por comprar.
+    const gasto = (c: number) => opcion.mats.reduce((s, mat) => s + Math.max(0, mat.n * c - (tieneRest.get(mat.id) ?? 0)) * mat.coste, 0);
+    if (Number.isFinite(dinero) && gasto(crafts) > dinero) {
+      let lo = 0;
+      let hi = crafts;
+      while (lo < hi) {
+        const mid = Math.ceil((lo + hi) / 2);
+        if (gasto(mid) <= dinero) lo = mid;
+        else hi = mid - 1;
+      }
+      crafts = lo;
     }
     if (crafts <= 0) continue;
+    const pagado = gasto(crafts);
     for (const mat of opcion.mats) {
-      if (mat.origen === 'vendedor') continue;
-      const k = `${mat.id}:${mat.origen}`;
-      restante.set(k, (restante.get(k) ?? mat.profundidad) - mat.n * crafts);
+      const tiene = tieneRest.get(mat.id) ?? 0;
+      const comprar = Math.max(0, mat.n * crafts - tiene);
+      tieneRest.set(mat.id, Math.max(0, tiene - mat.n * crafts));
+      restante.set(clave(mat), (restante.get(clave(mat)) ?? mat.profundidad) - comprar);
     }
-    dinero -= porCraft * crafts;
+    dinero -= pagado;
     filas.push({ receta, opcion, unidades: crafts * receta.cantidad });
   }
-  return {
-    filas,
-    inversion: filas.reduce((s, f) => s + f.opcion.costeUnidad * f.unidades, 0),
-    beneficio: filas.reduce((s, f) => s + f.opcion.beneficioUnidad * f.unidades, 0),
-    compra: listaCompra(filas),
-  };
+  return planDeFilas(filas, ctx);
 }
 
 export interface OrdenNueva {
@@ -263,27 +433,32 @@ export interface OrdenNueva {
   t_ref: string | null;
 }
 
-/** Órdenes de las filas: una de compra por material de subasta y una de venta por poción. */
-export function construirOrdenes(filas: FilaPlan[], nombre: (id: number) => string, ahoraMs: number): { ordenes: OrdenNueva[]; alVendedor: { id: number; cantidad: number; precio: number }[] } {
+/** Órdenes de las filas: una de compra por material y casa (según el libro) y una de venta por poción. */
+export function construirOrdenes(filas: FilaPlan[], nombre: (id: number) => string, ahoraMs: number, ctx: CtxCompra = {}): { ordenes: OrdenNueva[]; alVendedor: { id: number; cantidad: number; precio: number }[] } {
   const caduca = new Date(ahoraMs + 24 * 3600000).toISOString();
   const ordenes: OrdenNueva[] = [];
   const vend = new Map<number, { id: number; cantidad: number; precio: number }>();
-  for (const f of filas) {
-    if (f.unidades <= 0) continue;
-    const nom = nombre(f.receta.producto);
-    for (const { mat, cantidad } of materialesNecesarios(f.receta, f.opcion, f.unidades)) {
-      if (mat.origen === 'vendedor') {
-        const v = vend.get(mat.id);
-        if (v) v.cantidad += cantidad;
-        else vend.set(mat.id, { id: mat.id, cantidad, precio: mat.precio });
+  const activas = filas.filter((f) => f.unidades > 0);
+  for (const l of lineasCompra(activas, ctx)) {
+    const para = l.usos.map((u) => nombre(u.producto)).join(', ');
+    for (const t of l.compra.tramos) {
+      if (t.n <= 0) continue;
+      if (t.origen === 'vendedor') {
+        const v = vend.get(l.id);
+        if (v) v.cantidad += t.n;
+        else vend.set(l.id, { id: l.id, cantidad: t.n, precio: t.desde });
         continue;
       }
-      const precio = precioMaxCompra(mat.precio);
+      const tope = l.noPagues !== null ? Math.max(t.hasta, Math.floor(l.noPagues)) : Infinity;
+      const precio = Math.min(precioMaxCompra(t.hasta), tope);
       ordenes.push({
-        item: mat.id, casa: mat.origen, lado: 'comprar', precio, cantidad, oro_max: precio * cantidad,
-        caduca, nota: tr('Para {nom}', { nom }).slice(0, 200), precio_ref: mat.resumen?.precio_min ?? null, t_ref: mat.resumen?.t_foto ?? null,
+        item: l.id, casa: t.origen, lado: 'comprar', precio, cantidad: t.n, oro_max: precio * t.n,
+        caduca, nota: tr('Para {nom}', { nom: para }).slice(0, 200), precio_ref: t.desde,
+        t_ref: ctx.mercado?.libro?.fotos[t.origen] ?? ctx.mercado?.porCasa.get(t.origen)?.get(l.id)?.t_foto ?? null,
       });
     }
+  }
+  for (const f of activas) {
     ordenes.push({
       item: f.receta.producto, casa: f.opcion.casa, lado: 'vender', precio: Math.max(1, Math.round(f.opcion.precioVenta * FACTOR_VENTA_MIN)),
       cantidad: f.unidades, oro_max: null, caduca, nota: tr('Fabricada'),

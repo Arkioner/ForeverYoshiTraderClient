@@ -1,18 +1,26 @@
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDatosCtx, useSesion } from './contexto';
-import { supabase, type Datos } from './datos';
+import { cargarInventario, cargarLibro, recargarPrecioJuego, refrescarPreciosJuego, supabase, type Datos } from './datos';
 import {
-  FACTOR_VENTA_MIN, INVERSION_AVISO, calcularRecetas, construirOrdenes, desgloseCompra, materialesNecesarios, mejorOpcion, planificar, seleccionarCandidatas, vendedorConfirmado,
-  type FilaPlan, type OpcionVenta, type OrigenMat, type Receta,
+  FACTOR_VENTA_MIN, INVERSION_AVISO, RECETAS_ALQUIMIA, calcularRecetas, construirOrdenes, costeMaterial, lineasCompra, materialesNecesarios, mejorOpcion, planDeFilas, planificar, seleccionarCandidatas, vendedorConfirmado,
+  type CtxCompra, type FilaPlan, type LineaMaterial, type Mercado, type OpcionVenta, type OrigenMat, type Plan, type Receta,
 } from './fabricar';
-import { Fiabilidad, NombreObjeto, Precio, PrecioMin, nombreObjeto, num, pct, precioTexto } from './formato';
+import { agruparExistencias, antiguedadExistencias, conLoQueTienes, productosTerminados, textoDetalle, type Existencias, type FilaInventario, type FilaYaTienes, type ProductoTerminado } from './existencias';
+import { crearFijado, guardarFijado, leerFijado, progresoFijado, restaurarFilas, type PlanFijado, type ProgresoMaterial } from './planFijado';
+import { correoUnidad } from './calculos';
+import type { Libro } from './libro';
+import { Fiabilidad, NombreObjeto, Precio, PrecioMin, duracion, nombreObjeto, num, pct, precioTexto, soloHoraMadrid } from './formato';
 import { CASAS, CASA_IDS, type CasaId, type Objeto } from './tipos';
-import { guardarLS, leerPrefsFabricar } from './almacen';
+import { guardarLS, leerLS, leerPrefsFabricar } from './almacen';
+import Ayuda from './Ayuda';
 import Estrella from './Estrella';
 import { DetalleMovil, TarjetaMovil, useEsMovil, useOrden } from './movil';
 import { T, tr, trx } from './i18n';
 
 const nombreOrigen = (o: OrigenMat) => (o === 'vendedor' ? tr('Vendedor') : CASAS[o].nombre);
+const FOTO_VIEJA_MS = 70 * 60000;
+const mensajeError = (e: unknown) => (e instanceof Error ? e.message : String(e));
+const nombreCasa = (c: CasaId | 0) => (c === 0 ? tr('Vendedor') : CASAS[c].nombre);
 
 const tip = {
   pocion: T('Lo que fabricas. "requiere receta" = hay que tener aprendida una receta que se compra aparte; entre paréntesis, lo que cuesta ahora en subasta.'),
@@ -36,9 +44,12 @@ interface FilaTabla {
   unidades: number;
 }
 
-export default function Fabricar() {
-  const { datos, ahora } = useDatosCtx();
+type EstadoCarga = 'cargando' | 'ok' | 'error';
+
+export default function Fabricar({ activo }: { activo: boolean }) {
+  const { datos: datosCtx, ahora } = useDatosCtx();
   const { sesion, abrirOrden } = useSesion();
+  const uid = sesion?.user.id;
   const [prefs] = useState(leerPrefsFabricar);
   const [tengoOvr, setTengoOvr] = useState<Record<number, boolean>>(prefs.tengoOvr);
   const [nivel, setNivel] = useState(prefs.nivel);
@@ -46,12 +57,88 @@ export default function Fabricar() {
   const [soloFiable, setSoloFiable] = useState(true);
   const [margenMin, setMargenMin] = useState(15);
   const [abiertas, setAbiertas] = useState<Set<number>>(new Set());
-  const [confirmar, setConfirmar] = useState<FilaPlan[] | null>(null);
+  const [confirmar, setConfirmar] = useState<{ filas: FilaPlan[]; ctx: CtxCompra } | null>(null);
 
-  const resultados = useMemo(() => {
-    return calcularRecetas(datos, ahora, vendedorConfirmado(datos.vendedorItems.values()));
-  }, [datos, ahora]);
+  // Precios del juego recargados aquí (si son más nuevos que los de la carga general) y ofertas reales.
+  const [datosLocal, setDatosLocal] = useState<Datos | null>(null);
+  const datos = datosLocal && datosLocal.cargadoEn >= datosCtx.cargadoEn ? datosLocal : datosCtx;
+  const [libro, setLibro] = useState<Libro | null>(null);
+  const [estadoLibro, setEstadoLibro] = useState<EstadoCarga>('cargando');
+  const [errorLibro, setErrorLibro] = useState<string | null>(null);
+  const [inv, setInv] = useState<FilaInventario[] | null>(null);
+  const [errorInv, setErrorInv] = useState<string | null>(null);
+  const [usarExist, setUsarExist] = useState(() => leerLS('fyt.fab.existencias', '1') !== '0');
+  const [fijado, setFijado] = useState<PlanFijado | null>(leerFijado);
+  const [refrescando, setRefrescando] = useState(false);
+  const [mensajeRef, setMensajeRef] = useState<{ texto: string; error: boolean } | null>(null);
+  const empezado = useRef(false);
+
+  const idsLibro = useMemo(() => {
+    const s = new Set<number>();
+    for (const r of RECETAS_ALQUIMIA.recetas) {
+      s.add(r.producto);
+      for (const [id] of r.mats) s.add(id);
+    }
+    return [...s];
+  }, []);
+  const recargarLibro = useCallback(async () => {
+    setEstadoLibro('cargando');
+    setErrorLibro(null);
+    try {
+      setLibro(await cargarLibro(idsLibro));
+      setEstadoLibro('ok');
+    } catch (e) {
+      setErrorLibro(mensajeError(e));
+      setEstadoLibro('error');
+    }
+  }, [idsLibro]);
+  const recargarInv = useCallback(async (forzar: boolean) => {
+    if (!uid) return;
+    setErrorInv(null);
+    try {
+      setInv(await cargarInventario(uid, forzar));
+    } catch (e) {
+      setErrorInv(mensajeError(e));
+    }
+  }, [uid]);
+  // Se piden al abrir la pantalla por primera vez (no antes: la pantalla está montada aunque no se vea).
+  useEffect(() => {
+    if (!activo || !uid || empezado.current) return;
+    empezado.current = true;
+    void recargarLibro();
+    void recargarInv(false);
+  }, [activo, uid, recargarLibro, recargarInv]);
+
+  const actualizar = async () => {
+    setRefrescando(true);
+    setMensajeRef(null);
+    try {
+      const estado = await refrescarPreciosJuego();
+      const nuevo = await recargarPrecioJuego(datosCtx);
+      setDatosLocal(nuevo);
+      await Promise.all([recargarLibro(), recargarInv(true)]);
+      setMensajeRef({
+        texto: estado === 'reciente' ? tr('Los precios del juego ya se habían recalculado hace un momento; se han vuelto a leer.')
+          : estado === 'en curso' ? tr('Los precios del juego se estaban recalculando justo ahora; se muestra lo último disponible.')
+          : tr('Precios actualizados.'),
+        error: false,
+      });
+    } catch (e) {
+      setMensajeRef({ texto: tr('No se pudieron actualizar los precios: {error}', { error: mensajeError(e) }), error: true });
+    } finally {
+      setRefrescando(false);
+    }
+  };
+
+  const mercado = useMemo<Mercado>(() => ({ porCasa: datos.porCasa, objetos: datos.objetos, libro }), [datos, libro]);
+  const vendedor = useMemo(() => vendedorConfirmado(datos.vendedorItems.values()), [datos]);
+  const resultados = useMemo(() => calcularRecetas(mercado, ahora, vendedor), [mercado, ahora, vendedor]);
   const presCobre = presupuesto.trim() !== '' && Number(presupuesto) > 0 ? Math.round(Number(presupuesto) * 10000) : null;
+
+  const exist = useMemo(() => agruparExistencias(inv ?? []), [inv]);
+  const hayExist = exist.filas > 0;
+  const antig = useMemo(() => antiguedadExistencias(inv ?? [], ahora), [inv, ahora]);
+  const ctxCompra = useMemo<CtxCompra>(() => ({ mercado, anterior: datosCtx, existencias: usarExist && hayExist ? exist.total : null }), [mercado, datosCtx, usarExist, hayExist, exist]);
 
   const tengo = (r: Receta) => tengoOvr[r.hechizo] ?? r.objetoReceta === false;
   const marcarTengo = (r: Receta, v: boolean) => {
@@ -79,8 +166,25 @@ export default function Fabricar() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resultados, nivel, soloFiable, margenMin, tengoOvr, datos]);
 
-  const plan = useMemo(() => planificar(candidatas, presCobre ?? Infinity), [candidatas, presCobre]);
-  const desglose = useMemo(() => desgloseCompra(plan.filas), [plan]);
+  const plan = useMemo(() => planificar(candidatas, presCobre ?? Infinity, ctxCompra), [candidatas, presCobre, ctxCompra]);
+
+  // Plan fijado: mismas recetas y unidades que se fijaron, con los precios y existencias de ahora.
+  const ctxFijado = useMemo<CtxCompra>(() => ({ mercado, anterior: datosCtx, existencias: hayExist ? exist.total : null }), [mercado, datosCtx, hayExist, exist]);
+  const planFijado = useMemo(() => (fijado ? planDeFilas(restaurarFilas(fijado, resultados), ctxFijado) : null), [fijado, resultados, ctxFijado]);
+  const progreso = useMemo(
+    () => (fijado && planFijado ? new Map(progresoFijado(fijado, planFijado.compra, hayExist ? exist.total : null).map((p) => [p.id, p])) : null),
+    [fijado, planFijado, hayExist, exist],
+  );
+
+  // Con lo que ya tienes
+  const conocidas = useMemo(() => RECETAS_ALQUIMIA.recetas.filter((r) => r.skill <= nivel && tengo(r)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [nivel, tengoOvr]);
+  const yaFilas = useMemo(
+    () => (hayExist ? conLoQueTienes(conocidas, exist.total, mercado, (id) => costeMaterial(id, 1, null, mercado, vendedor)?.coste ?? null) : []),
+    [hayExist, conocidas, exist, mercado, vendedor],
+  );
+  const terminados = useMemo(() => (hayExist ? productosTerminados(RECETAS_ALQUIMIA.recetas, exist.total, mercado) : []), [hayExist, exist, mercado]);
 
   const filasBase: FilaTabla[] = useMemo(() => candidatas.map((c) => ({
     ...c,
@@ -112,12 +216,30 @@ export default function Fabricar() {
 
   const filaPlan = (f: FilaTabla): FilaPlan => ({ receta: f.receta, opcion: f.opcion, unidades: f.unidades });
 
+  const botonActualizar = (
+    <button type="button" onClick={actualizar} disabled={refrescando}>{refrescando ? tr('Actualizando...') : tr('Actualizar precios ahora')}</button>
+  );
+  const vistaComun = { datos, nombre, existencias: exist, estadoLibro };
+  const ctxVista = (p: Plan, conExist: boolean) => ({ ...vistaComun, plan: p, conExistencias: conExist });
+
   return (
     <section>
       <h2>{tr('Fabricar (alquimia)')}</h2>
       <div className="nota">
         <b>{tr('Compra solo hasta el precio máximo indicado y no fabriques más de lo sugerido:')}</b> {tr('solo contamos con llevarnos el 25 % de las ventas diarias de cada poción.')}
       </div>
+
+      <div className="tarjeta barra-precios">
+        <p className="fila-actualizar">
+          {botonActualizar}
+          {mensajeRef && <span className={mensajeRef.error ? 'neg' : 'muted'}> {mensajeRef.texto}</span>}
+        </p>
+        <FotosLibro libro={libro} estado={estadoLibro} error={errorLibro} ahora={ahora} />
+        <p className="muted">
+          {tr('Los precios de arriba son los de la última foto de Blizzard (se renueva cada hora). Si alguien compra lo barato entre una foto y otra, en el juego lo verás más caro: antes de comprar, pulsa Actualizar precios ahora.')}
+        </p>
+      </div>
+
       <div className="filtros">
         <label>{tr('Mi nivel de alquimia')}
           <input type="number" min={1} max={300} value={nivel}
@@ -134,95 +256,50 @@ export default function Fabricar() {
           <input type="checkbox" checked={soloFiable} onChange={(e) => setSoloFiable(e.target.checked)} />
           {tr('Solo fiabilidad media o alta')}
         </label>
+        <label className="check">
+          <input type="checkbox" checked={usarExist} onChange={(e) => { setUsarExist(e.target.checked); guardarLS('fyt.fab.existencias', e.target.checked ? '1' : '0'); }} />
+          {tr('Tener en cuenta mis existencias')}
+        </label>
       </div>
 
-      <div className="tarjeta plan">
-        <h3>{tr('Plan de hoy')}</h3>
-        {plan.filas.length === 0 ? (
-          <p className="muted">{tr('Con este presupuesto y estos filtros no sale ninguna fabricación.')}</p>
-        ) : (
-          <>
-            <p className="plan-resumen">
-              {trx(plan.filas.length === 1 ? 'Inviertes {inv}, fabricas {n} pociones de {tipos} tipo y esperas ganar {ben} (si se vende todo al precio medio).' : 'Inviertes {inv}, fabricas {n} pociones de {tipos} tipos y esperas ganar {ben} (si se vende todo al precio medio).', {
-                inv: <b><Precio v={Math.round(plan.inversion)} /></b>, n: <b>{num(plan.filas.reduce((s, f) => s + f.unidades, 0))}</b>, tipos: <b>{num(plan.filas.length)}</b>, ben: <b><Precio v={Math.round(plan.beneficio)} /></b>,
-              })}
+      <ConLoQueTienes
+        inv={inv} error={errorInv} hayExist={hayExist} antig={antig?.masVieja ?? null} filas={yaFilas} terminados={terminados}
+        exist={exist} datos={datos} nombre={nombre} />
+
+      {fijado && planFijado ? (
+        <>
+          <div className="tarjeta plan plan-fijado">
+            <h3>{tr('Plan fijado')} <span className="muted" style={{ fontWeight: 400 }}>{tr('(fijado el {fecha})', { fecha: new Date(fijado.t).toLocaleString(undefined, { hourCycle: 'h23', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) })}</span></h3>
+            <p className="muted">{tr('Este plan no cambia aunque cambien los precios: es el que decidiste seguir. Los materiales que ya tienes cuentan como comprados.')}</p>
+            <p>
+              <button type="button" onClick={() => { guardarFijado(null); setFijado(null); }}>{tr('Soltar plan y recalcular')}</button>{' '}
+              {botonActualizar}
             </p>
-
-            <h4 className="paso"><span className="num-paso">1</span> {tr('Comprar')}</h4>
-            <div className="tabla-caja">
-              <table className="sinclic">
-                <thead>
-                  <tr>
-                    <th className="izq">{tr('Material')}</th>
-                    <th className="izq">{tr('Dónde')}</th>
-                    <th>{tr('Cantidad')}</th>
-                    <th title={tr('Precio máximo por unidad: el precio visto + 5 %. Si está más caro, no compres.')}>{tr('Precio máximo')}</th>
-                    <th>{tr('Coste total')}</th>
-                    <th className="izq">{tr('Para')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {plan.compra.map((l) => (
-                    <tr key={`${l.id}-${l.origen}`}>
-                      <td className="izq"><EnlaceObjeto id={l.id} objeto={datos.objetos.get(l.id)} /></td>
-                      <td className="izq">{nombreOrigen(l.origen)}</td>
-                      <td>{num(l.cantidad)}</td>
-                      <td><Precio v={l.precioMax} /></td>
-                      <td><Precio v={l.precioMax * l.cantidad} /></td>
-                      <td className="izq muted">
-                        {(desglose.get(`${l.id}:${l.origen}`) ?? []).map((d, i) => (
-                          <Fragment key={d.producto}>{i > 0 && ', '}{num(d.cantidad)} × {nombre(d.producto)}</Fragment>
-                        ))}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <h4 className="paso"><span className="num-paso">2</span> {tr('Fabricar')}</h4>
-            <div className="recetas-plan">
-              {plan.filas.map((f) => {
-                const o = f.opcion;
-                const crafts = Math.ceil(f.unidades / f.receta.cantidad);
-                return (
-                  <div className="receta-plan" key={f.receta.hechizo}>
-                    <FormulaReceta receta={f.receta} opcion={o} objetos={datos.objetos} />
-                    <p>
-                      {trx(crafts === 1 ? 'Repite {n} vez → obtienes {u} pociones.' : 'Repite {n} veces → obtienes {u} pociones.', { n: <b>{num(crafts)}</b>, u: <b>{num(f.unidades)}</b> })}
-                      <span className="muted"> {tr('Alquimia')} {f.receta.skill}{f.receta.transmutacion ? tr(' · Transmutación (1 al día)') : ''}.</span>
-                    </p>
-                    <p className="muted">
-                      {trx('Coste {coste} → venta neta {neta} → beneficio {ben} por unidad.', { coste: <Precio v={Math.round(o.costeUnidad)} />, neta: <Precio v={Math.round(o.ventaNeta)} />, ben: <b><Precio v={Math.round(o.beneficioUnidad)} /></b> })}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-
-            <h4 className="paso"><span className="num-paso">3</span> {tr('Vender')}</h4>
-            <div className="recetas-plan">
-              {plan.filas.map((f) => {
-                const o = f.opcion;
-                return (
-                  <div className="receta-plan" key={f.receta.hechizo}>
-                    <p>
-                      {trx('{n} × {objeto} en {casa}.', { n: <b>{num(f.unidades)}</b>, objeto: <EnlaceObjeto id={f.receta.producto} objeto={datos.objetos.get(f.receta.producto)} />, casa: <b>{CASAS[o.casa].nombre}</b> })}
-                      {' '}{trx('Ponlas a {precio} (precio medio de venta); no aceptes menos de {min}.', { precio: <Precio v={Math.round(o.precioVenta)} />, min: <Precio v={Math.max(1, Math.round(o.precioVenta * FACTOR_VENTA_MIN))} /> })}
-                    </p>
-                    <p className="muted">
-                      {tr('Se venden {n} al día en {casa}: tus {u} son el {p} de las ventas diarias.', { n: num(o.ventasDia, 1), casa: CASAS[o.casa].nombre, u: num(f.unidades), p: pct(o.ventasDia > 0 ? f.unidades / o.ventasDia : 0) })}
-                      {' '}{trx('Ingreso neto esperado: {precio}.', { precio: <Precio v={Math.round(o.ventaNeta * f.unidades)} /> })}
-                      {o.casa === 116 && ' ' + tr('Se envía por correo al alt.')}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-            <p><button className="primario" onClick={() => setConfirmar(plan.filas)}>{tr('Crear órdenes del plan')}</button></p>
-          </>
-        )}
-      </div>
+            {planFijado.filas.length === 0 ? (
+              <p className="muted">{tr('Ya no se puede calcular este plan (faltan datos de sus recetas). Suéltalo y recalcula.')}</p>
+            ) : (
+              <PlanVista {...ctxVista(planFijado, hayExist)} progreso={progreso} onCrear={() => setConfirmar({ filas: planFijado.filas, ctx: ctxFijado })} />
+            )}
+          </div>
+          <details className="tarjeta plegable">
+            <summary>{tr('Plan nuevo calculado ahora (no sustituye al fijado)')}</summary>
+            <PlanVista {...ctxVista(plan, usarExist && hayExist)} progreso={null} onCrear={() => setConfirmar({ filas: plan.filas, ctx: ctxCompra })} />
+          </details>
+        </>
+      ) : (
+        <div className="tarjeta plan">
+          <h3>{tr('Plan de hoy')}</h3>
+          {plan.filas.length === 0 ? (
+            <p className="muted">{tr('Con este presupuesto y estos filtros no sale ninguna fabricación.')}</p>
+          ) : (
+            <>
+              <PlanVista {...ctxVista(plan, usarExist && hayExist)} progreso={null} onCrear={() => setConfirmar({ filas: plan.filas, ctx: ctxCompra })} />
+              <p className="muted">{tr('Si vas a seguir este plan, fíjalo: así no cambia cuando cambien los precios y la web te dice cuánto te falta de cada material.')}</p>
+              <p><button type="button" onClick={() => { const f = crearFijado(plan, Date.now()); guardarFijado(f); setFijado(f); }}>{tr('Fijar este plan')}</button> {botonActualizar}</p>
+            </>
+          )}
+        </div>
+      )}
 
       <div className="pie-tabla"><span>{tr('{n} recetas rentables', { n: num(filas.length) })}</span></div>
       {movil && selector}
@@ -243,7 +320,7 @@ export default function Fabricar() {
                 ]}
                 extra={<Fiabilidad r={o.producto} />}
                 acciones={<>
-                  <button disabled={f.unidades <= 0} onClick={() => setConfirmar([filaPlan(f)])}>{tr('Crear órdenes')}</button>
+                  <button disabled={f.unidades <= 0} onClick={() => setConfirmar({ filas: [filaPlan(f)], ctx: ctxCompra })}>{tr('Crear órdenes')}</button>
                   <label className="check-mini"><input type="checkbox" checked aria-label={tr('La tengo')} onChange={() => marcarTengo(f.receta, false)} /> {tr('la tengo')}</label>
                 </>}
                 detalle={<>
@@ -316,7 +393,7 @@ export default function Fabricar() {
                     <td><Precio v={Math.round(o.beneficioUnidad * f.unidades)} /></td>
                     <td><Fiabilidad r={o.producto} /></td>
                     <td>
-                      <button disabled={f.unidades <= 0} onClick={(e) => { e.stopPropagation(); setConfirmar([filaPlan(f)]); }}>{tr('Crear órdenes')}</button>
+                      <button disabled={f.unidades <= 0} onClick={(e) => { e.stopPropagation(); setConfirmar({ filas: [filaPlan(f)], ctx: ctxCompra }); }}>{tr('Crear órdenes')}</button>
                     </td>
                     <td onClick={(e) => e.stopPropagation()}>
                       <input type="checkbox" checked aria-label={tr('La tengo')} onChange={() => marcarTengo(f.receta, false)} />
@@ -405,9 +482,10 @@ export default function Fabricar() {
 
       {confirmar && (
         <Confirmar
-          filas={confirmar}
+          filas={confirmar.filas}
+          ctx={confirmar.ctx}
           nombre={nombre}
-                  haySesion={!!sesion}
+          haySesion={!!sesion}
           onCerrar={() => setConfirmar(null)}
         />
       )}
@@ -505,15 +583,17 @@ function Detalle({ f, nombre, datos }: { f: FilaTabla; nombre: (id: number) => s
   );
 }
 
-function Confirmar({ filas, nombre, haySesion, onCerrar }: { filas: FilaPlan[]; nombre: (id: number) => string; haySesion: boolean; onCerrar: () => void }) {
-  const { ordenes, alVendedor } = useMemo(() => construirOrdenes(filas, nombre, Date.now()), [filas, nombre]);
+function Confirmar({ filas, ctx, nombre, haySesion, onCerrar }: { filas: FilaPlan[]; ctx: CtxCompra; nombre: (id: number) => string; haySesion: boolean; onCerrar: () => void }) {
+  const { ordenes, alVendedor } = useMemo(() => construirOrdenes(filas, nombre, Date.now(), ctx), [filas, nombre, ctx]);
   const [riesgo, setRiesgo] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [guardando, setGuardando] = useState(false);
 
   const comprometido = ordenes.filter((o) => o.lado === 'comprar').reduce((s, o) => s + (o.oro_max ?? 0), 0);
-  const inversion = filas.reduce((s, f) => s + f.opcion.costeUnidad * f.unidades, 0);
+  const lineas = useMemo(() => lineasCompra(filas.filter((f) => f.unidades > 0), ctx), [filas, ctx]);
+  const inversion = lineas.reduce((s, l) => s + l.compra.total, 0);
   const avisos: string[] = [];
+  for (const l of lineas) if (l.suba) avisos.push(tr('{n}: ha subido mucho en la última hora (de {a} a {b}).', { n: nombre(l.id), a: precioTexto(l.suba.de), b: precioTexto(l.suba.a) }));
   for (const f of filas) {
     const n = nombre(f.receta.producto);
     if (f.opcion.viejo) avisos.push(tr('{n}: algún dato (producto o materiales) tiene más de 3 horas.', { n }));
@@ -567,6 +647,303 @@ function Confirmar({ filas, nombre, haySesion, onCerrar }: { filas: FilaPlan[]; 
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Hora de la última foto de ofertas de cada casa; en ámbar si tiene más de 70 minutos. */
+function FotosLibro({ libro, estado, error, ahora }: { libro: Libro | null; estado: EstadoCarga; error: string | null; ahora: number }) {
+  if (estado === 'cargando' && !libro) return <p className="muted">{tr('Cargando las ofertas reales...')}</p>;
+  if (!libro) return <p className="ambar">{tr('No se pudieron cargar las ofertas reales ({error}): los costes de abajo son orientativos.', { error: error ?? '?' })}</p>;
+  return (
+    <p>
+      {CASA_IDS.map((c) => {
+        const f = libro.fotos[c];
+        if (!f) return null;
+        const t = new Date(f).getTime();
+        const vieja = ahora - t > FOTO_VIEJA_MS;
+        return (
+          <span key={c} className={vieja ? 'ambar' : 'muted'} style={{ marginRight: 14 }}
+            title={vieja ? tr('Esta foto tiene más de 70 minutos: puede que ya haya otra más nueva.') : undefined}>
+            {tr('Ofertas de {casa} de las {hora}', { casa: CASAS[c].nombre, hora: soloHoraMadrid.format(t) })}
+            {vieja ? ' · ' + tr('hace {t}', { t: duracion(ahora - t) }) : ''}
+          </span>
+        );
+      })}
+      {estado === 'cargando' && <span className="muted">{tr('Actualizando...')}</span>}
+    </p>
+  );
+}
+
+interface VistaProps {
+  plan: Plan;
+  datos: Datos;
+  nombre: (id: number) => string;
+  existencias: Existencias;
+  /** se están descontando las existencias del plan */
+  conExistencias: boolean;
+  estadoLibro: EstadoCarga;
+  progreso: Map<number, ProgresoMaterial> | null;
+  onCrear: () => void;
+}
+
+/** Plan en tres pasos (Comprar, Fabricar, Vender). */
+function PlanVista({ plan, datos, nombre, existencias, conExistencias, estadoLibro, progreso, onCrear }: VistaProps) {
+  const nPociones = plan.filas.reduce((s, f) => s + f.unidades, 0);
+  const orientativo = plan.compra.some((l) => l.orientativo);
+  const ven = (l: LineaMaterial): CasaId | null => {
+    const f = plan.filas.find((x) => l.usos.some((u) => u.producto === x.receta.producto));
+    return f ? f.opcion.casa : null;
+  };
+  const tienesTexto = plan.yaTienes > 0;
+  const resumen = tienesTexto
+    ? trx(plan.filas.length === 1 ? 'Inviertes {inv} hoy (y usas {ya} que ya tienes), fabricas {n} pociones de {tipos} tipo y esperas ganar {ben} (si se vende todo al precio medio).' : 'Inviertes {inv} hoy (y usas {ya} que ya tienes), fabricas {n} pociones de {tipos} tipos y esperas ganar {ben} (si se vende todo al precio medio).', {
+      inv: <b><Precio v={Math.round(plan.inversion)} /></b>, ya: <b><Precio v={Math.round(plan.yaTienes)} /></b>, n: <b>{num(nPociones)}</b>, tipos: <b>{num(plan.filas.length)}</b>, ben: <b><Precio v={Math.round(plan.beneficio)} /></b>,
+    })
+    : trx(plan.filas.length === 1 ? 'Inviertes {inv}, fabricas {n} pociones de {tipos} tipo y esperas ganar {ben} (si se vende todo al precio medio).' : 'Inviertes {inv}, fabricas {n} pociones de {tipos} tipos y esperas ganar {ben} (si se vende todo al precio medio).', {
+      inv: <b><Precio v={Math.round(plan.inversion)} /></b>, n: <b>{num(nPociones)}</b>, tipos: <b>{num(plan.filas.length)}</b>, ben: <b><Precio v={Math.round(plan.beneficio)} /></b>,
+    });
+  return (
+    <>
+      <p className="plan-resumen">{resumen}</p>
+      {orientativo && (
+        <div className="nota" role="status">
+          {estadoLibro === 'cargando'
+            ? tr('Precios orientativos: se están cargando las ofertas reales de la última hora.')
+            : tr('Precio orientativo: no tenemos las ofertas reales, así que lo que pagarás puede ser más. Pulsa Actualizar precios ahora.')}
+        </div>
+      )}
+
+      <h4 className="paso"><span className="num-paso">1</span> {tr('Comprar')}</h4>
+      <div className="recetas-plan">
+        {plan.compra.map((l) => (
+          <MaterialPlan key={l.id} l={l} datos={datos} nombre={nombre} existencias={existencias} conExistencias={conExistencias} ventaCasa={ven(l)} prog={progreso?.get(l.id) ?? null} />
+        ))}
+      </div>
+
+      <h4 className="paso"><span className="num-paso">2</span> {tr('Fabricar')}</h4>
+      <div className="recetas-plan">
+        {plan.filas.map((f) => {
+          const o = f.opcion;
+          const crafts = Math.ceil(f.unidades / f.receta.cantidad);
+          return (
+            <div className="receta-plan" key={f.receta.hechizo}>
+              <FormulaReceta receta={f.receta} opcion={o} objetos={datos.objetos} />
+              <p>
+                {trx(crafts === 1 ? 'Repite {n} vez → obtienes {u} pociones.' : 'Repite {n} veces → obtienes {u} pociones.', { n: <b>{num(crafts)}</b>, u: <b>{num(f.unidades)}</b> })}
+                <span className="muted"> {tr('Alquimia')} {f.receta.skill}{f.receta.transmutacion ? tr(' · Transmutación (1 al día)') : ''}.</span>
+              </p>
+              <p className="muted">
+                {trx('Coste {coste} → venta neta {neta} → beneficio {ben} por unidad.', { coste: <Precio v={Math.round(o.costeUnidad)} />, neta: <Precio v={Math.round(o.ventaNeta)} />, ben: <b><Precio v={Math.round(o.beneficioUnidad)} /></b> })}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+
+      <h4 className="paso"><span className="num-paso">3</span> {tr('Vender')}</h4>
+      <div className="recetas-plan">
+        {plan.filas.map((f) => {
+          const o = f.opcion;
+          return (
+            <div className="receta-plan" key={f.receta.hechizo}>
+              <p>
+                {trx('{n} × {objeto} en {casa}.', { n: <b>{num(f.unidades)}</b>, objeto: <EnlaceObjeto id={f.receta.producto} objeto={datos.objetos.get(f.receta.producto)} />, casa: <b>{CASAS[o.casa].nombre}</b> })}
+                {' '}{trx('Ponlas a {precio} (precio medio de venta); no aceptes menos de {min}.', { precio: <Precio v={Math.round(o.precioVenta)} />, min: <Precio v={Math.max(1, Math.round(o.precioVenta * FACTOR_VENTA_MIN))} /> })}
+              </p>
+              <p className="muted">
+                {tr('Se venden {n} al día en {casa}: tus {u} son el {p} de las ventas diarias.', { n: num(o.ventasDia, 1), casa: CASAS[o.casa].nombre, u: num(f.unidades), p: pct(o.ventasDia > 0 ? f.unidades / o.ventasDia : 0) })}
+                {' '}{trx('Ingreso neto esperado: {precio}.', { precio: <Precio v={Math.round(o.ventaNeta * f.unidades)} /> })}
+                {o.casa === 116 && ' ' + tr('Se envía por correo al alt.')}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+      <p><button className="primario" onClick={onCrear}>{tr('Crear órdenes del plan')}</button></p>
+    </>
+  );
+}
+
+function MaterialPlan({ l, datos, nombre, existencias, conExistencias, ventaCasa, prog }: {
+  l: LineaMaterial; datos: Datos; nombre: (id: number) => string; existencias: Existencias; conExistencias: boolean; ventaCasa: CasaId | null; prog: ProgresoMaterial | null;
+}) {
+  const det = existencias.detalle.get(l.id);
+  const totalTengo = existencias.total.get(l.id) ?? 0;
+  const apil = datos.objetos.get(l.id)?.apilable ?? true;
+  const c = l.compra;
+  const hayExist = existencias.filas > 0;
+  return (
+    <div className="receta-plan mat-plan">
+      <p>
+        <b><EnlaceObjeto id={l.id} objeto={datos.objetos.get(l.id)} /></b>{' '}
+        <span className="muted">{tr('· para {para}', { para: l.usos.slice(0, 3).map((d) => `${num(d.cantidad)} × ${nombre(d.producto)}`).join(', ') + (l.usos.length > 3 ? ' ' + tr('y {n} más', { n: l.usos.length - 3 }) : '') })}</span>
+      </p>
+      {conExistencias && hayExist ? (
+        l.tienes > 0 ? (
+          <p>
+            {tr('Necesitas {n}. Tienes {t} ({det})', { n: num(l.necesaria), t: num(totalTengo), det: det ? textoDetalle(det) : '' })}
+            {' → '}{l.comprar > 0 ? <b>{tr('compra solo {c}', { c: num(l.comprar) })}</b> : <b className="pos">{tr('ya los tienes todos, no compres')}</b>}.
+          </p>
+        ) : <p>{tr('Necesitas {n}. No tienes ninguno.', { n: num(l.necesaria) })}</p>
+      ) : <p>{tr('Necesitas {n}.', { n: num(l.necesaria) })}</p>}
+
+      {prog && (
+        <p className={prog.pendiente > 0 ? 'ambar' : 'pos'}>
+          {prog.pendiente > 0
+            ? tr('Progreso: tienes {t} de {n}; te faltan {p}.', { t: num(prog.tienes), n: num(prog.necesaria), p: num(prog.pendiente) })
+            : tr('Progreso: tienes {t} de {n}. Material completo.', { t: num(prog.tienes), n: num(prog.necesaria) })}
+          {prog.precioRef !== null && <span className="muted"> {trx('Al fijar el plan lo mejor estaba a {precio}.', { precio: <Precio v={prog.precioRef} /> })}</span>}
+        </p>
+      )}
+
+      {l.comprar > 0 && c.tramos.map((t) => {
+        const extra = t.origen !== 'vendedor' && ventaCasa !== null && t.origen !== ventaCasa ? ' ' + tr('Más {c} de correo por unidad.', { c: precioTexto(Math.round(correoUnidad(apil))) }) : '';
+        if (t.origen === 'vendedor') {
+          return <p key="v">{trx('Compra {n} al vendedor a {precio} cada uno.', { n: <b>{num(t.n)}</b>, precio: <Precio v={t.desde} /> })}</p>;
+        }
+        if (l.orientativo) {
+          return <p key={t.origen}>{trx('Compra {n} en {casa} a unos {precio} cada uno (precio orientativo).', { n: <b>{num(t.n)}</b>, casa: <b>{CASAS[t.origen].nombre}</b>, precio: <Precio v={t.desde} /> })}{extra}</p>;
+        }
+        return (
+          <p key={t.origen}>
+            {t.hasta > t.desde
+              ? trx('Compra {n} en {casa}: de {desde} a {hasta} (media {media}).', { n: <b>{num(t.n)}</b>, casa: <b>{CASAS[t.origen].nombre}</b>, desde: <Precio v={t.desde} />, hasta: <Precio v={t.hasta} />, media: <Precio v={Math.round(t.sinCorreo / t.n)} /> })
+              : trx('Compra {n} en {casa} a {precio} cada uno.', { n: <b>{num(t.n)}</b>, casa: <b>{CASAS[t.origen].nombre}</b>, precio: <Precio v={t.desde} /> })}
+            {extra}
+          </p>
+        );
+      })}
+      {c.falta > 0 && l.comprar > 0 && (
+        <p className="neg">{c.disponibles > 0 ? tr('Solo hay {d} a la venta: faltan {f}.', { d: num(c.disponibles), f: num(c.falta) }) : tr('Ahora no hay ninguno a la venta: faltan {f}.', { f: num(c.falta) })}</p>
+      )}
+
+      {l.comprar > 0 && l.noPagues !== null && l.noPagues > 0 && (
+        <>
+          <p>
+            <b>{tr('No pagues más de')}</b> <b><Precio v={Math.floor(l.noPagues)} /></b> {tr('por unidad')} <Ayuda t="noPagues" />
+            {l.hayHasta !== null && Number.isFinite(l.hayHasta) && <> {tr('Hay {m} a ese precio o menos.', { m: num(l.hayHasta) })}</>}
+          </p>
+          <p className="muted">{tr('Si en el juego lo ves más caro, no compres: avisa con Actualizar precios.')}</p>
+        </>
+      )}
+      {l.comprar > 0 && l.noPagues !== null && l.noPagues <= 0 && <p className="neg">{tr('Con los precios de ahora este material ya no deja beneficio: no lo compres.')}</p>}
+
+      {l.suba && (
+        <div className="avisos" role="alert">
+          <b>{trx('Ha subido mucho en la última hora (de {a} a {b}). Puede que alguien haya comprado todo lo barato.', { a: <Precio v={l.suba.de} />, b: <Precio v={l.suba.a} /> })}</b>
+        </div>
+      )}
+      {prog?.caro && (
+        <div className="avisos" role="alert">
+          <b>
+            {prog.actual === null
+              ? tr('Ya no hay unidades a la venta a un precio razonable. No sigas comprando: suelta el plan y recalcula.')
+              : trx('Ahora lo más barato está a {actual}, por encima de {limite}, lo máximo que se podía pagar al fijar el plan. No compres a ese precio: suelta el plan y recalcula.', { actual: <Precio v={prog.actual} />, limite: <Precio v={Math.floor(prog.noPagues ?? 0)} /> })}
+          </b>
+        </div>
+      )}
+      {l.comprar > 0 && (
+        <p className="muted">
+          {trx('Coste de lo que compras: {total}.', { total: <b><Precio v={Math.round(c.total)} /></b> })}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Venta({ s }: { s: { casa: CasaId | 0; neto: number; capacidad: number | null } }) {
+  return <>{nombreCasa(s.casa)}: <b><Precio v={Math.round(s.neto)} /></b></>;
+}
+
+/** "Con lo que ya tienes": qué fabricar o vender con tus existencias, y dónde vender lo ya hecho. */
+function ConLoQueTienes({ inv, error, hayExist, antig, filas, terminados, exist, datos, nombre }: {
+  inv: FilaInventario[] | null; error: string | null; hayExist: boolean; antig: number | null; filas: FilaYaTienes[]; terminados: ProductoTerminado[];
+  exist: Existencias; datos: Datos; nombre: (id: number) => string;
+}) {
+  const [verTodas, setVerTodas] = useState(false);
+  const visibles = verTodas ? filas : filas.slice(0, 6);
+  return (
+    <div className="tarjeta ya-tienes">
+      <h3>{tr('Con lo que ya tienes')}</h3>
+      {error && <p className="neg">{tr('No se pudieron cargar tus existencias: {error}', { error })}</p>}
+      {!inv && !error && <p className="muted">{tr('Cargando tus existencias...')}</p>}
+      {inv && !hayExist && (
+        <div className="nota">
+          {tr('Todavía no sabemos qué tienes. Hace falta: addon 0.10.2 o superior, tu clave personal en config.txt (ORDENES_CLAVE, se crea en Órdenes → "Conectar con el addon") y entrar en el juego con cada personaje y abrir el banco y el buzón.')}
+        </div>
+      )}
+      {hayExist && (
+        <>
+          {antig !== null && (
+            <p className={antig > 24 * 3600000 ? 'ambar' : 'muted'}>
+              {tr('Tus existencias son de hace {t} (la lectura más antigua). Entra al juego y abre banco y buzón para ponerlas al día.', { t: duracion(antig) })}
+            </p>
+          )}
+          <h4>{tr('Qué hacer con lo que tienes')}</h4>
+          {filas.length === 0 ? (
+            <p className="muted">{tr('Con lo que tienes ahora no puedes fabricar ninguna receta de las que sabes (ni te falta solo un material).')}</p>
+          ) : (
+            <div className="recetas-plan">
+              {visibles.map((f) => (
+                <div className="receta-plan" key={f.receta.hechizo}>
+                  <p>
+                    <b>{num(f.unidades)} × <EnlaceObjeto id={f.receta.producto} objeto={datos.objetos.get(f.receta.producto)} /></b>{' '}
+                    {f.falta
+                      ? <span className="ambar">{trx('· casi: te falta {n} × {mat}{coste}', {
+                        n: num(f.falta.n), mat: <EnlaceObjeto id={f.falta.id} objeto={datos.objetos.get(f.falta.id)} />,
+                        coste: f.falta.coste !== null ? <> (≈ <Precio v={Math.round(f.falta.coste)} />)</> : '',
+                      })}</span>
+                      : <span className="pos">{tr('· ya puedes fabricarlas')}</span>}
+                  </p>
+                  {f.mejor === null ? (
+                    <p className="muted">{tr('No hay precios para comparar.')}</p>
+                  ) : (
+                    <p>
+                      {f.mejor === 'fabricar'
+                        ? <b>{tr('Fabrícalas y vende')}</b>
+                        : <b>{tr('Mejor vende los materiales tal cual')}</b>}
+                      {f.salida && f.netoFabricar !== null && <> · {trx('fabricar y vender en {sitio}: te quedan {neto}', { sitio: nombreCasa(f.salida.casa), neto: <Precio v={Math.round(f.netoFabricar)} /> })}</>}
+                      {' · '}{trx('vender los materiales: {neto}', { neto: <Precio v={Math.round(f.netoMateriales)} /> })}
+                      {f.materialesSinPrecio > 0 && <span className="muted"> {tr('(algún material no tiene precio)')}</span>}
+                    </p>
+                  )}
+                  {f.salida && f.salida.capacidad !== null && (
+                    <p className="muted">{tr('En {casa} aguanta unas {n} al día.', { casa: nombreCasa(f.salida.casa), n: num(f.salida.capacidad) })}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+          {filas.length > 6 && <p><button type="button" onClick={() => setVerTodas((v) => !v)}>{verTodas ? tr('Ver menos') : tr('Ver las {n} recetas', { n: num(filas.length) })}</button></p>}
+
+          {terminados.length > 0 && (
+            <>
+              <h4>{tr('Pociones ya hechas que tienes')}</h4>
+              <div className="recetas-plan">
+                {terminados.map((t) => (
+                  <div className="receta-plan" key={t.item}>
+                    <p>
+                      <b>{num(t.n)} × <EnlaceObjeto id={t.item} objeto={datos.objetos.get(t.item)} /></b>{' '}
+                      <span className="muted">({textoDetalle(exist.detalle.get(t.item) ?? [])})</span>
+                    </p>
+                    {t.salidas.length === 0 ? (
+                      <p className="muted">{tr('No hay precios de venta de {nombre}.', { nombre: nombre(t.item) })}</p>
+                    ) : (
+                      <p>
+                        {trx('Véndelas mejor en {sitio}', { sitio: <b><Venta s={t.salidas[0]} /></b> })}
+                        {t.salidas[1] && <span className="muted"> · {tr('la otra opción:')} <Venta s={t.salidas[1]} /></span>}
+                        {' '}<span className="muted">{tr('(neto por unidad, tras comisión)')}</span>
+                        {t.salidas[0].capacidad !== null && <span className="muted"> · {tr('aguanta unas {n} al día', { n: num(t.salidas[0].capacidad) })}</span>}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </>
+      )}
     </div>
   );
 }

@@ -24,8 +24,10 @@ export interface Balance {
   ingresado: number;
   gastado: number;
   comisiones: number;
-  /** estimado */
+  /** exacto cuando el addon lo calcula, estimado si no */
   depositosPerdidos: number;
+  /** subastas caducadas o canceladas cuyo depósito viene calculado */
+  depositoExacto: number;
   /** ingresado - gastado - depositosPerdidos (la comisión ya está descontada de lo ingresado) */
   balance: number;
   vendidas: number;
@@ -81,7 +83,7 @@ export function calcularBalance(todas: Buzon[], ahoraMs: number, periodo: Period
   for (const f of delPj) if (f.item !== null && !idDe.has(clave(f.nombre))) idDe.set(clave(f.nombre), f.item);
 
   const mapa = new Map<string, FilaBalance>();
-  const b: Balance = { ingresado: 0, gastado: 0, comisiones: 0, depositosPerdidos: 0, balance: 0, vendidas: 0, caducadas: 0, canceladas: 0, tasa: null, sinDeposito: 0, filas: [] };
+  const b: Balance = { ingresado: 0, gastado: 0, comisiones: 0, depositosPerdidos: 0, depositoExacto: 0, balance: 0, vendidas: 0, caducadas: 0, canceladas: 0, tasa: null, sinDeposito: 0, filas: [] };
   for (const f of filas) {
     const k = clave(f.nombre);
     let r = mapa.get(k);
@@ -94,7 +96,9 @@ export function calcularBalance(todas: Buzon[], ahoraMs: number, periodo: Period
     } else {
       if (f.tipo === 'caducada') { b.caducadas++; r.caducadas++; } else b.canceladas++;
       r.perdidas++;
-      const d = estimar(f);
+      // Si el addon ya calculó el depósito (20 % del precio de vendedor × unidades en Horda), es exacto.
+      const d = f.deposito !== null && f.deposito !== undefined ? f.deposito : estimar(f);
+      if (f.deposito !== null && f.deposito !== undefined) b.depositoExacto++;
       if (d === null) { b.sinDeposito++; r.sinDeposito++; }
       else { b.depositosPerdidos += d; r.depositoPerdido += d; }
     }

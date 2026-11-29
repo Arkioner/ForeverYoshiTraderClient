@@ -1,5 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { SUPABASE_KEY, SUPABASE_URL } from './config';
+import { parsearLibro, unirLibros, type Libro } from './libro';
+import type { FilaInventario } from './existencias';
 import type { EstadoFila, FuenteFila, HistorialFila, Objeto, PrecioJuego, Resumen, VendedorItem } from './tipos';
 
 /** Hash con el que se cargó la página (antes de que supabase-js lo procese): puede traer la sesión del enlace mágico. */
@@ -105,6 +107,8 @@ async function cargarTabla<T>(tabla: string, orden: string[]): Promise<T[]> {
 
 export interface Datos {
   resumen: Resumen[];
+  /** resumen tal como lo da la API, sin los precios del juego encima */
+  resumenApi: Resumen[];
   objetos: Map<number, Objeto>;
   /** resumen indexado por casa y objeto */
   porCasa: Map<number, Map<number, Resumen>>;
@@ -139,6 +143,71 @@ export function aplicarPrecioJuego(resumen: Resumen[], juego: PrecioJuego[]): Re
   });
 }
 
+function indexar(resumen: Resumen[]): Map<number, Map<number, Resumen>> {
+  const porCasa = new Map<number, Map<number, Resumen>>();
+  for (const r of resumen) {
+    let m = porCasa.get(r.casa);
+    if (!m) porCasa.set(r.casa, (m = new Map()));
+    m.set(r.item, r);
+  }
+  return porCasa;
+}
+
+/** Vuelve a leer los precios del juego (`precio_juego`) y los pone encima del resumen ya cargado. */
+export async function recargarPrecioJuego(datos: Datos): Promise<Datos> {
+  const juego = await cargarTabla<PrecioJuego>('precio_juego', ['casa', 'item']);
+  const resumen = aplicarPrecioJuego(datos.resumenApi, juego);
+  return { ...datos, resumen, porCasa: indexar(resumen), cargadoEn: Date.now() };
+}
+
+/** Pide al servidor que recalcule los precios del juego ya. Devuelve 'ok', 'reciente' o 'en curso'. */
+export async function refrescarPreciosJuego(): Promise<string> {
+  const r = await pedir(() => supabase.rpc('web_refrescar_precios'));
+  comprobar('web_refrescar_precios', r);
+  return String(r.data ?? 'ok');
+}
+
+const LIBRO_MAX = 200;
+
+/** Libro de ofertas (última foto de Blizzard) de los objetos pedidos, en tandas de 200. */
+export async function cargarLibro(items: number[]): Promise<Libro> {
+  const ids = [...new Set(items)];
+  const partes: Libro[] = [];
+  for (let i = 0; i < ids.length; i += LIBRO_MAX) {
+    const trozo = ids.slice(i, i + LIBRO_MAX);
+    const r = await pedir(() => supabase.rpc('web_libro', { p_items: trozo }));
+    comprobar('web_libro', r);
+    partes.push(parsearLibro(r.data, trozo));
+  }
+  return unirLibros(partes);
+}
+
+let cacheInventario: { uid: string; promesa: Promise<FilaInventario[]> } | null = null;
+
+/** Existencias del usuario (tabla `inventario`). Se lee una vez y se guarda; `forzar` la vuelve a pedir. */
+export function cargarInventario(uid: string, forzar = false): Promise<FilaInventario[]> {
+  if (!forzar && cacheInventario && cacheInventario.uid === uid) return cacheInventario.promesa;
+  const promesa = pedir(() => supabase.from('inventario').select('*').limit(10000)).then((r) => {
+    comprobar('inventario', r);
+    return (r.data ?? []) as FilaInventario[];
+  });
+  cacheInventario = { uid, promesa };
+  promesa.catch(() => { if (cacheInventario?.promesa === promesa) cacheInventario = null; });
+  return promesa;
+}
+
+export function olvidarInventario() {
+  cacheInventario = null;
+}
+
+/** Oculta un personaje: borra su buzón e inventario y no vuelve a guardarse. */
+export async function ocultarPersonaje(pj: string): Promise<number> {
+  const r = await supabase.rpc('web_ocultar_pj', { p_pj: pj });
+  if (r.error) throw new Error(`web_ocultar_pj: ${r.error.message}`);
+  olvidarInventario();
+  return Number(r.data ?? 0);
+}
+
 export async function cargarDatos(): Promise<Datos> {
   const [resumenApi, objetos, vendedorFilas, juego, estadoRes, fuentesRes] = await Promise.all([
     cargarTabla<Resumen>('resumen', ['casa', 'item']),
@@ -156,13 +225,8 @@ export async function cargarDatos(): Promise<Datos> {
   const resumen = aplicarPrecioJuego(resumenApi, juego);
   const mapaObj = new Map<number, Objeto>();
   for (const o of objetos) mapaObj.set(o.id, o);
-  const porCasa = new Map<number, Map<number, Resumen>>();
-  for (const r of resumen) {
-    let m = porCasa.get(r.casa);
-    if (!m) porCasa.set(r.casa, (m = new Map()));
-    m.set(r.item, r);
-  }
-  return { resumen, objetos: mapaObj, porCasa, estado: (estadoRes.data ?? []) as EstadoFila[], fuentes: fuentesRes && !fuentesRes.error ? ((fuentesRes.data ?? []) as FuenteFila[]) : null, vendedorItems: new Map(vendedorFilas.map((v) => [v.item, v])), cargadoEn: Date.now() };
+  const porCasa = indexar(resumen);
+  return { resumen, resumenApi: resumenApi, objetos: mapaObj, porCasa, estado: (estadoRes.data ?? []) as EstadoFila[], fuentes: fuentesRes && !fuentesRes.error ? ((fuentesRes.data ?? []) as FuenteFila[]) : null, vendedorItems: new Map(vendedorFilas.map((v) => [v.item, v])), cargadoEn: Date.now() };
 }
 
 export async function cargarHistorial(item: number, dias = 30): Promise<HistorialFila[]> {

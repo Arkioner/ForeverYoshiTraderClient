@@ -194,7 +194,7 @@ export default function App() {
           <DatosCtx.Provider value={ctx}>
             {ruta.pagina === 'inicio' && <Inicio />}
             <div hidden={ruta.pagina !== 'mercado'}><Mercado activo={ruta.pagina === 'mercado'} /></div>
-            <div hidden={ruta.pagina !== 'fabricar'}><Fabricar /></div>
+            <div hidden={ruta.pagina !== 'fabricar'}><Fabricar activo={ruta.pagina === 'fabricar'} /></div>
             <div hidden={ruta.pagina !== 'oportunidades'}><Oportunidades /></div>
             {ruta.pagina === 'vigilados' && <Vigilados />}
             {ruta.pagina === 'objeto' && <PaginaObjeto id={ruta.id} />}

@@ -3,7 +3,8 @@ import FormVigilar from './FormVigilar';
 import Fabricarlo from './Fabricarlo';
 import { useDatosCtx, useSesion } from './contexto';
 import { arbitraje, capacidadCompra, capacidadVentaDia, correoUnidad, edadMs, oroDia, precioMaximoCompra, precioVentaMedio, tasaVenta, ventasDia, fiabilidad, type Arbitraje } from './calculos';
-import { cargarHistorial } from './datos';
+import { cargarHistorial, cargarInventario } from './datos';
+import { agruparExistencias, textoDetalle, type DetalleExistencia } from './existencias';
 import Grafico from './Grafico';
 import CuandoSeVende from './CuandoSeVende';
 import Ayuda from './Ayuda';
@@ -14,7 +15,9 @@ import { T, tr, trx } from './i18n';
 
 export default function PaginaObjeto({ id }: { id: number }) {
   const { datos, ahora } = useDatosCtx();
-  const { abrirOrden, vigilados } = useSesion();
+  const { abrirOrden, vigilados, sesion } = useSesion();
+  const uid = sesion?.user.id;
+  const [tengo, setTengo] = useState<{ n: number; det: DetalleExistencia[] } | null>(null);
   const [vigilar, setVigilar] = useState(false);
   const vigilado = vigilados.find((v) => v.item === id);
   const obj = datos.objetos.get(id);
@@ -29,6 +32,19 @@ export default function PaginaObjeto({ id }: { id: number }) {
     cargarHistorial(id, 30).then((h) => vivo && setHist(h)).catch((e: unknown) => vivo && setError(e instanceof Error ? e.message : String(e)));
     return () => { vivo = false; };
   }, [id]);
+
+  useEffect(() => {
+    let vivo = true;
+    setTengo(null);
+    if (!uid) return;
+    cargarInventario(uid).then((f) => {
+      if (!vivo) return;
+      const e = agruparExistencias(f);
+      const n = e.total.get(id) ?? 0;
+      setTengo(n > 0 ? { n, det: e.detalle.get(id) ?? [] } : null);
+    }).catch(() => { /* sin existencias: no se muestra nada */ });
+    return () => { vivo = false; };
+  }, [id, uid]);
 
   const apilable = obj?.apilable ?? (filas[113]?.tipo === 'c' || filas[116]?.tipo === 'c');
   const finMs: Partial<Record<CasaId, number>> = {};
@@ -74,6 +90,7 @@ export default function PaginaObjeto({ id }: { id: number }) {
           <span className={vigilado ? 'ambar' : ''}>{vigilado ? '★' : '☆'}</span> {vigilado ? tr('Vigilado') : tr('Vigilar')}
         </button>
       </div>
+      {tengo && <p className="muted">{tr('Tienes {n} ({det})', { n: num(tengo.n), det: textoDetalle(tengo.det) })}</p>}
       {vigilar && <FormVigilar datos={datos} item={id} existente={vigilado} onCerrar={() => setVigilar(false)} />}
 
       <div className={`tarjeta resumen-veredicto c-${vered.color}`}>

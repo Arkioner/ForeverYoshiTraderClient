@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import Ayuda from './Ayuda';
-import type { Datos } from './datos';
+import { ocultarPersonaje, type Datos } from './datos';
 import { NombreObjeto, Precio, num, pct } from './formato';
 import { DetalleMovil, SelectorOrden, TarjetaMovil, ordenarPor, useEsMovil } from './movil';
 import { T, nombreObjeto as nombreIdioma, tr, trx } from './i18n';
@@ -21,7 +21,7 @@ const COLS: Col[] = [
   { k: 'ingresado', titulo: T('Ingresado'), tip: T('Lo que llegó por correo de tus ventas (ya sin comisión)'), valor: (f) => f.ingresado },
   { k: 'comision', titulo: T('Comisión'), tip: T('Comisión pagada a la casa en esas ventas (ya descontada de lo ingresado)'), valor: (f) => f.comision },
   { k: 'caducadas', titulo: T('Caducadas / canceladas'), tip: T('Subastas que terminaron sin vender'), valor: (f) => f.perdidas },
-  { k: 'deposito', titulo: T('Depósito perdido (est.)'), tip: T('Estimado con el depósito de tus ventas del mismo objeto'), valor: (f) => f.depositoPerdido },
+  { k: 'deposito', titulo: T('Depósito perdido'), tip: T('Exacto si el addon lo calculó; si no, estimado con el depósito de tus ventas del mismo objeto'), valor: (f) => f.depositoPerdido },
   { k: 'compradas', titulo: T('Compradas'), tip: T('Unidades compradas'), valor: (f) => f.compradasUd },
   { k: 'gastado', titulo: T('Gastado'), valor: (f) => f.gastado },
   { k: 'balance', titulo: T('Balance'), tip: T('Ingresado - gastado - depósito perdido'), valor: (f) => f.balance },
@@ -33,11 +33,13 @@ function Balanceo({ v }: { v: number }) {
   return <span className={v >= 0 ? 'pos' : 'neg'}><Precio v={v} /></span>;
 }
 
-export default function BalanceBuzon({ buzon, datos, ahora, error }: { buzon: Buzon[] | null; datos: Datos | null; ahora: number; error: string | null }) {
+export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }: { buzon: Buzon[] | null; datos: Datos | null; ahora: number; error: string | null; onRecargar: () => void }) {
   const movil = useEsMovil();
   const [periodo, setPeriodo] = useState<Periodo>('30');
   const [pj, setPj] = useState('');
   const [orden, setOrden] = useState({ k: 'balance', desc: true });
+  const [ocultando, setOcultando] = useState(false);
+  const [errorOcultar, setErrorOcultar] = useState<string | null>(null);
   const pjs = useMemo(() => (buzon ? personajes(buzon) : []), [buzon]);
   const b = useMemo(() => (buzon ? calcularBalance(buzon, ahora, periodo, pjs.length > 1 && pj ? pj : null) : null), [buzon, ahora, periodo, pj, pjs.length]);
   const nombreDe = (f: FilaBalance) => (f.item !== null ? nombreIdioma(datos?.objetos.get(f.item)) : null) ?? f.nombre;
@@ -51,6 +53,21 @@ export default function BalanceBuzon({ buzon, datos, ahora, error }: { buzon: Bu
   const objeto = (f: FilaBalance) => f.item !== null
     ? <a href={`#objeto/${f.item}`} className="enlace-objeto"><NombreObjeto id={f.item} objeto={datos?.objetos.get(f.item)} /></a>
     : <span>{f.nombre}</span>;
+  const ocultar = async () => {
+    if (!pj) return;
+    if (!window.confirm(tr('Vas a ocultar a {pj}: se borran sus datos del balance y de las existencias y no volverá a aparecer, aunque el addon siga subiendo datos suyos. ¿Seguro?', { pj }))) return;
+    setOcultando(true);
+    setErrorOcultar(null);
+    try {
+      await ocultarPersonaje(pj);
+      setPj('');
+      onRecargar();
+    } catch (e) {
+      setErrorOcultar(e instanceof Error ? e.message : String(e));
+    } finally {
+      setOcultando(false);
+    }
+  };
   const clicOrden = (k: string) => setOrden((o) => (o.k === k ? { k, desc: !o.desc } : { k, desc: k !== 'objeto' }));
 
   return (
@@ -79,18 +96,24 @@ export default function BalanceBuzon({ buzon, datos, ahora, error }: { buzon: Bu
                 </select>
               </label>
             )}
+            {pjs.length > 1 && pj && (
+              <button type="button" onClick={ocultar} disabled={ocultando} title={tr('Borra sus datos del balance y de las existencias y no vuelve a aparecer.')}>
+                {ocultando ? tr('Ocultando...') : tr('Ocultar personaje')}
+              </button>
+            )}
           </div>
+          {errorOcultar && <div className="error" role="alert">{tr('No se pudo ocultar el personaje: {error}', { error: errorOcultar })}</div>}
 
           <div className="tarjetas">
             <div className="tarjeta"><div className="muted">{tr('Ingresado por ventas')}</div><div className="valor"><Precio v={b.ingresado} /></div></div>
             <div className="tarjeta"><div className="muted">{tr('Gastado en compras')}</div><div className="valor"><Precio v={b.gastado} /></div></div>
             <div className="tarjeta" title={tr('Informativo: ya está descontada de lo ingresado.')}><div className="muted">{tr('Comisiones pagadas')} <Ayuda t="comision" /></div><div className="valor"><Precio v={b.comisiones} /></div></div>
-            <div className="tarjeta"><div className="muted">{tr('Depósitos perdidos (estimado)')} <Ayuda t="deposito" /></div><div className="valor"><Precio v={b.depositosPerdidos} /></div></div>
+            <div className="tarjeta"><div className="muted">{tr('Depósitos perdidos')} <Ayuda t="deposito" /></div><div className="valor"><Precio v={b.depositosPerdidos} /></div></div>
             <div className="tarjeta"><div className="muted">{tr('Balance')}</div><div className="valor"><Balanceo v={b.balance} /></div></div>
           </div>
           <p className="muted nota-balance">
             {tr('Balance = ingresado - gastado - depósitos perdidos. Las comisiones ya vienen descontadas de lo ingresado: se muestran solo como dato, no se restan otra vez.')}{' '}
-            {tr('El depósito de las subastas caducadas o canceladas no viene en el correo: se estima con el depósito por unidad de tus ventas del mismo objeto y casa (o de cualquier casa si no hay).')}
+            {tr('El depósito de las subastas caducadas o canceladas es exacto cuando el addon lo calcula (el 20 % del precio de vendedor × unidades, en Horda). Si no viene calculado, se estima con el depósito por unidad de tus ventas del mismo objeto y casa (o de cualquier casa si no hay).')}
             {b.sinDeposito > 0 && <> <b>{b.sinDeposito === 1 ? tr('{n} subasta sin depósito conocido', { n: num(b.sinDeposito) }) : tr('{n} subastas sin depósito conocido', { n: num(b.sinDeposito) })}</b> {tr('(no cuentan en la cifra).')}</>}
           </p>
           <p>
@@ -113,7 +136,7 @@ export default function BalanceBuzon({ buzon, datos, ahora, error }: { buzon: Bu
                   detalle={<DetalleMovil filas={[
                     { etiqueta: tr('Comisión'), valor: <Precio v={f.comision} /> },
                     { etiqueta: tr('Caducadas / canceladas'), valor: num(f.perdidas) },
-                    { etiqueta: tr('Depósito perdido (est.)'), valor: <>{<Precio v={f.depositoPerdido} />}{f.sinDeposito > 0 && <span className="muted"> {tr('(+{n} sin dato)', { n: f.sinDeposito })}</span>}</> },
+                    { etiqueta: tr('Depósito perdido'), valor: <>{<Precio v={f.depositoPerdido} />}{f.sinDeposito > 0 && <span className="muted"> {tr('(+{n} sin dato)', { n: f.sinDeposito })}</span>}</> },
                     { etiqueta: tr('Compradas'), valor: num(f.compradasUd) },
                     { etiqueta: tr('Gastado'), valor: <Precio v={f.gastado} /> },
                   ]} />}

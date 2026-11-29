@@ -74,6 +74,11 @@ export const GLOSARIO = {
     texto: T('Unidades que puedes vender al día sin hundir el precio: una cuarta parte de las ventas diarias (el mismo criterio que "unidades sugeridas" y que Fabricar).'),
     ejemplo: T('Si se venden 40 al día, unas 10 al día es una cantidad prudente; con 100 tendrías que bajar el precio.'),
   },
+  noPagues: {
+    titulo: T('No pagues más de'),
+    texto: T('El precio por unidad de este material con el que fabricar deja de dar beneficio. Se calcula con lo que cuestan los demás materiales y con lo que te queda al vender la poción, ya sin la comisión de la casa. Por debajo ganas; por encima, pierdes.'),
+    ejemplo: T('Si al vender te quedan 10 oro, los otros materiales cuestan 6 oro y de este usas 2 por poción, el límite son 2 oro por unidad: a 3 oro ya pierdes dinero.'),
+  },
   deposito: {
     titulo: T('Depósito'),
     texto: T('Lo que pagas por adelantado al publicar una subasta. Si se vende, te lo devuelven en el correo; si caduca o la cancelas, lo pierdes.'),
