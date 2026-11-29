@@ -103,7 +103,7 @@ async function insertar(tabla: string, filas: unknown[]) {
 }
 
 // ---------------------------------------------------------------- buzón (movimientos de subasta)
-const TIPOS_BUZON = new Set(["vendida", "comprada", "caducada", "cancelada"]);
+const TIPOS_BUZON = new Set(["vendida", "comprada", "caducada", "cancelada", "vendedor_venta", "vendedor_compra"]);
 const entero = (v: unknown, min: number, max: number): number | null =>
   typeof v === "number" && Number.isInteger(v) && v >= min && v <= max ? v : null;
 const dinero = (v: unknown): number | null => entero(v, 0, 1e12);
