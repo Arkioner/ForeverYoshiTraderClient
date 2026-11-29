@@ -30,3 +30,38 @@ returns uuid language sql stable security definer set search_path to 'public', '
 $$;
 revoke all on function public.usuario_de_clave(text) from public, anon, authenticated;
 grant execute on function public.usuario_de_clave(text) to service_role;
+
+-- Normaliza cada correo al guardarlo:
+--  * vendida: el dinero del correo pasa a 0 al cobrarlo, así que se calcula (precio + depósito - comisión);
+--    así el mismo correo leído antes y después de cobrar no se cuenta dos veces.
+--  * rellena el id del objeto por nombre (español o inglés) si falta.
+--  * Horda (113): el depósito es el 20 % del precio de vendedor por unidad. Con eso se deduce cuántas
+--    unidades llevaba un lote vendido (el correo no lo dice) y el depósito perdido de caducadas/canceladas.
+create or replace function public.buzon_normalizar() returns trigger
+language plpgsql security definer set search_path to 'public' as $$
+declare v bigint; k numeric;
+begin
+  if new.item is null then
+    select o.id into new.item from public.objeto o where o.nombre = new.nombre or o.nombre_en = new.nombre order by o.id limit 1;
+  end if;
+  if new.item is not null then select o.vendedor into v from public.objeto o where o.id = new.item; end if;
+  if new.tipo = 'vendida' then
+    if new.precio is not null then
+      new.dinero := greatest(new.precio + coalesce(new.deposito, 0) - coalesce(new.comision, 0), 0);
+    end if;
+    if new.casa = 113 and new.n = 1 and v > 0 and new.deposito > 0 then
+      k := new.deposito / (0.2 * v);
+      if k >= 1.5 and abs(k - round(k)) <= greatest(0.02 * k, 0.26) then new.n := round(k); end if;
+    end if;
+  elsif new.tipo in ('caducada', 'cancelada') then
+    if new.deposito is null and new.casa = 113 and v > 0 then new.deposito := round(0.2 * v * new.n); end if;
+  end if;
+  if exists (select 1 from public.buzon b where b.usuario = new.usuario and b.pj = new.pj and b.tipo = new.tipo
+             and b.nombre = new.nombre and b.n = new.n and b.dinero = new.dinero
+             and b.t between new.t - interval '60 seconds' and new.t + interval '60 seconds') then
+    return null;
+  end if;
+  return new;
+end $$;
+drop trigger if exists buzon_normalizar on public.buzon;
+create trigger buzon_normalizar before insert on public.buzon for each row execute function public.buzon_normalizar();
