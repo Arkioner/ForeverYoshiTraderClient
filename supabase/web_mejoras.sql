@@ -14,7 +14,7 @@ grant select on public.precio_juego to authenticated;
 create or replace function fyt.refrescar_precio_juego() returns void
 language plpgsql security definer set search_path = public as $$
 begin
-  delete from public.precio_juego;
+  delete from public.precio_juego where true; -- "where true": las peticiones de la API exigen WHERE en los DELETE
   insert into public.precio_juego
   select distinct on (o.casa, o.item) o.casa, o.item, o.precio_min, o.cantidad, o.ofertas, o.t, o.usuario
   from public.obs_resumen o
