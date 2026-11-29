@@ -271,6 +271,65 @@ async function guardarRecetas(uuid: string, rec: unknown) {
   return { pjs: pjs.size, filas, ...(omitidas ? { sin_cambios: omitidas } : {}) };
 }
 
+// ---------------------------------------------------------------- objetos nuevos del juego (catálogo compartido)
+// raiz.obj[id] = { n, q, il, ml, st, tx, sp, c, sc, sub } y raiz.objLoc (idioma del cliente). Son datos del catálogo,
+// no de la cuenta: valen con clave común o personal. La RPC objetos_del_juego solo rellena lo que falta y no pisa
+// las fichas buenas de Blizzard (estado 200).
+const CALIDAD_OBJ: Record<number, string> = { 0: "POOR", 1: "COMMON", 2: "UNCOMMON", 3: "RARE", 4: "EPIC", 5: "LEGENDARY", 6: "ARTIFACT", 7: "HEIRLOOM" };
+const CLASE_OBJ: Record<number, string> = {
+  0: "Consumible", 1: "Contenedor", 2: "Arma", 3: "Gema", 4: "Armadura", 5: "Componente", 6: "Proyectil",
+  7: "Objeto comerciable", 9: "Receta", 11: "Carcaj", 12: "Misión", 13: "Llave", 15: "Misceláneas", 16: "Glifo",
+};
+const MAX_OBJ_SUBIDA = 2000;
+
+function filasObjetos(obj: unknown, loc: unknown): Record<string, unknown>[] {
+  if (!obj || typeof obj !== "object") return [];
+  const idioma = typeof loc === "string" ? loc : "";
+  const es = idioma.startsWith("es");
+  const en = idioma === "enUS" || idioma === "enGB";
+  const filas: Record<string, unknown>[] = [];
+  for (const [k, v] of Object.entries(obj as Record<string, unknown>)) {
+    if (filas.length >= MAX_OBJ_SUBIDA) break;
+    if (!/^\d+$/.test(k) || !v || typeof v !== "object") continue;
+    const id = entero(Number(k), 1, 2147483647);
+    const x = v as Record<string, unknown>;
+    const n = typeof x.n === "string" && x.n.trim().length > 0 && x.n.length <= 120 ? x.n.trim() : null;
+    if (id === null || n === null) continue;
+    const q = entero(x.q, 0, 7), c = entero(x.c, 0, 100), il = entero(x.il, 0, 10000), ml = entero(x.ml, 0, 200);
+    const st = entero(x.st, 0, 1000000), sp = dinero(x.sp), tx = entero(x.tx, 1, 2147483647);
+    const sub = typeof x.sub === "string" && x.sub.length > 0 && x.sub.length <= 60 ? x.sub : null;
+    filas.push({
+      id,
+      nombre: es ? n : null,
+      nombre_en: en ? n : null,
+      calidad: q !== null ? CALIDAD_OBJ[q] ?? null : null,
+      clase: c !== null ? CLASE_OBJ[c] ?? null : null,
+      subclase: es ? sub : null,
+      nivel: il,
+      nivel_req: ml,
+      vendedor: sp,
+      apilable: st !== null ? st > 1 : null,
+      icono: tx !== null ? `https://render.worldofwarcraft.com/forever-eu/icons/56/${tx}.jpg` : null,
+    });
+  }
+  return filas;
+}
+
+async function guardarObjetos(obj: unknown, loc: unknown): Promise<number> {
+  const filas = filasObjetos(obj, loc);
+  if (!filas.length) return 0;
+  let total = 0;
+  for (let j = 0; j < filas.length; j += 500) {
+    const r = await fetch(`${SB_URL}/rest/v1/rpc/objetos_del_juego`, {
+      method: "POST", headers: H, body: JSON.stringify({ p: filas.slice(j, j + 500) }),
+    });
+    if (!r.ok) throw new Error(`objetos_del_juego: ${r.status} ${await r.text()}`);
+    const v = await r.json();
+    if (typeof v === "number") total += v;
+  }
+  return total;
+}
+
 Deno.serve(async (req) => {
   const secreto = Deno.env.get("CLAVE_SUBIDA");
   const claveComun = !!secreto && req.headers.get("x-clave") === secreto;
@@ -364,9 +423,15 @@ Deno.serve(async (req) => {
         }
       }
     }
+    // Objetos nuevos: catálogo compartido, vale con cualquier clave. No debe tumbar la subida.
+    let objetos: number | { error: string } | null = null;
+    if (raiz.obj && typeof raiz.obj === "object" && Object.keys(raiz.obj).length > 0) {
+      try { objetos = await guardarObjetos(raiz.obj, raiz.objLoc); }
+      catch (e) { console.error(e); objetos = { error: String(e) }; }
+    }
     const ap = await fetch(`${SB_URL}/rest/v1/rpc/fyt_aplicar_libros`, { method: "POST", headers: H, body: "{}" });
     const aplicado = ap.ok ? await ap.json() : { error: ap.status };
-    const info = { envios: envios.length, resumen: resumen.length, libros: nuevosCab.length, aplicado, ...(buzon ? { buzon } : {}), ...(inventario ? { inv: inventario } : {}), ...(recetas ? { rec: recetas } : {}) };
+    const info = { envios: envios.length, resumen: resumen.length, libros: nuevosCab.length, aplicado, ...(buzon ? { buzon } : {}), ...(inventario ? { inv: inventario } : {}), ...(recetas ? { rec: recetas } : {}), ...(objetos !== null ? { objetos } : {}) };
     await insertar("subidas", [{ usuario, cuenta, reino: raiz.reino ?? null, envios: envios.length, nuevos: nuevosCab.length, info }]);
     return Response.json(info);
   } catch (e) {
