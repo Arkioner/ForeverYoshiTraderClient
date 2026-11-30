@@ -5,7 +5,11 @@ import { NombreObjeto, Precio, num, pct } from './formato';
 import { DetalleMovil, SelectorOrden, TarjetaMovil, ordenarPor, useEsMovil } from './movil';
 import { T, nombreObjeto as nombreIdioma, tr, trx } from './i18n';
 import Barras from './Barras';
-import { balancePorDia, calcularBalance, personajes, type FilaBalance, type Periodo } from './balance';
+import Quesito, { type Porcion } from './Quesito';
+import { salidas } from './existencias';
+import { ultimosDias } from './resultados';
+import { TIPOS_TANDA } from './tandas';
+import { balancePorDia, calcularBalance, desgloseDia, personajes, valorarGratis, type CatGasto, type CatIngreso, type FilaBalance, type Periodo } from './balance';
 import type { Buzon } from './tipos';
 import { FilaOperacion, type CtxTandas } from './TandasFabricacion';
 
@@ -37,6 +41,69 @@ function Balanceo({ v }: { v: number }) {
   return <span className={v >= 0 ? 'pos' : 'neg'}><Precio v={v} /></span>;
 }
 
+
+const NOMBRE_INGRESO: Record<CatIngreso, string> = { subasta: T('Ventas en subasta'), vendedor: T('Ventas a vendedor'), botin: T('Oro de botín'), mision: T('Oro de misiones') };
+const NOMBRE_GASTO: Record<CatGasto, string> = { subasta: T('Compras en subasta'), vendedor: T('Compras a vendedor'), depositos: T('Depósitos perdidos'), reparacion: T('Reparaciones'), entrenador: T('Entrenador') };
+const COLOR = (k: string) => `var(--q-${k})`;
+
+function BalanceDia({ buzon, datos, ahora, pj }: { buzon: Buzon[]; datos: Datos | null; ahora: number; pj: string | null }) {
+  const hoy = ultimosDias(ahora, 1)[0];
+  const [sel, setSel] = useState(hoy);
+  const dias = useMemo(() => ultimosDias(ahora, 14).reverse(), [ahora]);
+  const d = useMemo(() => desgloseDia(buzon, ahora, sel, pj), [buzon, ahora, sel, pj]);
+  const g = useMemo(() => {
+    const m = datos ? { porCasa: datos.porCasa, objetos: datos.objetos } : null;
+    // mejor neto actual (tras comisión) entre casas y vendedor
+    return valorarGratis(d, (item) => (m ? salidas(item, m, false)[0]?.neto ?? null : null));
+  }, [d, datos]);
+  const ingresos: Porcion[] = (Object.keys(NOMBRE_INGRESO) as CatIngreso[]).map((k) => ({ clave: k, etiqueta: tr(NOMBRE_INGRESO[k]), valor: d.ingresos[k], color: COLOR(k) }));
+  const gastos: Porcion[] = (Object.keys(NOMBRE_GASTO) as CatGasto[]).map((k) => ({ clave: k, etiqueta: tr(NOMBRE_GASTO[k]), valor: d.gastos[k], color: COLOR(k) }));
+  const gratis: Porcion[] = [
+    { clave: 'drop', etiqueta: tr('Botín de criaturas'), valor: g.valorDrop, color: COLOR('drop') },
+    { clave: 'recolecta', etiqueta: tr('Recolecta'), valor: g.valorRecolecta, color: COLOR('recolecta') },
+  ];
+  const top = g.items.filter((i) => i.valor > 0).slice(0, 5);
+  const etiquetaSel = sel === '7' ? tr('últimos 7 días') : sel === '30' ? tr('últimos 30 días') : sel;
+  return (
+    <div className="tarjeta">
+      <h3>{tr('Balance diario (hora de Madrid)')}</h3>
+      <div className="filtros">
+        <label>{tr('Día')}
+          <select value={sel} onChange={(e) => setSel(e.target.value)}>
+            {dias.map((x) => <option key={x} value={x}>{x === hoy ? tr('Hoy ({dia})', { dia: x }) : x}</option>)}
+            <option value="7">{tr('Últimos 7 días')}</option>
+            <option value="30">{tr('Últimos 30 días')}</option>
+          </select>
+        </label>
+      </div>
+      <div className="quesitos">
+        <Quesito titulo={tr('Ingresos')} total={d.ingresado} porciones={ingresos} vacio={tr('Sin ingresos en este periodo.')} etiquetaAria={tr('Ingresos: {dia}', { dia: etiquetaSel })} />
+        <Quesito titulo={tr('Gastos')} total={d.gastado} porciones={gastos} vacio={tr('Sin gastos en este periodo.')} etiquetaAria={tr('Gastos: {dia}', { dia: etiquetaSel })}
+          pie={d.sinDeposito > 0 ? <p className="muted">{d.sinDeposito === 1 ? tr('{n} subasta sin depósito conocido', { n: num(d.sinDeposito) }) : tr('{n} subastas sin depósito conocido', { n: num(d.sinDeposito) })}</p> : null} />
+        <Quesito titulo={tr('Conseguido sin pagar')} total={g.total} porciones={gratis} vacio={tr('Nada conseguido sin pagar en este periodo.')} etiquetaAria={tr('Conseguido sin pagar: {dia}', { dia: etiquetaSel })}
+          pie={(
+            <>
+              <p className="muted" title={tr('Botín y recolecta valorados al mejor precio neto actual (tras comisión) o, si no hay, al del vendedor. No cuenta en el balance de caja.')}>{tr('Valorado a precio de mercado; no cuenta en el balance.')}</p>
+              {g.sinPrecioUd > 0 && <p className="muted">{tr('{n} unidades sin precio', { n: num(g.sinPrecioUd) })}</p>}
+              {top.length > 0 && (
+                <ul className="quesito-top">
+                  {top.map((i) => (
+                    <li key={i.item}>
+                      <a href={`#objeto/${i.item}`} className="enlace-objeto"><NombreObjeto id={i.item} objeto={datos?.objetos.get(i.item)} /></a>
+                      <span className="muted">× {num(i.ud)}</span>
+                      <Precio v={i.valor} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )} />
+      </div>
+      <p className="balance-dia-neto">{trx('Neto ({dia}): {v}', { dia: etiquetaSel, v: <Balanceo v={d.neto} /> })} <span className="muted">{tr('(ingresos - gastos)')}</span></p>
+    </div>
+  );
+}
+
 export default function BalanceBuzon({ ctxTandas, buzon, datos, ahora, error, onRecargar }: { ctxTandas?: CtxTandas | null; buzon: Buzon[] | null; datos: Datos | null; ahora: number; error: string | null; onRecargar: () => void }) {
   const movil = useEsMovil();
   const [periodo, setPeriodo] = useState<Periodo>('30');
@@ -51,7 +118,7 @@ export default function BalanceBuzon({ ctxTandas, buzon, datos, ahora, error, on
   const operaciones = useMemo(() => {
     if (!buzon) return [];
     const desde = periodo === 'todo' ? -Infinity : ahora - (periodo === '24h' ? 1 : Number(periodo)) * 86400000;
-    return buzon.filter((f) => (!(pjs.length > 1 && pj) || f.pj === pj) && new Date(f.t).getTime() >= desde)
+    return buzon.filter((f) => TIPOS_TANDA.has(f.tipo) && (!(pjs.length > 1 && pj) || f.pj === pj) && new Date(f.t).getTime() >= desde)
       .sort((a, b) => new Date(b.t).getTime() - new Date(a.t).getTime()).slice(0, 100);
   }, [buzon, periodo, pj, pjs.length, ahora]);
   const nombreDe = (f: FilaBalance) => (f.item !== null ? nombreIdioma(datos?.objetos.get(f.item)) : null) ?? f.nombre;
@@ -121,10 +188,15 @@ export default function BalanceBuzon({ ctxTandas, buzon, datos, ahora, error, on
             <div className="tarjeta"><div className="muted">{tr('Gastado en compras')}</div><div className="valor"><Precio v={b.gastado} /></div></div>
             <div className="tarjeta" title={tr('Lo que cobraste vendiendo a vendedores (NPC); cuenta en el balance.')}><div className="muted">{tr('Vendido al vendedor')}</div><div className="valor"><Precio v={b.vendedorIngresado} /></div></div>
             <div className="tarjeta" title={tr('Lo que pagaste comprando a vendedores (NPC), por ejemplo viales; cuenta en el balance.')}><div className="muted">{tr('Comprado al vendedor')}</div><div className="valor"><Precio v={b.vendedorGastado} /></div></div>
+            <div className="tarjeta" title={tr('Oro looteado de criaturas; cuenta como ingreso.')}><div className="muted">{tr('Oro de botín')}</div><div className="valor"><Precio v={b.botinOro} /></div></div>
+            <div className="tarjeta" title={tr('Oro recibido por misiones; cuenta como ingreso.')}><div className="muted">{tr('Oro de misiones')}</div><div className="valor"><Precio v={b.misionOro} /></div></div>
+            <div className="tarjeta" title={tr('Lo que pagaste por reparar el equipo; cuenta como gasto.')}><div className="muted">{tr('Reparaciones')}</div><div className="valor"><Precio v={b.reparaciones} /></div></div>
+            <div className="tarjeta" title={tr('Lo que pagaste a entrenadores; cuenta como gasto.')}><div className="muted">{tr('Entrenador')}</div><div className="valor"><Precio v={b.entrenador} /></div></div>
             <div className="tarjeta" title={tr('Informativo: ya está descontada de lo ingresado.')}><div className="muted">{tr('Comisiones pagadas')} <Ayuda t="comision" /></div><div className="valor"><Precio v={b.comisiones} /></div></div>
             <div className="tarjeta"><div className="muted">{tr('Depósitos perdidos')} <Ayuda t="deposito" /></div><div className="valor"><Precio v={b.depositosPerdidos} /></div></div>
             <div className="tarjeta"><div className="muted">{tr('Balance')}</div><div className="valor"><Balanceo v={b.balance} /></div></div>
           </div>
+          <BalanceDia buzon={buzon} datos={datos} ahora={ahora} pj={pjs.length > 1 && pj ? pj : null} />
           {porDia && (
             <div className="tarjeta">
               <h3>{tr('Balance por día (hora de Madrid)')}</h3>
@@ -132,7 +204,7 @@ export default function BalanceBuzon({ ctxTandas, buzon, datos, ahora, error, on
             </div>
           )}
           <p className="muted nota-balance">
-            {tr('Balance = ingresado + vendido al vendedor - gastado - comprado al vendedor - depósitos perdidos. Las ventas y compras a vendedores (NPC) no son subastas: no entran en el % vendido. Las comisiones ya vienen descontadas de lo ingresado: se muestran solo como dato, no se restan otra vez.')}{' '}
+            {tr('Balance = ingresado + vendido al vendedor + oro de botín + oro de misiones - gastado - comprado al vendedor - depósitos perdidos - reparaciones - entrenador. Las ventas y compras a vendedores (NPC) no son subastas: no entran en el % vendido. Las comisiones ya vienen descontadas de lo ingresado: se muestran solo como dato, no se restan otra vez.')}{' '}
             {tr('El depósito de las subastas caducadas o canceladas es exacto cuando el addon lo calcula (el 20 % del precio de vendedor × unidades, en Horda). Si no viene calculado, se estima con el depósito por unidad de tus ventas del mismo objeto y casa (o de cualquier casa si no hay).')}
             {b.sinDeposito > 0 && <> <b>{b.sinDeposito === 1 ? tr('{n} subasta sin depósito conocido', { n: num(b.sinDeposito) }) : tr('{n} subastas sin depósito conocido', { n: num(b.sinDeposito) })}</b> {tr('(no cuentan en la cifra).')}</>}
           </p>

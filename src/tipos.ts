@@ -194,7 +194,12 @@ export interface Vigilado {
 }
 
 /** `vendedor_venta` / `vendedor_compra`: operaciones con un vendedor (NPC), sin casa, precio, comisión ni depósito. */
-export type TipoBuzon = 'vendida' | 'comprada' | 'caducada' | 'cancelada' | 'vendedor_venta' | 'vendedor_compra';
+/**
+ * Tipos de caja (addon 0.10.15): `botin_oro`, `mision_oro` (ingresos), `reparacion`, `entrenador` (gastos) y los objetos
+ * gratis `drop` y `recolecta` (dinero = 0, `item` = id, `n` = unidades; no entran en el balance de caja).
+ */
+export type TipoBuzon = 'vendida' | 'comprada' | 'caducada' | 'cancelada' | 'vendedor_venta' | 'vendedor_compra'
+  | 'botin_oro' | 'mision_oro' | 'reparacion' | 'entrenador' | 'drop' | 'recolecta';
 
 /** Movimiento de subasta leído del buzón del juego (tabla `buzon`, lo sube el addon). Dinero en cobre. */
 export interface Buzon {

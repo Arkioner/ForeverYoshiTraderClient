@@ -39,7 +39,15 @@ export interface Balance {
   depositosPerdidos: number;
   /** subastas caducadas o canceladas cuyo depósito viene calculado */
   depositoExacto: number;
-  /** ingresado + vendedorIngresado - gastado - vendedorGastado - depositosPerdidos (la comisión ya está descontada de lo ingresado) */
+  /** oro looteado de criaturas (`botin_oro`); cuenta como ingreso */
+  botinOro: number;
+  /** oro de misiones (`mision_oro`); cuenta como ingreso */
+  misionOro: number;
+  /** reparaciones de equipo; cuentan como gasto */
+  reparaciones: number;
+  /** entrenador (habilidades, recetas); cuenta como gasto */
+  entrenador: number;
+  /** ingresado + vendedorIngresado + botinOro + misionOro - gastado - vendedorGastado - depositosPerdidos - reparaciones - entrenador (la comisión ya está descontada de lo ingresado) */
   balance: number;
   vendidas: number;
   caducadas: number;
@@ -84,6 +92,10 @@ export function referenciasDeposito(filas: Buzon[]) {
   };
 }
 
+/** Tipos que cuentan en el balance de caja (los `drop` y `recolecta` son objetos gratis: no tienen dinero). */
+export const INGRESOS_EXTRA = new Set<Buzon['tipo']>(['botin_oro', 'mision_oro']);
+export const GASTOS_EXTRA = new Set<Buzon['tipo']>(['reparacion', 'entrenador']);
+
 /** Filas del personaje y del periodo, y la estimación de depósito (calculada con todas las del personaje). */
 function filasDelPeriodo(todas: Buzon[], ahoraMs: number, periodo: Periodo, pj: string | null) {
   const delPj = pj ? todas.filter((f) => f.pj === pj) : todas;
@@ -99,8 +111,8 @@ function depositoDe(f: Buzon, estimar: (f: Buzon) => number | null): number | nu
 
 /** Efecto de una fila en el balance (misma fórmula que `calcularBalance`). */
 function efectoBalance(f: Buzon, estimar: (f: Buzon) => number | null): number {
-  if (f.tipo === 'vendida' || f.tipo === 'vendedor_venta') return f.dinero;
-  if (f.tipo === 'comprada' || f.tipo === 'vendedor_compra') return -f.dinero;
+  if (f.tipo === 'vendida' || f.tipo === 'vendedor_venta' || INGRESOS_EXTRA.has(f.tipo)) return f.dinero;
+  if (f.tipo === 'comprada' || f.tipo === 'vendedor_compra' || GASTOS_EXTRA.has(f.tipo)) return -f.dinero;
   if (f.tipo === 'caducada' || f.tipo === 'cancelada') return -(depositoDe(f, estimar) ?? 0);
   return 0;
 }
@@ -139,8 +151,14 @@ export function calcularBalance(todas: Buzon[], ahoraMs: number, periodo: Period
   for (const f of delPj) if (f.item !== null && !idDe.has(clave(f.nombre))) idDe.set(clave(f.nombre), f.item);
 
   const mapa = new Map<string, FilaBalance>();
-  const b: Balance = { ingresado: 0, gastado: 0, vendedorIngresado: 0, vendedorGastado: 0, comisiones: 0, depositosPerdidos: 0, depositoExacto: 0, balance: 0, vendidas: 0, caducadas: 0, canceladas: 0, tasa: null, sinDeposito: 0, filas: [] };
+  const b: Balance = { ingresado: 0, gastado: 0, vendedorIngresado: 0, vendedorGastado: 0, botinOro: 0, misionOro: 0, reparaciones: 0, entrenador: 0, comisiones: 0, depositosPerdidos: 0, depositoExacto: 0, balance: 0, vendidas: 0, caducadas: 0, canceladas: 0, tasa: null, sinDeposito: 0, filas: [] };
   for (const f of filas) {
+    // el dinero que no es de subasta ni de vendedor no tiene fila por objeto; los objetos gratis no llevan dinero
+    if (f.tipo === 'botin_oro') { b.botinOro += f.dinero; continue; }
+    if (f.tipo === 'mision_oro') { b.misionOro += f.dinero; continue; }
+    if (f.tipo === 'reparacion') { b.reparaciones += f.dinero; continue; }
+    if (f.tipo === 'entrenador') { b.entrenador += f.dinero; continue; }
+    if (f.tipo === 'drop' || f.tipo === 'recolecta') continue;
     const k = clave(f.nombre);
     let r = mapa.get(k);
     if (!r) mapa.set(k, (r = { clave: k, item: idDe.get(k) ?? null, nombre: f.nombre, vendidasUd: 0, ingresado: 0, comision: 0, caducadas: 0, perdidas: 0, depositoPerdido: 0, sinDeposito: 0, compradasUd: 0, gastado: 0, vendedorVendidasUd: 0, vendedorIngresado: 0, vendedorCompradasUd: 0, vendedorGastado: 0, balance: 0 }));
@@ -165,7 +183,7 @@ export function calcularBalance(todas: Buzon[], ahoraMs: number, periodo: Period
       else { b.depositosPerdidos += d; r.depositoPerdido += d; }
     }
   }
-  b.balance = b.ingresado + b.vendedorIngresado - b.gastado - b.vendedorGastado - b.depositosPerdidos;
+  b.balance = b.ingresado + b.vendedorIngresado + b.botinOro + b.misionOro - b.gastado - b.vendedorGastado - b.depositosPerdidos - b.reparaciones - b.entrenador;
   const cerradas = b.vendidas + b.caducadas + b.canceladas;
   b.tasa = cerradas > 0 ? b.vendidas / cerradas : null;
   for (const r of mapa.values()) r.balance = r.ingresado + r.vendedorIngresado - r.gastado - r.vendedorGastado - r.depositoPerdido;
@@ -175,4 +193,130 @@ export function calcularBalance(todas: Buzon[], ahoraMs: number, periodo: Period
 
 export function personajes(filas: Buzon[]): string[] {
   return [...new Set(filas.map((f) => f.pj))].sort(comparar);
+}
+
+
+// ---------------------------------------------------------------- desglose por día (quesitos)
+
+/** Selección del desglose: un día (`YYYY-MM-DD`, hora de Madrid) o los últimos 7 o 30 días. */
+export type SeleccionDia = string;
+
+export const CATS_INGRESO = ['subasta', 'vendedor', 'botin', 'mision'] as const;
+export const CATS_GASTO = ['subasta', 'vendedor', 'depositos', 'reparacion', 'entrenador'] as const;
+export type CatIngreso = (typeof CATS_INGRESO)[number];
+export type CatGasto = (typeof CATS_GASTO)[number];
+
+export interface DesgloseDia {
+  /** claves de día incluidas */
+  dias: string[];
+  ingresos: Record<CatIngreso, number>;
+  gastos: Record<CatGasto, number>;
+  ingresado: number;
+  gastado: number;
+  /** ingresado - gastado */
+  neto: number;
+  /** objetos conseguidos sin pagar (`drop`) y por recolecta: unidades por id de objeto */
+  gratisDrop: Map<number, number>;
+  gratisRecolecta: Map<number, number>;
+  /** unidades gratis sin id de objeto (no se pueden valorar) */
+  gratisSinId: number;
+  /** caducadas/canceladas sin depósito conocido (no cuentan) */
+  sinDeposito: number;
+}
+
+/** Días (claves de Madrid) de una selección. */
+export function diasDeSeleccion(ahoraMs: number, sel: SeleccionDia): string[] {
+  if (sel === '7' || sel === '30') return ultimosDias(ahoraMs, Number(sel));
+  return [sel];
+}
+
+/**
+ * Reparte las filas de los días elegidos (hora de Madrid) en categorías de ingresos, gastos y objetos gratis.
+ * Mismas reglas que `calcularBalance`: el depósito perdido es el exacto del addon o el estimado con todas las filas del personaje.
+ * Es pura: no sabe de precios (ver `valorarGratis`).
+ */
+export function desgloseDia(todas: Buzon[], ahoraMs: number, sel: SeleccionDia, pj: string | null): DesgloseDia {
+  const dias = diasDeSeleccion(ahoraMs, sel);
+  const set = new Set(dias);
+  const delPj = pj ? todas.filter((f) => f.pj === pj) : todas;
+  const estimar = referenciasDeposito(delPj);
+  const d: DesgloseDia = {
+    dias,
+    ingresos: { subasta: 0, vendedor: 0, botin: 0, mision: 0 },
+    gastos: { subasta: 0, vendedor: 0, depositos: 0, reparacion: 0, entrenador: 0 },
+    ingresado: 0, gastado: 0, neto: 0,
+    gratisDrop: new Map(), gratisRecolecta: new Map(), gratisSinId: 0, sinDeposito: 0,
+  };
+  for (const f of delPj) {
+    if (!set.has(claveDia(new Date(f.t).getTime()))) continue;
+    switch (f.tipo) {
+      case 'vendida': d.ingresos.subasta += f.dinero; break;
+      case 'vendedor_venta': d.ingresos.vendedor += f.dinero; break;
+      case 'botin_oro': d.ingresos.botin += f.dinero; break;
+      case 'mision_oro': d.ingresos.mision += f.dinero; break;
+      case 'comprada': d.gastos.subasta += f.dinero; break;
+      case 'vendedor_compra': d.gastos.vendedor += f.dinero; break;
+      case 'reparacion': d.gastos.reparacion += f.dinero; break;
+      case 'entrenador': d.gastos.entrenador += f.dinero; break;
+      case 'caducada': case 'cancelada': {
+        const dep = depositoDe(f, estimar);
+        if (dep === null) d.sinDeposito++; else d.gastos.depositos += dep;
+        break;
+      }
+      case 'drop': case 'recolecta': {
+        if (f.item === null) { d.gratisSinId += f.n; break; }
+        const m = f.tipo === 'drop' ? d.gratisDrop : d.gratisRecolecta;
+        m.set(f.item, (m.get(f.item) ?? 0) + f.n);
+        break;
+      }
+    }
+  }
+  d.ingresado = CATS_INGRESO.reduce((s, k) => s + d.ingresos[k], 0);
+  d.gastado = CATS_GASTO.reduce((s, k) => s + d.gastos[k], 0);
+  d.neto = d.ingresado - d.gastado;
+  return d;
+}
+
+export interface ItemGratis {
+  item: number;
+  ud: number;
+  /** cobre por unidad, o null sin precio */
+  precio: number | null;
+  /** ud * precio (0 sin precio) */
+  valor: number;
+}
+
+export interface GratisValorado {
+  /** valor de lo de botín y de lo de recolecta, por origen */
+  valorDrop: number;
+  valorRecolecta: number;
+  total: number;
+  /** unidades sin ningún precio (ni mercado ni vendedor) o sin id de objeto */
+  sinPrecioUd: number;
+  /** objetos (drop y recolecta juntos) de más a menos valor; los sin precio al final */
+  items: ItemGratis[];
+}
+
+/** Valora los objetos gratis con `precio` (cobre netos por unidad; null = sin precio). Pura. */
+export function valorarGratis(d: Pick<DesgloseDia, 'gratisDrop' | 'gratisRecolecta' | 'gratisSinId'>, precio: (item: number) => number | null): GratisValorado {
+  const g: GratisValorado = { valorDrop: 0, valorRecolecta: 0, total: 0, sinPrecioUd: d.gratisSinId, items: [] };
+  const porItem = new Map<number, number>();
+  const sumar = (m: Map<number, number>, destino: 'valorDrop' | 'valorRecolecta') => {
+    for (const [item, ud] of m) {
+      const p = precio(item);
+      if (p !== null && p > 0) g[destino] += Math.round(ud * p);
+      else g.sinPrecioUd += ud;
+      porItem.set(item, (porItem.get(item) ?? 0) + ud);
+    }
+  };
+  sumar(d.gratisDrop, 'valorDrop');
+  sumar(d.gratisRecolecta, 'valorRecolecta');
+  for (const [item, ud] of porItem) {
+    const p = precio(item);
+    const ok = p !== null && p > 0;
+    g.items.push({ item, ud, precio: ok ? p : null, valor: ok ? Math.round(ud * p) : 0 });
+  }
+  g.items.sort((a, b) => b.valor - a.valor || b.ud - a.ud);
+  g.total = g.valorDrop + g.valorRecolecta;
+  return g;
 }

@@ -57,10 +57,11 @@ La web y el addon están en español e inglés.
 - Tandas de fabricación: lo previsto frente a lo real.
 - Apuntes a mano.
 - Ocultar personajes.
-- **En curso:** balance diario en quesitos.
-  - Ingresos: subasta, vendedor, oro de botín y oro de misiones.
-  - Gastos: subasta, vendedor, depósitos, reparaciones y entrenador.
-  - Aparte, "conseguido sin pagar": drops y recolecta a precio de mercado.
+- Balance diario en quesitos (hora de Madrid), con selector de día (hoy por defecto, 14 días atrás, últimos 7 o 30 días):
+  - Ingresos: ventas en subasta, ventas a vendedor, oro de botín y oro de misiones.
+  - Gastos: compras en subasta, compras a vendedor, depósitos perdidos, reparaciones y entrenador.
+  - Conseguido sin pagar: drops y recolecta valorados al mejor precio neto actual (o el del vendedor); lo que no tiene precio se cuenta aparte en unidades. No entra en el balance de caja. Incluye los 5 objetos de más valor.
+  - El balance total y las barras por día incluyen oro de botín, misiones, reparaciones y entrenador.
 
 ### Cuentas y acceso
 - Todo detrás de login por enlace mágico, sin registro abierto: se entra por invitación.

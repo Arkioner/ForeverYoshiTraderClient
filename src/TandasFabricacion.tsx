@@ -29,6 +29,12 @@ const tipoTexto = (t: Buzon['tipo']) => {
     case 'cancelada': return tr('Cancelada');
     case 'vendedor_venta': return tr('Vendida al vendedor');
     case 'vendedor_compra': return tr('Comprada al vendedor');
+    case 'botin_oro': return tr('Oro de botín');
+    case 'mision_oro': return tr('Oro de misión');
+    case 'reparacion': return tr('Reparación');
+    case 'entrenador': return tr('Entrenador');
+    case 'drop': return tr('Botín (objeto)');
+    case 'recolecta': return tr('Recolecta');
   }
 };
 

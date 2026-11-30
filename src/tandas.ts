@@ -131,6 +131,9 @@ export interface Asignacion {
   porTanda: Map<number, OpTanda[]>;
 }
 
+/** Tipos de buzón que cuentan para las tandas (el resto son botín, misiones, gastos varios y objetos gratis). */
+export const TIPOS_TANDA = new Set<Buzon['tipo']>(['vendida', 'comprada', 'caducada', 'cancelada', 'vendedor_venta', 'vendedor_compra']);
+
 /**
  * Reparte las operaciones del buzón entre las tandas. Primero mandan las asignaciones manuales (`manuales`: id de la
  * fila -> tanda, o null = de ninguna). El resto se enlaza solo, por orden de tiempo y de más antigua a más nueva tanda:
@@ -169,6 +172,8 @@ export function asignar(
 
   const auto: Buzon[] = [];
   for (const f of buzon) {
+    // solo las operaciones de subasta y de vendedor entran en tandas (no el botín, misiones, reparaciones, drops...)
+    if (!TIPOS_TANDA.has(f.tipo)) { de.set(f.id, null); continue; }
     if (manuales.has(f.id)) {
       const v = manuales.get(f.id) ?? null;
       if (v === null) { de.set(f.id, null); continue; }
