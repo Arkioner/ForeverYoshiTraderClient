@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSesion } from './contexto';
 import { supabase } from './datos';
 import { duracion, horaMadrid, num } from './formato';
-import { tr } from './i18n';
+import { T, tr } from './i18n';
+import { ThOrden, useOrden } from './movil';
 
 interface Fila {
   usuario: string;
@@ -33,6 +34,19 @@ export default function Actividad({ ahora }: { ahora: number }) {
   }, []);
   useEffect(() => { if (uid) void cargar(); }, [uid, cargar]);
 
+  const items = useMemo(() => filas ?? [], [filas]);
+  const t = (x: string) => new Date(x).getTime();
+  const { ordenados, orden } = useOrden(items, [
+    { k: 'usuario', titulo: T('Usuario'), valor: (f: Fila) => f.usuario.toLowerCase(), desc: false },
+    { k: 'cuenta', titulo: T('Cuenta'), valor: (f: Fila) => f.cuenta?.toLowerCase() ?? null, desc: false },
+    { k: 'ultima', titulo: T('Última subida'), valor: (f: Fila) => t(f.ultima) },
+    { k: 'subidas', titulo: T('Subidas'), valor: (f: Fila) => f.subidas },
+    { k: 'nuevos', titulo: T('Datos nuevos'), valor: (f: Fila) => f.nuevos },
+    { k: 'subidas24', titulo: T('Subidas 24 h'), valor: (f: Fila) => f.subidas_24h },
+    { k: 'nuevos24', titulo: T('Datos nuevos 24 h'), valor: (f: Fila) => f.nuevos_24h },
+    { k: 'desde', titulo: T('Desde'), valor: (f: Fila) => t(f.primera) },
+  ], '');
+
   return (
     <section>
       <h2>{tr('Quién sube datos desde el juego')}</h2>
@@ -43,18 +57,18 @@ export default function Actividad({ ahora }: { ahora: number }) {
         <table className="sinclic">
           <thead>
             <tr>
-              <th className="izq">{tr('Usuario')}</th>
-              <th className="izq" title={tr('Cuenta de la web a la que está ligada la subida (por la clave ORDENES_CLAVE).')}>{tr('Cuenta')}</th>
-              <th title={tr('Cuándo fue la última subida de ese usuario.')}>{tr('Última subida')}</th>
-              <th>{tr('Subidas')}</th>
-              <th>{tr('Datos nuevos')}</th>
-              <th>{tr('Subidas 24 h')}</th>
-              <th>{tr('Datos nuevos 24 h')}</th>
-              <th title={tr('Primera subida registrada.')}>{tr('Desde')}</th>
+              <ThOrden o={orden} k="usuario" className="izq">{tr('Usuario')}</ThOrden>
+              <ThOrden o={orden} k="cuenta" className="izq" title={tr('Cuenta de la web a la que está ligada la subida (por la clave ORDENES_CLAVE).')}>{tr('Cuenta')}</ThOrden>
+              <ThOrden o={orden} k="ultima" title={tr('Cuándo fue la última subida de ese usuario.')}>{tr('Última subida')}</ThOrden>
+              <ThOrden o={orden} k="subidas">{tr('Subidas')}</ThOrden>
+              <ThOrden o={orden} k="nuevos">{tr('Datos nuevos')}</ThOrden>
+              <ThOrden o={orden} k="subidas24">{tr('Subidas 24 h')}</ThOrden>
+              <ThOrden o={orden} k="nuevos24">{tr('Datos nuevos 24 h')}</ThOrden>
+              <ThOrden o={orden} k="desde" title={tr('Primera subida registrada.')}>{tr('Desde')}</ThOrden>
             </tr>
           </thead>
           <tbody>
-            {(filas ?? []).map((f) => {
+            {ordenados.map((f) => {
               const ms = ahora - new Date(f.ultima).getTime();
               const cls = ms < 24 * 3600000 ? 'verde' : ms < 3 * 86400000 ? 'ambar' : 'muted';
               return (

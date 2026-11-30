@@ -5,7 +5,7 @@ import { Fiabilidad, NombreObjeto, Precio, PrecioMin, duracion, nombreObjeto, nu
 import { CASAS, type CasaId, type Objeto, type Resumen } from './tipos';
 import { Chispa, useChispas, type FilaChispa } from './Chispa';
 import Estrella from './Estrella';
-import { DetalleMovil, SelectorOrden, TarjetaMovil, useEsMovil } from './movil';
+import { DetalleMovil, SelectorOrden, TarjetaMovil, ThOrden, ordenarPor, useEsMovil, useEstadoOrden } from './movil';
 import { useSesion } from './contexto';
 import Ayuda from './Ayuda';
 import { ParaQueCelda } from './ParaQue';
@@ -84,7 +84,7 @@ export default function Mercado({ activo }: { activo: boolean }) {
   const movil = useEsMovil();
   const { vigilados } = useSesion();
   const [sinBasura, setSinBasura] = useState(false);
-  const [orden, setOrden] = useState<{ k: string; desc: boolean }>({ k: 'oroDia', desc: true });
+  const orden = useEstadoOrden(COLS.filter((c) => !c.sinOrden).map((c) => ({ k: c.k, desc: c.k === 'objeto' ? false : undefined })), 'oroDia');
   const [pagina, setPagina] = useState(0);
   const [verExtras, setVerExtras] = useState(false);
   const [extrasOn, setExtrasOn] = useState<Record<string, boolean>>({});
@@ -117,19 +117,10 @@ export default function Mercado({ activo }: { activo: boolean }) {
   const colsVisibles = COLS.filter((c) => !c.extra || extrasOn[c.k]);
   const colOrden = COLS.find((c) => c.k === orden.k) ?? COLS[0];
 
-  const ordenadas = useMemo(() => {
-    const f = colOrden.valor;
-    const dir = orden.desc ? -1 : 1;
-    const con = filtradas.map((r) => ({ r, v: f(r, datos.objetos.get(r.item), ahora) }));
-    con.sort((a, b) => {
-      if (a.v === null && b.v === null) return 0;
-      if (a.v === null) return 1;
-      if (b.v === null) return -1;
-      if (typeof a.v === 'string' || typeof b.v === 'string') return comparar(String(a.v), String(b.v)) * dir;
-      return (a.v - b.v) * dir;
-    });
-    return con.map((x) => x.r);
-  }, [filtradas, colOrden, orden.desc, datos, ahora]);
+  const ordenadas = useMemo(
+    () => ordenarPor(filtradas, (r) => colOrden.valor(r, datos.objetos.get(r.item), ahora), orden.desc),
+    [filtradas, colOrden, orden.desc, datos, ahora],
+  );
 
   const paginas = Math.max(1, Math.ceil(ordenadas.length / POR_PAGINA));
   const pag = Math.min(pagina, paginas - 1);
@@ -139,10 +130,11 @@ export default function Mercado({ activo }: { activo: boolean }) {
   const chispaDe = useChispas(casa, idsVisibles, activo);
 
   const cambia = <T,>(set: (v: T) => void) => (v: T) => { set(v); setPagina(0); };
-  const clicOrden = (k: string) => {
-    if (COLS.find((c) => c.k === k)?.sinOrden) return;
-    setOrden((o) => (o.k === k ? { k, desc: !o.desc } : { k, desc: k !== 'objeto' }));
-    setPagina(0);
+  const ordenPag = {
+    ...orden,
+    clic: (k: string) => { orden.clic(k); setPagina(0); },
+    elegir: (k: string) => { orden.elegir(k); setPagina(0); },
+    alternar: () => { orden.alternar(); setPagina(0); },
   };
 
   return (
@@ -199,8 +191,7 @@ export default function Mercado({ activo }: { activo: boolean }) {
       </div>
       {movil && (
         <SelectorOrden opciones={colsVisibles.filter((c) => !c.sinOrden)} k={orden.k} desc={orden.desc}
-          onCambio={(k) => { setOrden({ k, desc: k !== 'objeto' }); setPagina(0); }}
-          onDir={() => { setOrden((o) => ({ ...o, desc: !o.desc })); setPagina(0); }} />
+          onCambio={ordenPag.elegir} onDir={ordenPag.alternar} />
       )}
       {movil ? (
         <div>
@@ -229,9 +220,9 @@ export default function Mercado({ activo }: { activo: boolean }) {
           <thead>
             <tr>
               {colsVisibles.map((c) => (
-                <th key={c.k} title={c.ayuda ? undefined : tr(c.tip)} className={`${c.sinOrden ? '' : 'orden'} ${c.izq ? 'izq' : ''} ${orden.k === c.k ? 'activa' : ''}`} onClick={() => clicOrden(c.k)}>
-                  {tr(c.titulo)}{orden.k === c.k ? (orden.desc ? ' ▼' : ' ▲') : ''}{c.ayuda && <> <Ayuda t={c.ayuda} /></>}
-                </th>
+                <ThOrden key={c.k} o={ordenPag} k={c.sinOrden ? undefined : c.k} title={c.ayuda ? undefined : tr(c.tip)} className={c.izq ? 'izq' : ''} extra={c.ayuda && <> <Ayuda t={c.ayuda} /></>}>
+                  {tr(c.titulo)}
+                </ThOrden>
               ))}
             </tr>
           </thead>

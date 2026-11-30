@@ -6,6 +6,7 @@ import type { Orden, ParamsOrden, Vigilado } from './tipos';
 import Ordenes from './Ordenes';
 import FormOrden from './FormOrden';
 import Cabecera from './Cabecera';
+import { AperturaCtx } from './movil';
 import Mercado from './Mercado';
 import Inicio from './Inicio';
 import Oportunidades from './Oportunidades';
@@ -35,6 +36,13 @@ export default function App() {
   // Al cambiar el idioma, App se vuelve a pintar y con ella todo el árbol; los datos cargados (estado de App) no se tocan.
   useIdioma();
   const [ruta, setRuta] = useState<Ruta>(leerRuta);
+  // Cada vez que se entra en una pantalla que sigue montada oculta, sube su contador: sus tablas vuelven al orden por defecto.
+  const aperturasRef = useRef<{ pagina: string; n: Record<string, number> }>({ pagina: ruta.pagina, n: {} });
+  if (aperturasRef.current.pagina !== ruta.pagina) {
+    const n = aperturasRef.current.n;
+    aperturasRef.current = { pagina: ruta.pagina, n: { ...n, [ruta.pagina]: (n[ruta.pagina] ?? 0) + 1 } };
+  }
+  const aperturas = aperturasRef.current.n;
   const [datos, setDatos] = useState<Datos | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [cargando, setCargando] = useState(false);
@@ -193,9 +201,9 @@ export default function App() {
         {ctx && (
           <DatosCtx.Provider value={ctx}>
             {ruta.pagina === 'inicio' && <Inicio />}
-            <div hidden={ruta.pagina !== 'mercado'}><Mercado activo={ruta.pagina === 'mercado'} /></div>
-            <div hidden={ruta.pagina !== 'fabricar'}><Fabricar activo={ruta.pagina === 'fabricar'} /></div>
-            <div hidden={ruta.pagina !== 'oportunidades'}><Oportunidades /></div>
+            <div hidden={ruta.pagina !== 'mercado'}><AperturaCtx.Provider value={aperturas.mercado ?? 0}><Mercado activo={ruta.pagina === 'mercado'} /></AperturaCtx.Provider></div>
+            <div hidden={ruta.pagina !== 'fabricar'}><AperturaCtx.Provider value={aperturas.fabricar ?? 0}><Fabricar activo={ruta.pagina === 'fabricar'} /></AperturaCtx.Provider></div>
+            <div hidden={ruta.pagina !== 'oportunidades'}><AperturaCtx.Provider value={aperturas.oportunidades ?? 0}><Oportunidades /></AperturaCtx.Provider></div>
             {ruta.pagina === 'vigilados' && <Vigilados />}
             {ruta.pagina === 'objeto' && <PaginaObjeto id={ruta.id} />}
           </DatosCtx.Provider>

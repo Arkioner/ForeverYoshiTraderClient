@@ -3,8 +3,9 @@ import { filtrarTodas, rentabilidadTodas, resumenPorProfesion, type FilaTodas } 
 import { useDatosCtx } from './contexto';
 import { vendedorConfirmado } from './fabricar';
 import { T, comparar, tr, trx } from './i18n';
-import { Fiabilidad, NombreObjeto, Precio, num, ventasTxt } from './formato';
-import { DetalleMovil, TarjetaMovil, useEsMovil, useOrden } from './movil';
+import { Fiabilidad, NombreObjeto, Precio, nombreObjeto, num, ventasTxt } from './formato';
+import { nivelFiab, normalizar } from './calculos';
+import { DetalleMovil, TarjetaMovil, ThOrden, useEsMovil, useOrden } from './movil';
 import { cargarRecetas, vendedorTodas, type RecetaTodas } from './recetasTodas';
 import { CASAS } from './tipos';
 
@@ -44,12 +45,17 @@ export default function FabricarTodas() {
   const resumen = useMemo(() => resumenPorProfesion(sinProfesion), [sinProfesion]);
   const filtradas = useMemo(() => (profesion ? sinProfesion.filter((f) => f.receta.profesion === profesion) : sinProfesion), [sinProfesion, profesion]);
 
-  const { ordenados: filas, selector } = useOrden(filtradas, [
+  const { ordenados: filas, selector, orden } = useOrden(filtradas, [
     { k: 'oro', titulo: T('Oro/día prudente'), valor: (f: FilaTodas) => f.oroDia },
     { k: 'benef', titulo: T('Beneficio por unidad'), valor: (f: FilaTodas) => f.beneficio },
     { k: 'ventas', titulo: T('Ventas/día'), valor: (f: FilaTodas) => f.ventasDia },
     { k: 'coste', titulo: T('Coste por unidad'), valor: (f: FilaTodas) => f.costeUnidad, desc: false },
     { k: 'nivel', titulo: T('Nivel de profesión'), valor: (f: FilaTodas) => f.receta.skill, desc: false },
+    { k: 'producto', titulo: T('Producto'), valor: (f: FilaTodas) => normalizar(nombreObjeto(f.receta.producto, datos.objetos.get(f.receta.producto))), desc: false },
+    { k: 'profesion', titulo: T('Profesión'), valor: (f: FilaTodas) => tr(f.receta.profesion).toLowerCase(), desc: false },
+    { k: 'casa', titulo: T('Vender en'), valor: (f: FilaTodas) => CASAS[f.casa].nombre, desc: false },
+    { k: 'neto', titulo: T('Neto por unidad'), valor: (f: FilaTodas) => f.neto },
+    { k: 'fiab', titulo: T('Fiabilidad'), valor: (f: FilaTodas) => nivelFiab(f.producto) },
   ], 'oro');
 
   const paginas = Math.max(1, Math.ceil(filas.length / POR_PAGINA));
@@ -140,15 +146,15 @@ export default function FabricarTodas() {
           <table>
             <thead>
               <tr>
-                <th className="izq">{tr('Producto')}</th>
-                <th className="izq" title={tr('Profesión y nivel de profesión que pide la receta.')}>{tr('Profesión')}</th>
-                <th title={tr('Lo que cuestan los materiales por unidad fabricada (con el correo de lo que viene de la otra casa).')}>{tr('Coste/u')}</th>
-                <th className="izq" title={tr('Casa donde sale más oro al día.')}>{tr('Vender en')}</th>
-                <th title={tr('Precio de venta prudente (el menor entre el mínimo actual y el precio medio de venta) menos la comisión de la casa.')}>{tr('Neto/u')}</th>
-                <th title={tr('Neto menos coste por unidad.')}>{tr('Beneficio/u')}</th>
-                <th title={tr('Unidades que se venden de media cada día.')}>{tr('Ventas/día')}</th>
-                <th title={tr('Beneficio por unidad × el 25 % de las ventas diarias.')}>{tr('Oro/día prudente')}</th>
-                <th>{tr('Fiabilidad')}</th>
+                <ThOrden o={orden} k="producto" className="izq">{tr('Producto')}</ThOrden>
+                <ThOrden o={orden} k="profesion" className="izq" title={tr('Profesión y nivel de profesión que pide la receta.')}>{tr('Profesión')}</ThOrden>
+                <ThOrden o={orden} k="coste" title={tr('Lo que cuestan los materiales por unidad fabricada (con el correo de lo que viene de la otra casa).')}>{tr('Coste/u')}</ThOrden>
+                <ThOrden o={orden} k="casa" className="izq" title={tr('Casa donde sale más oro al día.')}>{tr('Vender en')}</ThOrden>
+                <ThOrden o={orden} k="neto" title={tr('Precio de venta prudente (el menor entre el mínimo actual y el precio medio de venta) menos la comisión de la casa.')}>{tr('Neto/u')}</ThOrden>
+                <ThOrden o={orden} k="benef" title={tr('Neto menos coste por unidad.')}>{tr('Beneficio/u')}</ThOrden>
+                <ThOrden o={orden} k="ventas" title={tr('Unidades que se venden de media cada día.')}>{tr('Ventas/día')}</ThOrden>
+                <ThOrden o={orden} k="oro" title={tr('Beneficio por unidad × el 25 % de las ventas diarias.')}>{tr('Oro/día prudente')}</ThOrden>
+                <ThOrden o={orden} k="fiab">{tr('Fiabilidad')}</ThOrden>
               </tr>
             </thead>
             <tbody>

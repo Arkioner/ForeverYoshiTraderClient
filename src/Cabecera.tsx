@@ -6,6 +6,7 @@ import { Precio, duracion, fechaLarga, nombreObjeto, num } from './formato';
 import SelectorIdioma from './SelectorIdioma';
 import { alertasQueSaltan, claseEdad, estadoDatos } from './calculos';
 import { T, tr, trx } from './i18n';
+import { ThOrden, useOrden } from './movil';
 
 const PESTANAS = [
   ['inicio', T('Inicio')],
@@ -73,6 +74,47 @@ function Campana({ datos, ahora }: { datos: Datos; ahora: number }) {
   );
 }
 
+type FilaFuente = NonNullable<Datos['fuentes']>[number];
+
+function TablaFuentes({ filas, ahora }: { filas: FilaFuente[]; ahora: number }) {
+  const { ordenados: ordenadas, orden } = useOrden(filas, [
+    { k: 'fuente', titulo: T('Fuente'), valor: (f: FilaFuente) => `${f.origen} ${f.quien} ${f.detalle ?? ''}`.toLowerCase(), desc: false },
+    { k: 'ultima', titulo: T('Última actualización'), valor: (f: FilaFuente) => new Date(f.ultima).getTime() },
+    { k: 'objetos', titulo: T('Objetos'), valor: (f: FilaFuente) => f.objetos },
+    { k: 'subastas', titulo: T('Subastas'), valor: (f: FilaFuente) => f.subastas },
+  ], '');
+  return (
+    <table>
+      <thead>
+        <tr>
+        <ThOrden o={orden} k="fuente">{tr('Fuente')}</ThOrden>
+        <ThOrden o={orden} k="ultima">{tr('Última actualización')}</ThOrden>
+        <ThOrden o={orden} k="objetos" className="num">{tr('Objetos')}</ThOrden>
+        <ThOrden o={orden} k="subastas" className="num">{tr('Subastas')}</ThOrden>
+      </tr>
+      </thead>
+      <tbody>
+        {ordenadas.map((f, i) => {
+          const t = new Date(f.ultima).getTime();
+          return (
+            <tr key={i}>
+              <td>
+                <span className={`etiqueta-origen ${f.origen}`}>{f.origen === 'api' ? 'API' : tr('Juego')}</span>{' '}
+                {f.quien} <span className="muted">{f.detalle}</span>
+              </td>
+              <td title={fechaLarga(t)}>
+                <span className={`punto ${claseEdad(ahora - t)}`} /> {tr('hace {t}', { t: duracion(ahora - t) })}
+              </td>
+              <td className="num">{num(f.objetos, 0)}</td>
+              <td className="num">{f.subastas === null ? '—' : num(f.subastas, 0)}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
 function CasaFuentes({ id, ms, datos, ahora }: { id: number; ms: number; datos: Datos; ahora: number }) {
   const [abierto, setAbierto] = useState(false);
   const raiz = useRef<HTMLSpanElement>(null);
@@ -117,29 +159,7 @@ function CasaFuentes({ id, ms, datos, ahora }: { id: number; ms: number; datos: 
           ) : filas.length === 0 ? (
             <p className="muted">{tr('Sin fuentes registradas.')}</p>
           ) : (
-            <table>
-              <thead>
-                <tr><th>{tr('Fuente')}</th><th>{tr('Última actualización')}</th><th className="num">{tr('Objetos')}</th><th className="num">{tr('Subastas')}</th></tr>
-              </thead>
-              <tbody>
-                {filas.map((f, i) => {
-                  const t = new Date(f.ultima).getTime();
-                  return (
-                    <tr key={i}>
-                      <td>
-                        <span className={`etiqueta-origen ${f.origen}`}>{f.origen === 'api' ? 'API' : tr('Juego')}</span>{' '}
-                        {f.quien} <span className="muted">{f.detalle}</span>
-                      </td>
-                      <td title={fechaLarga(t)}>
-                        <span className={`punto ${claseEdad(ahora - t)}`} /> {tr('hace {t}', { t: duracion(ahora - t) })}
-                      </td>
-                      <td className="num">{num(f.objetos, 0)}</td>
-                      <td className="num">{f.subastas === null ? '—' : num(f.subastas, 0)}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+            <TablaFuentes filas={filas} ahora={ahora} />
           )}
           <p className="muted fuentes-pie">{tr('La API de Blizzard publica una foto cada hora. Los escaneos del juego los sube el programa del PC de cada jugador.')}</p>
         </div>

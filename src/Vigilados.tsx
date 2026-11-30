@@ -6,7 +6,7 @@ import FormVigilar from './FormVigilar';
 import { NombreObjeto, Precio, PrecioMin, nombreObjeto } from './formato';
 import { CASAS, type Vigilado } from './tipos';
 import { T, comparar, tr } from './i18n';
-import { DetalleMovil, TarjetaMovil, useEsMovil, useOrden } from './movil';
+import { DetalleMovil, TarjetaMovil, ThOrden, useEsMovil, useOrden } from './movil';
 
 export default function Vigilados() {
   const { datos } = useDatosCtx();
@@ -23,9 +23,13 @@ export default function Vigilados() {
     .map((v) => estadoVigilado(v, datos.porCasa))
     .sort((a, b) => comparar(nombre(a.v.item), nombre(b.v.item)));
   const movil = useEsMovil();
-  const { ordenados: filas, selector } = useOrden(base, [
+  const { ordenados: filas, selector, orden } = useOrden(base, [
     { k: 'estado', titulo: T('Las que saltan primero'), valor: (e: EstadoVigilado) => Number(e.salta) },
     { k: 'nombre', titulo: T('Nombre'), valor: (e: EstadoVigilado) => nombre(e.v.item).toLowerCase(), desc: false },
+    { k: 'c113', titulo: CASAS[113].nombre, valor: (e: EstadoVigilado) => datos.porCasa.get(113)?.get(e.v.item)?.precio_min ?? null, desc: false },
+    { k: 'c116', titulo: CASAS[116].nombre, valor: (e: EstadoVigilado) => datos.porCasa.get(116)?.get(e.v.item)?.precio_min ?? null, desc: false },
+    { k: 'objetivo', titulo: T('Objetivo'), valor: (e: EstadoVigilado) => e.v.precio },
+    { k: 'nota', titulo: T('Nota'), valor: (e: EstadoVigilado) => (e.v.nota ? e.v.nota.toLowerCase() : null), desc: false },
   ], 'estado');
 
   return (
@@ -61,12 +65,12 @@ export default function Vigilados() {
         <table className="sinclic">
           <thead>
             <tr>
-              <th className="izq">{tr('Objeto')}</th>
-              <th>{CASAS[113].nombre}</th>
-              <th>{CASAS[116].nombre}</th>
-              <th className="izq">{tr('Objetivo')}</th>
-              <th className="izq">{tr('Estado')}</th>
-              <th className="izq">{tr('Nota')}</th>
+              <ThOrden o={orden} k="nombre" className="izq">{tr('Objeto')}</ThOrden>
+              <ThOrden o={orden} k="c113">{CASAS[113].nombre}</ThOrden>
+              <ThOrden o={orden} k="c116">{CASAS[116].nombre}</ThOrden>
+              <ThOrden o={orden} k="objetivo" className="izq">{tr('Objetivo')}</ThOrden>
+              <ThOrden o={orden} k="estado" className="izq">{tr('Estado')}</ThOrden>
+              <ThOrden o={orden} k="nota" className="izq">{tr('Nota')}</ThOrden>
               <th></th>
             </tr>
           </thead>

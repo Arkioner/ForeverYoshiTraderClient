@@ -1,12 +1,14 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import type { Mercado, Receta } from './fabricar';
 import { costeMaterial } from './fabricar';
-import { Precio, ventasTxt, num } from './formato';
+import { Precio, ventasTxt, num, nombreObjeto } from './formato';
+import { normalizar } from './calculos';
+import { ThOrden, useOrden } from './movil';
 import { guardarLS, leerLS } from './almacen';
-import { tr, trx } from './i18n';
+import { T, tr, trx } from './i18n';
 import { EnlaceObjeto } from './PantallaFabricar';
 import { planSubida } from './subir';
-import { candidatasSubida } from './subirDatos';
+import { candidatasSubida, esDeInstructor } from './subirDatos';
 import type { Objeto } from './tipos';
 
 export interface PropsSubir {
@@ -33,7 +35,7 @@ const TOPE = 300;
 export default function PanelSubir(p: PropsSubir) {
   const porDefecto = p.maximo && p.maximo > p.nivel ? p.maximo : Math.min(TOPE, p.nivel + 25);
   const [txt, setTxt] = useState('');
-  const [contarNo, setContarNo] = useState(true);
+  const [contarNo, setContarNo] = useState(false);
   const [diasTxt, setDiasTxt] = useState(() => leerLS('fyt.fab.diasVenta', '7'));
   const dias = Math.max(1, Math.min(60, Math.floor(Number(diasTxt) || 7)));
   const cambiarDias = (v: string) => { setDiasTxt(v); guardarLS('fyt.fab.diasVenta', v); };
@@ -55,6 +57,27 @@ export default function PanelSubir(p: PropsSubir) {
   const aComprar = compra.reduce((s, x) => s + (x.coste ?? 0) * x.comprar, 0);
   const yaTienes = compra.reduce((s, x) => s + (x.coste ?? 0) * x.tienes, 0);
   const llegas = plan.atasco ?? plan.objetivo;
+  type Tramo = (typeof plan.tramos)[number];
+  type Mat = (typeof compra)[number];
+  const nombre = (id: number) => normalizar(nombreObjeto(id, p.objetos.get(id)));
+  // Por defecto, el orden del plan (por niveles) y el de la compra (de más a menos caro); al ordenar se cambian solo en pantalla.
+  const { ordenados: tramos, orden: ordenTramos } = useOrden(plan.tramos, [
+    { k: 'niveles', titulo: T('Niveles'), valor: (t: Tramo) => t.desde, desc: false },
+    { k: 'receta', titulo: T('Receta'), valor: (t: Tramo) => nombre(t.cand.receta.producto), desc: false },
+    { k: 'fabricar', titulo: T('Fabricar'), valor: (t: Tramo) => t.nveces },
+    { k: 'materiales', titulo: T('Materiales'), valor: (t: Tramo) => t.coste },
+    { k: 'recuperas', titulo: T('Recuperas'), valor: (t: Tramo) => t.recupera },
+    { k: 'neto', titulo: T('Neto'), valor: (t: Tramo) => t.neto },
+    { k: 'punto', titulo: T('Coste/punto'), valor: (t: Tramo) => t.netoPunto },
+  ], '');
+  const { ordenados: compraOrd, orden: ordenCompra } = useOrden(compra, [
+    { k: 'material', titulo: T('Material'), valor: (m: Mat) => nombre(m.id), desc: false },
+    { k: 'necesito', titulo: T('Necesito'), valor: (m: Mat) => m.n },
+    { k: 'tengo', titulo: T('Tengo'), valor: (m: Mat) => m.tienes },
+    { k: 'comprar', titulo: T('Comprar'), valor: (m: Mat) => m.comprar },
+    { k: 'precio', titulo: T('Precio/u'), valor: (m: Mat) => m.coste },
+    { k: 'coste', titulo: T('Coste'), valor: (m: Mat) => (m.coste === null ? null : m.coste * m.comprar) },
+  ], '');
 
   return (
     <div className="tarjeta plan">
@@ -71,7 +94,7 @@ export default function PanelSubir(p: PropsSubir) {
         </label>
         <label className="check">
           <input type="checkbox" checked={contarNo} onChange={(e) => setContarNo(e.target.checked)} />
-          {tr('Contar recetas que aún no tengo (sumando lo que cuesta aprenderlas)')}
+          {tr('Incluir también patrones (vendedor, subasta o drop)')}
         </label>
         <span>{p.actualizar}</span>
       </div>
@@ -79,7 +102,7 @@ export default function PanelSubir(p: PropsSubir) {
         <p className="ambar">{tr('Tu tope actual es {n}: para pasar de ahí tendrás que aprender el siguiente rango de la profesión.', { n: p.maximo })}</p>
       )}
       {plan.atasco !== null && (
-        <p className="neg">{tr('Atascado en el nivel {n}: ninguna receta {sabida} da puntos a ese nivel (con los precios actuales). El plan llega hasta ahí.', { n: plan.atasco, sabida: contarNo ? tr('conocida ni aprendible') : tr('que conozcas') })}</p>
+        <p className="neg">{tr('Atascado en el nivel {n}: ninguna receta {sabida} da puntos a ese nivel (con los precios actuales). El plan llega hasta ahí.', { n: plan.atasco, sabida: contarNo ? tr('conocida ni aprendible') : tr('que conozcas ni se aprenda en el instructor') })}</p>
       )}
       {plan.tramos.length === 0 ? (
         <p className="muted">{tr('No hay ninguna receta que dé puntos desde el nivel {n}.', { n: p.nivel })}</p>
@@ -97,17 +120,17 @@ export default function PanelSubir(p: PropsSubir) {
             <table className="sinclic">
               <thead>
                 <tr>
-                  <th>{tr('Niveles')}</th>
-                  <th className="izq">{tr('Receta')}</th>
-                  <th title={tr('Fabricaciones esperadas (redondeadas hacia arriba) para cubrir todos los niveles del tramo.')}>{tr('Fabricar')}</th>
-                  <th>{tr('Materiales')}</th>
-                  <th title={tr('Lo que sacas vendiendo lo fabricado: venta neta en subasta (si se vende) o precio de vendedor, lo mayor.')}>{tr('Recuperas')}</th>
-                  <th>{tr('Neto')}</th>
-                  <th title={tr('Coste neto por nivel subido en el tramo.')}>{tr('Coste/punto')}</th>
+                  <ThOrden o={ordenTramos} k="niveles">{tr('Niveles')}</ThOrden>
+                  <ThOrden o={ordenTramos} k="receta" className="izq">{tr('Receta')}</ThOrden>
+                  <ThOrden o={ordenTramos} k="fabricar" title={tr('Fabricaciones esperadas (redondeadas hacia arriba) para cubrir todos los niveles del tramo.')}>{tr('Fabricar')}</ThOrden>
+                  <ThOrden o={ordenTramos} k="materiales">{tr('Materiales')}</ThOrden>
+                  <ThOrden o={ordenTramos} k="recuperas" title={tr('Lo que sacas vendiendo lo fabricado: venta neta en subasta (si se vende) o precio de vendedor, lo mayor.')}>{tr('Recuperas')}</ThOrden>
+                  <ThOrden o={ordenTramos} k="neto">{tr('Neto')}</ThOrden>
+                  <ThOrden o={ordenTramos} k="punto" title={tr('Coste neto por nivel subido en el tramo.')}>{tr('Coste/punto')}</ThOrden>
                 </tr>
               </thead>
               <tbody>
-                {plan.tramos.map((t) => {
+                {tramos.map((t) => {
                   const r = t.cand.receta;
                   return (
                     <tr key={`${r.hechizo}-${t.desde}`}>
@@ -115,7 +138,9 @@ export default function PanelSubir(p: PropsSubir) {
                       <td className="izq">
                         <EnlaceObjeto id={r.producto} objeto={p.objetos.get(r.producto)} />
                         {r.cantidad > 1 && <span className="muted"> ×{r.cantidad}</span>}
-                        {t.aprender > 0 && <span className="ambar"> · {tr('aprender')} <Precio v={Math.round(t.aprender)} /></span>}
+                        {t.aprender > 0 && (esDeInstructor(r)
+                          ? <span className="instructor"> · {tr('aprender en el instructor')} · <Precio v={Math.round(t.aprender)} /></span>
+                          : <span className="ambar"> · {tr('aprender')} <Precio v={Math.round(t.aprender)} /></span>)}
                         {t.cand.aprender !== null && t.aprender === 0 && <span className="muted"> · {tr('ya aprendida arriba')}</span>}
 
                       </td>
@@ -144,16 +169,16 @@ export default function PanelSubir(p: PropsSubir) {
             <table className="sinclic">
               <thead>
                 <tr>
-                  <th className="izq">{tr('Material')}</th>
-                  <th>{tr('Necesito')}</th>
-                  {p.existencias && <th>{tr('Tengo')}</th>}
-                  <th>{tr('Comprar')}</th>
-                  <th>{tr('Precio/u')}</th>
-                  <th>{tr('Coste')}</th>
+                  <ThOrden o={ordenCompra} k="material" className="izq">{tr('Material')}</ThOrden>
+                  <ThOrden o={ordenCompra} k="necesito">{tr('Necesito')}</ThOrden>
+                  {p.existencias && <ThOrden o={ordenCompra} k="tengo">{tr('Tengo')}</ThOrden>}
+                  <ThOrden o={ordenCompra} k="comprar">{tr('Comprar')}</ThOrden>
+                  <ThOrden o={ordenCompra} k="precio">{tr('Precio/u')}</ThOrden>
+                  <ThOrden o={ordenCompra} k="coste">{tr('Coste')}</ThOrden>
                 </tr>
               </thead>
               <tbody>
-                {compra.map((m) => (
+                {compraOrd.map((m) => (
                   <tr key={m.id}>
                     <td className="izq"><EnlaceObjeto id={m.id} objeto={p.objetos.get(m.id)} /></td>
                     <td>{num(m.n)}</td>

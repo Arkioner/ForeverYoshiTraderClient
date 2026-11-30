@@ -11,6 +11,9 @@ La web y el addon están en español e inglés.
 
 ## Funciones
 
+### Tablas
+- **Tablas ordenables:** en escritorio, clicando la cabecera de una columna se ordena la tabla (1.º clic: números de mayor a menor, texto de A a Z; 2.º clic invierte; flecha ▲/▼ en la activa; accesible con teclado). Al abrir la pantalla siempre vuelve al orden por defecto: no se recuerda la elección. En móvil, el selector "Ordenar por" comparte ese mismo estado.
+
 ### Mercado y precios
 - **Inicio:** resumen del día, la mejor poción para hoy ordenada por beneficio total, favoritos y minigráficos de 24 h.
 - **Mercado:** todos los objetos de las dos casas, con precio mínimo, p25, mediana, unidades en venta y ventas al día. En móvil se ve como tarjetas.
@@ -35,7 +38,7 @@ La web y el addon están en español e inglés.
   - El modo "Dar salida a lo que tengo" te dice qué hacer con lo que ya tienes (solo las existencias detectadas por el addon).
 - **Qué receta aprender:** lo que ganarías con las recetas que aún no sabes (según el juego), lo que cuesta aprenderla y en cuántos días se paga sola.
 - **Alquimia y Peletería:** eliges profesión y personaje; la web lee su nivel y sus recetas aprendidas del juego (por defecto, el de mayor nivel). Si aún no hay lectura, avisa de abrir la ventana de la profesión en el juego (Beneficio usa nivel 300; Subir no se muestra).
-  - **Subir:** con un nivel objetivo, el camino más barato nivel a nivel, agrupado en tramos, con la lista de la compra. Solo cuenta vender en subasta lo que el mercado absorbe en los días que indiques (el resto, al vendedor); sin transmutaciones.
+  - **Subir:** con un nivel objetivo, el camino más barato nivel a nivel, agrupado en tramos, con la lista de la compra. Solo cuenta vender en subasta lo que el mercado absorbe en los días que indiques (el resto, al vendedor); sin transmutaciones. Las recetas que faltan y se aprenden en un instructor normal entran siempre (con su coste, marcadas "aprender en el instructor"); las de patrón (vendedor, subasta o drop) solo con la casilla "Incluir también patrones".
   - **Beneficio:** las recetas rentables y el plan de hoy.
 
 ### Oportunidades

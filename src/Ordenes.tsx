@@ -9,7 +9,7 @@ import { oroComprometido } from './calculos';
 import { AvisoOrden, useAvisosCompetencia } from './AvisosCompetencia';
 import type { AvisoCompetencia } from './competencia';
 import { T, nombreObjeto as nombreIdioma, tr, trx } from './i18n';
-import { DetalleMovil, TarjetaMovil, useEsMovil, useOrden } from './movil';
+import { DetalleMovil, TarjetaMovil, ThOrden, useEsMovil, useOrden } from './movil';
 
 function Ahora({ o, datos }: { o: Orden; datos: Datos | null }) {
   const r = datos?.porCasa.get(o.casa)?.get(o.item);
@@ -40,12 +40,17 @@ interface TablaProps {
 function Tabla({ ordenes: lista, datos, ahora, activas, onCambio, onEditar, hechas, avisos }: TablaProps) {
   const movil = useEsMovil();
   const hecha = (o: Orden) => hechas.get(o.id) ?? o.hecha;
-  const { ordenados: ordenes, selector } = useOrden(lista, [
+  const { ordenados: ordenes, selector, orden } = useOrden(lista, [
     { k: 'creada', titulo: T('Más recientes'), valor: (o: Orden) => new Date(o.creada).getTime() },
     { k: 'caduca', titulo: T('Caducan antes'), valor: (o: Orden) => new Date(o.caduca).getTime(), desc: false },
     { k: 'precio', titulo: T('Precio límite'), valor: (o: Orden) => o.precio },
     { k: 'pendiente', titulo: T('Unidades pendientes'), valor: (o: Orden) => o.cantidad - hecha(o) },
     { k: 'objeto', titulo: T('Nombre'), valor: (o: Orden) => (nombreIdioma(datos?.objetos.get(o.item)) ?? tr('Objeto #{id}', { id: o.item })).toLowerCase(), desc: false },
+    { k: 'casa', titulo: T('Casa'), valor: (o: Orden) => CASAS[o.casa].nombre, desc: false },
+    { k: 'lado', titulo: T('Operación'), valor: (o: Orden) => (o.lado === 'comprar' ? tr('Compro') : tr('Vendo')), desc: false },
+    { k: 'cantidad', titulo: T('Cantidad'), valor: (o: Orden) => o.cantidad },
+    { k: 'oroMax', titulo: T('Tope de oro'), valor: (o: Orden) => o.oro_max || null },
+    { k: 'ahora', titulo: T('Precio ahora'), valor: (o: Orden) => datos?.porCasa.get(o.casa)?.get(o.item)?.precio_min ?? null },
   ], 'creada');
   if (movil) {
     return (
@@ -85,14 +90,14 @@ function Tabla({ ordenes: lista, datos, ahora, activas, onCambio, onEditar, hech
       <table className="sinclic">
         <thead>
           <tr>
-            <th className="izq">{tr('Objeto')}</th>
-            <th className="izq">{tr('Casa')}</th>
-            <th className="izq">{tr('Operación')}</th>
-            <th title={tr('Comprar: máximo por unidad. Vender: mínimo por unidad.')}>{tr('Precio límite')}</th>
-            <th title={tr('Unidades que el buzón del juego dice que ya se han comprado o vendido de esta orden (dentro de tu precio límite) y unidades pedidas.')}>{tr('Cantidad')}</th>
-            <th title={tr('Gasto total máximo de la orden de compra.')}>{tr('Tope de oro')}</th>
-            <th title={tr('Precio mínimo actual de esa casa. Ámbar: el mercado se ha movido fuera de tu límite.')}>{tr('Precio ahora')}</th>
-            <th>{tr('Caduca')}</th>
+            <ThOrden o={orden} k="objeto" className="izq">{tr('Objeto')}</ThOrden>
+            <ThOrden o={orden} k="casa" className="izq">{tr('Casa')}</ThOrden>
+            <ThOrden o={orden} k="lado" className="izq">{tr('Operación')}</ThOrden>
+            <ThOrden o={orden} k="precio" title={tr('Comprar: máximo por unidad. Vender: mínimo por unidad.')}>{tr('Precio límite')}</ThOrden>
+            <ThOrden o={orden} k="cantidad" title={tr('Unidades que el buzón del juego dice que ya se han comprado o vendido de esta orden (dentro de tu precio límite) y unidades pedidas.')}>{tr('Cantidad')}</ThOrden>
+            <ThOrden o={orden} k="oroMax" title={tr('Gasto total máximo de la orden de compra.')}>{tr('Tope de oro')}</ThOrden>
+            <ThOrden o={orden} k="ahora" title={tr('Precio mínimo actual de esa casa. Ámbar: el mercado se ha movido fuera de tu límite.')}>{tr('Precio ahora')}</ThOrden>
+            <ThOrden o={orden} k="caduca">{tr('Caduca')}</ThOrden>
             <th className="izq">{activas ? tr('Acciones') : tr('Estado')}</th>
           </tr>
         </thead>

@@ -2,8 +2,8 @@ import { useMemo, useState, type ReactNode } from 'react';
 import Ayuda from './Ayuda';
 import type { Datos } from './datos';
 import { NombreObjeto, Precio, horaMadrid, num } from './formato';
-import { nombreObjeto as nombreIdioma, tr, trx } from './i18n';
-import { DetalleMovil, useEsMovil } from './movil';
+import { T, nombreObjeto as nombreIdioma, tr, trx } from './i18n';
+import { DetalleMovil, ThOrden, useEsMovil, useOrden } from './movil';
 import { resumirTanda, fraseTanda, type Asignacion, type FilaMat, type FilaProducto, type OpTanda, type ResumenTanda, type Tanda } from './tandas';
 import { borrarTanda, cerrarTanda, renombrarTanda } from './tandasDatos';
 import type { Buzon } from './tipos';
@@ -57,8 +57,20 @@ function Desv({ v, sube }: { v: number | null; sube: 'bien' | 'mal' }) {
   return <span className={r === 0 ? 'muted' : bien ? 'pos' : 'neg'}>{r > 0 ? '+' : ''}{r} %</span>;
 }
 
+const nombreDe = (datos: Datos | null, item: number) => (nombreIdioma(datos?.objetos.get(item)) ?? tr('Objeto #{id}', { id: item })).toLowerCase();
+
 function TablaProductos({ filas, datos }: { filas: FilaProducto[]; datos: Datos | null }) {
   const movil = useEsMovil();
+  const { ordenados, orden } = useOrden(filas, [
+    { k: 'producto', titulo: T('Producto'), valor: (p: FilaProducto) => nombreDe(datos, p.item), desc: false },
+    { k: 'previstas', titulo: T('Previstas'), valor: (p: FilaProducto) => p.previstas },
+    { k: 'vendidas', titulo: T('Vendidas'), valor: (p: FilaProducto) => p.vendidas },
+    { k: 'pendientes', titulo: T('Pendientes'), valor: (p: FilaProducto) => p.pendientes },
+    { k: 'previsto', titulo: T('Precio previsto'), valor: (p: FilaProducto) => p.precioPrevisto },
+    { k: 'real', titulo: T('Precio medio real'), valor: (p: FilaProducto) => p.precioReal },
+    { k: 'diferencia', titulo: T('Diferencia'), valor: (p: FilaProducto) => p.desv },
+    { k: 'caducadas', titulo: T('Caducadas / canceladas'), valor: (p: FilaProducto) => p.caducadas },
+  ], '');
   if (filas.length === 0) return null;
   return (
     <>
@@ -79,11 +91,17 @@ function TablaProductos({ filas, datos }: { filas: FilaProducto[]; datos: Datos 
         <div className="tabla-caja">
           <table className="sinclic">
             <thead><tr>
-              <th className="izq">{tr('Producto')}</th><th>{tr('Previstas')}</th><th>{tr('Vendidas')}</th><th>{tr('Pendientes')}</th>
-              <th>{tr('Precio previsto')}</th><th>{tr('Precio medio real')}</th><th>{tr('Diferencia')}</th><th>{tr('Caducadas / canceladas')}</th>
+              <ThOrden o={orden} k="producto" className="izq">{tr('Producto')}</ThOrden>
+              <ThOrden o={orden} k="previstas">{tr('Previstas')}</ThOrden>
+              <ThOrden o={orden} k="vendidas">{tr('Vendidas')}</ThOrden>
+              <ThOrden o={orden} k="pendientes">{tr('Pendientes')}</ThOrden>
+              <ThOrden o={orden} k="previsto">{tr('Precio previsto')}</ThOrden>
+              <ThOrden o={orden} k="real">{tr('Precio medio real')}</ThOrden>
+              <ThOrden o={orden} k="diferencia">{tr('Diferencia')}</ThOrden>
+              <ThOrden o={orden} k="caducadas">{tr('Caducadas / canceladas')}</ThOrden>
             </tr></thead>
             <tbody>
-              {filas.map((p) => (
+              {ordenados.map((p) => (
                 <tr key={p.item}>
                   <td className="izq"><NombreObjeto id={p.item} objeto={datos?.objetos.get(p.item)} /></td>
                   <td>{num(p.previstas)}</td><td>{num(p.vendidas)}{p.alVendedor > 0 && <span className="muted" title={tr('Unidades vendidas al vendedor (NPC)')}> ({num(p.alVendedor)} {tr('al vendedor')})</span>}</td><td>{num(p.pendientes)}</td>
@@ -103,7 +121,13 @@ function TablaProductos({ filas, datos }: { filas: FilaProducto[]; datos: Datos 
 
 function TablaMateriales({ filas, datos }: { filas: FilaMat[]; datos: Datos | null }) {
   const movil = useEsMovil();
-  const f = filas.filter((m) => m.prevComprar > 0 || m.comprado > 0);
+  const f0 = useMemo(() => filas.filter((m) => m.prevComprar > 0 || m.comprado > 0), [filas]);
+  const { ordenados: f, orden } = useOrden(f0, [
+    { k: 'material', titulo: T('Material'), valor: (m: FilaMat) => nombreDe(datos, m.item), desc: false },
+    { k: 'previsto', titulo: T('Previsto comprar'), valor: (m: FilaMat) => m.prevComprar },
+    { k: 'comprado', titulo: T('Comprado'), valor: (m: FilaMat) => m.comprado },
+    { k: 'diferencia', titulo: T('Diferencia'), valor: (m: FilaMat) => m.desv },
+  ], '');
   if (f.length === 0) return null;
   const prev = (m: FilaMat) => <>{num(m.prevComprar)} × <Precio v={Math.round(m.prevPrecio)} /></>;
   const real = (m: FilaMat) => (m.comprado > 0 && m.precioReal !== null ? <>{num(m.comprado)} × <Precio v={Math.round(m.precioReal)} /></> : <span className="muted">-</span>);
@@ -121,7 +145,12 @@ function TablaMateriales({ filas, datos }: { filas: FilaMat[]; datos: Datos | nu
       )) : (
         <div className="tabla-caja">
           <table className="sinclic">
-            <thead><tr><th className="izq">{tr('Material')}</th><th>{tr('Previsto comprar')}</th><th>{tr('Comprado')}</th><th>{tr('Diferencia')}</th></tr></thead>
+            <thead><tr>
+              <ThOrden o={orden} k="material" className="izq">{tr('Material')}</ThOrden>
+              <ThOrden o={orden} k="previsto">{tr('Previsto comprar')}</ThOrden>
+              <ThOrden o={orden} k="comprado">{tr('Comprado')}</ThOrden>
+              <ThOrden o={orden} k="diferencia">{tr('Diferencia')}</ThOrden>
+            </tr></thead>
             <tbody>
               {f.map((m) => (
                 <tr key={m.item}>

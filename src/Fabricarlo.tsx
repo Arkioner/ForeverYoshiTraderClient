@@ -7,6 +7,8 @@ import { CASAS, CASA_IDS, type CasaId } from './tipos';
 import { costeCadena, TRANSMUTACIONES, type ContextoCadena, type MatCadena } from './cadena';
 import { cargarRecetas, costeReceta, recetasQueProducen, recetasQueUsan, vendedorTodas, type RecetaTodas } from './recetasTodas';
 import { T, tr, trx } from './i18n';
+import { ThOrden, useOrden } from './movil';
+import { normalizar } from './calculos';
 
 const LINEA_ALQUIMIA = 171;
 const MAX_USA = 30;
@@ -80,6 +82,20 @@ function RecetaCard({ r }: { r: RecetaTodas }) {
     const neta = pm === null ? null : pm * (1 - CASAS[k].comision);
     return { casa: k as CasaId, pm, coste, neta, beneficio: neta === null || c.incompleto ? null : neta - coste };
   });
+  type MatFila = (typeof c.mats)[number];
+  const { ordenados: matsOrd, orden: ordenMats } = useOrden(c.mats, [
+    { k: 'material', titulo: T('Material'), valor: (m: MatFila) => normalizar(nombreObjeto(m.id, datos.objetos.get(m.id))), desc: false },
+    { k: 'cant', titulo: T('Cant.'), valor: (m: MatFila) => m.n },
+    { k: 'precio', titulo: T('Precio u.'), valor: (m: MatFila) => m.coste?.precio ?? null },
+    { k: 'subtotal', titulo: T('Subtotal'), valor: (m: MatFila) => (m.coste ? m.coste.precio * m.n : null) },
+  ], '');
+  type CasaFila = (typeof casas)[number];
+  const { ordenados: casasOrd, orden: ordenCasas } = useOrden(casas, [
+    { k: 'casa', titulo: T('Venderlo en'), valor: (x: CasaFila) => CASAS[x.casa].nombre, desc: false },
+    { k: 'min', titulo: T('Mín'), valor: (x: CasaFila) => x.pm },
+    { k: 'neto', titulo: T('Neto'), valor: (x: CasaFila) => x.neta },
+    { k: 'benef', titulo: T('Benef./u'), valor: (x: CasaFila) => x.beneficio },
+  ], '');
   const hecho = casas.filter((x) => x.pm !== null).sort((a, b) => a.pm! - b.pm!)[0];
   const masBarato = hecho && !c.incompleto && c.porUnidad > hecho.pm!;
 
@@ -100,10 +116,15 @@ function RecetaCard({ r }: { r: RecetaTodas }) {
       <div className="tabla-caja">
         <table className="sinclic">
           <thead>
-            <tr><th className="izq">{tr('Material')}</th><th>{tr('Cant.')}</th><th>{tr('Precio u.')}</th><th>{tr('Subtotal')}</th></tr>
+            <tr>
+              <ThOrden o={ordenMats} k="material" className="izq">{tr('Material')}</ThOrden>
+              <ThOrden o={ordenMats} k="cant">{tr('Cant.')}</ThOrden>
+              <ThOrden o={ordenMats} k="precio">{tr('Precio u.')}</ThOrden>
+              <ThOrden o={ordenMats} k="subtotal">{tr('Subtotal')}</ThOrden>
+            </tr>
           </thead>
           <tbody>
-            {c.mats.map((m) => (
+            {matsOrd.map((m) => (
               <tr key={m.id}>
                 <td className="izq" style={{ whiteSpace: 'normal' }}>
                   <a href={`#objeto/${m.id}`}><NombreObjeto id={m.id} objeto={datos.objetos.get(m.id)} /></a>
@@ -143,10 +164,15 @@ function RecetaCard({ r }: { r: RecetaTodas }) {
       <div className="tabla-caja">
         <table className="sinclic">
           <thead>
-            <tr><th className="izq">{tr('Venderlo en')}</th><th>{tr('Mín')}</th><th>{tr('Neto')}</th><th title={tr('Venta neta menos coste por unidad')}>{tr('Benef./u')}</th></tr>
+            <tr>
+              <ThOrden o={ordenCasas} k="casa" className="izq">{tr('Venderlo en')}</ThOrden>
+              <ThOrden o={ordenCasas} k="min">{tr('Mín')}</ThOrden>
+              <ThOrden o={ordenCasas} k="neto">{tr('Neto')}</ThOrden>
+              <ThOrden o={ordenCasas} k="benef" title={tr('Venta neta menos coste por unidad')}>{tr('Benef./u')}</ThOrden>
+            </tr>
           </thead>
           <tbody>
-            {casas.map((x) => (
+            {casasOrd.map((x) => (
               <tr key={x.casa}>
                 <td className="izq" style={{ whiteSpace: 'normal' }}>{CASAS[x.casa].nombre} <span className="muted">({pct(CASAS[x.casa].comision)})</span></td>
                 <td>{x.pm === null ? <span className="muted">{tr('sin ventas')}</span> : <Precio v={x.pm} />}</td>

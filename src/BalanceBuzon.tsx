@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import Ayuda from './Ayuda';
 import { ocultarPersonaje, type Datos } from './datos';
 import { NombreObjeto, Precio, num, pct } from './formato';
-import { DetalleMovil, SelectorOrden, TarjetaMovil, ordenarPor, useEsMovil } from './movil';
+import { DetalleMovil, SelectorOrden, TarjetaMovil, ThOrden, ordenarPor, useEsMovil, useEstadoOrden } from './movil';
 import { T, nombreObjeto as nombreIdioma, tr, trx } from './i18n';
 import Barras from './Barras';
 import Quesito, { type Porcion } from './Quesito';
@@ -106,7 +106,7 @@ export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }:
   const movil = useEsMovil();
   const [periodo, setPeriodo] = useState<Periodo>('30');
   const [pj, setPj] = useState('');
-  const [orden, setOrden] = useState({ k: 'balance', desc: true });
+  const orden = useEstadoOrden(COLS.map((c) => ({ k: c.k, desc: c.k === 'objeto' ? false : undefined })), 'balance');
   const [ocultando, setOcultando] = useState(false);
   const [errorOcultar, setErrorOcultar] = useState<string | null>(null);
   const pjs = useMemo(() => (buzon ? personajes(buzon) : []), [buzon]);
@@ -118,7 +118,7 @@ export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }:
     const c = COLS.find((x) => x.k === orden.k) ?? COLS[COLS.length - 1];
     return ordenarPor(b.filas, (f) => c.valor(f, nombreDe(f)), orden.desc);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [b, orden, datos]);
+  }, [b, orden.k, orden.desc, datos]);
 
   const objeto = (f: FilaBalance) => f.item !== null
     ? <a href={`#objeto/${f.item}`} className="enlace-objeto"><NombreObjeto id={f.item} objeto={datos?.objetos.get(f.item)} /></a>
@@ -138,7 +138,6 @@ export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }:
       setOcultando(false);
     }
   };
-  const clicOrden = (k: string) => setOrden((o) => (o.k === k ? { k, desc: !o.desc } : { k, desc: k !== 'objeto' }));
 
   return (
     <section className="balance-buzon">
@@ -207,7 +206,7 @@ export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }:
           {filas.length === 0 ? <p className="muted">{tr('No hay movimientos en este periodo.')}</p> : movil ? (
             <div>
               <SelectorOrden opciones={COLS} k={orden.k} desc={orden.desc}
-                onCambio={(k) => setOrden({ k, desc: k !== 'objeto' })} onDir={() => setOrden((o) => ({ ...o, desc: !o.desc }))} />
+                onCambio={orden.elegir} onDir={orden.alternar} />
               {filas.map((f) => (
                 <TarjetaMovil key={f.clave}
                   titulo={objeto(f)}
@@ -234,9 +233,9 @@ export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }:
                 <thead>
                   <tr>
                     {COLS.map((c) => (
-                      <th key={c.k} title={c.tip ? tr(c.tip) : undefined} className={`orden ${c.izq ? 'izq' : ''} ${orden.k === c.k ? 'activa' : ''}`} onClick={() => clicOrden(c.k)}>
-                        {tr(c.titulo)}{orden.k === c.k ? (orden.desc ? ' ▼' : ' ▲') : ''}
-                      </th>
+                      <ThOrden key={c.k} o={orden} k={c.k} title={c.tip ? tr(c.tip) : undefined} className={c.izq ? 'izq' : ''}>
+                        {tr(c.titulo)}
+                      </ThOrden>
                     ))}
                   </tr>
                 </thead>

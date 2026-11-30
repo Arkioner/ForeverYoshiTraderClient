@@ -11,7 +11,7 @@ import PanelSalida from './PantallaSalida';
 import { elegirPersonaje, personajesDeLinea, resumirSabidas, sabidasDePj, tengoReceta, type Sabidas } from './sabidas';
 import PanelSubir from './PanelSubir';
 import { stockAlquimia } from './salida';
-import { correoUnidad } from './calculos';
+import { correoUnidad, nivelFiab, normalizar } from './calculos';
 import { planATanda } from './tandas';
 import { enlazarFijadoAntiguo, registrarTanda } from './tandasDatos';
 import type { Libro } from './libro';
@@ -20,7 +20,7 @@ import { CASAS, CASA_IDS, type CasaId, type Objeto } from './tipos';
 import { guardarLS, leerLS, leerPrefsFabricar } from './almacen';
 import Ayuda from './Ayuda';
 import Estrella from './Estrella';
-import { DetalleMovil, TarjetaMovil, useEsMovil, useOrden } from './movil';
+import { DetalleMovil, TarjetaMovil, ThOrden, useEsMovil, useOrden } from './movil';
 import { T, tr, trx } from './i18n';
 
 const nombreOrigen = (o: OrigenMat) => (o === 'vendedor' ? tr('Vendedor') : CASAS[o].nombre);
@@ -248,12 +248,28 @@ export default function Fabricar({ activo }: { activo: boolean }) {
     unidades: presCobre ? (plan.filas.find((f) => f.receta.hechizo === c.receta.hechizo)?.unidades ?? 0) : c.opcion.unidades,
   })), [candidatas, presCobre, plan]);
   const movil = useEsMovil();
-  const { ordenados: filas, selector } = useOrden(filasBase, [
+  const { ordenados: filas, selector, orden } = useOrden(filasBase, [
     { k: 'oroDia', titulo: T('Oro/día'), valor: (f: FilaTabla) => f.opcion.oroDia },
     { k: 'beneficio', titulo: T('Beneficio por unidad'), valor: (f: FilaTabla) => f.opcion.beneficioUnidad },
     { k: 'margen', titulo: T('Margen'), valor: (f: FilaTabla) => f.opcion.margen },
     { k: 'unidades', titulo: T('Unidades a fabricar'), valor: (f: FilaTabla) => f.unidades },
+    { k: 'objeto', titulo: T('Objeto'), valor: (f: FilaTabla) => normalizar(nombreObjeto(f.receta.producto, datos.objetos.get(f.receta.producto))), desc: false },
+    { k: 'nivel', titulo: T('Nivel'), valor: (f: FilaTabla) => f.receta.skill, desc: false },
+    { k: 'casa', titulo: T('Vender en'), valor: (f: FilaTabla) => CASAS[f.opcion.casa].nombre, desc: false },
+    { k: 'coste', titulo: T('Coste/u'), valor: (f: FilaTabla) => f.opcion.costeUnidad, desc: false },
+    { k: 'venta', titulo: T('Venta neta/u'), valor: (f: FilaTabla) => f.opcion.ventaNeta },
+    { k: 'ventas', titulo: T('Ventas/día'), valor: (f: FilaTabla) => f.opcion.ventasDia },
+    { k: 'inversion', titulo: T('Inversión'), valor: (f: FilaTabla) => f.opcion.costeUnidad * f.unidades },
+    { k: 'fiab', titulo: T('Fiabilidad'), valor: (f: FilaTabla) => nivelFiab(f.opcion.producto) },
   ], 'oroDia');
+  const { ordenados: aprenderOrd, orden: ordenAprender } = useOrden(aprender, [
+    { k: 'objeto', titulo: T('Objeto'), valor: (a: FilaAprender) => normalizar(nombreObjeto(a.receta.producto, datos.objetos.get(a.receta.producto))), desc: false },
+    { k: 'nivel', titulo: T('Nivel'), valor: (a: FilaAprender) => a.receta.skill, desc: false },
+    { k: 'coste', titulo: T('Coste de aprenderla'), valor: (a: FilaAprender) => a.coste?.precio ?? null, desc: false },
+    { k: 'oro', titulo: T('Oro/día'), valor: (a: FilaAprender) => a.opcion.oroDia },
+    { k: 'dias', titulo: T('Se paga sola en'), valor: (a: FilaAprender) => a.dias, desc: false },
+    { k: 'fiab', titulo: T('Fiabilidad'), valor: (a: FilaAprender) => nivelFiab(a.opcion.producto) },
+  ], '');
 
   const sinDatos = resultados.filter((r) => r.motivo !== null && r.receta.skill <= nivel);
 
@@ -476,18 +492,18 @@ export default function Fabricar({ activo }: { activo: boolean }) {
         <table>
           <thead>
             <tr>
-              <th className="izq" title={tr(tip.pocion)}>{esAlq ? tr('Poción') : tr('Objeto')}</th>
-              <th title={tr(tip.nivel)}>{tr('Nivel')}</th>
-              <th className="izq" title={tr(tip.vender)}>{tr('Vender en')}</th>
-              <th title={tr(tip.coste)}>{tr('Coste/u')}</th>
-              <th title={tr(tip.venta)}>{tr('Venta neta/u')}</th>
-              <th title={tr(tip.beneficio)}>{tr('Beneficio/u')}</th>
-              <th title={tr(tip.margen)}>{tr('Margen')}</th>
-              <th title={tr(tip.ventas)}>{tr('Ventas/día')}</th>
-              <th title={tr(tip.unidades)}>{tr('Fabricar')}</th>
-              <th title={tr(tip.inversion)}>{tr('Inversión')}</th>
-              <th title={tr(tip.orodia)}>{tr('Oro/día')}</th>
-              <th title={tr(tip.fiab)}>{tr('Fiabilidad')}</th>
+              <ThOrden o={orden} k="objeto" className="izq" title={tr(tip.pocion)}>{esAlq ? tr('Poción') : tr('Objeto')}</ThOrden>
+              <ThOrden o={orden} k="nivel" title={tr(tip.nivel)}>{tr('Nivel')}</ThOrden>
+              <ThOrden o={orden} k="casa" className="izq" title={tr(tip.vender)}>{tr('Vender en')}</ThOrden>
+              <ThOrden o={orden} k="coste" title={tr(tip.coste)}>{tr('Coste/u')}</ThOrden>
+              <ThOrden o={orden} k="venta" title={tr(tip.venta)}>{tr('Venta neta/u')}</ThOrden>
+              <ThOrden o={orden} k="beneficio" title={tr(tip.beneficio)}>{tr('Beneficio/u')}</ThOrden>
+              <ThOrden o={orden} k="margen" title={tr(tip.margen)}>{tr('Margen')}</ThOrden>
+              <ThOrden o={orden} k="ventas" title={tr(tip.ventas)}>{tr('Ventas/día')}</ThOrden>
+              <ThOrden o={orden} k="unidades" title={tr(tip.unidades)}>{tr('Fabricar')}</ThOrden>
+              <ThOrden o={orden} k="inversion" title={tr(tip.inversion)}>{tr('Inversión')}</ThOrden>
+              <ThOrden o={orden} k="oroDia" title={tr(tip.orodia)}>{tr('Oro/día')}</ThOrden>
+              <ThOrden o={orden} k="fiab" title={tr(tip.fiab)}>{tr('Fiabilidad')}</ThOrden>
               <th>{tr('Orden')}</th>
             </tr>
           </thead>
@@ -551,18 +567,18 @@ export default function Fabricar({ activo }: { activo: boolean }) {
           <table className="sinclic">
             <thead>
               <tr>
-                <th className="izq">{esAlq ? tr('Poción') : tr('Objeto')}</th>
-                <th title={tr('Nivel de la profesión que pide la receta.')}>{tr('Nivel')}</th>
-                <th title={tr('Precio mínimo actual del objeto de receta en subasta (casa más barata), o el precio del vendedor o instructor.')}>{tr('Coste de aprenderla')}</th>
-                <th title={tr('Beneficio por unidad × unidades que fabricarías al día.')}>{tr('Oro/día')}</th>
-                <th title={tr('Coste de aprenderla dividido entre el oro/día estimado.')}>{tr('Se paga sola en')}</th>
-                <th>{tr('Fiabilidad')}</th>
+                <ThOrden o={ordenAprender} k="objeto" className="izq">{esAlq ? tr('Poción') : tr('Objeto')}</ThOrden>
+                <ThOrden o={ordenAprender} k="nivel" title={tr('Nivel de la profesión que pide la receta.')}>{tr('Nivel')}</ThOrden>
+                <ThOrden o={ordenAprender} k="coste" title={tr('Precio mínimo actual del objeto de receta en subasta (casa más barata), o el precio del vendedor o instructor.')}>{tr('Coste de aprenderla')}</ThOrden>
+                <ThOrden o={ordenAprender} k="oro" title={tr('Beneficio por unidad × unidades que fabricarías al día.')}>{tr('Oro/día')}</ThOrden>
+                <ThOrden o={ordenAprender} k="dias" title={tr('Coste de aprenderla dividido entre el oro/día estimado.')}>{tr('Se paga sola en')}</ThOrden>
+                <ThOrden o={ordenAprender} k="fiab">{tr('Fiabilidad')}</ThOrden>
                 <th className="izq">{tr('Avisos')}</th>
                 <th>{tr('Orden')}</th>
               </tr>
             </thead>
             <tbody>
-              {aprender.map((a) => (
+              {aprenderOrd.map((a) => (
                 <tr key={a.receta.hechizo}>
                   <td className="izq"><EnlaceObjeto id={a.receta.producto} objeto={datos.objetos.get(a.receta.producto)} /></td>
                   <td>{a.receta.skill}{a.receta.skill > nivel && <span className="ambar" title={tr('Necesitas {prof} {n}', { prof: nombreProfesion(profesionDe(a.receta)).toLowerCase(), n: a.receta.skill })}> · {tr('necesitas nivel {n}', { n: a.receta.skill })}</span>}</td>
@@ -668,6 +684,15 @@ function Detalle({ f, nombre, datos }: { f: FilaTabla; nombre: (id: number) => s
   const o = f.opcion;
   const u = f.unidades || o.unidades;
   const lista = materialesNecesarios(f.receta, o, u);
+  type LineaMat = (typeof lista)[number];
+  const { ordenados: listaOrd, orden } = useOrden(lista, [
+    { k: 'material', titulo: T('Material'), valor: (l: LineaMat) => normalizar(nombreObjeto(l.mat.id, datos.objetos.get(l.mat.id))), desc: false },
+    { k: 'porReceta', titulo: T('Por receta'), valor: (l: LineaMat) => l.mat.n },
+    { k: 'comprarEn', titulo: T('Comprar en'), valor: (l: LineaMat) => nombreOrigen(l.mat.origen), desc: false },
+    { k: 'precio', titulo: T('Precio'), valor: (l: LineaMat) => l.mat.precio },
+    { k: 'disponible', titulo: T('Disponible'), valor: (l: LineaMat) => (Number.isFinite(l.mat.profundidad) ? l.mat.profundidad : Number.MAX_SAFE_INTEGER) },
+    { k: 'total', titulo: T('Total a comprar'), valor: (l: LineaMat) => l.cantidad },
+  ], '');
   return (
     <div>
       <FormulaReceta receta={f.receta} opcion={o} objetos={datos.objetos} />
@@ -678,10 +703,17 @@ function Detalle({ f, nombre, datos }: { f: FilaTabla; nombre: (id: number) => s
       <div className="tabla-caja">
       <table className="sinclic">
         <thead>
-          <tr><th className="izq">{tr('Material')}</th><th>{tr('Por receta')}</th><th className="izq">{tr('Comprar en')}</th><th>{tr('Precio')}</th><th>{tr('Disponible')}</th><th>{tr('Total a comprar')}</th></tr>
+          <tr>
+            <ThOrden o={orden} k="material" className="izq">{tr('Material')}</ThOrden>
+            <ThOrden o={orden} k="porReceta">{tr('Por receta')}</ThOrden>
+            <ThOrden o={orden} k="comprarEn" className="izq">{tr('Comprar en')}</ThOrden>
+            <ThOrden o={orden} k="precio">{tr('Precio')}</ThOrden>
+            <ThOrden o={orden} k="disponible">{tr('Disponible')}</ThOrden>
+            <ThOrden o={orden} k="total">{tr('Total a comprar')}</ThOrden>
+          </tr>
         </thead>
         <tbody>
-          {lista.map(({ mat, cantidad }) => (
+          {listaOrd.map(({ mat, cantidad }) => (
             <tr key={mat.id}>
               <td className="izq"><NombreObjeto id={mat.id} objeto={datos.objetos.get(mat.id)} /></td>
               <td>{mat.n}</td>

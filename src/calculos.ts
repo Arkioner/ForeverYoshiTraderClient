@@ -43,6 +43,9 @@ export function edadMs(r: Resumen, ahora: number): number {
   return ahora - new Date(r.t_foto).getTime();
 }
 
+/** Nivel de fiabilidad como número para ordenar (alta 3, media 2, baja 1). */
+export const nivelFiab = (r: Resumen): number => ({ alta: 3, media: 2, baja: 1 })[fiabilidad(r).nivel];
+
 export function fiabilidad(r: Resumen): { nivel: Nivel; motivo: string } {
   const totalDud = r.vend_tot + r.dud_tot;
   const pctDud = totalDud > 0 ? r.dud_tot / totalDud : 0;

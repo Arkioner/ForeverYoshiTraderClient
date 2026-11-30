@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { useDatosCtx, useSesion } from './contexto';
-import { arbitrajesEntreCasas, comprasAlVendedor, type CompraAlVendedor, edadMs, filtrarArbitrajes, ventasAlVendedor } from './calculos';
+import { arbitrajesEntreCasas, comprasAlVendedor, nivelFiab, normalizar, type CompraAlVendedor, edadMs, filtrarArbitrajes, ventasAlVendedor } from './calculos';
 import { RECETAS_ALQUIMIA } from './fabricar';
-import { Fiabilidad, NombreObjeto, Precio, duracion, num, pct, ventasTxt } from './formato';
+import { Fiabilidad, NombreObjeto, Precio, duracion, nombreObjeto, num, pct, ventasTxt } from './formato';
 import { CASAS, type ParamsOrden } from './tipos';
 import Estrella from './Estrella';
 import FabricarTodas from './FabricarTodas';
-import { DetalleMovil, TarjetaMovil, useEsMovil, useOrden } from './movil';
+import { DetalleMovil, TarjetaMovil, ThOrden, useEsMovil, useOrden } from './movil';
 import { T, tr } from './i18n';
 import { FotosLibro } from './PantallaFabricar';
 import { useLibro } from './useLibro';
@@ -49,12 +49,17 @@ function EntreCasas() {
   const idsLibro = useMemo(() => [...new Set(candidatas.map((x) => x.item))], [candidatas]);
   const { libro, estado: estadoLibro, error: errorLibro, actualizar: actualizarLibro } = useLibro(idsLibro);
   const reales = useMemo(() => arbitrajesConLibro(libro ? candidatas : filtradas, libro, margenMin), [candidatas, filtradas, libro, margenMin]);
-  const { ordenados: filas, selector } = useOrden(reales, [
+  const { ordenados: filas, selector, orden } = useOrden(reales, [
     { k: 'beneficio', titulo: T('Beneficio estimado'), valor: (x: ArbitrajeReal) => x.beneficio },
     { k: 'margen', titulo: T('Margen'), valor: (x: ArbitrajeReal) => x.margen },
     { k: 'neto', titulo: T('Neto por unidad'), valor: (x: ArbitrajeReal) => x.neto },
     { k: 'unidades', titulo: T('Unidades sugeridas'), valor: (x: ArbitrajeReal) => x.unidades },
     { k: 'compra', titulo: T('Precio de compra'), valor: (x: ArbitrajeReal) => x.compra, desc: false },
+    { k: 'objeto', titulo: T('Objeto'), valor: (x: ArbitrajeReal) => normalizar(nombreObjeto(x.item, datos.objetos.get(x.item))), desc: false },
+    { k: 'origen', titulo: T('Comprar en'), valor: (x: ArbitrajeReal) => CASAS[x.origen.casa].nombre, desc: false },
+    { k: 'destino', titulo: T('Vender en'), valor: (x: ArbitrajeReal) => CASAS[x.destino.casa].nombre, desc: false },
+    { k: 'venta', titulo: T('Venta esperada'), valor: (x: ArbitrajeReal) => x.venta },
+    { k: 'fiab', titulo: T('Fiabilidad destino'), valor: (x: ArbitrajeReal) => nivelFiab(x.destino) },
   ], 'beneficio');
 
   const paginas = Math.max(1, Math.ceil(filas.length / POR_PAGINA));
@@ -119,16 +124,16 @@ function EntreCasas() {
         <table>
           <thead>
             <tr>
-              <th className="izq" title={tip.objeto}>{tr('Objeto')}</th>
-              <th className="izq" title={tip.comprar}>{tr('Comprar en')}</th>
-              <th title={tip.compra}>{tr('Precio compra')}</th>
-              <th className="izq" title={tip.vender}>{tr('Vender en')}</th>
-              <th title={tip.venta}>{tr('Venta esperada')}</th>
-              <th title={tip.neto}>{tr('Neto/u')}</th>
-              <th title={tip.margen}>{tr('Margen')}</th>
-              <th title={tip.unid}>{tr('Unidades sugeridas')}</th>
-              <th title={tip.benef}>{tr('Beneficio estimado')}</th>
-              <th title={tip.fiab}>{tr('Fiabilidad destino')}</th>
+              <ThOrden o={orden} k="objeto" className="izq" title={tip.objeto}>{tr('Objeto')}</ThOrden>
+              <ThOrden o={orden} k="origen" className="izq" title={tip.comprar}>{tr('Comprar en')}</ThOrden>
+              <ThOrden o={orden} k="compra" title={tip.compra}>{tr('Precio compra')}</ThOrden>
+              <ThOrden o={orden} k="destino" className="izq" title={tip.vender}>{tr('Vender en')}</ThOrden>
+              <ThOrden o={orden} k="venta" title={tip.venta}>{tr('Venta esperada')}</ThOrden>
+              <ThOrden o={orden} k="neto" title={tip.neto}>{tr('Neto/u')}</ThOrden>
+              <ThOrden o={orden} k="margen" title={tip.margen}>{tr('Margen')}</ThOrden>
+              <ThOrden o={orden} k="unidades" title={tip.unid}>{tr('Unidades sugeridas')}</ThOrden>
+              <ThOrden o={orden} k="beneficio" title={tip.benef}>{tr('Beneficio estimado')}</ThOrden>
+              <ThOrden o={orden} k="fiab" title={tip.fiab}>{tr('Fiabilidad destino')}</ThOrden>
               <th title={tr('Deja una orden de compra en la casa donde está más barato.')}>{tr('Orden')}</th>
             </tr>
           </thead>
@@ -183,11 +188,15 @@ function VenderAlVendedor() {
     ? { item: x.r.item, casa: x.r.casa, lado: 'comprar', precio: x.precioMax }
     : { item: x.r.item, casa: x.r.casa, lado: 'comprar', precio: x.precioMax, cantidad: x.unidades });
   const hayN = (x: VentaVendedorReal) => tr('Hay {n} a ese precio o menos ahora; puede haber menos cuando llegues.', { n: num(x.unidades) });
-  const { ordenados: filas, selector } = useOrden(filtradas, [
+  const { ordenados: filas, selector, orden } = useOrden(filtradas, [
     { k: 'total', titulo: T('Beneficio total'), valor: (x: VentaVendedorReal) => x.beneficioTotal },
     { k: 'unidad', titulo: T('Beneficio por unidad'), valor: (x: VentaVendedorReal) => x.beneficioUnidad },
     { k: 'unidades', titulo: T('Unidades'), valor: (x: VentaVendedorReal) => x.unidades },
     { k: 'precio', titulo: T('Precio de subasta'), valor: (x: VentaVendedorReal) => x.precioSubasta, desc: false },
+    { k: 'objeto', titulo: T('Objeto'), valor: (x: VentaVendedorReal) => normalizar(nombreObjeto(x.r.item, datos.objetos.get(x.r.item))), desc: false },
+    { k: 'casa', titulo: T('Casa'), valor: (x: VentaVendedorReal) => CASAS[x.r.casa].nombre, desc: false },
+    { k: 'paga', titulo: T('Paga el vendedor'), valor: (x: VentaVendedorReal) => x.paga },
+    { k: 'edad', titulo: T('Edad'), valor: (x: VentaVendedorReal) => edadMs(x.r, ahora), desc: false },
   ], 'total');
   return (
     <div>
@@ -228,14 +237,14 @@ function VenderAlVendedor() {
         <table>
           <thead>
             <tr>
-              <th className="izq">{tr('Objeto')}</th>
-              <th className="izq">{tr('Casa')}</th>
-              <th title={tr('Precio mínimo ahora en la subasta.')}>{tr('Precio subasta')}</th>
-              <th title={tr('Lo que te paga el vendedor del juego por unidad.')}>{tr('Paga el vendedor')}</th>
-              <th title={tr('Lo que ganas por unidad: lo que paga el vendedor menos el precio de subasta.')}>{tr('Beneficio/u')}</th>
-              <th title={tr('Las que hay ahora a un precio menor que lo que paga el vendedor, según las ofertas reales.')}>{tr('Unidades')}</th>
-              <th title={tr('Lo que paga el vendedor por esas unidades menos lo que cuesta comprarlas recorriendo las ofertas reales (el precio sube al comprar).')}>{tr('Beneficio total')}</th>
-              <th title={tr('Hace cuánto se actualizó el dato.')}>{tr('Edad')}</th>
+              <ThOrden o={orden} k="objeto" className="izq">{tr('Objeto')}</ThOrden>
+              <ThOrden o={orden} k="casa" className="izq">{tr('Casa')}</ThOrden>
+              <ThOrden o={orden} k="precio" title={tr('Precio mínimo ahora en la subasta.')}>{tr('Precio subasta')}</ThOrden>
+              <ThOrden o={orden} k="paga" title={tr('Lo que te paga el vendedor del juego por unidad.')}>{tr('Paga el vendedor')}</ThOrden>
+              <ThOrden o={orden} k="unidad" title={tr('Lo que ganas por unidad: lo que paga el vendedor menos el precio de subasta.')}>{tr('Beneficio/u')}</ThOrden>
+              <ThOrden o={orden} k="unidades" title={tr('Las que hay ahora a un precio menor que lo que paga el vendedor, según las ofertas reales.')}>{tr('Unidades')}</ThOrden>
+              <ThOrden o={orden} k="total" title={tr('Lo que paga el vendedor por esas unidades menos lo que cuesta comprarlas recorriendo las ofertas reales (el precio sube al comprar).')}>{tr('Beneficio total')}</ThOrden>
+              <ThOrden o={orden} k="edad" title={tr('Hace cuánto se actualizó el dato.')}>{tr('Edad')}</ThOrden>
               <th>{tr('Orden')}</th>
             </tr>
           </thead>
@@ -283,11 +292,17 @@ function ComprarAlVendedor() {
     [datos, soloFiable, confirmados],
   );
   const movil = useEsMovil();
-  const { ordenados: filas, selector } = useOrden(filtradas, [
+  const { ordenados: filas, selector, orden } = useOrden(filtradas, [
     { k: 'oroDia', titulo: T('Oro/día'), valor: (x: CompraAlVendedor) => x.oroDia },
     { k: 'margen', titulo: T('Margen'), valor: (x: CompraAlVendedor) => x.margen },
     { k: 'neto', titulo: T('Neto por unidad'), valor: (x: CompraAlVendedor) => x.neto },
     { k: 'ventas', titulo: T('Ventas/día'), valor: (x: CompraAlVendedor) => x.ventasDia },
+    { k: 'objeto', titulo: T('Objeto'), valor: (x: CompraAlVendedor) => normalizar(nombreObjeto(x.r.item, datos.objetos.get(x.r.item))), desc: false },
+    { k: 'casa', titulo: T('Casa'), valor: (x: CompraAlVendedor) => CASAS[x.r.casa].nombre, desc: false },
+    { k: 'compra', titulo: T('Cuesta al vendedor'), valor: (x: CompraAlVendedor) => x.compra, desc: false },
+    { k: 'ventaMedia', titulo: T('Se vende a (medio)'), valor: (x: CompraAlVendedor) => x.ventaMedia },
+    { k: 'minAhora', titulo: T('Precio mín ahora'), valor: (x: CompraAlVendedor) => x.r.precio_min },
+    { k: 'unidades', titulo: T('Unidades sugeridas'), valor: (x: CompraAlVendedor) => x.unidades },
   ], 'oroDia');
   return (
     <div>
@@ -336,16 +351,16 @@ function ComprarAlVendedor() {
         <table className="sinclic">
           <thead>
             <tr>
-              <th className="izq">{tr('Objeto')}</th>
-              <th className="izq">{tr('Casa')}</th>
-              <th title={tr('Lo que cuesta comprarlo al vendedor.')}>{tr('Cuesta al vendedor')}</th>
-              <th title={tr('Precio medio al que se ha vendido de verdad en la subasta.')}>{tr('Se vende a (medio)')}</th>
-              <th title={tr('Precio mínimo ahora en la subasta.')}>{tr('Precio mín ahora')}</th>
-              <th title={tr('Lo menor entre precio medio y mínimo actual, menos comisión, menos lo que cuesta al vendedor.')}>{tr('Neto/u')}</th>
-              <th title={tr('Neto dividido entre lo que cuesta al vendedor.')}>{tr('Margen')}</th>
-              <th title={tr('Unidades que se venden de media cada día.')}>{tr('Ventas/día')}</th>
-              <th title={tr('El 25 % de las ventas diarias.')}>{tr('Unidades sugeridas')}</th>
-              <th title={tr('Neto por unidad × unidades sugeridas.')}>{tr('Oro/día')}</th>
+              <ThOrden o={orden} k="objeto" className="izq">{tr('Objeto')}</ThOrden>
+              <ThOrden o={orden} k="casa" className="izq">{tr('Casa')}</ThOrden>
+              <ThOrden o={orden} k="compra" title={tr('Lo que cuesta comprarlo al vendedor.')}>{tr('Cuesta al vendedor')}</ThOrden>
+              <ThOrden o={orden} k="ventaMedia" title={tr('Precio medio al que se ha vendido de verdad en la subasta.')}>{tr('Se vende a (medio)')}</ThOrden>
+              <ThOrden o={orden} k="minAhora" title={tr('Precio mínimo ahora en la subasta.')}>{tr('Precio mín ahora')}</ThOrden>
+              <ThOrden o={orden} k="neto" title={tr('Lo menor entre precio medio y mínimo actual, menos comisión, menos lo que cuesta al vendedor.')}>{tr('Neto/u')}</ThOrden>
+              <ThOrden o={orden} k="margen" title={tr('Neto dividido entre lo que cuesta al vendedor.')}>{tr('Margen')}</ThOrden>
+              <ThOrden o={orden} k="ventas" title={tr('Unidades que se venden de media cada día.')}>{tr('Ventas/día')}</ThOrden>
+              <ThOrden o={orden} k="unidades" title={tr('El 25 % de las ventas diarias.')}>{tr('Unidades sugeridas')}</ThOrden>
+              <ThOrden o={orden} k="oroDia" title={tr('Neto por unidad × unidades sugeridas.')}>{tr('Oro/día')}</ThOrden>
               <th>{tr('Orden')}</th>
             </tr>
           </thead>

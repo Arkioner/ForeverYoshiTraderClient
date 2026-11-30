@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useSesion } from './contexto';
 import { supabase } from './datos';
 import { duracion, horaMadrid, num } from './formato';
-import { tr } from './i18n';
+import { T, tr } from './i18n';
+import { ThOrden, useOrden } from './movil';
 
 interface Cuenta {
   email: string;
@@ -103,6 +104,15 @@ export default function Cuentas({ ahora }: { ahora: number }) {
     }
   };
 
+  const items = useMemo(() => filas ?? [], [filas]);
+  const { ordenados, orden } = useOrden(items, [
+    { k: 'email', titulo: T('Email'), valor: (c: Cuenta) => c.email.toLowerCase(), desc: false },
+    { k: 'creada', titulo: T('Creada'), valor: (c: Cuenta) => new Date(c.creada).getTime() },
+    { k: 'entrada', titulo: T('Última entrada'), valor: (c: Cuenta) => (c.ultima_entrada ? new Date(c.ultima_entrada).getTime() : null) },
+    { k: 'clave', titulo: T('Clave del addon'), valor: (c: Cuenta) => (c.clave_addon_usada ? new Date(c.clave_addon_usada).getTime() : null) },
+    { k: 'ordenes', titulo: T('Órdenes'), valor: (c: Cuenta) => c.ordenes },
+  ], '');
+
   return (
     <section>
       <h2>{tr('Cuentas')}</h2>
@@ -131,16 +141,16 @@ export default function Cuentas({ ahora }: { ahora: number }) {
         <table className="sinclic">
           <thead>
             <tr>
-              <th className="izq">{tr('Email')}</th>
-              <th title={tr('Cuándo se creó la cuenta.')}>{tr('Creada')}</th>
-              <th title={tr('Última vez que entró en la web.')}>{tr('Última entrada')}</th>
-              <th title={tr('Si ya ha usado su clave del addon (ORDENES_CLAVE) para subir datos o bajar órdenes.')}>{tr('Clave del addon')}</th>
-              <th>{tr('Órdenes')}</th>
+              <ThOrden o={orden} k="email" className="izq">{tr('Email')}</ThOrden>
+              <ThOrden o={orden} k="creada" title={tr('Cuándo se creó la cuenta.')}>{tr('Creada')}</ThOrden>
+              <ThOrden o={orden} k="entrada" title={tr('Última vez que entró en la web.')}>{tr('Última entrada')}</ThOrden>
+              <ThOrden o={orden} k="clave" title={tr('Si ya ha usado su clave del addon (ORDENES_CLAVE) para subir datos o bajar órdenes.')}>{tr('Clave del addon')}</ThOrden>
+              <ThOrden o={orden} k="ordenes">{tr('Órdenes')}</ThOrden>
               <th className="izq"></th>
             </tr>
           </thead>
           <tbody>
-            {(filas ?? []).map((c) => (
+            {ordenados.map((c) => (
               <tr key={c.email}>
                 <td className="izq">{c.email} {c.admin && <span className="etiqueta-origen api">{tr('admin')}</span>}</td>
                 <td>{horaMadrid.format(new Date(c.creada))}</td>
