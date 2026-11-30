@@ -9,7 +9,6 @@ import { DetalleMovil, SelectorOrden, TarjetaMovil, useEsMovil } from './movil';
 import { useSesion } from './contexto';
 import Ayuda from './Ayuda';
 import { ParaQueCelda } from './ParaQue';
-import { IconoNota } from './notas';
 import { T, comparar, tr } from './i18n';
 import type { ClaveGlosario } from './glosario';
 
@@ -30,7 +29,7 @@ const NIVEL = { alta: 3, media: 2, baja: 1 };
 
 const COLS: Col[] = [
   { k: 'objeto', titulo: T('Objeto'), izq: true, tip: T('Nombre del objeto. Si aún no lo conocemos aparece como "Objeto #número".'),
-    valor: (r, o) => normalizar(nombreObjeto(r.item, o)), ver: (r, o) => <><Estrella item={r.item} /><NombreObjeto id={r.item} objeto={o} /><IconoNota id={r.item} /></> },
+    valor: (r, o) => normalizar(nombreObjeto(r.item, o)), ver: (r, o) => <><Estrella item={r.item} /><NombreObjeto id={r.item} objeto={o} /></> },
   { k: 'precio_min', titulo: T('Precio mín'), ayuda: 'precioMin', tip: T('El precio por unidad más barato que hay ahora en la subasta.'),
     valor: (r) => r.precio_min, ver: (r) => <PrecioMin r={r} /> },
   { k: 'chispa', titulo: T('24 h'), sinOrden: true, tip: T('Precio mínimo de las últimas 24 horas. El punto es el precio de ahora: verde si está en el tercio bajo del rango, rojo si en el alto, gris si en medio.'),

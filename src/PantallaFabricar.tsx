@@ -8,10 +8,9 @@ import {
 import { agruparExistencias, antiguedadExistencias, conLoQueTienes, productosTerminados, textoDetalle, type Existencias, type FilaInventario, type FilaYaTienes, type ProductoTerminado } from './existencias';
 import { crearFijado, guardarFijado, leerFijado, progresoFijado, restaurarFilas, type PlanFijado, type ProgresoMaterial } from './planFijado';
 import PanelSalida from './PantallaSalida';
-import { IconoNota } from './notas';
 import { elegirPersonaje, personajesDeLinea, resumirSabidas, sabidasDePj, tengoReceta, type Sabidas } from './sabidas';
 import PanelSubir from './PanelSubir';
-import { aplicarManual, guardarManual, leerManual } from './salida';
+import { stockAlquimia } from './salida';
 import { correoUnidad } from './calculos';
 import { planATanda } from './tandas';
 import { enlazarFijadoAntiguo, registrarTanda } from './tandasDatos';
@@ -59,15 +58,12 @@ export default function Fabricar({ activo }: { activo: boolean }) {
   const { sesion, abrirOrden } = useSesion();
   const uid = sesion?.user.id;
   const [prefs] = useState(leerPrefsFabricar);
-  const [tengoOvr, setTengoOvr] = useState<Record<number, boolean>>(prefs.tengoOvr);
   const [profesion, setProfesion] = useState<Profesion>(() => (leerLS('fyt.fab.prof', 'alquimia') === 'peleteria' ? 'peleteria' : 'alquimia'));
   const esAlq = profesion === 'alquimia';
   const recetasProf = RECETAS_PROFESION[profesion].recetas;
   const [habilidadFilas, setHabilidadFilas] = useState<Habilidad[]>([]);
-  // Personaje elegido y nivel forzado a mano, por profesión (el nivel manual de alquimia conserva su clave de siempre).
+  // Personaje elegido por profesión (solo cuál mirar; el nivel y las recetas salen del juego).
   const [pjs, setPjs] = useState<Record<Profesion, string>>(() => ({ alquimia: leerLS('fyt.fab.pj.alquimia', ''), peleteria: leerLS('fyt.fab.pj.peleteria', '') }));
-  const [forzar, setForzar] = useState<Record<Profesion, string>>(() => ({ alquimia: leerLS('fyt.fab.forzar.alquimia', ''), peleteria: leerLS('fyt.fab.forzar.peleteria', '') }));
-  const [nivelesManual, setNivelesManual] = useState<Record<Profesion, number>>(() => ({ alquimia: prefs.nivel, peleteria: Number(leerLS('fyt.fab.nivel.peleteria', '300')) || 300 }));
   const [vistaSel, setVistaSel] = useState<{ clave: string; v: 'subir' | 'beneficio' } | null>(null);
   const [presupuesto, setPresupuesto] = useState(prefs.presupuesto);
   const [soloFiable, setSoloFiable] = useState(true);
@@ -86,7 +82,6 @@ export default function Fabricar({ activo }: { activo: boolean }) {
   const [sabidasFilas, setSabidasFilas] = useState<{ pj: string; hechizo: number; t: string }[]>([]);
   const [usarExist, setUsarExist] = useState(() => leerLS('fyt.fab.existencias', '1') !== '0');
   const [modo, setModo] = useState<Modo>(() => (leerLS('fyt.fab.modo', 'hoy') === 'salida' ? 'salida' : 'hoy'));
-  const [manual, setManual] = useState<Record<number, number>>(leerManual);
   const [fijado, setFijado] = useState<PlanFijado | null>(leerFijado);
   const [avisoTanda, setAvisoTanda] = useState<string | null>(null);
   const [refrescando, setRefrescando] = useState(false);
@@ -185,18 +180,17 @@ export default function Fabricar({ activo }: { activo: boolean }) {
 
   const exist = useMemo(() => agruparExistencias(inv ?? []), [inv]);
   const hayExist = exist.filas > 0;
-  // Lo que tienes contando los ajustes a mano (solo lo usa "Dar salida a lo que tengo")
-  const stock = useMemo(() => aplicarManual(exist.total, manual), [exist, manual]);
+  // Lo que tienes, solo objetos de alquimia (lo usa "Dar salida a lo que tengo")
+  const stock = useMemo(() => stockAlquimia(exist.total), [exist]);
   const existSalida = useMemo<Existencias>(() => ({ ...exist, total: stock, filas: stock.size }), [exist, stock]);
-  const cambiarManual = (m: Record<number, number>) => { guardarManual(m); setManual(m); };
   const antig = useMemo(() => antiguedadExistencias(inv ?? [], ahora), [inv, ahora]);
   const ctxCompra = useMemo<CtxCompra>(() => ({ mercado, anterior: datosCtx, existencias: usarExist && hayExist ? exist.total : null }), [mercado, datosCtx, usarExist, hayExist, exist]);
 
-  // Personaje de esta profesión: el elegido, o el de mayor nivel. Sin filas de `habilidad`, se usa el nivel manual.
+  // Personaje de esta profesión: el elegido, o el de mayor nivel. Sin filas de `habilidad`, se avisa y se usa el nivel 300 (solo en Beneficio).
   const listaPj = useMemo(() => personajesDeLinea(habilidadFilas, LINEA_PROFESION[profesion]), [habilidadFilas, profesion]);
   const pjSel = elegirPersonaje(listaPj, pjs[profesion]);
-  const forzarN = forzar[profesion].trim() !== '' ? Math.min(300, Math.max(1, Math.floor(Number(forzar[profesion]) || 0))) : null;
-  const nivel = forzarN ?? pjSel?.nivel ?? nivelesManual[profesion];
+  const sinNivel = pjSel === null;
+  const nivel = pjSel?.nivel ?? 300;
   const maximo = pjSel?.maximo ?? null;
   const vistaClave = `${profesion}|${pjSel?.pj ?? ''}`;
   const vista: 'subir' | 'beneficio' = vistaSel?.clave === vistaClave ? vistaSel.v : nivel < (maximo ?? 300) ? 'subir' : 'beneficio';
@@ -207,16 +201,12 @@ export default function Fabricar({ activo }: { activo: boolean }) {
     () => (pjSel ? sabidasDePj(sabidasFilas, pjSel.pj, hechizosProf) : resumirSabidas(sabidasFilas.filter((f) => hechizosProf.has(f.hechizo)))),
     [sabidasFilas, pjSel, hechizosProf],
   );
-  const tengo = useCallback((r: Receta) => tengoReceta(r, tengoOvr, sabidas.hechizos), [tengoOvr, sabidas]);
-  const marcarTengo = (r: Receta, v: boolean) => {
-    guardarLS(`fyt.fab.tengo.${r.hechizo}`, v ? '1' : '0');
-    setTengoOvr((o) => ({ ...o, [r.hechizo]: v }));
-  };
+  const tengo = useCallback((r: Receta) => tengoReceta(r, sabidas.hechizos), [sabidas]);
 
   const candidatas = useMemo(() => {
     return seleccionarCandidatas(resultados, nivel, tengo, soloFiable, margenMin);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [resultados, nivel, soloFiable, margenMin, tengoOvr, sabidas]);
+  }, [resultados, nivel, soloFiable, margenMin, sabidas]);
 
   /** Recetas que no tengo, con lo que ganaría si las tuviera y lo que cuesta aprenderlas. */
   const aprender = useMemo(() => {
@@ -231,7 +221,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
     }
     return out.sort((a, b) => (a.dias ?? Infinity) - (b.dias ?? Infinity) || b.opcion.oroDia - a.opcion.oroDia);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [resultados, nivel, soloFiable, margenMin, tengoOvr, sabidas, datos]);
+  }, [resultados, nivel, soloFiable, margenMin, sabidas, datos]);
 
   const plan = useMemo(() => planificar(candidatas, presCobre ?? Infinity, ctxCompra), [candidatas, presCobre, ctxCompra]);
 
@@ -289,11 +279,6 @@ export default function Fabricar({ activo }: { activo: boolean }) {
   const verSalida = vista === 'beneficio' && modoEf === 'salida';
   const cambiarProfesion = (p: Profesion) => { setProfesion(p); guardarLS('fyt.fab.prof', p); };
   const cambiarPj = (pj: string) => { setPjs((o) => ({ ...o, [profesion]: pj })); guardarLS(`fyt.fab.pj.${profesion}`, pj); };
-  const cambiarForzar = (v: string) => { setForzar((o) => ({ ...o, [profesion]: v })); guardarLS(`fyt.fab.forzar.${profesion}`, v); };
-  const cambiarNivelManual = (v: number) => {
-    setNivelesManual((o) => ({ ...o, [profesion]: v }));
-    guardarLS(esAlq ? 'fyt.fab.nivel' : 'fyt.fab.nivel.peleteria', String(v));
-  };
   const cambiarModo = (m: Modo) => { setModo(m); guardarLS('fyt.fab.modo', m); };
   const botonActualizar = (
     <button type="button" onClick={actualizar} disabled={refrescando}>{refrescando ? tr('Actualizando...') : tr('Actualizar precios ahora')}</button>
@@ -328,21 +313,11 @@ export default function Fabricar({ activo }: { activo: boolean }) {
             {PROFESIONES.map((p) => <option key={p} value={p}>{nombreProfesion(p)}</option>)}
           </select>
         </label>
-        {listaPj.length > 0 ? (
-          <>
-            <label>{tr('Personaje')}
-              <select value={pjSel?.pj ?? ''} onChange={(e) => cambiarPj(e.target.value)}>
-                {listaPj.map((x) => <option key={x.pj} value={x.pj}>{nombrePj(x.pj)} ({x.nivel}/{x.maximo ?? '?'})</option>)}
-              </select>
-            </label>
-            <label title={tr('Para probar con otro nivel sin cambiar de personaje. Vacío = el nivel del personaje.')}>{tr('Forzar nivel (vacío = el del personaje)')}
-              <input type="number" min={1} max={300} placeholder={String(pjSel?.nivel ?? '')} value={forzar[profesion]} onChange={(e) => cambiarForzar(e.target.value)} />
-            </label>
-          </>
-        ) : (
-          <label title={tr('Aún no hay niveles leídos del juego para esta profesión: escríbelo a mano.')}>{tr('Mi nivel de {prof}', { prof: nombreProfesion(profesion).toLowerCase() })}
-            <input type="number" min={1} max={300} value={nivelesManual[profesion]}
-              onChange={(e) => cambiarNivelManual(Math.min(300, Math.max(1, Math.floor(Number(e.target.value) || 1))))} />
+        {listaPj.length > 0 && (
+          <label>{tr('Personaje')}
+            <select value={pjSel?.pj ?? ''} onChange={(e) => cambiarPj(e.target.value)}>
+              {listaPj.map((x) => <option key={x.pj} value={x.pj}>{nombrePj(x.pj)} ({x.nivel}/{x.maximo ?? '?'})</option>)}
+            </select>
           </label>
         )}
       </div>
@@ -364,12 +339,15 @@ export default function Fabricar({ activo }: { activo: boolean }) {
       </div>
       )}
 
+      {sinNivel && (
+        <p className="ambar">{tr('Aún no he leído tu nivel de {prof}: abre la ventana de la profesión en el juego con el personaje (con el addon) y se rellena solo.', { prof: nombreProfesion(profesion).toLowerCase() })}</p>
+      )}
       <p className={sabidas.hechizos.size > 0 ? 'muted' : 'ambar'}>
         {sabidas.hechizos.size > 0
           ? tr('Recetas aprendidas leídas del juego: {n} (de {pjs}, hace {t})', { n: num(sabidas.hechizos.size), pjs: pjSel ? nombrePj(pjSel.pj) : sabidas.personajes.join(', '), t: duracion(ahora - (sabidas.ultima ?? ahora)) })
           : pjSel
-          ? tr('Aún no he leído las recetas de {prof} de {pj}: doy por sabidas las de instructor. Con el addon, abre la ventana de la profesión con ese personaje una vez y se corrige solo; mientras, desmarca "la tengo" en las que no tengas.', { prof: nombreProfesion(profesion).toLowerCase(), pj: nombrePj(pjSel.pj) })
-          : tr('Aún no sé qué recetas tienes aprendidas: doy por sabidas las de instructor. Con el addon 0.10.3, abre la ventana de alquimia una vez y se corrige solo; mientras, desmarca "la tengo" en las que no tengas.')}
+          ? tr('Aún no he leído las recetas de {prof} de {pj}: doy por sabidas las de instructor. Con el addon, abre la ventana de la profesión con ese personaje una vez y se corrige solo.', { prof: nombreProfesion(profesion).toLowerCase(), pj: nombrePj(pjSel.pj) })
+          : tr('Aún no sé qué recetas tienes aprendidas: doy por sabidas las de instructor. Con el addon, abre la ventana de la profesión en el juego una vez y se corrige solo.')}
       </p>
 
       <div className="tarjeta barra-precios">
@@ -409,7 +387,8 @@ export default function Fabricar({ activo }: { activo: boolean }) {
         )}
       </div>
 
-      {vista === 'subir' && (
+      {vista === 'subir' && sinNivel && <p className="muted">{tr('Para ver cómo subir la profesión hace falta tu nivel: se lee del juego (ver el aviso de arriba).')}</p>}
+      {vista === 'subir' && !sinNivel && (
         <PanelSubir
           recetas={recetasProf} nivel={nivel} maximo={maximo} profesion={nombreProfesion(profesion).toLowerCase()} mercado={mercado} vendedor={vendedor} objetos={datos.objetos}
           tengo={tengo} costeAprender={costeAprenderPrecio} existencias={usarExist && hayExist ? exist.total : null} actualizar={botonActualizar} />
@@ -417,9 +396,9 @@ export default function Fabricar({ activo }: { activo: boolean }) {
 
       {verSalida && (
         <PanelSalida
-          datos={datos} mercado={mercado} vendedor={vendedor} resultados={resultados} nivel={nivel} tengoOvr={tengoOvr} tengo={tengo} marcarTengo={marcarTengo}
+          datos={datos} mercado={mercado} vendedor={vendedor} resultados={resultados} nivel={nivel} tengo={tengo}
           soloFiable={soloFiable} sabidas={sabidas.hechizos} exist={exist} existSalida={existSalida} stock={stock} inv={inv} errorInv={errorInv} antig={antig?.masVieja ?? null}
-          estadoLibro={estadoLibro} manual={manual} cambiarManual={cambiarManual} anterior={datosCtx} botonActualizar={botonActualizar} nombre={nombre}
+          estadoLibro={estadoLibro} anterior={datosCtx} botonActualizar={botonActualizar} nombre={nombre}
           fijado={tarjetaFijado}
           onFijar={(p, valorPropio) => fijarPlan(p, { valorPropio })}
           onCrear={(filasPlan, ctx) => setConfirmar({ filas: filasPlan, ctx })} />
@@ -436,7 +415,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
           {tarjetaFijado}
           <details className="tarjeta plegable">
             <summary>{tr('Plan nuevo calculado ahora (no sustituye al fijado)')}</summary>
-            <PlanVista {...ctxVista(plan, usarExist && hayExist)} marcarTengo={marcarTengo} progreso={null} onCrear={() => setConfirmar({ filas: plan.filas, ctx: ctxCompra })} />
+            <PlanVista {...ctxVista(plan, usarExist && hayExist)} progreso={null} onCrear={() => setConfirmar({ filas: plan.filas, ctx: ctxCompra })} />
           </details>
         </>
       ) : (
@@ -446,7 +425,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
             <p className="muted">{tr('Con este presupuesto y estos filtros no sale ninguna fabricación.')}</p>
           ) : (
             <>
-              <PlanVista {...ctxVista(plan, usarExist && hayExist)} marcarTengo={marcarTengo} progreso={null} onCrear={() => setConfirmar({ filas: plan.filas, ctx: ctxCompra })} />
+              <PlanVista {...ctxVista(plan, usarExist && hayExist)} progreso={null} onCrear={() => setConfirmar({ filas: plan.filas, ctx: ctxCompra })} />
               <p className="muted">{tr('Si vas a seguir este plan, fíjalo: así no cambia cuando cambien los precios y la web te dice cuánto te falta de cada material.')}</p>
               <p><button type="button" onClick={() => fijarPlan(plan)}>{tr('Fijar este plan')}</button> {botonActualizar}</p>
             </>
@@ -474,7 +453,6 @@ export default function Fabricar({ activo }: { activo: boolean }) {
                 extra={<Fiabilidad r={o.producto} />}
                 acciones={<>
                   <button disabled={f.unidades <= 0} onClick={() => setConfirmar({ filas: [filaPlan(f)], ctx: ctxCompra })}>{tr('Crear órdenes')}</button>
-                  <label className="check-mini"><input type="checkbox" checked aria-label={tr('La tengo')} onChange={() => marcarTengo(f.receta, false)} /> {tr('la tengo')}</label>
                 </>}
                 detalle={<>
                   <DetalleMovil filas={[
@@ -511,7 +489,6 @@ export default function Fabricar({ activo }: { activo: boolean }) {
               <th title={tr(tip.orodia)}>{tr('Oro/día')}</th>
               <th title={tr(tip.fiab)}>{tr('Fiabilidad')}</th>
               <th>{tr('Orden')}</th>
-              <th title={tr('Desmarca si NO tienes aprendida esta receta: saldrá del plan y pasará a \'Qué receta aprender\'.')}>{tr('La tengo')}</th>
             </tr>
           </thead>
           <tbody>
@@ -548,13 +525,10 @@ export default function Fabricar({ activo }: { activo: boolean }) {
                     <td>
                       <button disabled={f.unidades <= 0} onClick={(e) => { e.stopPropagation(); setConfirmar({ filas: [filaPlan(f)], ctx: ctxCompra }); }}>{tr('Crear órdenes')}</button>
                     </td>
-                    <td onClick={(e) => e.stopPropagation()}>
-                      <input type="checkbox" checked aria-label={tr('La tengo')} onChange={() => marcarTengo(f.receta, false)} />
-                    </td>
                   </tr>
                   {abierta && (
                     <tr className="detalle">
-                      <td colSpan={14} className="izq">
+                      <td colSpan={13} className="izq">
                         <Detalle f={f} nombre={nombre} datos={datos} />
                       </td>
                     </tr>
@@ -562,7 +536,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
                 </Fragment>
               );
             })}
-            {filas.length === 0 && <tr><td colSpan={14} className="izq muted">{tr('No hay recetas rentables con estos filtros.')}</td></tr>}
+            {filas.length === 0 && <tr><td colSpan={13} className="izq muted">{tr('No hay recetas rentables con estos filtros.')}</td></tr>}
           </tbody>
         </table>
       </div>
@@ -571,7 +545,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
       <details className="tarjeta plegable">
         <summary>{tr('Qué receta aprender ({n})', { n: num(aprender.length) })}</summary>
         <p className="muted">
-          {tr('Recetas que marcas como "no la tengo" (por defecto, las que se aprenden con un objeto). Se muestra lo que ganarías si las tuvieras, lo que cuesta aprenderlas y en cuántos días se pagan solas. Incluye recetas de hasta 25 niveles por encima del tuyo.')}
+          {tr('Recetas que aún no tienes aprendidas (según lo que el addon lee del juego; sin lectura, las que se aprenden con un objeto). Se muestra lo que ganarías si las tuvieras, lo que cuesta aprenderlas y en cuántos días se pagan solas. Incluye recetas de hasta 25 niveles por encima del tuyo.')}
         </p>
         <div className="tabla-caja">
           <table className="sinclic">
@@ -585,7 +559,6 @@ export default function Fabricar({ activo }: { activo: boolean }) {
                 <th>{tr('Fiabilidad')}</th>
                 <th className="izq">{tr('Avisos')}</th>
                 <th>{tr('Orden')}</th>
-                <th title={tr('Marca cuando la hayas aprendido.')}>{tr('La tengo')}</th>
               </tr>
             </thead>
             <tbody>
@@ -607,10 +580,9 @@ export default function Fabricar({ activo }: { activo: boolean }) {
                       <button onClick={() => abrirOrden({ item: a.receta.objetoReceta as number, casa: a.coste!.casa!, lado: 'comprar', precio: a.coste!.precio, cantidad: 1 })}>{tr('Crear orden de compra de la receta')}</button>
                     ) : <span className="muted">-</span>}
                   </td>
-                  <td><input type="checkbox" checked={false} aria-label={tr('La tengo')} onChange={() => marcarTengo(a.receta, true)} /></td>
                 </tr>
               ))}
-              {aprender.length === 0 && <tr><td colSpan={9} className="izq muted">{tr('Ninguna receta pendiente con estos filtros.')}</td></tr>}
+              {aprender.length === 0 && <tr><td colSpan={8} className="izq muted">{tr('Ninguna receta pendiente con estos filtros.')}</td></tr>}
             </tbody>
           </table>
         </div>
@@ -621,9 +593,6 @@ export default function Fabricar({ activo }: { activo: boolean }) {
         <ul>
           {sinDatos.map((r) => (
             <li key={r.receta.hechizo}>
-              <label title={tr('Desmarca si no tienes esta receta.')}>
-                <input type="checkbox" checked={tengo(r.receta)} onChange={(e) => marcarTengo(r.receta, e.target.checked)} /> {tr('la tengo')}
-              </label>{' '}
               {nombre(r.receta.producto)} ({tr('nivel {n}', { n: r.receta.skill })}):{' '}
               {r.motivo === 'sin-datos'
                 ? tr('falta precio de {lista}', { lista: r.faltan.map(nombre).join(', ') })
@@ -844,14 +813,12 @@ interface VistaProps {
   estadoLibro: EstadoCarga;
   progreso: Map<number, ProgresoMaterial> | null;
   onCrear: () => void;
-  /** si se da, cada receta del paso Fabricar lleva su casilla "la tengo" */
-  marcarTengo?: (r: Receta, v: boolean) => void;
   /** plan de "Dar salida a lo que tengo" (las cifras de beneficio no se enseñan como en el plan de hoy) */
   salida?: boolean;
 }
 
 /** Plan en tres pasos (Comprar, Fabricar, Vender). */
-function PlanVista({ plan, datos, nombre, existencias, conExistencias, estadoLibro, progreso, onCrear, salida, marcarTengo }: VistaProps) {
+function PlanVista({ plan, datos, nombre, existencias, conExistencias, estadoLibro, progreso, onCrear, salida }: VistaProps) {
   const nPociones = plan.filas.reduce((s, f) => s + f.unidades, 0);
   const orientativo = plan.compra.some((l) => l.orientativo);
   const ven = (l: LineaMaterial): CasaId | null => {
@@ -898,9 +865,6 @@ function PlanVista({ plan, datos, nombre, existencias, conExistencias, estadoLib
                 {trx(crafts === 1 ? 'Repite {n} vez → obtienes {u} pociones.' : 'Repite {n} veces → obtienes {u} pociones.', { n: <b>{num(crafts)}</b>, u: <b>{num(f.unidades)}</b> })}
                 <span className="muted"> {nombreProfesion(profesionDe(f.receta))} {f.receta.skill}{f.receta.transmutacion ? tr(' · Transmutación (1 al día)') : ''}.</span>
               </p>
-              {marcarTengo && (
-                <label className="check-mini"><input type="checkbox" checked aria-label={tr('La tengo')} onChange={() => marcarTengo(f.receta, false)} /> {tr('la tengo')} <span className="muted">{tr('(desmarca si no la tienes aprendida)')}</span></label>
-              )}
               <p className="muted">
                 {trx('Coste {coste} → venta neta {neta} → beneficio {ben} por unidad.', { coste: <Precio v={Math.round(o.costeUnidad)} />, neta: <Precio v={Math.round(o.ventaNeta)} />, ben: <b><Precio v={Math.round(o.beneficioUnidad)} /></b> })}
               </p>
@@ -944,7 +908,7 @@ export function MaterialPlan({ l, datos, nombre, existencias, conExistencias, ve
   return (
     <div className="receta-plan mat-plan">
       <p>
-        <b><EnlaceObjeto id={l.id} objeto={datos.objetos.get(l.id)} /></b><IconoNota id={l.id} />{' '}
+        <b><EnlaceObjeto id={l.id} objeto={datos.objetos.get(l.id)} /></b>{' '}
         <span className="muted">{tr('· para {para}', { para: l.usos.slice(0, 3).map((d) => `${num(d.cantidad)} × ${nombre(d.producto)}`).join(', ') + (l.usos.length > 3 ? ' ' + tr('y {n} más', { n: l.usos.length - 3 }) : '') })}</span>
       </p>
       {conExistencias && hayExist ? (

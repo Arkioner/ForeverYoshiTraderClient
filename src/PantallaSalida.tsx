@@ -1,5 +1,4 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import BuscadorObjeto from './BuscadorObjeto';
 import type { Datos } from './datos';
 import { guardarLS, leerLS } from './almacen';
 import { textoDetalle, type Existencias, type FilaInventario } from './existencias';
@@ -21,23 +20,19 @@ interface Props {
   vendedor: Record<string, number>;
   resultados: ResultadoReceta[];
   nivel: number;
-  tengoOvr: Record<number, boolean>;
   tengo: (r: Receta) => boolean;
-  marcarTengo: (r: Receta, v: boolean) => void;
   soloFiable: boolean;
   /** recetas aprendidas leídas del juego */
   sabidas: Set<number>;
   /** existencias tal como las ve el addon */
   exist: Existencias;
-  /** existencias con los ajustes a mano */
+  /** existencias de alquimia */
   existSalida: Existencias;
   stock: Map<number, number>;
   inv: FilaInventario[] | null;
   errorInv: string | null;
   antig: number | null;
   estadoLibro: EstadoCarga;
-  manual: Record<number, number>;
-  cambiarManual: (m: Record<number, number>) => void;
   anterior: Mercado;
   botonActualizar: ReactNode;
   nombre: (id: number) => string;
@@ -57,7 +52,7 @@ export default function PanelSalida(p: Props) {
   const candidatas = useMemo(
     () => p.resultados.filter((r) => r.receta.skill <= p.nivel && r.opciones.length > 0 && p.tengo(r.receta)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [p.resultados, p.nivel, p.tengoOvr, p.sabidas],
+    [p.resultados, p.nivel, p.sabidas],
   );
   const res = useMemo(
     () => calcularSalida({ candidatas, existencias: p.stock, mercado: p.mercado, vendedor: p.vendedor, dias, presupuesto: presCobre, noComprar, soloFiable: p.soloFiable, anterior: p.anterior }),
@@ -102,38 +97,25 @@ export default function PanelSalida(p: Props) {
   );
 }
 
-/** Lista editable de lo que tienes: detectado por el addon, corregido a mano, y objetos añadidos. */
+/** Lo que tienes, tal como lo detectó el addon (solo objetos de alquimia). */
 function Existencias(p: Props & { hayStock: boolean }) {
-  const [anadiendo, setAnadiendo] = useState(false);
-  const [aviso, setAviso] = useState<string | null>(null);
   const ahora = Date.now();
   const ids = useMemo(() => {
     const s = new Set<number>();
     for (const id of p.exist.total.keys()) if (IDS_ALQUIMIA.has(id)) s.add(id);
-    for (const k of Object.keys(p.manual)) s.add(Number(k));
     return [...s].sort((a, b) => comparar(p.nombre(a), p.nombre(b)));
-  }, [p.exist, p.manual, p.nombre]);
-  const hayAjustes = Object.keys(p.manual).length > 0;
-
-  const poner = (id: number, n: number) => {
-    const v = Math.max(0, Math.floor(Number.isFinite(n) ? n : 0));
-    const m = { ...p.manual };
-    if (v === (p.exist.total.get(id) ?? 0)) delete m[id];
-    else m[id] = v;
-    p.cambiarManual(m);
-  };
+  }, [p.exist, p.nombre]);
 
   return (
     <>
       {p.errorInv && <p className="neg">{tr('No se pudieron cargar tus existencias: {error}', { error: p.errorInv })}</p>}
       {!p.inv && !p.errorInv && <p className="muted">{tr('Cargando tus existencias...')}</p>}
       <p className="muted">
-        {tr('El addon solo conoce lo que ha visto: lo de cada personaje llega cuando entras con él al juego y abres el banco y el buzón. Mientras tanto, corrige la cantidad aquí o añade objetos a mano.')}
+        {tr('El addon solo conoce lo que ha visto: lo de cada personaje llega cuando entras con él al juego y abres el banco y el buzón.')}
       </p>
       {p.inv && !p.hayStock && (
         <div className="nota">
           {tr('Todavía no sabemos qué tienes. Hace falta: addon 0.10.2 o superior, tu clave personal en config.txt (ORDENES_CLAVE, se crea en Órdenes → "Conectar con el addon") y entrar en el juego con cada personaje y abrir el banco y el buzón.')}
-          {' '}<b>{tr('O añade objetos a mano.')}</b>
         </div>
       )}
       {p.antig !== null && p.exist.filas > 0 && (
@@ -146,64 +128,38 @@ function Existencias(p: Props & { hayStock: boolean }) {
           {ids.map((id) => {
             const det = p.exist.detalle.get(id) ?? [];
             const detectado = p.exist.total.get(id) ?? 0;
-            const ajustado = id in p.manual;
             const vieja = det.length ? Math.max(...det.map((d) => ahora - new Date(d.t).getTime())) : null;
             return (
               <div className="receta-plan fila-existencia" key={id}>
                 <p><b><EnlaceObjeto id={id} objeto={p.datos.objetos.get(id)} /></b></p>
                 <p className="muted">
-                  {detectado > 0
-                    ? tr('Detectado: {n} ({detalle}){hace}', { n: num(detectado), detalle: textoDetalle(det), hace: vieja !== null ? ' · ' + tr('lectura de hace {t}', { t: duracion(vieja) }) : '' })
-                    : tr('El addon no ha visto ninguno.')}
-                  {ajustado && <span className="ambar"> · {detectado > 0 ? tr('corregido a mano') : tr('añadido a mano')}</span>}
+                  {tr('Detectado: {n} ({detalle}){hace}', { n: num(detectado), detalle: textoDetalle(det), hace: vieja !== null ? ' · ' + tr('lectura de hace {t}', { t: duracion(vieja) }) : '' })}
                 </p>
-                <label className="cantidad">{tr('Tienes')}
-                  <input type="number" min={0} step={1} value={p.stock.get(id) ?? 0} onChange={(e) => poner(id, Number(e.target.value))} />
-                </label>
               </div>
             );
           })}
-        </div>
-      )}
-      <p className="acciones">
-        <button type="button" onClick={() => { setAnadiendo((a) => !a); setAviso(null); }}>{anadiendo ? tr('Cancelar') : tr('Añadir objeto')}</button>
-        {hayAjustes && <button type="button" onClick={() => p.cambiarManual({})}>{tr('Quitar ajustes')}</button>}
-      </p>
-      {anadiendo && (
-        <div className="tarjeta">
-          <BuscadorObjeto datos={p.datos} valor={null} onElegir={(id) => {
-            if (id === null) return;
-            if (!IDS_ALQUIMIA.has(id)) { setAviso(tr('Ese objeto no es material ni producto de ninguna receta de alquimia.')); return; }
-            setAviso(null);
-            poner(id, Math.max(1, p.stock.get(id) ?? 0));
-            setAnadiendo(false);
-          }} />
-          {aviso && <p className="ambar">{aviso}</p>}
         </div>
       )}
     </>
   );
 }
 
-/** Recetas que se tienen en cuenta: las que usan algo de lo que tienes, con su casilla "la tengo". */
+/** Recetas que se tienen en cuenta: las que usan algo de lo que tienes y que sabe el personaje (según el juego). */
 function RecetasUsadas(p: Props) {
   const lista = useMemo(
     () => RECETAS_ALQUIMIA.recetas.filter((r) => r.skill <= p.nivel && r.mats.some(([id]) => (p.stock.get(id) ?? 0) > 0)),
     [p.nivel, p.stock],
   );
   if (lista.length === 0) return null;
-  const activas = lista.filter((r) => p.tengo(r)).length;
+  const activas = lista.filter((r) => p.tengo(r));
   return (
     <details className="tarjeta plegable">
-      <summary>{tr('Recetas que se tienen en cuenta ({a} de {n})', { a: num(activas), n: num(lista.length) })}</summary>
-      <p className="muted">{tr('Desmarca las que no tengas aprendidas: el plan no las usará. Por defecto, las que se aprenden con un objeto están desmarcadas.')}</p>
+      <summary>{tr('Recetas que se tienen en cuenta ({a} de {n})', { a: num(activas.length), n: num(lista.length) })}</summary>
+      <p className="muted">{tr('Salen de las recetas que el addon lee del juego. Si aún no se han leído, se dan por sabidas las que no se aprenden con un objeto.')}</p>
       <ul className="lista-recetas">
         {lista.map((r) => (
-          <li key={r.hechizo}>
-            <label>
-              <input type="checkbox" checked={p.tengo(r)} onChange={(e) => p.marcarTengo(r, e.target.checked)} />{' '}
-              {p.nombre(r.producto)} <span className="muted">({tr('nivel {n}', { n: r.skill })})</span>
-            </label>
+          <li key={r.hechizo} className={p.tengo(r) ? undefined : 'muted'}>
+            {p.nombre(r.producto)} <span className="muted">({tr('nivel {n}', { n: r.skill })}{p.tengo(r) ? '' : ' · ' + tr('no la sabes')})</span>
           </li>
         ))}
       </ul>
@@ -265,7 +221,7 @@ function Resultado({ p, res, dias, ctx, ventaDe }: { p: Props; res: ReturnType<t
 
           <h4 className="paso"><span className="num-paso">2</span> {tr('Fabricar')}</h4>
           <div className="recetas-plan">
-            {res.filas.map((f, i) => <FilaFab key={`${f.receta.hechizo}-${f.casa}`} f={f} opcion={plan.filas[i].opcion} datos={p.datos} nombre={p.nombre} marcarTengo={p.fijado ? undefined : p.marcarTengo} />)}
+            {res.filas.map((f, i) => <FilaFab key={`${f.receta.hechizo}-${f.casa}`} f={f} opcion={plan.filas[i].opcion} datos={p.datos} nombre={p.nombre} />)}
           </div>
         </>
       )}
@@ -328,7 +284,7 @@ function Resultado({ p, res, dias, ctx, ventaDe }: { p: Props; res: ReturnType<t
   );
 }
 
-function FilaFab({ f, opcion, datos, nombre, marcarTengo }: { marcarTengo?: (r: Receta, v: boolean) => void; f: FilaFabricar; opcion: Plan['filas'][number]['opcion']; datos: Datos; nombre: (id: number) => string }) {
+function FilaFab({ f, opcion, datos, nombre }: { f: FilaFabricar; opcion: Plan['filas'][number]['opcion']; datos: Datos; nombre: (id: number) => string }) {
   const lista = (l: { id: number; n: number }[]) => l.map((x) => `${num(x.n)} × ${nombre(x.id)}`).join(', ');
   return (
     <div className="receta-plan">
@@ -337,9 +293,6 @@ function FilaFab({ f, opcion, datos, nombre, marcarTengo }: { marcarTengo?: (r: 
         {trx(f.crafts === 1 ? 'Repite {n} vez → obtienes {u} pociones.' : 'Repite {n} veces → obtienes {u} pociones.', { n: <b>{num(f.crafts)}</b>, u: <b>{num(f.unidades)}</b> })}
         <span className="muted"> {tr('Alquimia')} {f.receta.skill}{f.receta.transmutacion ? tr(' · Transmutación (1 al día)') : ''}.</span>
       </p>
-      {marcarTengo && (
-        <label className="check-mini"><input type="checkbox" checked aria-label={tr('La tengo')} onChange={() => marcarTengo(f.receta, false)} /> {tr('la tengo')} <span className="muted">{tr('(desmarca si no la tienes aprendida)')}</span></label>
-      )}
       {f.propios.length > 0 && <p>{tr('Gastas de lo que ya tienes: {lista}.', { lista: lista(f.propios) })}</p>}
       {f.comprados.length > 0 && <p>{tr('Compras: {lista}.', { lista: lista(f.comprados) })}</p>}
       <p className="muted">

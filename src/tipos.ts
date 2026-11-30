@@ -164,21 +164,6 @@ export interface VendedorItem {
   nota: string | null;
 }
 
-export interface Movimiento {
-  id: number;
-  usuario?: string;
-  t: string;
-  item: number;
-  /** null = vendedor (NPC) */
-  casa: CasaId | null;
-  lado: Lado;
-  cantidad: number;
-  /** cobre por unidad, antes de comisión */
-  precio: number;
-  orden: number | null;
-  nota: string | null;
-}
-
 export type Sentido = 'baja' | 'sube';
 
 export interface Vigilado {

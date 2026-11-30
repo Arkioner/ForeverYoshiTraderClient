@@ -1,5 +1,4 @@
 import { capacidadVentaDia } from './calculos';
-import { leerLS, guardarLS } from './almacen';
 import { precioRealista } from './existencias';
 import { costeComprar, ofertasMaterial, type Oferta, type ResultadoCompra } from './libro';
 import { RECETAS_ALQUIMIA, esApilable, planDeFilas, type FilaPlan, type Mercado, type OpcionVenta, type Plan, type Receta, type ResultadoReceta } from './fabricar';
@@ -35,9 +34,7 @@ import { CASAS, CASA_IDS, type CasaId } from './tipos';
  * cupo de venta).
  */
 
-// ---------------------------------------------------------------- existencias a mano
-
-const CLAVE_MANUAL = 'fyt.fab.salida.manual';
+// ---------------------------------------------------------------- existencias
 
 /** Objetos que son material o producto de alguna receta de alquimia. */
 export const IDS_ALQUIMIA: Set<number> = (() => {
@@ -49,32 +46,10 @@ export const IDS_ALQUIMIA: Set<number> = (() => {
   return s;
 })();
 
-/** Cantidades corregidas a mano (id -> unidades totales que tienes de verdad). */
-export function leerManual(): Record<number, number> {
-  try {
-    const v = JSON.parse(leerLS(CLAVE_MANUAL, '{}')) as Record<string, unknown>;
-    const out: Record<number, number> = {};
-    for (const [k, n] of Object.entries(v)) if (typeof n === 'number' && n >= 0 && Number.isFinite(n) && IDS_ALQUIMIA.has(Number(k))) out[Number(k)] = Math.floor(n);
-    return out;
-  } catch {
-    return {};
-  }
-}
-
-export function guardarManual(m: Record<number, number>) {
-  guardarLS(CLAVE_MANUAL, JSON.stringify(m));
-}
-
-/** Lo que tienes: lo detectado por el addon, corregido con los ajustes a mano; solo objetos de alquimia. */
-export function aplicarManual(detectado: Map<number, number>, manual: Record<number, number>): Map<number, number> {
+/** Lo que tienes: lo detectado por el addon, solo objetos de alquimia. */
+export function stockAlquimia(detectado: Map<number, number>): Map<number, number> {
   const out = new Map<number, number>();
   for (const [id, n] of detectado) if (IDS_ALQUIMIA.has(id) && n > 0) out.set(id, n);
-  for (const [k, n] of Object.entries(manual)) {
-    const id = Number(k);
-    if (!IDS_ALQUIMIA.has(id)) continue;
-    if (n > 0) out.set(id, n);
-    else out.delete(id);
-  }
   return out;
 }
 
@@ -165,9 +140,9 @@ function repartir(item: number, n: number, esc: Escalon[], dias: number, cupo: M
 // ---------------------------------------------------------------- cálculo
 
 export interface EntradaSalida {
-  /** recetas ya filtradas (nivel y "la tengo") con su cálculo de mercado */
+  /** recetas ya filtradas (nivel y recetas sabidas) con su cálculo de mercado */
   candidatas: ResultadoReceta[];
-  /** lo que tienes (ya con los ajustes a mano) */
+  /** lo que tienes (lo que detectó el addon) */
   existencias: Map<number, number>;
   mercado: Mercado;
   vendedor: Record<string, number>;

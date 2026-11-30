@@ -1,7 +1,7 @@
 import { supabase, type Datos } from './datos';
 import { RECETAS_ALQUIMIA, calcularRecetas, planDeFilas, vendedorConfirmado, type Mercado } from './fabricar';
 import { guardarFijado, leerFijado, restaurarFilas, type PlanFijado } from './planFijado';
-import { nombrePorDefecto, planATanda, planVacio, type PlanTanda, type Tanda } from './tandas';
+import { nombrePorDefecto, planATanda, type PlanTanda, type Tanda } from './tandas';
 import { nombreObjeto as nombreEn } from './i18n';
 
 const msg = (e: { message: string }) => e.message;
@@ -12,20 +12,10 @@ export async function cargarTandas(): Promise<Tanda[]> {
   return (r.data ?? []) as Tanda[];
 }
 
-export async function cargarManuales(): Promise<Map<number, number | null>> {
-  const r = await supabase.from('buzon_tanda').select('buzon_id,tanda').limit(10000);
-  if (r.error) throw new Error(msg(r.error));
-  return new Map((r.data ?? []).map((x: { buzon_id: number; tanda: number | null }) => [x.buzon_id, x.tanda]));
-}
-
 export async function crearTanda(nombre: string, plan: PlanTanda, creadaMs: number): Promise<Tanda> {
   const r = await supabase.from('tanda').insert({ nombre, plan, creada: new Date(creadaMs).toISOString() }).select().single();
   if (r.error) throw new Error(msg(r.error));
   return r.data as Tanda;
-}
-
-export async function crearTandaVacia(nombre: string, creadaMs: number): Promise<Tanda> {
-  return crearTanda(nombre, planVacio(creadaMs), creadaMs);
 }
 
 export async function renombrarTanda(id: number, nombre: string): Promise<void> {
@@ -41,17 +31,6 @@ export async function cerrarTanda(id: number, cerrada: string | null): Promise<v
 
 export async function borrarTanda(id: number): Promise<void> {
   const r = await supabase.from('tanda').delete().eq('id', id);
-  if (r.error) throw new Error(msg(r.error));
-}
-
-/** 'auto' borra la asignación manual; 'ninguna' guarda tanda = null; un número la asigna a esa tanda. */
-export async function asignarManual(uid: string, buzonId: number, v: 'auto' | 'ninguna' | number): Promise<void> {
-  if (v === 'auto') {
-    const r = await supabase.from('buzon_tanda').delete().eq('buzon_id', buzonId);
-    if (r.error) throw new Error(msg(r.error));
-    return;
-  }
-  const r = await supabase.from('buzon_tanda').upsert({ usuario: uid, buzon_id: buzonId, tanda: v === 'ninguna' ? null : v }, { onConflict: 'usuario,buzon_id' });
   if (r.error) throw new Error(msg(r.error));
 }
 

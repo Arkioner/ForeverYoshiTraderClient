@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useDatosCtx } from './contexto';
+import { useDatosCtx, useSesion } from './contexto';
 import { vendedorConfirmado, type OrigenMat } from './fabricar';
 import { NombreObjeto, Precio, num, nombreObjeto, pct } from './formato';
-import { leerLS } from './almacen';
+import { cargarRecetasSabidas } from './datos';
 import { CASAS, CASA_IDS, type CasaId } from './tipos';
 import { costeCadena, TRANSMUTACIONES, type ContextoCadena, type MatCadena } from './cadena';
 import { cargarRecetas, costeReceta, recetasQueProducen, recetasQueUsan, vendedorTodas, type RecetaTodas } from './recetasTodas';
@@ -42,6 +42,16 @@ export default function Fabricarlo({ id }: { id: number }) {
 
 function RecetaCard({ r }: { r: RecetaTodas }) {
   const { datos } = useDatosCtx();
+  const { sesion } = useSesion();
+  const uid = sesion?.user.id;
+  // Recetas aprendidas que el addon leyó del juego (de cualquier personaje); sin lectura, se dan por sabidas las que no piden objeto.
+  const [sabidas, setSabidas] = useState<Set<number> | null>(null);
+  useEffect(() => {
+    if (!uid) { setSabidas(null); return; }
+    let vivo = true;
+    void cargarRecetasSabidas(uid).then((f) => { if (vivo) setSabidas(new Set(f.map((x) => x.hechizo))); });
+    return () => { vivo = false; };
+  }, [uid]);
   const vendedor = useMemo(() => ({ ...vendedorTodas(), ...vendedorConfirmado(datos.vendedorItems.values()) }), [datos]);
   const c = useMemo(() => costeReceta(r, datos, vendedor), [r, datos, vendedor]);
   const cadena = useMemo(() => {
@@ -59,8 +69,7 @@ function RecetaCard({ r }: { r: RecetaTodas }) {
     : Infinity;
   let etiqueta: string | null = null;
   if (r.linea === LINEA_ALQUIMIA) {
-    const v = leerLS(`fyt.fab.tengo.${r.hechizo}`, '');
-    const tengo = v === '1' ? true : v === '0' ? false : !r.objetoReceta;
+    const tengo = sabidas && sabidas.size > 0 ? sabidas.has(r.hechizo) : !r.objetoReceta;
     etiqueta = tengo ? T('la tienes') : T('no la tienes');
   }
 

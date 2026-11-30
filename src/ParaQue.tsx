@@ -3,7 +3,6 @@ import { useDatosCtx } from './contexto';
 import { calcularDemanda, primerUso, unasTexto, ventasDiaTotal, type Demanda } from './demanda';
 import { nombreObjeto } from './formato';
 import { cargarRecetas, recetasQueUsan } from './recetasTodas';
-import { cambiarNota, useNotas } from './notas';
 import { tr, trx } from './i18n';
 
 /** true cuando el JSON de recetas de todas las profesiones ya está cargado (lo pide al montarse). */
@@ -31,17 +30,10 @@ export function ParaQueCelda({ id }: { id: number }) {
   return t ? <>{t}</> : <span className="muted">-</span>;
 }
 
-/** En la página de un objeto: para qué se compra (automático) y la nota compartida (a mano). */
+/** En la página de un objeto: para qué se compra (automático). */
 export default function ParaQue({ id }: { id: number }) {
   const { datos } = useDatosCtx();
   const d = useDemanda(id, useRecetasListas());
-  const notas = useNotas();
-  const nota = notas.get(id);
-  const [editando, setEditando] = useState(false);
-  const [texto, setTexto] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [guardando, setGuardando] = useState(false);
-  useEffect(() => { setEditando(false); setError(null); }, [id]);
 
   const enlace = (p: number) => <a key={p} href={`#objeto/${p}`} className="enlace-objeto">{nombreObjeto(p, datos.objetos.get(p)) ?? `#${p}`}</a>;
   let frase: React.ReactNode = null;
@@ -57,36 +49,5 @@ export default function ParaQue({ id }: { id: number }) {
     }
   }
 
-  const guardar = async (t: string) => {
-    setGuardando(true);
-    setError(null);
-    try {
-      await cambiarNota(id, t);
-      setEditando(false);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setGuardando(false);
-    }
-  };
-
-  return (
-    <>
-      {frase && <p>{frase}</p>}
-      {nota && !editando && <p>{tr('Nota: {nota}', { nota: nota.nota })}</p>}
-      {editando ? (
-        <div>
-          <textarea className="nota-in" rows={3} maxLength={500} value={texto} onChange={(e) => setTexto(e.target.value)} aria-label={tr('Nota')} />
-          <p className="acciones">
-            <button type="button" className="primario" disabled={guardando || !texto.trim()} onClick={() => guardar(texto)}>{tr('Guardar nota')}</button>
-            {nota && <button type="button" disabled={guardando} onClick={() => guardar('')}>{tr('Quitar nota')}</button>}
-            <button type="button" disabled={guardando} onClick={() => setEditando(false)}>{tr('Cancelar')}</button>
-          </p>
-          {error && <p className="neg">{tr('No se pudo guardar la nota: {error}', { error })}</p>}
-        </div>
-      ) : (
-        <p><button type="button" onClick={() => { setTexto(nota?.nota ?? ''); setEditando(true); }}>{nota ? tr('Editar nota') : tr('Añadir nota')}</button></p>
-      )}
-    </>
-  );
+  return frase ? <p>{frase}</p> : null;
 }

@@ -8,10 +8,8 @@ import Barras from './Barras';
 import Quesito, { type Porcion } from './Quesito';
 import { salidas } from './existencias';
 import { ultimosDias } from './resultados';
-import { TIPOS_TANDA } from './tandas';
 import { balancePorDia, calcularBalance, desgloseDia, personajes, valorarGratis, type CatGasto, type CatIngreso, type FilaBalance, type Periodo } from './balance';
 import type { Buzon } from './tipos';
-import { FilaOperacion, type CtxTandas } from './TandasFabricacion';
 
 interface Col {
   k: string;
@@ -104,23 +102,16 @@ function BalanceDia({ buzon, datos, ahora, pj }: { buzon: Buzon[]; datos: Datos 
   );
 }
 
-export default function BalanceBuzon({ ctxTandas, buzon, datos, ahora, error, onRecargar }: { ctxTandas?: CtxTandas | null; buzon: Buzon[] | null; datos: Datos | null; ahora: number; error: string | null; onRecargar: () => void }) {
+export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }: { buzon: Buzon[] | null; datos: Datos | null; ahora: number; error: string | null; onRecargar: () => void }) {
   const movil = useEsMovil();
   const [periodo, setPeriodo] = useState<Periodo>('30');
   const [pj, setPj] = useState('');
   const [orden, setOrden] = useState({ k: 'balance', desc: true });
   const [ocultando, setOcultando] = useState(false);
   const [errorOcultar, setErrorOcultar] = useState<string | null>(null);
-  const [errorOp, setErrorOp] = useState<string | null>(null);
   const pjs = useMemo(() => (buzon ? personajes(buzon) : []), [buzon]);
   const b = useMemo(() => (buzon ? calcularBalance(buzon, ahora, periodo, pjs.length > 1 && pj ? pj : null) : null), [buzon, ahora, periodo, pj, pjs.length]);
   const porDia = useMemo(() => (buzon ? balancePorDia(buzon, ahora, periodo, pjs.length > 1 && pj ? pj : null) : null), [buzon, ahora, periodo, pj, pjs.length]);
-  const operaciones = useMemo(() => {
-    if (!buzon) return [];
-    const desde = periodo === 'todo' ? -Infinity : ahora - (periodo === '24h' ? 1 : Number(periodo)) * 86400000;
-    return buzon.filter((f) => TIPOS_TANDA.has(f.tipo) && (!(pjs.length > 1 && pj) || f.pj === pj) && new Date(f.t).getTime() >= desde)
-      .sort((a, b) => new Date(b.t).getTime() - new Date(a.t).getTime()).slice(0, 100);
-  }, [buzon, periodo, pj, pjs.length, ahora]);
   const nombreDe = (f: FilaBalance) => (f.item !== null ? nombreIdioma(datos?.objetos.get(f.item)) : null) ?? f.nombre;
   const filas = useMemo(() => {
     if (!b) return [];
@@ -270,14 +261,6 @@ export default function BalanceBuzon({ ctxTandas, buzon, datos, ahora, error, on
             </div>
           )}
 
-          {ctxTandas && (
-            <details className="plegable">
-              <summary>{tr('Operaciones ({n})', { n: num(operaciones.length) })}</summary>
-              <p className="muted">{tr('Las más recientes del periodo. Si la tanda automática no cogió una, asígnala a mano aquí.')}</p>
-              {errorOp && <div className="error" role="alert">{errorOp}</div>}
-              {operaciones.map((f) => <FilaOperacion key={f.id} fila={f} datos={datos} ctx={ctxTandas} onError={setErrorOp} />)}
-            </details>
-          )}
         </>
       )}
     </section>

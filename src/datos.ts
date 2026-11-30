@@ -115,7 +115,7 @@ export interface Datos {
   estado: EstadoFila[];
   /** fuentes de datos por casa; null si no se pudieron cargar */
   fuentes: FuenteFila[] | null;
-  /** objetos que un vendedor vende de verdad (confirmados a mano) */
+  /** objetos que un vendedor vende de verdad (los que el addon vio en un vendedor) */
   vendedorItems: Map<number, VendedorItem>;
   cargadoEn: number;
 }
@@ -288,24 +288,3 @@ export async function cargarPerfil(item: number): Promise<Perfil> {
   };
 }
 
-// ---------------------------------------------------------------- notas de objetos (tabla `nota_item`, compartida)
-
-/** Todas las notas (si la tabla no existe o falla, vacío). */
-export async function cargarNotas(): Promise<Map<number, { nota: string; t: string }>> {
-  const r = await pedir(() => supabase.from('nota_item').select('item,nota,t').limit(5000));
-  const m = new Map<number, { nota: string; t: string }>();
-  if (r.error) return m;
-  for (const f of (r.data ?? []) as { item: number; nota: string; t: string }[]) m.set(f.item, { nota: f.nota, t: f.t });
-  return m;
-}
-
-/** Crea o cambia la nota de un objeto (el autor lo pone la base por defecto). */
-export async function guardarNota(item: number, nota: string, t: string): Promise<void> {
-  const r = await supabase.from('nota_item').upsert({ item, nota, t }, { onConflict: 'item' });
-  if (r.error) throw new Error(r.error.message);
-}
-
-export async function borrarNota(item: number): Promise<void> {
-  const r = await supabase.from('nota_item').delete().eq('item', item);
-  if (r.error) throw new Error(r.error.message);
-}

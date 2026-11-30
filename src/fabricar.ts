@@ -205,7 +205,7 @@ export function calcularReceta(receta: Receta, m: Mercado, ahora: number, vended
   return { receta, opciones, motivo: opciones.length ? null : 'sin-ventas', faltan: [] };
 }
 
-/** `vendedor`: precio de vendedor por id (recetas + confirmados a mano). */
+/** `vendedor`: precio de vendedor por id (recetas + los que el addon vio en un vendedor). */
 export function calcularRecetas(m: Mercado, ahora: number, vendedor: Record<string, number> = RECETAS_ALQUIMIA.vendedor, profesion: Profesion = 'alquimia'): ResultadoReceta[] {
   return RECETAS_PROFESION[profesion].recetas.map((r) => calcularReceta(r, m, ahora, vendedor, profesion !== 'alquimia'));
 }
@@ -483,14 +483,14 @@ export function construirOrdenes(filas: FilaPlan[], nombre: (id: number) => stri
   return { ordenes, alVendedor: [...vend.values()] };
 }
 
-/** Precio de vendedor por id: el de las recetas más lo confirmado a mano. */
+/** Precio de vendedor por id: el de las recetas más lo que el addon vio en un vendedor. */
 export function vendedorConfirmado(items: Iterable<{ item: number; precio: number }>): Record<string, number> {
   const vendedor: Record<string, number> = { ...RECETAS_ALQUIMIA.vendedor, ...RECETAS_PELETERIA.vendedor };
   for (const v of items) vendedor[String(v.item)] = v.precio;
   return vendedor;
 }
 
-/** Recetas rentables que el usuario puede fabricar (nivel, "la tengo", fiabilidad y margen), de más a menos oro/día. */
+/** Recetas rentables que el usuario puede fabricar (nivel, recetas sabidas, fiabilidad y margen), de más a menos oro/día. */
 export function seleccionarCandidatas(
   resultados: ResultadoReceta[],
   nivel: number,

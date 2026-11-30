@@ -47,7 +47,7 @@ export interface PlanTanda {
   beneficio: number;
   /** previsión reconstruida con precios actuales (el plan se fijó antes de que existieran las tandas) */
   aproximado?: true;
-  /** tanda sin previsión, para agrupar operaciones a mano */
+  /** tanda sin previsión (las creadas a mano antes de quitar esa función; ya no se crean) */
   vacia?: true;
   /** plan de "Dar salida a lo que tengo": `inversion` es solo lo que se compra y `valorPropio` lo que valía lo propio que gasta */
   modo?: 'salida';
@@ -64,10 +64,6 @@ export interface Tanda {
 }
 
 export const MARGEN_CREADA_MS = 10 * 60000;
-
-export function planVacio(t: number): PlanTanda {
-  return { v: 1, t, productos: [], mats: [], inversion: 0, ingresoNeto: 0, beneficio: 0, vacia: true };
-}
 
 /** Previsión de un plan de Fabricar. `nombre`: nombre del objeto por id. */
 export function planATanda(plan: Plan, t: number, nombre: (id: number) => string, aproximado = false, salida?: { valorPropio: number }): PlanTanda {
@@ -119,8 +115,6 @@ export function nombrePorDefecto(ms: number): string {
 export interface OpTanda {
   fila: Buzon;
   item: number | null;
-  /** asignada a mano */
-  manual: boolean;
   /** la compra no cabe entera en lo previsto (o la venta supera las unidades previstas) */
   exceso: boolean;
 }
@@ -135,18 +129,15 @@ export interface Asignacion {
 export const TIPOS_TANDA = new Set<Buzon['tipo']>(['vendida', 'comprada', 'caducada', 'cancelada', 'vendedor_venta', 'vendedor_compra']);
 
 /**
- * Reparte las operaciones del buzón entre las tandas. Primero mandan las asignaciones manuales (`manuales`: id de la
- * fila -> tanda, o null = de ninguna). El resto se enlaza solo, por orden de tiempo y de más antigua a más nueva tanda:
+ * Reparte las operaciones del buzón entre las tandas, por orden de tiempo y de más antigua a más nueva tanda:
  * las compras hasta cubrir lo que había que comprar de ese material y las ventas hasta cubrir las unidades previstas.
  */
 export function asignar(
   tandas: Tanda[],
   buzon: Buzon[],
-  manuales: Map<number, number | null>,
   idPorNombre?: (nombre: string) => number | null,
 ): Asignacion {
   const orden = [...tandas].sort((a, b) => new Date(a.creada).getTime() - new Date(b.creada).getTime() || a.id - b.id);
-  const porId = new Map(tandas.map((t) => [t.id, t]));
   const de = new Map<number, number | null>();
   const porTanda = new Map<number, OpTanda[]>(tandas.map((t) => [t.id, []]));
   type Cupo = { compra: Map<number, number>; vend: Map<number, number> };
@@ -160,9 +151,9 @@ export function asignar(
   }));
   const itemDe = (f: Buzon) => f.item ?? idPorNombre?.(f.nombre) ?? null;
   const sumar = (m: Map<number, number>, k: number, n: number) => m.set(k, (m.get(k) ?? 0) + n);
-  const poner = (f: Buzon, item: number | null, tanda: number, manual: boolean, exceso: boolean) => {
+  const poner = (f: Buzon, item: number | null, tanda: number, exceso: boolean) => {
     de.set(f.id, tanda);
-    porTanda.get(tanda)!.push({ fila: f, item, manual, exceso });
+    porTanda.get(tanda)!.push({ fila: f, item, exceso });
     const u = usado.get(tanda)!;
     if (item !== null) {
       if (f.tipo === 'comprada' || f.tipo === 'vendedor_compra') sumar(u.compra, item, f.n);
@@ -174,11 +165,6 @@ export function asignar(
   for (const f of buzon) {
     // solo las operaciones de subasta y de vendedor entran en tandas (no el botín, misiones, reparaciones, drops...)
     if (!TIPOS_TANDA.has(f.tipo)) { de.set(f.id, null); continue; }
-    if (manuales.has(f.id)) {
-      const v = manuales.get(f.id) ?? null;
-      if (v === null) { de.set(f.id, null); continue; }
-      if (porId.has(v)) { poner(f, itemDe(f), v, true, false); continue; }
-    }
     auto.push(f);
   }
   auto.sort((a, b) => new Date(a.t).getTime() - new Date(b.t).getTime());
@@ -196,12 +182,12 @@ export function asignar(
       if (f.tipo === 'comprada' || f.tipo === 'vendedor_compra') {
         const total = prev.comprar.get(item) ?? 0;
         const resta = total - (u.compra.get(item) ?? 0);
-        if (total > 0 && resta >= 1) { poner(f, item, tanda.id, false, f.n > resta); break; }
+        if (total > 0 && resta >= 1) { poner(f, item, tanda.id, f.n > resta); break; }
       } else {
-        // una venta al vendedor solo cuenta si es de un producto de la tanda (prev.vender no tiene materiales): los materiales, a mano
+        // una venta al vendedor solo cuenta si es de un producto de la tanda (prev.vender no tiene materiales): los materiales no
         const total = prev.vender.get(item) ?? 0;
         const resta = total - (u.vend.get(item) ?? 0);
-        if (total > 0 && resta >= 1) { poner(f, item, tanda.id, false, (f.tipo === 'vendida' || f.tipo === 'vendedor_venta') && f.n > resta); break; }
+        if (total > 0 && resta >= 1) { poner(f, item, tanda.id, (f.tipo === 'vendida' || f.tipo === 'vendedor_venta') && f.n > resta); break; }
       }
     }
   }
@@ -339,9 +325,7 @@ export function resumirTanda(tanda: Tanda, ops: OpTanda[], estimar: (f: Buzon) =
 /** Frase que resume cómo va la tanda frente a lo previsto. */
 export function fraseTanda(r: ResumenTanda): string {
   if (r.nOps === 0) {
-    return r.vacia
-      ? tr('Esta tanda todavía no tiene operaciones. Asígnalas a mano desde "Operaciones" en Tu balance.')
-      : tr('Todavía no ha llegado ninguna operación de esta tanda. Se enlazan solas cuando abras el buzón.');
+    return tr('Todavía no ha llegado ninguna operación de esta tanda. Se enlazan solas cuando abras el buzón.');
   }
   if (r.vacia) return tr('Tanda sin previsión: aquí solo se ve lo real.');
   if (r.vendidas === 0) {
@@ -368,9 +352,4 @@ export function fraseTanda(r: ResumenTanda): string {
   const cuanto = precioTexto(Math.round(Math.abs(dif)));
   const base = peor ? tr('Vas {dif} por debajo de lo previsto', { dif: cuanto }) : tr('Vas {dif} por encima de lo previsto', { dif: cuanto });
   return (elegidas.length ? `${base}: ${elegidas.join(tr(' y '))}.` : `${base}.`) + vend;
-}
-
-/** Valor para un `<input type="datetime-local">` (hora local del navegador). */
-export function aLocalInput(d: Date): string {
-  return `${d.getFullYear()}-${dosDig(d.getMonth() + 1)}-${dosDig(d.getDate())}T${dosDig(d.getHours())}:${dosDig(d.getMinutes())}`;
 }

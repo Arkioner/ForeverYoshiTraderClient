@@ -21,7 +21,7 @@ La web y el addon están en español e inglés.
   - Avisos de competencia.
   - Libro de ofertas en directo.
   - Coste de fabricarlo con recetas de todas las profesiones.
-  - Nota compartida "para qué se compra".
+  - Frase automática "para qué se compra", calculada con las recetas y las ventas.
 - **Precios al minuto** desde el libro de ofertas actual, y **fuentes de datos** por casa en la cabecera.
 - **Vigilados:** objetos con alerta de precio.
 
@@ -30,22 +30,23 @@ La web y el addon están en español e inglés.
   - Qué compensa fabricar.
   - Cada material se compra donde sale más barato: vendedor, Horda o Aguasnegras, con el correo incluido.
   - Los precios se calculan recorriendo el libro de ofertas real y llevan un precio máximo de compra.
-  - Cuenta tus existencias, las recetas aprendidas por cada personaje y la cadena de fabricación (intermedios).
+  - Cuenta tus existencias, las recetas aprendidas por cada personaje y la cadena de fabricación (intermedios). Todo sale del juego: no se marca nada a mano.
   - Tiene un plan fijado por pasos: comprar, fabricar y vender.
-  - El modo "Dar salida a lo que tengo" te dice qué hacer con lo que ya tienes.
-- **Qué receta aprender:** lo que ganarías, lo que cuesta aprenderla y en cuántos días se paga sola.
-- **Alquimia y Peletería:** eliges profesión y personaje; la web detecta su nivel y sus recetas aprendidas (por defecto, el de mayor nivel).
+  - El modo "Dar salida a lo que tengo" te dice qué hacer con lo que ya tienes (solo las existencias detectadas por el addon).
+- **Qué receta aprender:** lo que ganarías con las recetas que aún no sabes (según el juego), lo que cuesta aprenderla y en cuántos días se paga sola.
+- **Alquimia y Peletería:** eliges profesión y personaje; la web lee su nivel y sus recetas aprendidas del juego (por defecto, el de mayor nivel). Si aún no hay lectura, avisa de abrir la ventana de la profesión en el juego (Beneficio usa nivel 300; Subir no se muestra).
   - **Subir:** con un nivel objetivo, el camino más barato nivel a nivel, agrupado en tramos, con la lista de la compra. Solo cuenta vender en subasta lo que el mercado absorbe en los días que indiques (el resto, al vendedor); sin transmutaciones.
   - **Beneficio:** las recetas rentables y el plan de hoy.
 
 ### Oportunidades
 - Compra sugerida, gangas y arbitraje Horda ↔ Aguasnegras, con unidades al 25 % prudente de las ventas.
-- Comprar al vendedor y revender: solo objetos confirmados a mano.
+- Comprar al vendedor y revender: solo objetos que el addon ha visto al abrir un vendedor en el juego, más los materiales de las recetas.
 - Fabricar con todas las profesiones.
 
 ### Órdenes (web → juego)
 - Órdenes de compra y venta con salvaguardas: precio máximo, cantidad y aviso de dato viejo.
 - El addon las muestra en el juego como "lo que toca hoy" y lleva la cuenta de lo hecho.
+- La web calcula las unidades hechas de cada orden con el buzón (compras o ventas del objeto desde que se creó, dentro del precio límite) y la cierra sola al llegar a la cantidad; no hay que apuntar nada.
 - Se conecta con una clave personal del addon.
 
 ### Resultados
@@ -54,8 +55,7 @@ La web y el addon están en español e inglés.
   - comisiones;
   - depósitos perdidos estimados;
   - balance por día en hora de Madrid.
-- Tandas de fabricación: lo previsto frente a lo real.
-- Apuntes a mano.
+- Tandas de fabricación: lo previsto frente a lo real; se crean al fijar un plan y las operaciones se asignan solas.
 - Ocultar personajes.
 - Balance diario en quesitos (hora de Madrid), con selector de día (hoy por defecto, 14 días atrás, últimos 7 o 30 días):
   - Ingresos: ventas en subasta, ventas a vendedor, oro de botín y oro de misiones.

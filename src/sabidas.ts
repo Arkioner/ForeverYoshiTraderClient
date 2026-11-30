@@ -22,12 +22,10 @@ export function resumirSabidas(filas: { pj: string; hechizo: number; t: string }
 }
 
 /**
- * ¿Tienes aprendida la receta? Manda el ajuste manual. Sin ajuste: si el addon ya ha leído recetas (`sabidas` con
- * algo), la tienes solo si algún personaje la sabe; si no hay lectura, se da por sabida la que no se aprende con objeto.
+ * ¿Tienes aprendida la receta? Si el addon ya ha leído recetas (`sabidas` con algo), la tienes solo si el
+ * personaje la sabe; si no hay lectura, se da por sabida la que no se aprende con objeto.
  */
-export function tengoReceta(r: Receta, ovr: Record<number, boolean>, sabidas: Set<number> | null): boolean {
-  const o = ovr[r.hechizo];
-  if (o !== undefined) return o;
+export function tengoReceta(r: Receta, sabidas: Set<number> | null): boolean {
   if (sabidas && sabidas.size > 0) return sabidas.has(r.hechizo);
   return r.objetoReceta === false;
 }

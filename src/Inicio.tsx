@@ -2,12 +2,13 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { TextoAviso, useAvisosCompetencia } from './AvisosCompetencia';
 import { alertasQueSaltan, arbitrajesEntreCasas, claseEdad, estadoDatos, filtrarArbitrajes, resumenOrdenes, ventasAlVendedor } from './calculos';
 import { useDatosCtx, useSesion } from './contexto';
-import { supabase } from './datos';
-import { RECETAS_ALQUIMIA, calcularRecetas, planificar, seleccionarCandidatas, vendedorConfirmado, type FilaPlan } from './fabricar';
-import { leerPrefsFabricar } from './almacen';
+import { cargarHabilidad, cargarRecetasSabidas, supabase, type Habilidad, type RecetaSabida } from './datos';
+import { LINEA_PROFESION, RECETAS_ALQUIMIA, calcularRecetas, planificar, seleccionarCandidatas, vendedorConfirmado, type FilaPlan } from './fabricar';
+import { leerLS, leerPrefsFabricar } from './almacen';
+import { elegirPersonaje, personajesDeLinea, sabidasDePj, tengoReceta } from './sabidas';
 import { Precio, duracion, nombreObjeto, num, pct } from './formato';
-import { calcularResultados } from './resultados';
-import { CASAS, type Movimiento, type Orden } from './tipos';
+import { calcularBalance } from './balance';
+import { CASAS, type Buzon, type Orden } from './tipos';
 import { T, tr, trx } from './i18n';
 
 function Tarjeta({ titulo, enlace, textoEnlace, children }: { titulo: string; enlace: string; textoEnlace: string; children: ReactNode }) {
@@ -27,16 +28,20 @@ export default function Inicio() {
   const { datos, ahora } = useDatosCtx();
   const { vigilados, sesion } = useSesion();
   const [ordenes, setOrdenes] = useState<Orden[] | null>(null);
-  const [movs, setMovs] = useState<Movimiento[] | null>(null);
+  const [buzon, setBuzon] = useState<Buzon[] | null>(null);
+  const [hab, setHab] = useState<Habilidad[]>([]);
+  const [sabidasFilas, setSabidasFilas] = useState<RecetaSabida[]>([]);
   const uid = sesion?.user.id;
 
-  // Las órdenes y los movimientos no están en el estado global: se leen una vez al abrir Inicio (mismas consultas que sus pantallas).
+  // Las órdenes y el buzón no están en el estado global: se leen una vez al abrir Inicio (mismas consultas que sus pantallas).
   useEffect(() => {
     if (!uid) return;
     let vivo = true;
     void supabase.from('orden').select('*').then((r) => { if (vivo) setOrdenes(r.error ? [] : ((r.data ?? []) as Orden[])); });
-    void supabase.from('movimiento').select('*').order('t', { ascending: false }).limit(5000)
-      .then((r) => { if (vivo) setMovs(r.error ? [] : ((r.data ?? []) as Movimiento[])); });
+    void supabase.from('buzon').select('*').order('t', { ascending: false }).limit(5000)
+      .then((r) => { if (vivo) setBuzon(r.error ? [] : ((r.data ?? []) as Buzon[])); });
+    void cargarHabilidad(uid).then((h) => { if (vivo) setHab(h); });
+    void cargarRecetasSabidas(uid).then((r) => { if (vivo) setSabidasFilas(r); });
     return () => { vivo = false; };
   }, [uid]);
 
@@ -46,11 +51,14 @@ export default function Inicio() {
   const plan = useMemo(() => {
     const prefs = leerPrefsFabricar();
     const resultados = calcularRecetas(datos, ahora, vendedorConfirmado(datos.vendedorItems.values()));
-    const tengo = (r: { hechizo: number; objetoReceta: number | false }) => prefs.tengoOvr[r.hechizo] ?? r.objetoReceta === false;
-    const cand = seleccionarCandidatas(resultados, prefs.nivel, tengo, true, 15);
+    // Nivel y recetas salen del juego (personaje de alquimia elegido en Fabricar, o el de mayor nivel); sin lectura, 300 y recetas de instructor.
+    const pj = elegirPersonaje(personajesDeLinea(hab, LINEA_PROFESION.alquimia), leerLS('fyt.fab.pj.alquimia', ''));
+    const sabidas = sabidasDePj(sabidasFilas, pj?.pj ?? null, new Set(RECETAS_ALQUIMIA.recetas.map((r) => r.hechizo)));
+    const tengo = (r: { hechizo: number; objetoReceta: number | false }) => tengoReceta(r as Parameters<typeof tengoReceta>[0], sabidas.hechizos);
+    const cand = seleccionarCandidatas(resultados, pj?.nivel ?? 300, tengo, true, 15);
     const pres = prefs.presupuesto.trim() !== '' && Number(prefs.presupuesto) > 0 ? Math.round(Number(prefs.presupuesto) * 10000) : Infinity;
     return planificar(cand, pres);
-  }, [datos, ahora]);
+  }, [datos, ahora, hab, sabidasFilas]);
 
   const todasArb = useMemo(() => arbitrajesEntreCasas(datos.porCasa, datos.objetos), [datos]);
   const arbs = useMemo(() => filtrarArbitrajes(todasArb).slice(0, 3), [todasArb]);
@@ -59,8 +67,8 @@ export default function Inicio() {
   const ord = useMemo(() => (ordenes ? resumenOrdenes(ordenes, datos.porCasa, ahora) : null), [ordenes, datos, ahora]);
   const avisos = useAvisosCompetencia(ordenes, datos, ahora);
   const res = useMemo(
-    () => (movs ? calcularResultados(movs, RECETAS_ALQUIMIA.recetas, vendedorConfirmado(datos.vendedorItems.values()), ahora) : null),
-    [movs, datos, ahora],
+    () => (buzon ? { hoy: calcularBalance(buzon, ahora, '24h', null).balance, dias7: calcularBalance(buzon, ahora, '7', null).balance } : null),
+    [buzon, ahora],
   );
 
   return (
@@ -81,7 +89,7 @@ export default function Inicio() {
 
         <Tarjeta titulo={T('Mejor poción hoy')} enlace="#fabricar" textoEnlace={T('Ver plan completo')}>
           {plan.filas.length === 0 ? (
-            <p className="muted">{tr('Ahora mismo ninguna receta sale rentable con tu nivel y presupuesto. Ajusta el nivel en Fabricar.')}</p>
+            <p className="muted">{tr('Ahora mismo ninguna receta sale rentable con tu nivel y presupuesto. Revisa Fabricar.')}</p>
           ) : (
             <ol className="lista-simple">
               {[...plan.filas].sort((a, b) => b.opcion.beneficioUnidad * b.unidades - a.opcion.beneficioUnidad * a.unidades).slice(0, 3).map((f) => (
@@ -163,11 +171,11 @@ export default function Inicio() {
         </Tarjeta>
 
         <Tarjeta titulo={T('Tus resultados')} enlace="#resultados" textoEnlace={T('Ver resultados')}>
-          {!res ? <p className="muted">{tr('Cargando...')}</p> : movs && movs.length === 0 ? (
-            <p className="muted">{tr('Aún no has apuntado compras ni ventas. Márcalas como hechas en Órdenes para ver aquí lo que ganas.')}</p>
+          {!res ? <p className="muted">{tr('Cargando...')}</p> : buzon && buzon.length === 0 ? (
+            <p className="muted">{tr('Aún no hay movimientos del buzón. Se rellenan solos con el addon al abrir el buzón en el juego.')}</p>
           ) : (
             <dl className="metricas">
-              <dt>{tr('Oro ganado hoy')}</dt><dd><Precio v={Math.round(res.hoy)} /></dd>
+              <dt>{tr('Balance de las últimas 24 h')}</dt><dd><Precio v={Math.round(res.hoy)} /></dd>
               <dt>{tr('Últimos 7 días')}</dt><dd><Precio v={Math.round(res.dias7)} /></dd>
             </dl>
           )}

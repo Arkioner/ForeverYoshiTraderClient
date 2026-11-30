@@ -322,6 +322,38 @@ async function guardarHabilidad(uuid: string, hab: unknown) {
   return { pjs: pjs.size, filas, ...(omitidas ? { sin_cambios: omitidas } : {}) };
 }
 
+// ---------------------------------------------------------------- lo que venden los vendedores NPC
+// raiz.vend[itemID] = { p = precio por unidad (cobre), l = limitado, t, npc, z }. Va a public.vendedor_item (item pk):
+// se actualizan precio y limitado; `nota` no se toca. Solo con la clave personal (usuario = quien sube).
+const MAX_VEND = 3000;
+
+function filasVendedor(usuario: string, vend: unknown) {
+  const filas: Record<string, unknown>[] = [];
+  if (!vend || typeof vend !== "object" || Array.isArray(vend)) return filas;
+  for (const [k, v] of Object.entries(vend as Record<string, unknown>)) {
+    if (filas.length >= MAX_VEND) break;
+    if (!/^\d+$/.test(k) || !v || typeof v !== "object") continue;
+    const item = entero(Number(k), 1, 2147483646);
+    const x = v as Record<string, unknown>;
+    const precio = entero(x.p, 1, 1e10);
+    if (item === null || precio === null || typeof x.l !== "boolean") continue;
+    filas.push({ item, precio, limitado: x.l, usuario });
+  }
+  return filas;
+}
+
+async function guardarVendedor(uuid: string, vend: unknown) {
+  const filas = filasVendedor(uuid, vend);
+  for (let j = 0; j < filas.length; j += 1000) {
+    const w = await fetch(`${SB_URL}/rest/v1/vendedor_item?on_conflict=item`, {
+      method: "POST", headers: { ...H, Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify(filas.slice(j, j + 1000)),
+    });
+    if (!w.ok) throw new Error(`vendedor_item: ${w.status} ${await w.text()}`);
+  }
+  return { filas: filas.length };
+}
+
 // ---------------------------------------------------------------- objetos nuevos del juego (catálogo compartido)
 // raiz.obj[id] = { n, q, il, ml, st, tx, sp, c, sc, sub } y raiz.objLoc (idioma del cliente). Son datos del catálogo,
 // no de la cuenta: valen con clave común o personal. La RPC objetos_del_juego solo rellena lo que falta y no pisa
@@ -441,11 +473,13 @@ Deno.serve(async (req) => {
     let inventario: Record<string, unknown> | null = null;
     let recetas: Record<string, unknown> | null = null;
     let habilidad: Record<string, unknown> | null = null;
+    let vend: Record<string, unknown> | null = null;
     const mov = lista(raiz.mov);
     const hayInv = !!raiz.inv && typeof raiz.inv === "object" && Object.keys(raiz.inv).length > 0;
     const hayRec = !!raiz.rec && typeof raiz.rec === "object" && Object.keys(raiz.rec).length > 0;
     const hayHab = !!raiz.hab && typeof raiz.hab === "object" && Object.keys(raiz.hab).length > 0;
-    if (mov.length || hayInv || hayRec || hayHab) {
+    const hayVend = !!raiz.vend && typeof raiz.vend === "object" && Object.keys(raiz.vend).length > 0;
+    if (mov.length || hayInv || hayRec || hayHab || hayVend) {
       let uuid: string | null = null;
       let fallo: string | null = null;
       if (!claveAddon || !cuenta) fallo = "falta la clave personal";
@@ -482,6 +516,13 @@ Deno.serve(async (req) => {
           catch (e) { console.error(e); habilidad = { error: String(e) }; }
         }
       }
+      if (hayVend) {
+        if (!uuid) vend = sin();
+        else {
+          try { vend = await guardarVendedor(uuid, raiz.vend); }
+          catch (e) { console.error(e); vend = { error: String(e) }; }
+        }
+      }
     }
     // Objetos nuevos: catálogo compartido, vale con cualquier clave. No debe tumbar la subida.
     let objetos: number | { error: string } | null = null;
@@ -491,7 +532,7 @@ Deno.serve(async (req) => {
     }
     const ap = await fetch(`${SB_URL}/rest/v1/rpc/fyt_aplicar_libros`, { method: "POST", headers: H, body: "{}" });
     const aplicado = ap.ok ? await ap.json() : { error: ap.status };
-    const info = { envios: envios.length, resumen: resumen.length, libros: nuevosCab.length, aplicado, ...(buzon ? { buzon } : {}), ...(inventario ? { inv: inventario } : {}), ...(recetas ? { rec: recetas } : {}), ...(habilidad ? { hab: habilidad } : {}), ...(objetos !== null ? { objetos } : {}) };
+    const info = { envios: envios.length, resumen: resumen.length, libros: nuevosCab.length, aplicado, ...(buzon ? { buzon } : {}), ...(inventario ? { inv: inventario } : {}), ...(recetas ? { rec: recetas } : {}), ...(habilidad ? { hab: habilidad } : {}), ...(vend ? { vend } : {}), ...(objetos !== null ? { objetos } : {}) };
     await insertar("subidas", [{ usuario, cuenta, reino: raiz.reino ?? null, envios: envios.length, nuevos: nuevosCab.length, info }]);
     return Response.json(info);
   } catch (e) {

@@ -4,21 +4,16 @@ import type { Datos } from './datos';
 import { NombreObjeto, Precio, horaMadrid, num } from './formato';
 import { nombreObjeto as nombreIdioma, tr, trx } from './i18n';
 import { DetalleMovil, useEsMovil } from './movil';
-import { aLocalInput, nombrePorDefecto, resumirTanda, fraseTanda, type Asignacion, type FilaMat, type FilaProducto, type OpTanda, type ResumenTanda, type Tanda } from './tandas';
-import { borrarTanda, cerrarTanda, crearTandaVacia, renombrarTanda } from './tandasDatos';
+import { resumirTanda, fraseTanda, type Asignacion, type FilaMat, type FilaProducto, type OpTanda, type ResumenTanda, type Tanda } from './tandas';
+import { borrarTanda, cerrarTanda, renombrarTanda } from './tandasDatos';
 import type { Buzon } from './tipos';
 
-export type ValorAsignacion = 'auto' | 'ninguna' | number;
-
-/** Todo lo que necesitan las pantallas para mostrar y cambiar a qué tanda va cada operación. */
+/** Tandas y a cuál va cada operación del buzón (todo automático). */
 export interface CtxTandas {
   tandas: Tanda[];
   asig: Asignacion;
-  manuales: Map<number, number | null>;
-  asignar: (buzonId: number, v: ValorAsignacion) => Promise<void>;
 }
 
-const nombreTanda = (tandas: Tanda[], id: number | null | undefined) => (id === null || id === undefined ? null : tandas.find((t) => t.id === id)?.nombre ?? null);
 const mensaje = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 const tipoTexto = (t: Buzon['tipo']) => {
@@ -38,36 +33,8 @@ const tipoTexto = (t: Buzon['tipo']) => {
   }
 };
 
-export function valorDe(ctx: CtxTandas, buzonId: number): ValorAsignacion {
-  if (!ctx.manuales.has(buzonId)) return 'auto';
-  const v = ctx.manuales.get(buzonId) ?? null;
-  return v === null ? 'ninguna' : v;
-}
-
-export function SelectorTanda({ id, ctx, onError }: { id: number; ctx: CtxTandas; onError: (m: string | null) => void }) {
-  const valor = valorDe(ctx, id);
-  const auto = ctx.asig.de.get(id) ?? null;
-  const [guardando, setGuardando] = useState(false);
-  const cambiar = async (txt: string) => {
-    const v: ValorAsignacion = txt === 'auto' || txt === 'ninguna' ? txt : Number(txt);
-    setGuardando(true);
-    onError(null);
-    try { await ctx.asignar(id, v); } catch (e) { onError(mensaje(e)); } finally { setGuardando(false); }
-  };
-  const autoNombre = valor === 'auto' ? nombreTanda(ctx.tandas, auto) : null;
-  return (
-    <label className="sel-tanda">{tr('Tanda:')}
-      <select value={String(valor)} disabled={guardando} onChange={(e) => void cambiar(e.target.value)}>
-        <option value="auto">{autoNombre ? tr('Automático: {nombre}', { nombre: autoNombre }) : tr('Automático')}</option>
-        <option value="ninguna">{tr('Ninguna')}</option>
-        {ctx.tandas.map((t) => <option key={t.id} value={t.id}>{t.nombre || `#${t.id}`}</option>)}
-      </select>
-    </label>
-  );
-}
-
-/** Una operación del buzón con el desplegable de tanda. */
-export function FilaOperacion({ fila, datos, ctx, exceso, onError }: { fila: Buzon; datos: Datos | null; ctx: CtxTandas; exceso?: boolean; onError: (m: string | null) => void }) {
+/** Una operación del buzón (solo lectura). */
+export function FilaOperacion({ fila, datos, exceso }: { fila: Buzon; datos: Datos | null; exceso?: boolean }) {
   const obj = fila.item !== null ? datos?.objetos.get(fila.item) : undefined;
   const nombre = nombreIdioma(obj) ?? fila.nombre;
   return (
@@ -79,7 +46,6 @@ export function FilaOperacion({ fila, datos, ctx, exceso, onError }: { fila: Buz
         {(fila.tipo === 'vendida' || fila.tipo === 'comprada' || fila.tipo === 'vendedor_venta' || fila.tipo === 'vendedor_compra') && <Precio v={fila.dinero} />}
         {exceso && <span className="ambar" title={tr('Esta operación es mayor que lo que quedaba por cubrir de lo previsto.')}>{tr('(más de lo previsto)')}</span>}
       </div>
-      <SelectorTanda id={fila.id} ctx={ctx} onError={onError} />
     </div>
   );
 }
@@ -175,8 +141,8 @@ function Beneficio({ v }: { v: number }) {
   return <span className={v >= 0 ? 'pos' : 'neg'}><Precio v={Math.round(v)} /></span>;
 }
 
-function TarjetaTanda({ tanda, ops, res, abierta0, ctx, datos, onRecargar }: {
-  tanda: Tanda; ops: OpTanda[]; res: ResumenTanda; abierta0: boolean; ctx: CtxTandas; datos: Datos | null; onRecargar: () => void;
+function TarjetaTanda({ tanda, ops, res, abierta0, datos, onRecargar }: {
+  tanda: Tanda; ops: OpTanda[]; res: ResumenTanda; abierta0: boolean; datos: Datos | null; onRecargar: () => void;
 }) {
   const [abierta, setAbierta] = useState(abierta0);
   const [nombre, setNombre] = useState(tanda.nombre);
@@ -200,7 +166,7 @@ function TarjetaTanda({ tanda, ops, res, abierta0, ctx, datos, onRecargar }: {
     void ejecutar(() => cerrarTanda(tanda.id, new Date().toISOString()));
   };
   const borrar = () => {
-    if (!window.confirm(tr('¿Borrar esta tanda? Se pierden su previsión y las asignaciones a mano que apuntan a ella; las operaciones del buzón no se tocan.'))) return;
+    if (!window.confirm(tr('¿Borrar esta tanda? Se pierde su previsión; las operaciones del buzón no se tocan.'))) return;
     void ejecutar(() => borrarTanda(tanda.id));
   };
   const hayPrev = !res.vacia;
@@ -247,7 +213,7 @@ function TarjetaTanda({ tanda, ops, res, abierta0, ctx, datos, onRecargar }: {
           <details className="plegable">
             <summary>{tr('Operaciones asignadas ({n})', { n: num(ops.length) })}</summary>
             {ops.length === 0 ? <p className="muted">{tr('Ninguna todavía.')}</p> : ops.slice(0, 200).map((o) => (
-              <FilaOperacion key={o.fila.id} fila={o.fila} datos={datos} ctx={ctx} exceso={o.exceso} onError={setError} />
+              <FilaOperacion key={o.fila.id} fila={o.fila} datos={datos} exceso={o.exceso} />
             ))}
           </details>
           <p className="tanda-botones">
@@ -262,38 +228,9 @@ function TarjetaTanda({ tanda, ops, res, abierta0, ctx, datos, onRecargar }: {
   );
 }
 
-function FormTandaVacia({ onCerrar, onCreada }: { onCerrar: () => void; onCreada: () => void }) {
-  const [nombre, setNombre] = useState(() => nombrePorDefecto(Date.now()));
-  const [inicio, setInicio] = useState(() => aLocalInput(new Date()));
-  const [error, setError] = useState<string | null>(null);
-  const [guardando, setGuardando] = useState(false);
-  const t = new Date(inicio);
-  const valido = nombre.trim() !== '' && !isNaN(t.getTime());
-  const crear = async () => {
-    setGuardando(true);
-    setError(null);
-    try { await crearTandaVacia(nombre.trim(), t.getTime()); onCreada(); } catch (e) { setError(mensaje(e)); } finally { setGuardando(false); }
-  };
-  return (
-    <div className="tarjeta">
-      <p className="muted">{tr('Una tanda sin previsión sirve para agrupar operaciones a mano: solo se ve lo real y las operaciones se asignan tú desde su lista o desde "Operaciones" en Tu balance.')}</p>
-      <div className="filtros">
-        <label>{tr('Nombre')}<input type="text" value={nombre} maxLength={80} onChange={(e) => setNombre(e.target.value)} /></label>
-        <label>{tr('Inicio (fecha y hora)')}<input type="datetime-local" value={inicio} onChange={(e) => setInicio(e.target.value)} /></label>
-      </div>
-      {error && <div className="error" role="alert">{error}</div>}
-      <p>
-        <button type="button" className="primario" disabled={!valido || guardando} onClick={() => void crear()}>{guardando ? tr('Guardando...') : tr('Crear tanda')}</button>{' '}
-        <button type="button" onClick={onCerrar}>{tr('Cancelar')}</button>
-      </p>
-    </div>
-  );
-}
-
 export default function Tandas({ ctx, datos, cargando, error, estimar, onRecargar }: {
   ctx: CtxTandas | null; datos: Datos | null; cargando: boolean; error: string | null; estimar: (f: Buzon) => number | null; onRecargar: () => void;
 }) {
-  const [formAbierto, setFormAbierto] = useState(false);
   const lista = useMemo(() => {
     if (!ctx) return [];
     return [...ctx.tandas]
@@ -311,15 +248,11 @@ export default function Tandas({ ctx, datos, cargando, error, estimar, onRecarga
       {ctx && (
         <>
           <p className="muted">{tr('Cada plan que fijas en Fabricar crea una tanda con su previsión. Aquí se compara con lo que de verdad compraste y vendiste.')}</p>
-          <p>
-            {!formAbierto && <button type="button" onClick={() => setFormAbierto(true)}>{tr('Nueva tanda vacía')}</button>}
-          </p>
-          {formAbierto && <FormTandaVacia onCerrar={() => setFormAbierto(false)} onCreada={() => { setFormAbierto(false); onRecargar(); }} />}
-          {lista.length === 0 && !formAbierto && (
+          {lista.length === 0 && (
             <p className="muted">{trx('Aún no hay tandas. Se crea una cada vez que pulsas Fijar este plan en {enlace}.', { enlace: <a href="#fabricar">{tr('Fabricar')}</a> })}</p>
           )}
           {lista.map(({ t, ops, res }, i) => (
-            <TarjetaTanda key={t.id} tanda={t} ops={ops} res={res} abierta0={i === 0 && !t.cerrada} ctx={ctx} datos={datos} onRecargar={onRecargar} />
+            <TarjetaTanda key={t.id} tanda={t} ops={ops} res={res} abierta0={i === 0 && !t.cerrada} datos={datos} onRecargar={onRecargar} />
           ))}
         </>
       )}

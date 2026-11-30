@@ -11,7 +11,7 @@ export interface PlanFijado {
   mats: { id: number; necesaria: number; precioRef: number | null; noPagues: number | null }[];
   /** id de la tanda (tabla `tanda`) creada al fijar el plan */
   tanda?: number;
-  /** plan de "Dar salida a lo que tengo": las existencias incluyen los ajustes a mano */
+  /** plan de "Dar salida a lo que tengo": las existencias son solo las de alquimia */
   modo?: 'salida';
 }
 

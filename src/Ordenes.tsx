@@ -1,10 +1,10 @@
-import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSesion } from './contexto';
 import { supabase, type Datos } from './datos';
 import ClaveAddon from './ClaveAddon';
-import EntradaPrecio from './EntradaPrecio';
-import { NombreObjeto, Precio, PrecioMin, duracion, num, precioTexto } from './formato';
-import { CASAS, type Orden } from './tipos';
+import { NombreObjeto, Precio, PrecioMin, duracion, num } from './formato';
+import { progresoOrdenes } from './progresoOrden';
+import { CASAS, type Buzon, type Orden } from './tipos';
 import { oroComprometido } from './calculos';
 import { AvisoOrden, useAvisosCompetencia } from './AvisosCompetencia';
 import type { AvisoCompetencia } from './competencia';
@@ -33,17 +33,18 @@ interface TablaProps {
   activas: boolean;
   onCambio: (id: number, cambios: Partial<Orden>) => void;
   onEditar: (o: Orden) => void;
-  onApuntar: (o: Orden, parte: boolean) => void;
+  hechas: Map<number, number>;
   avisos?: Map<number, AvisoCompetencia>;
 }
 
-function Tabla({ ordenes: lista, datos, ahora, activas, onCambio, onEditar, onApuntar, avisos }: TablaProps) {
+function Tabla({ ordenes: lista, datos, ahora, activas, onCambio, onEditar, hechas, avisos }: TablaProps) {
   const movil = useEsMovil();
+  const hecha = (o: Orden) => hechas.get(o.id) ?? o.hecha;
   const { ordenados: ordenes, selector } = useOrden(lista, [
     { k: 'creada', titulo: T('Más recientes'), valor: (o: Orden) => new Date(o.creada).getTime() },
     { k: 'caduca', titulo: T('Caducan antes'), valor: (o: Orden) => new Date(o.caduca).getTime(), desc: false },
     { k: 'precio', titulo: T('Precio límite'), valor: (o: Orden) => o.precio },
-    { k: 'pendiente', titulo: T('Unidades pendientes'), valor: (o: Orden) => o.cantidad - o.hecha },
+    { k: 'pendiente', titulo: T('Unidades pendientes'), valor: (o: Orden) => o.cantidad - hecha(o) },
     { k: 'objeto', titulo: T('Nombre'), valor: (o: Orden) => (nombreIdioma(datos?.objetos.get(o.item)) ?? tr('Objeto #{id}', { id: o.item })).toLowerCase(), desc: false },
   ], 'creada');
   if (movil) {
@@ -58,19 +59,17 @@ function Tabla({ ordenes: lista, datos, ahora, activas, onCambio, onEditar, onAp
               cifras={[
                 { etiqueta: o.lado === 'comprar' ? tr('Límite (máx.)') : tr('Límite (mín.)'), valor: <Precio v={o.precio} /> },
                 { etiqueta: activas ? tr('Ahora') : tr('Estado'), valor: activas ? <Ahora o={o} datos={datos} /> : o.estado === 'activa' ? tr('Caducada') : o.estado === 'hecha' ? tr('Hecha') : tr('Cancelada') },
-                { etiqueta: tr('Pendiente'), valor: `${num(Math.max(0, o.cantidad - o.hecha))}/${num(o.cantidad)}` },
+                { etiqueta: tr('Pendiente'), valor: `${num(Math.max(0, o.cantidad - hecha(o)))}/${num(o.cantidad)}` },
               ]}
               extra={avisos?.get(o.id) && <AvisoOrden a={avisos.get(o.id)!} datos={datos} onEditar={onEditar} />}
               acciones={activas ? (
                 <>
                   <button onClick={() => onEditar(o)}>{tr('Editar')}</button>
-                  <button onClick={() => onApuntar(o, false)}>{tr('Marcar hecha')}</button>
-                  <button onClick={() => onApuntar(o, true)}>{tr('Apuntar parte')}</button>
                   <button className="peligro" onClick={() => onCambio(o.id, { estado: 'cancelada' })}>{tr('Cancelar')}</button>
                 </>
               ) : undefined}
               detalle={<DetalleMovil filas={[
-                { etiqueta: tr('Hechas'), valor: `${num(o.hecha)}/${num(o.cantidad)}` },
+                { etiqueta: tr('Hechas (según el buzón)'), valor: `${num(hecha(o))}/${num(o.cantidad)}` },
                 { etiqueta: tr('Tope de oro'), valor: o.oro_max ? <Precio v={o.oro_max} /> : <span className="muted">-</span> },
                 { etiqueta: tr('Caduca'), valor: ms >= 0 ? tr('en {t}', { t: duracion(ms) }) : tr('hace {t}', { t: duracion(-ms) }) },
                 ...(o.nota ? [{ etiqueta: tr('Nota'), valor: o.nota }] : []),
@@ -90,7 +89,7 @@ function Tabla({ ordenes: lista, datos, ahora, activas, onCambio, onEditar, onAp
             <th className="izq">{tr('Casa')}</th>
             <th className="izq">{tr('Operación')}</th>
             <th title={tr('Comprar: máximo por unidad. Vender: mínimo por unidad.')}>{tr('Precio límite')}</th>
-            <th title={tr('Unidades hechas / unidades pedidas.')}>{tr('Cantidad')}</th>
+            <th title={tr('Unidades que el buzón del juego dice que ya se han comprado o vendido de esta orden (dentro de tu precio límite) y unidades pedidas.')}>{tr('Cantidad')}</th>
             <th title={tr('Gasto total máximo de la orden de compra.')}>{tr('Tope de oro')}</th>
             <th title={tr('Precio mínimo actual de esa casa. Ámbar: el mercado se ha movido fuera de tu límite.')}>{tr('Precio ahora')}</th>
             <th>{tr('Caduca')}</th>
@@ -108,7 +107,7 @@ function Tabla({ ordenes: lista, datos, ahora, activas, onCambio, onEditar, onAp
                 <td className="izq">{CASAS[o.casa].nombre}</td>
                 <td className="izq">{o.lado === 'comprar' ? tr('Compro') : tr('Vendo')}</td>
                 <td><Precio v={o.precio} /></td>
-                <td>{num(o.hecha)}/{num(o.cantidad)}</td>
+                <td>{tr('hechas {x} de {n} (según el buzón)', { x: num(hecha(o)), n: num(o.cantidad) })}</td>
                 <td>{o.oro_max ? <Precio v={o.oro_max} /> : <span className="muted">-</span>}</td>
                 <td>{activas ? <Ahora o={o} datos={datos} /> : <span className="muted">-</span>}</td>
                 <td>{ms >= 0 ? tr('en {t}', { t: duracion(ms) }) : tr('hace {t}', { t: duracion(-ms) })}</td>
@@ -116,8 +115,6 @@ function Tabla({ ordenes: lista, datos, ahora, activas, onCambio, onEditar, onAp
                   {activas ? (
                     <span className="acciones">
                       <button onClick={() => onEditar(o)}>{tr('Editar')}</button>
-                      <button onClick={() => onApuntar(o, false)} title={tr('Apunta lo que has comprado o vendido de verdad y cierra la orden.')}>{tr('Marcar hecha')}</button>
-                      <button onClick={() => onApuntar(o, true)} title={tr('Apunta solo una parte de las unidades; la orden sigue activa.')}>{tr('Apuntar parte')}</button>
                       <button className="peligro" onClick={() => onCambio(o.id, { estado: 'cancelada' })}>{tr('Cancelar')}</button>
                     </span>
                   ) : o.estado === 'activa' ? tr('Caducada') : o.estado === 'hecha' ? tr('Hecha') : tr('Cancelada')}
@@ -137,7 +134,7 @@ export default function Ordenes({ datos, ahora }: { datos: Datos | null; ahora: 
   const { sesion, version, editarOrden } = useSesion();
   const [ordenes, setOrdenes] = useState<Orden[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [apuntando, setApuntando] = useState<{ o: Orden; parte: boolean } | null>(null);
+  const [buzon, setBuzon] = useState<Buzon[] | null>(null);
   const uid = sesion?.user.id;
 
   const cargar = useCallback(async () => {
@@ -150,12 +147,35 @@ export default function Ordenes({ datos, ahora }: { datos: Datos | null; ahora: 
     if (uid) void cargar(); else setOrdenes(null);
   }, [uid, version, cargar]);
 
+  useEffect(() => {
+    if (!uid) { setBuzon(null); return; }
+    let vivo = true;
+    void supabase.from('buzon').select('*').order('t', { ascending: false }).limit(5000).then((r) => { if (vivo) setBuzon(r.error ? [] : ((r.data ?? []) as Buzon[])); });
+    return () => { vivo = false; };
+  }, [uid, version]);
+
   const cambiar = async (id: number, cambios: Partial<Orden>) => {
     const { error: e } = await supabase.from('orden').update(cambios).eq('id', id);
     if (e) setError(e.message); else void cargar();
   };
 
   const activas = useMemo(() => (ordenes ?? []).filter((o) => o.estado === 'activa' && new Date(o.caduca).getTime() >= ahora), [ordenes, ahora]);
+  const hechas = useMemo(() => (ordenes && buzon ? progresoOrdenes(ordenes, buzon, datos) : new Map<number, number>()), [ordenes, buzon, datos]);
+
+  // La orden que baja el addon lleva `hecha` y `estado`: se mantienen al día con lo que dice el buzón (solo hacia arriba).
+  const sincronizadas = useRef(new Set<string>());
+  useEffect(() => {
+    if (!ordenes) return;
+    for (const o of ordenes) {
+      const h = hechas.get(o.id);
+      if (o.estado !== 'activa' || h === undefined || h <= o.hecha) continue;
+      const k = `${o.id}:${h}`;
+      if (sincronizadas.current.has(k)) continue;
+      sincronizadas.current.add(k);
+      void supabase.from('orden').update(h >= o.cantidad ? { hecha: h, estado: 'hecha' } : { hecha: h }).eq('id', o.id).then((r) => { if (!r.error) void cargar(); });
+    }
+  }, [ordenes, hechas, cargar]);
+
   const avisosLista = useAvisosCompetencia(activas, datos, ahora);
   const avisos = useMemo(() => new Map(avisosLista.map((a) => [a.orden.id, a])), [avisosLista]);
 
@@ -168,7 +188,7 @@ export default function Ordenes({ datos, ahora }: { datos: Datos | null; ahora: 
     <section>
       <h2>{tr('Órdenes')}</h2>
       <div className="nota">
-        {tr('El addon nunca compra por encima del precio límite ni gasta más del tope de oro. Revisa la columna "Precio ahora": en ámbar, el mercado se ha movido fuera de tu límite.')}
+        {tr('El addon nunca compra por encima del precio límite ni gasta más del tope de oro. Revisa la columna "Precio ahora": en ámbar, el mercado se ha movido fuera de tu límite. Las unidades hechas se calculan solas con lo que el addon lee del buzón del juego: no hace falta apuntar nada.')}
       </div>
       <div className="resumen-ordenes">
         <span>{trx('Oro comprometido en compras activas: {precio}', { precio: <b><Precio v={comprometido} /></b> })}</span>
@@ -181,71 +201,16 @@ export default function Ordenes({ datos, ahora }: { datos: Datos | null; ahora: 
           <h3>{tr('Activas')}</h3>
           {activas.length === 0
             ? <p className="muted">{tr('No tienes órdenes activas. Crea una desde la ficha de un objeto o desde Oportunidades.')}</p>
-            : <Tabla ordenes={activas} datos={datos} ahora={ahora} activas avisos={avisos} onCambio={cambiar} onEditar={editarOrden} onApuntar={(o, parte) => setApuntando({ o, parte })} />}
+            : <Tabla ordenes={activas} datos={datos} ahora={ahora} activas avisos={avisos} onCambio={cambiar} onEditar={editarOrden} hechas={hechas} />}
           <details className="terminadas">
             <summary>{tr('Terminadas ({n})', { n: terminadas.length })}</summary>
             {terminadas.length === 0
               ? <p className="muted">{tr('Ninguna todavía.')}</p>
-              : <Tabla ordenes={terminadas} datos={datos} ahora={ahora} activas={false} onCambio={cambiar} onEditar={editarOrden} onApuntar={(o, parte) => setApuntando({ o, parte })} />}
+              : <Tabla ordenes={terminadas} datos={datos} ahora={ahora} activas={false} onCambio={cambiar} onEditar={editarOrden} hechas={hechas} />}
           </details>
         </>
       )}
-      {apuntando && (
-        <FormHecha
-          orden={apuntando.o}
-          datos={datos}
-          parte={apuntando.parte}
-          onCerrar={() => setApuntando(null)}
-          onGuardada={() => { setApuntando(null); void cargar(); }}
-        />
-      )}
       <ClaveAddon />
     </section>
-  );
-}
-
-/** Mini-formulario: apunta unidades hechas y precio real, crea el movimiento y actualiza la orden. */
-function FormHecha({ orden, datos, parte, onCerrar, onGuardada }: { orden: Orden; datos: Datos | null; parte: boolean; onCerrar: () => void; onGuardada: () => void }) {
-  const pendiente = Math.max(1, orden.cantidad - orden.hecha);
-  const [unidades, setUnidades] = useState(String(parte ? 1 : pendiente));
-  const [precio, setPrecio] = useState(orden.precio);
-  const [error, setError] = useState<string | null>(null);
-  const [guardando, setGuardando] = useState(false);
-  const n = Math.floor(Number(unidades) || 0);
-  const valido = n >= 1 && n <= pendiente && precio >= 0;
-
-  const guardar = async () => {
-    setError(null);
-    setGuardando(true);
-    const mov = await supabase.from('movimiento').insert({ item: orden.item, casa: orden.casa, lado: orden.lado, cantidad: n, precio, orden: orden.id });
-    if (mov.error) {
-      setGuardando(false);
-      setError(mov.error.message);
-      return;
-    }
-    const hecha = orden.hecha + n;
-    const upd = await supabase.from('orden').update(hecha >= orden.cantidad ? { hecha, estado: 'hecha' } : { hecha }).eq('id', orden.id);
-    setGuardando(false);
-    if (upd.error) setError(tr('El movimiento se apuntó, pero no se pudo actualizar la orden: {m}', { m: upd.error.message }));
-    else onGuardada();
-  };
-
-  return (
-    <div className="fondo-modal" onMouseDown={(e) => { if (e.target === e.currentTarget) onCerrar(); }}>
-      <div className="modal" role="dialog" aria-label={tr('Apuntar resultado')}>
-        <h2>{parte ? tr('Apuntar parte') : tr('Marcar hecha')}</h2>
-        <p><NombreObjeto id={orden.item} objeto={datos?.objetos.get(orden.item)} /> · {tr(orden.lado === 'comprar' ? 'compra en {casa}' : 'venta en {casa}', { casa: CASAS[orden.casa].nombre })}</p>
-        <label className="campo">{tr(orden.lado === 'comprar' ? 'Unidades compradas (pendientes: {n})' : 'Unidades vendidas (pendientes: {n})', { n: num(pendiente) })}
-          <input type="number" min={1} max={pendiente} value={unidades} onChange={(e) => setUnidades(e.target.value)} />
-        </label>
-        <EntradaPrecio inicial={orden.precio} onCambio={setPrecio} etiqueta={tr('Precio real por unidad (antes de comisión)')} />
-        <p className="muted">{tr('Precio límite de la orden: {precio}. Esto alimenta la pestaña Resultados.', { precio: precioTexto(orden.precio) })}</p>
-        {error && <div className="error">{error}</div>}
-        <div className="modal-pie">
-          <button onClick={onCerrar}>{tr('Cancelar')}</button>
-          <button className="primario" onClick={guardar} disabled={guardando || !valido}>{guardando ? tr('Guardando...') : tr('Apuntar')}</button>
-        </div>
-      </div>
-    </div>
   );
 }
