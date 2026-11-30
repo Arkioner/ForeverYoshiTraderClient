@@ -1,8 +1,97 @@
-# Forever Yoshi Trader (cliente web)
+# Forever Yoshi Trader
 
-Web estática de solo lectura para analizar las subastas de WoW Forever de dos casas:
-113 Horda (comisión 5 %) y 116 Aguasnegras (comisión 15 %). Los datos salen de Supabase
-(ver `docs/datos.md`). Todo en español.
+Herramientas para ganar oro en las subastas de WoW Forever, en dos casas: **113 Horda** (comisión 5 %) y
+**116 Aguasnegras / goblin** (comisión 15 %). Son tres piezas que trabajan juntas:
+
+- **La web** (este repositorio): análisis, planes de fabricación, órdenes y resultados. Está en GitHub Pages, detrás de login.
+- **La nube** (Supabase): recoge cada hora las subastas de Blizzard y guarda lo que sube el addon. Ver `docs/datos.md`.
+- **El addon ForeverYoshiTrader** y el **script del PC** (`descargar.ps1`): ejecutan en el juego lo que planeas en la web y suben lo que ves en el juego.
+
+La web y el addon están en español e inglés.
+
+## Funciones
+
+### Mercado y precios
+- **Inicio:** resumen del día, la mejor poción para hoy ordenada por beneficio total, favoritos y minigráficos de 24 h.
+- **Mercado:** todos los objetos de las dos casas, con precio mínimo, p25, mediana, unidades en venta y ventas al día. En móvil se ve como tarjetas.
+- **Página de cada objeto:**
+  - Veredicto en una frase, si está caro o barato y cuánto aguanta el mercado.
+  - Historial horario y diario.
+  - Mejor hora y mejor día de la semana para vender, con el perfil acumulado.
+  - Avisos de competencia.
+  - Libro de ofertas en directo.
+  - Coste de fabricarlo con recetas de todas las profesiones.
+  - Nota compartida "para qué se compra".
+- **Precios al minuto** desde el libro de ofertas actual, y **fuentes de datos** por casa en la cabecera.
+- **Vigilados:** objetos con alerta de precio.
+
+### Fabricar
+- **Fabricar:**
+  - Qué compensa fabricar.
+  - Cada material se compra donde sale más barato: vendedor, Horda o Aguasnegras, con el correo incluido.
+  - Los precios se calculan recorriendo el libro de ofertas real y llevan un precio máximo de compra.
+  - Cuenta tus existencias, las recetas aprendidas por cada personaje y la cadena de fabricación (intermedios).
+  - Tiene un plan fijado por pasos: comprar, fabricar y vender.
+  - El modo "Dar salida a lo que tengo" te dice qué hacer con lo que ya tienes.
+- **Qué receta aprender:** lo que ganarías, lo que cuesta aprenderla y en cuántos días se paga sola.
+- **En curso:** Alquimia y Peletería con selector de personaje y su nivel detectado. Habrá un modo **Subir** (nivel objetivo, el camino más barato por tramos y la lista de la compra) y un modo **Beneficio**.
+
+### Oportunidades
+- Compra sugerida, gangas y arbitraje Horda ↔ Aguasnegras, con unidades al 25 % prudente de las ventas.
+- Comprar al vendedor y revender: solo objetos confirmados a mano.
+- Fabricar con todas las profesiones.
+
+### Órdenes (web → juego)
+- Órdenes de compra y venta con salvaguardas: precio máximo, cantidad y aviso de dato viejo.
+- El addon las muestra en el juego como "lo que toca hoy" y lleva la cuenta de lo hecho.
+- Se conecta con una clave personal del addon.
+
+### Resultados
+- Balance a partir del buzón y de los vendedores:
+  - ingresado y gastado;
+  - comisiones;
+  - depósitos perdidos estimados;
+  - balance por día en hora de Madrid.
+- Tandas de fabricación: lo previsto frente a lo real.
+- Apuntes a mano.
+- Ocultar personajes.
+- **En curso:** balance diario en quesitos.
+  - Ingresos: subasta, vendedor, oro de botín y oro de misiones.
+  - Gastos: subasta, vendedor, depósitos, reparaciones y entrenador.
+  - Aparte, "conseguido sin pagar": drops y recolecta a precio de mercado.
+
+### Cuentas y acceso
+- Todo detrás de login por enlace mágico, sin registro abierto: se entra por invitación.
+- Cuentas y Actividad (quién sube datos), solo para el administrador.
+- Una cuenta lectora para revisar los datos.
+
+### Addon en el juego (ForeverYoshiTrader)
+- **Ventana principal:**
+  - Vistas de objetos y de recetas.
+  - Filtro por profesión: Alquimia y Peletería.
+  - Escaneo detallado que sigue ese filtro.
+  - Lista para Auctionator.
+- **Oportunidades:** compra sugerida, gangas, arbitraje, inventario y una pestaña por profesión.
+  - **Subir:** recetas por coste por punto y nivel objetivo con plan por tramos y lista "Trader subir".
+  - **Explotar:** recetas por oro al día con la profesión al máximo.
+  - Selector de profesión y de personaje.
+- **Planificador** por receta con fases: plan, compra, producción y venta.
+- **Órdenes** de la web, con lo que falta de cada una.
+- **Lo que captura:**
+  - Escaneos de subasta: total, detallado y de Auctionator.
+  - Buzón: ventas, compras, caducadas y canceladas.
+  - Ventas y compras a vendedores.
+  - Existencias: bolsas, banco y correo.
+  - Recetas aprendidas y nivel de profesión de cada personaje.
+  - Datos de objetos nuevos de Forever.
+- Ajustes en una ventana del juego, sin comandos.
+- Registro de diagnóstico.
+
+### Nube y PC
+- Recogida horaria de las subastas de Blizzard, con resumen cada 10 min y compactación diaria a los 3 días.
+- El bruto se archiva 30 días en Storage, y el PC lo descarga y lo guarda sin límite.
+- El script del PC sube lo que captura el addon y baja las órdenes y los precios para el juego.
+- Mantenimiento: rellenar objetos cada hora y reindexado diario.
 
 ## Arrancar
 
@@ -15,6 +104,5 @@ npm run preview   # sirve dist/ en local
 
 ## Publicación
 
-Cada push a `main` ejecuta `.github/workflows/pages.yml`, que compila y publica `dist/`
-en GitHub Pages (en Settings > Pages, origen: GitHub Actions).
-La web solo usa la clave publicable de Supabase (`src/config.ts`).
+Cada push a `main` ejecuta `.github/workflows/pages.yml`, que compila y publica `dist/` en GitHub Pages
+(en Settings > Pages, origen: GitHub Actions). La web solo usa la clave publicable de Supabase (`src/config.ts`).

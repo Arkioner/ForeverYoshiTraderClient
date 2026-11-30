@@ -6,6 +6,7 @@ y más adelante dejar órdenes de compra/venta que el addon ForeverYoshiTrader e
 - Interfaz en **español e inglés** (`src/i18n.ts`, `src/en.ts`): todo texto nuevo va con `tr()` y su traducción.
 - Vite + React + TypeScript. `npm run dev`, `npm run build`.
 - Datos: ver `docs/datos.md`. En el frontend solo la clave publicable; nunca la service key.
+- **README.md lista todas las funciones agrupadas por temas** (web, nube, addon): cada función nueva o cambiada se apunta allí en el mismo commit.
 - Fases: 1 lectura y análisis (ahora); 2 órdenes con login y límites (precio máximo, cantidad, aviso de dato viejo); 3 el addon muestra "lo que toca hoy".
 
 ## Forma de trabajar (agentes)
