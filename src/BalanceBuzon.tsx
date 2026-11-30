@@ -6,6 +6,7 @@ import { DetalleMovil, SelectorOrden, TarjetaMovil, ThOrden, ordenarPor, useEsMo
 import { T, nombreObjeto as nombreIdioma, tr, trx } from './i18n';
 import Barras from './Barras';
 import TablaGanancia from './TablaGanancia';
+import { coincideObjeto } from './buscarObjeto';
 import Quesito, { type Porcion } from './Quesito';
 import { salidas } from './existencias';
 import { ultimosDias } from './resultados';
@@ -107,6 +108,7 @@ export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }:
   const movil = useEsMovil();
   const [periodo, setPeriodo] = useState<Periodo>('30');
   const [pj, setPj] = useState('');
+  const [buscar, setBuscar] = useState('');
   const orden = useEstadoOrden(COLS.map((c) => ({ k: c.k, desc: c.k === 'objeto' ? false : undefined })), 'balance');
   const [ocultando, setOcultando] = useState(false);
   const [errorOcultar, setErrorOcultar] = useState<string | null>(null);
@@ -117,9 +119,10 @@ export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }:
   const filas = useMemo(() => {
     if (!b) return [];
     const c = COLS.find((x) => x.k === orden.k) ?? COLS[COLS.length - 1];
-    return ordenarPor(b.filas, (f) => c.valor(f, nombreDe(f)), orden.desc);
+    const vistas = b.filas.filter((f) => coincideObjeto(buscar, f.item, f.nombre, datos));
+    return ordenarPor(vistas, (f) => c.valor(f, nombreDe(f)), orden.desc);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [b, orden.k, orden.desc, datos]);
+  }, [b, orden.k, orden.desc, datos, buscar]);
 
   const objeto = (f: FilaBalance) => f.item !== null
     ? <a href={`#objeto/${f.item}`} className="enlace-objeto"><NombreObjeto id={f.item} objeto={datos?.objetos.get(f.item)} /></a>
@@ -166,6 +169,9 @@ export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }:
                 </select>
               </label>
             )}
+            <label>{tr('Buscar objeto')}
+              <input type="search" value={buscar} onChange={(e) => setBuscar(e.target.value)} placeholder={tr('Nombre en español o inglés')} />
+            </label>
             {pjs.length > 1 && pj && (
               <button type="button" onClick={ocultar} disabled={ocultando} title={tr('Borra sus datos del balance y de las existencias y no vuelve a aparecer.')}>
                 {ocultando ? tr('Ocultando...') : tr('Ocultar personaje')}
@@ -204,7 +210,7 @@ export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }:
             {' · '}{tr('% vendido:')} <b>{b.tasa === null ? '-' : pct(b.tasa)}</b>
           </p>
 
-          {filas.length === 0 ? <p className="muted">{tr('No hay movimientos en este periodo.')}</p> : movil ? (
+          {filas.length === 0 ? <p className="muted">{buscar.trim() ? tr('Ningún objeto con ese nombre en este periodo.') : tr('No hay movimientos en este periodo.')}</p> : movil ? (
             <div>
               <SelectorOrden opciones={COLS} k={orden.k} desc={orden.desc}
                 onCambio={orden.elegir} onDir={orden.alternar} />
@@ -261,7 +267,7 @@ export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }:
             </div>
           )}
 
-          <TablaGanancia buzon={buzon} datos={datos} ahora={ahora} periodo={periodo} pj={pjs.length > 1 && pj ? pj : null} />
+          <TablaGanancia buzon={buzon} datos={datos} ahora={ahora} periodo={periodo} pj={pjs.length > 1 && pj ? pj : null} buscar={buscar} />
         </>
       )}
     </section>

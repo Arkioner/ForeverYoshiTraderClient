@@ -188,6 +188,8 @@ export type TipoBuzon = 'vendida' | 'comprada' | 'caducada' | 'cancelada' | 'ven
 
 /** Movimiento de subasta leído del buzón del juego (tabla `buzon`, lo sube el addon). Dinero en cobre. */
 export interface Buzon {
+  /** cuándo llegó a la nube */
+  subido?: string;
   /** identificador de la fila (para asignarla a una tanda) */
   id: number;
   usuario?: string;

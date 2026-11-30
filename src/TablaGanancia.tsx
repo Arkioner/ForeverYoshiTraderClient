@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import type { Datos } from './datos';
+import { coincideObjeto } from './buscarObjeto';
 import { NombreObjeto, Precio, nombreObjeto, num, pct, precioTexto } from './formato';
 import { DetalleMovil, SelectorOrden, TarjetaMovil, ThOrden, ordenarPor, useEsMovil, useEstadoOrden } from './movil';
 import { T, tr } from './i18n';
@@ -19,7 +20,7 @@ interface Col {
 
 const COLS: Col[] = [
   { k: 'objeto', titulo: T('Objeto'), izq: true, valor: (_f, n) => n.toLowerCase() },
-  { k: 'unidades', titulo: T('Vendidas'), tip: T('Unidades vendidas en el periodo (subasta y vendedor)'), valor: (f) => f.unidades },
+  { k: 'unidades', titulo: T('Vendidas'), tip: T('Unidades vendidas en subasta en el periodo'), valor: (f) => f.unidades },
   { k: 'ingresado', titulo: T('Ingresado'), tip: T('Lo cobrado por esas ventas (subasta ya sin comisión, más lo cobrado a vendedores)'), valor: (f) => f.ingresado },
   { k: 'coste', titulo: T('Coste/ud'), tip: T('Coste estimado de cada unidad vendida'), valor: (f) => f.costeUnidad },
   { k: 'invertido', titulo: T('Invertido'), tip: T('Coste por unidad × unidades vendidas + depósitos perdidos de ese objeto en el periodo'), valor: (f) => f.invertido },
@@ -42,7 +43,7 @@ function Rendimiento({ f }: { f: FilaGanancia }) {
   return <span className={f.rendimiento >= 0 ? 'pos' : 'neg'} title={tr('Por cada 1 oro invertido recuperas {x} oro', { x: num(1 + f.rendimiento, 2) })}>{pct(f.rendimiento)}</span>;
 }
 
-export default function TablaGanancia({ buzon, datos, ahora, periodo, pj }: { buzon: Buzon[]; datos: Datos | null; ahora: number; periodo: Periodo; pj: string | null }) {
+export default function TablaGanancia({ buzon, datos, ahora, periodo, pj, buscar = '' }: { buzon: Buzon[]; datos: Datos | null; ahora: number; periodo: Periodo; pj: string | null; buscar?: string }) {
   const movil = useEsMovil();
   const orden = useEstadoOrden(COLS.map((c) => ({ k: c.k, desc: c.k === 'objeto' ? false : undefined })), 'rend');
 
@@ -61,6 +62,7 @@ export default function TablaGanancia({ buzon, datos, ahora, periodo, pj }: { bu
     return gananciaPorObjeto({
       buzon, ahoraMs: ahora, periodo, pj,
       recetas: (id) => porProducto.get(id) ?? [],
+      apilable: (id) => datos?.objetos.get(id)?.apilable ?? null,
       precioActual: (id) => {
         const c = datos ? costeMaterial(id, 1, null, datos, vendedor) : null;
         return c ? { precio: c.coste, origen: c.origen === 'vendedor' ? 'vendedor' : 'mercado' } : null;
@@ -69,14 +71,26 @@ export default function TablaGanancia({ buzon, datos, ahora, periodo, pj }: { bu
   }, [buzon, ahora, periodo, pj, datos, porProducto]);
 
   const nombreDe = (f: FilaGanancia) => (f.item !== null ? nombreObjeto(f.item, datos?.objetos.get(f.item)) : f.nombre);
+  // Con búsqueda, la tabla y los totales son solo de los objetos que encajan
+  const vistas = useMemo(() => res.filas.filter((f) => coincideObjeto(buscar, f.item, f.nombre, datos)), [res, buscar, datos]);
+  const total = useMemo(() => {
+    if (!buscar.trim()) return res.total;
+    const t = { invertido: 0, ganancia: 0, rendimiento: null as number | null, excluidas: 0 };
+    for (const f of vistas) {
+      if (f.invertido === null || f.ganancia === null) { t.excluidas++; continue; }
+      t.invertido += f.invertido; t.ganancia += f.ganancia;
+    }
+    t.rendimiento = t.invertido > 0 ? t.ganancia / t.invertido : null;
+    return t;
+  }, [res, vistas, buscar]);
   const filas = useMemo(() => {
     const c = COLS.find((x) => x.k === orden.k) ?? COLS[COLS.length - 1];
-    if (c.k !== 'rend') return ordenarPor(res.filas, (f) => c.valor(f, nombreDe(f)), orden.desc);
+    if (c.k !== 'rend') return ordenarPor(vistas, (f) => c.valor(f, nombreDe(f)), orden.desc);
     // rendimiento: primero los finitos, luego los sin coste (botín, entre sí por ganancia) y al final los desconocidos
-    const g = (n: number) => res.filas.filter((f) => grupoGanancia(f) === n);
+    const g = (n: number) => vistas.filter((f) => grupoGanancia(f) === n);
     return [...ordenarPor(g(0), (f) => f.rendimiento, orden.desc), ...ordenarPor(g(1), (f) => f.ganancia, orden.desc), ...g(2)];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [res, orden.k, orden.desc, datos]);
+  }, [vistas, orden.k, orden.desc, datos]);
 
   const objeto = (f: FilaGanancia) => f.item !== null
     ? <a href={`#objeto/${f.item}`} className="enlace-objeto"><NombreObjeto id={f.item} objeto={datos?.objetos.get(f.item)} /></a>
@@ -96,21 +110,24 @@ export default function TablaGanancia({ buzon, datos, ahora, periodo, pj }: { bu
       }
     }
   };
+  const vendidas = (f: FilaGanancia) => f.cantidadDudosa
+    ? <span className="ambar" title={tr('Algunas ventas se guardaron como 1 unidad aunque fueran más: hasta el addon 0.10.22 el correo de venta no traía la cantidad. Las unidades, la inversión y la ganancia de este objeto no son fiables y no cuentan en el total; las ventas nuevas ya llegan bien.')}>{num(f.unidades)}?</span>
+    : num(f.unidades);
   const etiquetaOrigen = (f: FilaGanancia) => <span className="muted" title={explicacion(f)}>{tr(NOMBRE_ORIGEN[f.origen])}</span>;
 
   return (
     <div className="ganancia-objeto">
       <h3>{tr('Ganancia por objeto')}</h3>
       <p className="muted nota-balance">
-        {tr('Cada objeto vendido en el periodo, con lo que te costó. El coste por unidad sale de, por este orden: tus compras del objeto (precio medio de todo tu historial); si no lo compraste y se fabrica, el coste de los materiales (a tu precio de compra o, si no, al más barato del mercado o del vendedor ahora) entre las unidades que da la receta; si no, botín, con coste 0. Se suman los depósitos perdidos del objeto. Rendimiento = ganancia / invertido: con 100 % recuperas el doble. Los objetos de botín no tienen inversión (∞): van después de los demás.')}
+        {tr('Cada objeto vendido en subasta en el periodo (lo vendido al vendedor no sale aquí), con lo que te costó. El coste por unidad sale de, por este orden: tus compras del objeto (precio medio de todo tu historial); si no lo compraste y se fabrica, el coste de los materiales (a tu precio de compra o, si no, al más barato del mercado o del vendedor ahora) entre las unidades que da la receta; si no, botín, con coste 0. Se suman los depósitos perdidos del objeto. Rendimiento = ganancia / invertido: con 100 % recuperas el doble. Los objetos de botín no tienen inversión (∞): van después de los demás.')}
       </p>
-      {res.filas.length === 0 ? <p className="muted">{tr('No hay ventas en este periodo.')}</p> : (
+      {vistas.length === 0 ? <p className="muted">{buscar.trim() ? tr('No has vendido ningún objeto con ese nombre en este periodo (aquí solo salen los vendidos).') : tr('No hay ventas en este periodo.')}</p> : (
         <>
           <p>
-            {tr('Invertido:')} <b><Precio v={res.total.invertido} /></b>
-            {' · '}{tr('Ganancia:')} <b><Ganancia v={res.total.ganancia} /></b>
-            {' · '}{tr('Rendimiento total:')} <b>{res.total.rendimiento === null ? '-' : pct(res.total.rendimiento)}</b>
-            {res.total.excluidas > 0 && <span className="muted"> {tr('({n} objetos sin coste conocido no cuentan)', { n: res.total.excluidas })}</span>}
+            {tr('Invertido:')} <b><Precio v={total.invertido} /></b>
+            {' · '}{tr('Ganancia:')} <b><Ganancia v={total.ganancia} /></b>
+            {' · '}{tr('Rendimiento total:')} <b>{total.rendimiento === null ? '-' : pct(total.rendimiento)}</b>
+            {total.excluidas > 0 && <span className="muted"> {tr('({n} objetos sin coste o cantidad fiable no cuentan)', { n: total.excluidas })}</span>}
           </p>
           {movil ? (
             <div>
@@ -124,7 +141,7 @@ export default function TablaGanancia({ buzon, datos, ahora, periodo, pj }: { bu
                     { etiqueta: tr('Invertido'), valor: f.invertido === null ? '-' : <Precio v={f.invertido} /> },
                   ]}
                   detalle={<DetalleMovil filas={[
-                    { etiqueta: tr('Vendidas'), valor: num(f.unidades) },
+                    { etiqueta: tr('Vendidas'), valor: vendidas(f) },
                     { etiqueta: tr('Ingresado'), valor: <Precio v={f.ingresado} /> },
                     { etiqueta: tr('Coste/ud'), valor: f.costeUnidad === null ? '-' : <Precio v={f.costeUnidad} /> },
                     { etiqueta: tr('Ganancia/ud'), valor: <Ganancia v={f.gananciaUnidad} /> },
@@ -148,7 +165,7 @@ export default function TablaGanancia({ buzon, datos, ahora, periodo, pj }: { bu
                   {filas.map((f) => (
                     <tr key={f.clave}>
                       <td className="izq">{objeto(f)}</td>
-                      <td>{num(f.unidades)}</td>
+                      <td>{vendidas(f)}</td>
                       <td><Precio v={f.ingresado} /></td>
                       <td>{f.costeUnidad === null ? <span className="muted">-</span> : <Precio v={f.costeUnidad} />}</td>
                       <td>{f.invertido === null ? <span className="muted">-</span> : <Precio v={f.invertido} />}</td>

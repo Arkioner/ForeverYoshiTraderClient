@@ -47,6 +47,9 @@ export interface FilaGanancia {
   /** ganancia / invertido; null sin inversión (botín) o con coste desconocido */
   rendimiento: number | null;
   gananciaUnidad: number | null;
+  /** alguna venta guardada con 1 unidad de un objeto que se mueve en montones: hasta el addon 0.10.22 la factura no
+   * traía la cantidad, así que las unidades y la ganancia no son fiables y la fila no cuenta en el total */
+  cantidadDudosa: boolean;
 }
 
 export interface TotalGanancia {
@@ -67,7 +70,12 @@ export interface EntradaGanancia {
   recetas: (item: number) => RecetaCoste[];
   /** precio actual más barato del objeto (mercado o vendedor), null si no hay */
   precioActual: (item: number) => PrecioActual | null;
+  /** ¿se apila el objeto? null si no se sabe */
+  apilable?: (item: number) => boolean | null;
 }
+
+/** Hasta aquí (subida a la nube) las ventas llegaban con n = 1 aunque fueran más: addon anterior a 0.10.22 */
+export const CORTE_CANTIDAD_VENTA = Date.parse('2026-11-30T15:30:00Z');
 
 const clave = (nombre: string) => nombre.trim().toLowerCase();
 
@@ -97,14 +105,23 @@ export function gananciaPorObjeto(e: EntradaGanancia): { filas: FilaGanancia[]; 
     return c && c.n > 0 ? c.dinero / c.n : null;
   };
 
+  // objetos que se mueven en montones: se apilan, o alguna fila de 20 o más unidades en todo el historial
+  const enMontones = new Set<string>();
+  for (const f of delPj) {
+    const id = idFila(f);
+    if (f.n >= 20 || (id !== null && e.apilable?.(id) === true)) enMontones.add(llave(f));
+  }
+  const unaUnidad = new Set<string>();
+
   const mapa = new Map<string, FilaGanancia>();
   const depositos = new Map<string, number>();
   for (const f of filas) {
     const k = llave(f);
-    if (f.tipo === 'vendida' || f.tipo === 'vendedor_venta') {
+    if (f.tipo === 'vendida') {   // solo ventas en subasta: lo vendido al vendedor no entra (petición del usuario)
       let r = mapa.get(k);
-      if (!r) mapa.set(k, (r = { clave: k, item: idFila(f), nombre: f.nombre, unidades: 0, ingresado: 0, costeUnidad: null, origen: 'desconocido', materiales: null, cantidadReceta: null, depositos: 0, invertido: null, ganancia: null, rendimiento: null, gananciaUnidad: null }));
+      if (!r) mapa.set(k, (r = { clave: k, item: idFila(f), nombre: f.nombre, unidades: 0, ingresado: 0, costeUnidad: null, origen: 'desconocido', materiales: null, cantidadReceta: null, depositos: 0, invertido: null, ganancia: null, rendimiento: null, gananciaUnidad: null, cantidadDudosa: false }));
       r.unidades += f.n; r.ingresado += f.dinero;
+      if (f.tipo === 'vendida' && f.n === 1 && Date.parse(f.subido ?? f.t) < CORTE_CANTIDAD_VENTA) unaUnidad.add(k);
     } else if (f.tipo === 'caducada' || f.tipo === 'cancelada') {
       depositos.set(k, (depositos.get(k) ?? 0) + (depositoDe(f, estimar) ?? 0));
     }
@@ -119,6 +136,7 @@ export function gananciaPorObjeto(e: EntradaGanancia): { filas: FilaGanancia[]; 
 
   for (const r of mapa.values()) {
     r.depositos = depositos.get(r.clave) ?? 0;
+    r.cantidadDudosa = unaUnidad.has(r.clave) && enMontones.has(r.clave);
     const comprado = precioCompra(r.item, r.clave);
     if (comprado !== null) {
       r.origen = 'comprado'; r.costeUnidad = comprado;
@@ -141,7 +159,7 @@ export function gananciaPorObjeto(e: EntradaGanancia): { filas: FilaGanancia[]; 
         else if (hueco) { r.origen = 'desconocido'; r.materiales = hueco.mats; r.cantidadReceta = hueco.cant; }
       }
     }
-    if (r.costeUnidad !== null) {
+    if (r.costeUnidad !== null && !r.cantidadDudosa) {
       r.invertido = r.costeUnidad * r.unidades + r.depositos;
       r.ganancia = r.ingresado - r.invertido;
       // El botín no tiene inversión: aunque pierdas algún depósito, su rendimiento no es comparable (va en el grupo sin coste)
@@ -161,4 +179,4 @@ export function gananciaPorObjeto(e: EntradaGanancia): { filas: FilaGanancia[]; 
 }
 
 /** Grupo de orden: con rendimiento finito (0), sin inversión (1), coste desconocido (2). */
-export const grupoGanancia = (r: FilaGanancia): number => (r.invertido === null ? 2 : r.rendimiento === null ? 1 : 0);
+export const grupoGanancia = (r: FilaGanancia): number => (r.invertido === null || r.cantidadDudosa ? 2 : r.rendimiento === null ? 1 : 0);
