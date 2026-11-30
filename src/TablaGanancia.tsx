@@ -1,0 +1,169 @@
+import { useMemo } from 'react';
+import type { Datos } from './datos';
+import { NombreObjeto, Precio, nombreObjeto, num, pct, precioTexto } from './formato';
+import { DetalleMovil, SelectorOrden, TarjetaMovil, ThOrden, ordenarPor, useEsMovil, useEstadoOrden } from './movil';
+import { T, tr } from './i18n';
+import { RECETAS_PROFESION, costeMaterial, vendedorConfirmado, type Receta } from './fabricar';
+import { vendedorTodas } from './recetasTodas';
+import { gananciaPorObjeto, grupoGanancia, type FilaGanancia, type OrigenCoste, type OrigenPrecioMat, type RecetaCoste } from './gananciaObjeto';
+import type { Periodo } from './balance';
+import type { Buzon } from './tipos';
+
+interface Col {
+  k: string;
+  titulo: string;
+  izq?: boolean;
+  tip?: string;
+  valor: (f: FilaGanancia, nombre: string) => number | string | null;
+}
+
+const COLS: Col[] = [
+  { k: 'objeto', titulo: T('Objeto'), izq: true, valor: (_f, n) => n.toLowerCase() },
+  { k: 'unidades', titulo: T('Vendidas'), tip: T('Unidades vendidas en el periodo (subasta y vendedor)'), valor: (f) => f.unidades },
+  { k: 'ingresado', titulo: T('Ingresado'), tip: T('Lo cobrado por esas ventas (subasta ya sin comisión, más lo cobrado a vendedores)'), valor: (f) => f.ingresado },
+  { k: 'coste', titulo: T('Coste/ud'), tip: T('Coste estimado de cada unidad vendida'), valor: (f) => f.costeUnidad },
+  { k: 'invertido', titulo: T('Invertido'), tip: T('Coste por unidad × unidades vendidas + depósitos perdidos de ese objeto en el periodo'), valor: (f) => f.invertido },
+  { k: 'ganancia', titulo: T('Ganancia'), tip: T('Ingresado - invertido'), valor: (f) => f.ganancia },
+  { k: 'gud', titulo: T('Ganancia/ud'), tip: T('Ganancia por unidad vendida'), valor: (f) => f.gananciaUnidad },
+  { k: 'rend', titulo: T('Rendimiento'), tip: T('Ganancia / invertido. Con 100 % recuperas el doble de lo invertido (por cada 1 oro, 2 oro).'), valor: (f) => f.rendimiento },
+];
+
+const NOMBRE_ORIGEN: Record<OrigenCoste, string> = { comprado: T('Comprado'), fabricado: T('Fabricado'), botin: T('Botín'), desconocido: T('Desconocido') };
+const NOMBRE_PRECIO: Record<OrigenPrecioMat, string> = { compra: T('tu compra'), mercado: T('mercado ahora'), vendedor: T('vendedor') };
+
+function Ganancia({ v }: { v: number | null }) {
+  if (v === null) return <span className="muted">-</span>;
+  return <span className={v >= 0 ? 'pos' : 'neg'}><Precio v={v} /></span>;
+}
+
+function Rendimiento({ f }: { f: FilaGanancia }) {
+  if (f.invertido === null) return <span className="muted">-</span>;
+  if (f.rendimiento === null) return <span className="muted" title={tr('Botín: no tiene inversión, todo lo cobrado es ganancia.')}>{tr('∞ (sin coste)')}</span>;
+  return <span className={f.rendimiento >= 0 ? 'pos' : 'neg'} title={tr('Por cada 1 oro invertido recuperas {x} oro', { x: num(1 + f.rendimiento, 2) })}>{pct(f.rendimiento)}</span>;
+}
+
+export default function TablaGanancia({ buzon, datos, ahora, periodo, pj }: { buzon: Buzon[]; datos: Datos | null; ahora: number; periodo: Periodo; pj: string | null }) {
+  const movil = useEsMovil();
+  const orden = useEstadoOrden(COLS.map((c) => ({ k: c.k, desc: c.k === 'objeto' ? false : undefined })), 'rend');
+
+  const porProducto = useMemo(() => {
+    const m = new Map<number, RecetaCoste[]>();
+    for (const prof of Object.values(RECETAS_PROFESION)) for (const r of prof.recetas as Receta[]) {
+      const a = m.get(r.producto);
+      const rc = { cantidad: r.cantidad, mats: r.mats, transmutacion: r.transmutacion };
+      if (a) a.push(rc); else m.set(r.producto, [rc]);
+    }
+    return m;
+  }, []);
+
+  const res = useMemo(() => {
+    const vendedor = datos ? { ...vendedorTodas(), ...vendedorConfirmado(datos.vendedorItems.values()) } : vendedorTodas();
+    return gananciaPorObjeto({
+      buzon, ahoraMs: ahora, periodo, pj,
+      recetas: (id) => porProducto.get(id) ?? [],
+      precioActual: (id) => {
+        const c = datos ? costeMaterial(id, 1, null, datos, vendedor) : null;
+        return c ? { precio: c.coste, origen: c.origen === 'vendedor' ? 'vendedor' : 'mercado' } : null;
+      },
+    });
+  }, [buzon, ahora, periodo, pj, datos, porProducto]);
+
+  const nombreDe = (f: FilaGanancia) => (f.item !== null ? nombreObjeto(f.item, datos?.objetos.get(f.item)) : f.nombre);
+  const filas = useMemo(() => {
+    const c = COLS.find((x) => x.k === orden.k) ?? COLS[COLS.length - 1];
+    if (c.k !== 'rend') return ordenarPor(res.filas, (f) => c.valor(f, nombreDe(f)), orden.desc);
+    // rendimiento: primero los finitos, luego los sin coste (botín, entre sí por ganancia) y al final los desconocidos
+    const g = (n: number) => res.filas.filter((f) => grupoGanancia(f) === n);
+    return [...ordenarPor(g(0), (f) => f.rendimiento, orden.desc), ...ordenarPor(g(1), (f) => f.ganancia, orden.desc), ...g(2)];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [res, orden.k, orden.desc, datos]);
+
+  const objeto = (f: FilaGanancia) => f.item !== null
+    ? <a href={`#objeto/${f.item}`} className="enlace-objeto"><NombreObjeto id={f.item} objeto={datos?.objetos.get(f.item)} /></a>
+    : <span>{f.nombre}</span>;
+
+  const explicacion = (f: FilaGanancia): string => {
+    switch (f.origen) {
+      case 'comprado': return tr('Lo compraste: precio medio ponderado de todas tus compras de este objeto (todo el historial).');
+      case 'botin': return tr('Ni lo compraste ni hay receta: se supone conseguido gratis (botín o recolecta), coste 0.');
+      case 'fabricado':
+      case 'desconocido': {
+        const mats = (f.materiales ?? []).map((m) => `${m.n} × ${nombreObjeto(m.id, datos?.objetos.get(m.id))}: ${m.precio === null ? tr('sin precio') : `${precioTexto(m.precio)} (${tr(NOMBRE_PRECIO[m.origen!])})`}`).join('\n');
+        const cab = f.origen === 'fabricado'
+          ? tr('Fabricado: materiales de la receta (da {n} por fabricación) entre las unidades que salen.', { n: num(f.cantidadReceta ?? 1, 2) })
+          : tr('Se puede fabricar, pero a algún material no se le conoce precio: no se puede estimar el coste.');
+        return `${cab}\n${mats}`;
+      }
+    }
+  };
+  const etiquetaOrigen = (f: FilaGanancia) => <span className="muted" title={explicacion(f)}>{tr(NOMBRE_ORIGEN[f.origen])}</span>;
+
+  return (
+    <div className="ganancia-objeto">
+      <h3>{tr('Ganancia por objeto')}</h3>
+      <p className="muted nota-balance">
+        {tr('Cada objeto vendido en el periodo, con lo que te costó. El coste por unidad sale de, por este orden: tus compras del objeto (precio medio de todo tu historial); si no lo compraste y se fabrica, el coste de los materiales (a tu precio de compra o, si no, al más barato del mercado o del vendedor ahora) entre las unidades que da la receta; si no, botín, con coste 0. Se suman los depósitos perdidos del objeto. Rendimiento = ganancia / invertido: con 100 % recuperas el doble. Los objetos de botín no tienen inversión (∞): van después de los demás.')}
+      </p>
+      {res.filas.length === 0 ? <p className="muted">{tr('No hay ventas en este periodo.')}</p> : (
+        <>
+          <p>
+            {tr('Invertido:')} <b><Precio v={res.total.invertido} /></b>
+            {' · '}{tr('Ganancia:')} <b><Ganancia v={res.total.ganancia} /></b>
+            {' · '}{tr('Rendimiento total:')} <b>{res.total.rendimiento === null ? '-' : pct(res.total.rendimiento)}</b>
+            {res.total.excluidas > 0 && <span className="muted"> {tr('({n} objetos sin coste conocido no cuentan)', { n: res.total.excluidas })}</span>}
+          </p>
+          {movil ? (
+            <div>
+              <SelectorOrden opciones={COLS} k={orden.k} desc={orden.desc} onCambio={orden.elegir} onDir={orden.alternar} />
+              {filas.map((f) => (
+                <TarjetaMovil key={f.clave}
+                  titulo={objeto(f)}
+                  cifras={[
+                    { etiqueta: tr('Rendimiento'), valor: <Rendimiento f={f} /> },
+                    { etiqueta: tr('Ganancia'), valor: <Ganancia v={f.ganancia} /> },
+                    { etiqueta: tr('Invertido'), valor: f.invertido === null ? '-' : <Precio v={f.invertido} /> },
+                  ]}
+                  detalle={<DetalleMovil filas={[
+                    { etiqueta: tr('Vendidas'), valor: num(f.unidades) },
+                    { etiqueta: tr('Ingresado'), valor: <Precio v={f.ingresado} /> },
+                    { etiqueta: tr('Coste/ud'), valor: f.costeUnidad === null ? '-' : <Precio v={f.costeUnidad} /> },
+                    { etiqueta: tr('Ganancia/ud'), valor: <Ganancia v={f.gananciaUnidad} /> },
+                    { etiqueta: tr('Origen del coste'), valor: etiquetaOrigen(f) },
+                  ]} />}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="tabla-caja">
+              <table className="sinclic">
+                <thead>
+                  <tr>
+                    {COLS.map((c) => (
+                      <ThOrden key={c.k} o={orden} k={c.k} title={c.tip ? tr(c.tip) : undefined} className={c.izq ? 'izq' : ''}>{tr(c.titulo)}</ThOrden>
+                    ))}
+                    <th title={tr('De dónde sale el coste; pasa el ratón para ver el detalle')}>{tr('Origen')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filas.map((f) => (
+                    <tr key={f.clave}>
+                      <td className="izq">{objeto(f)}</td>
+                      <td>{num(f.unidades)}</td>
+                      <td><Precio v={f.ingresado} /></td>
+                      <td>{f.costeUnidad === null ? <span className="muted">-</span> : <Precio v={f.costeUnidad} />}</td>
+                      <td>{f.invertido === null ? <span className="muted">-</span> : <Precio v={f.invertido} />}</td>
+                      <td><Ganancia v={f.ganancia} /></td>
+                      <td><Ganancia v={f.gananciaUnidad} /></td>
+                      <td><Rendimiento f={f} /></td>
+                      <td>{etiquetaOrigen(f)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}

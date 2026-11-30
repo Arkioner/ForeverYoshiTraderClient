@@ -97,7 +97,7 @@ export const INGRESOS_EXTRA = new Set<Buzon['tipo']>(['botin_oro', 'mision_oro']
 export const GASTOS_EXTRA = new Set<Buzon['tipo']>(['reparacion', 'entrenador']);
 
 /** Filas del personaje y del periodo, y la estimación de depósito (calculada con todas las del personaje). */
-function filasDelPeriodo(todas: Buzon[], ahoraMs: number, periodo: Periodo, pj: string | null) {
+export function filasDelPeriodo(todas: Buzon[], ahoraMs: number, periodo: Periodo, pj: string | null) {
   const delPj = pj ? todas.filter((f) => f.pj === pj) : todas;
   const desde = periodo === 'todo' ? -Infinity : ahoraMs - (periodo === '24h' ? 3600000 * 24 : Number(periodo) * 86400000);
   const filas = delPj.filter((f) => new Date(f.t).getTime() >= desde);
@@ -105,7 +105,7 @@ function filasDelPeriodo(todas: Buzon[], ahoraMs: number, periodo: Periodo, pj: 
 }
 
 /** Depósito de una subasta caducada o cancelada: el exacto del addon, o el estimado (null si no hay dato). */
-function depositoDe(f: Buzon, estimar: (f: Buzon) => number | null): number | null {
+export function depositoDe(f: Buzon, estimar: (f: Buzon) => number | null): number | null {
   return f.deposito !== null && f.deposito !== undefined ? f.deposito : estimar(f);
 }
 

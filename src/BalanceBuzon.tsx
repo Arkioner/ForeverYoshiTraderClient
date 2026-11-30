@@ -5,6 +5,7 @@ import { NombreObjeto, Precio, num, pct } from './formato';
 import { DetalleMovil, SelectorOrden, TarjetaMovil, ThOrden, ordenarPor, useEsMovil, useEstadoOrden } from './movil';
 import { T, nombreObjeto as nombreIdioma, tr, trx } from './i18n';
 import Barras from './Barras';
+import TablaGanancia from './TablaGanancia';
 import Quesito, { type Porcion } from './Quesito';
 import { salidas } from './existencias';
 import { ultimosDias } from './resultados';
@@ -260,6 +261,7 @@ export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }:
             </div>
           )}
 
+          <TablaGanancia buzon={buzon} datos={datos} ahora={ahora} periodo={periodo} pj={pjs.length > 1 && pj ? pj : null} />
         </>
       )}
     </section>

@@ -44,6 +44,7 @@ El SQL está en `supabase/`.
 
 ## Tabla `buzon` (privada: cada usuario lee lo suyo)
 Movimientos de subasta que el addon lee del buzón del juego (vendida, comprada, caducada, cancelada). El addon (0.10.1+) los deja en `ForeverYoshiTraderSubida.mov` (últimos 35 días, máx. 6000) y la Edge Function `subir` los guarda cuando la petición trae la clave personal (`x-clave-addon`, la `ORDENES_CLAVE` del config.txt del PC; se crea en Órdenes → "Conectar con el addon"). Con solo la clave compartida se omite. SQL en `supabase/web_buzon.sql`.
+Trigger `buzon_quitar_n1` (`supabase/web_buzon_cantidad.sql`): hasta el addon 0.10.21 las ventas llegaban con `n = 1` aunque fueran más unidades; desde 0.10.22 el addon lee la cantidad de la factura y corrige las guardadas al releer el correo. Al insertarse una `vendida` con `n > 1`, se borra su gemela con `n = 1` (mismo usuario, pj, t, nombre y dinero).
 
 | columna | qué es |
 |---|---|

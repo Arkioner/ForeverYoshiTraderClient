@@ -59,6 +59,10 @@ La web y el addon están en español e inglés.
   - comisiones;
   - depósitos perdidos estimados;
   - balance por día en hora de Madrid.
+- Ganancia por objeto (mismo periodo y personaje que el balance): para cada objeto vendido, unidades, ingresado, coste por unidad, invertido, ganancia, ganancia por unidad y rendimiento (ganancia / invertido) para centrarse en lo que más da por oro invertido:
+  - el coste por unidad sale de tus compras del objeto (media ponderada de todo el historial); si no lo compraste y se fabrica (alquimia, peletería), del coste de los materiales (a tu precio de compra, o al más barato del mercado o del vendedor ahora); si no, es botín con coste 0;
+  - se suman los depósitos perdidos del objeto; el botín no tiene inversión (∞) y va después de los demás; si a un material no se le conoce precio, el objeto queda sin coste y no cuenta en el total;
+  - el origen del coste explica en su tooltip de dónde sale cada precio (tu compra, mercado ahora, vendedor); orden por columnas, resumen con invertido, ganancia y rendimiento total, y tarjetas en móvil.
 - Tandas de fabricación: lo previsto frente a lo real; se crean al fijar un plan y las operaciones se asignan solas.
 - Ocultar personajes.
 - Balance diario en quesitos (hora de Madrid), con selector de día (hoy por defecto, 14 días atrás, últimos 7 o 30 días):
@@ -87,7 +91,7 @@ La web y el addon están en español e inglés.
 - **Órdenes** de la web, con lo que falta de cada una.
 - **Lo que captura:**
   - Escaneos de subasta: total, detallado y de Auctionator.
-  - Buzón: ventas, compras, caducadas y canceladas.
+  - Buzón: ventas (con su cantidad desde 0.10.22; las antiguas guardadas con 1 se corrigen al releer el correo), compras, caducadas y canceladas.
   - Ventas y compras a vendedores.
   - Existencias: bolsas, banco y correo.
   - Recetas aprendidas y nivel de profesión de cada personaje (con su nivel de personaje).
