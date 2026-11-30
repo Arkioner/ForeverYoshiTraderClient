@@ -37,17 +37,19 @@ export interface PjProfesion {
   nivel: number;
   /** tope actual de habilidad; null = desconocido */
   maximo: number | null;
+  /** nivel del personaje; null = desconocido */
+  nivelPj: number | null;
   t: string;
 }
 
 /** Personajes con esa línea (una fila por personaje, la más reciente), del mayor nivel al menor. */
-export function personajesDeLinea(filas: { pj: string; linea: number; nivel: number; maximo: number | null; t: string }[], linea: number): PjProfesion[] {
+export function personajesDeLinea(filas: { pj: string; linea: number; nivel: number; maximo: number | null; nivel_pj?: number | null; t: string }[], linea: number): PjProfesion[] {
   const por = new Map<string, PjProfesion>();
   for (const f of filas) {
     if (f.linea !== linea || !(f.nivel >= 0)) continue;
     const ya = por.get(f.pj);
     if (ya && new Date(ya.t).getTime() >= new Date(f.t).getTime()) continue;
-    por.set(f.pj, { pj: f.pj, nivel: f.nivel, maximo: f.maximo && f.maximo > 0 ? f.maximo : null, t: f.t });
+    por.set(f.pj, { pj: f.pj, nivel: f.nivel, maximo: f.maximo && f.maximo > 0 ? f.maximo : null, nivelPj: f.nivel_pj && f.nivel_pj > 0 ? f.nivel_pj : null, t: f.t });
   }
   return [...por.values()].sort((a, b) => b.nivel - a.nivel || a.pj.localeCompare(b.pj));
 }

@@ -1,0 +1,309 @@
+{
+ "fuente": "CMaNGOS classic-db (GPL-3.0), ClassicDB_1_12_1_z2815; solo instructores de la Horda o neutrales",
+ "lineas": {
+  "171": [
+   {
+    "max": 150,
+    "rango": "Oficial",
+    "rangoEn": "Journeyman",
+    "hechizo": 2280,
+    "habilidad": 50,
+    "nivelPj": 10,
+    "coste": 450,
+    "instructores": [
+     {
+      "npc": 3347,
+      "nombre": "Yelmak",
+      "titulo": "Expert Alchemist",
+      "mapa": 1454,
+      "zona": "Orgrimmar",
+      "zonaEn": "Orgrimmar",
+      "sitio": null,
+      "sitioEn": null,
+      "continente": 1,
+      "wx": 1964.9,
+      "wy": -4477.8
+     },
+     {
+      "npc": 4611,
+      "nombre": "Doctor Herbert Halsey",
+      "titulo": "Artisan Alchemist",
+      "mapa": 1458,
+      "zona": "Entrañas",
+      "zonaEn": "Undercity",
+      "sitio": "El Apothecarium",
+      "sitioEn": "The Apothecarium",
+      "continente": 0,
+      "wx": 1408.5,
+      "wy": 414.9
+     },
+     {
+      "npc": 4609,
+      "nombre": "Doctor Marsh",
+      "titulo": "Expert Alchemist",
+      "mapa": 1458,
+      "zona": "Entrañas",
+      "zonaEn": "Undercity",
+      "sitio": "El Apothecarium",
+      "sitioEn": "The Apothecarium",
+      "continente": 0,
+      "wx": 1400.7,
+      "wy": 384.6
+     },
+     {
+      "npc": 2391,
+      "nombre": "Serge Hinott",
+      "titulo": "Expert Alchemist",
+      "mapa": 1424,
+      "zona": "Laderas de Trabalomas",
+      "zonaEn": "Hillsbrad Foothills",
+      "sitio": "Molino Tarren",
+      "sitioEn": "Tarren Mill",
+      "continente": 0,
+      "wx": -9.3,
+      "wy": -905.5
+     },
+     {
+      "npc": 1386,
+      "nombre": "Rogvar",
+      "titulo": "Master Alchemist",
+      "mapa": 1435,
+      "zona": "Pantano de las Penas",
+      "zonaEn": "Swamp of Sorrows",
+      "sitio": "Rocal",
+      "sitioEn": "Stonard",
+      "continente": 0,
+      "wx": -10474.8,
+      "wy": -3336.0
+     }
+    ]
+   },
+   {
+    "max": 225,
+    "rango": "Experto",
+    "rangoEn": "Expert",
+    "hechizo": 3465,
+    "habilidad": 125,
+    "nivelPj": 20,
+    "coste": 5000,
+    "instructores": [
+     {
+      "npc": 4611,
+      "nombre": "Doctor Herbert Halsey",
+      "titulo": "Artisan Alchemist",
+      "mapa": 1458,
+      "zona": "Entrañas",
+      "zonaEn": "Undercity",
+      "sitio": "El Apothecarium",
+      "sitioEn": "The Apothecarium",
+      "continente": 0,
+      "wx": 1408.5,
+      "wy": 414.9
+     },
+     {
+      "npc": 1386,
+      "nombre": "Rogvar",
+      "titulo": "Master Alchemist",
+      "mapa": 1435,
+      "zona": "Pantano de las Penas",
+      "zonaEn": "Swamp of Sorrows",
+      "sitio": "Rocal",
+      "sitioEn": "Stonard",
+      "continente": 0,
+      "wx": -10474.8,
+      "wy": -3336.0
+     }
+    ]
+   },
+   {
+    "max": 300,
+    "rango": "Artesano",
+    "rangoEn": "Artisan",
+    "hechizo": 11612,
+    "habilidad": 200,
+    "nivelPj": 35,
+    "coste": 45000,
+    "instructores": [
+     {
+      "npc": 1386,
+      "nombre": "Rogvar",
+      "titulo": "Master Alchemist",
+      "mapa": 1435,
+      "zona": "Pantano de las Penas",
+      "zonaEn": "Swamp of Sorrows",
+      "sitio": "Rocal",
+      "sitioEn": "Stonard",
+      "continente": 0,
+      "wx": -10474.8,
+      "wy": -3336.0
+     }
+    ]
+   }
+  ],
+  "165": [
+   {
+    "max": 150,
+    "rango": "Oficial",
+    "rangoEn": "Journeyman",
+    "hechizo": 2154,
+    "habilidad": 50,
+    "nivelPj": 10,
+    "coste": 500,
+    "instructores": [
+     {
+      "npc": 3365,
+      "nombre": "Karolek",
+      "titulo": "Expert Leatherworker",
+      "mapa": 1454,
+      "zona": "Orgrimmar",
+      "zonaEn": "Orgrimmar",
+      "sitio": null,
+      "sitioEn": null,
+      "continente": 1,
+      "wx": 1860.9,
+      "wy": -4561.5
+     },
+     {
+      "npc": 11084,
+      "nombre": "Tarn",
+      "titulo": "Expert Leatherworker",
+      "mapa": 1456,
+      "zona": "Cima del Trueno",
+      "zonaEn": "Thunder Bluff",
+      "sitio": null,
+      "sitioEn": null,
+      "continente": 1,
+      "wx": -1146.5,
+      "wy": 74.9
+     },
+     {
+      "npc": 4588,
+      "nombre": "Arthur Moore",
+      "titulo": "Expert Leatherworker",
+      "mapa": 1458,
+      "zona": "Entrañas",
+      "zonaEn": "Undercity",
+      "sitio": null,
+      "sitioEn": null,
+      "continente": 0,
+      "wx": 1510.4,
+      "wy": 199.9
+     },
+     {
+      "npc": 3703,
+      "nombre": "Krulmoo Fullmoon",
+      "titulo": "Expert Leatherworker",
+      "mapa": 1413,
+      "zona": "Los Baldíos",
+      "zonaEn": "The Barrens",
+      "sitio": "Campamento Taurajo",
+      "sitioEn": "Camp Taurajo",
+      "continente": 1,
+      "wx": -2404.4,
+      "wy": -1921.1
+     },
+     {
+      "npc": 1385,
+      "nombre": "Brawn",
+      "titulo": "Expert Leatherworker",
+      "mapa": 1434,
+      "zona": "Vega de Tuercespina",
+      "zonaEn": "Stranglethorn Vale",
+      "sitio": "Grom'gol",
+      "sitioEn": "Grom'gol Base Camp",
+      "continente": 0,
+      "wx": -12398.2,
+      "wy": 195.2
+     },
+     {
+      "npc": 8153,
+      "nombre": "Narv Hidecrafter",
+      "titulo": "Expert Leathercrafter",
+      "mapa": 1443,
+      "zona": "Desolace",
+      "zonaEn": "Desolace",
+      "sitio": "Aldea Cazasombras",
+      "sitioEn": "Shadowprey Village",
+      "continente": 1,
+      "wx": -1236.9,
+      "wy": 1749.6
+     },
+     {
+      "npc": 7869,
+      "nombre": "Brumn Winterhoof",
+      "titulo": "Master Elemental Leatherworker",
+      "mapa": 1417,
+      "zona": "Tierras Altas de Arathi",
+      "zonaEn": "Arathi Highlands",
+      "sitio": "Sentencia",
+      "sitioEn": "Hammerfall",
+      "continente": 0,
+      "wx": -1215.5,
+      "wy": -1884.3
+     },
+     {
+      "npc": 7867,
+      "nombre": "Thorkaf Dragoneye",
+      "titulo": "Master Dragonscale Leatherworker",
+      "mapa": 1418,
+      "zona": "Tierras Inhóspitas",
+      "zonaEn": "Badlands",
+      "sitio": "Kargath",
+      "sitioEn": "Kargath",
+      "continente": 0,
+      "wx": -6841.5,
+      "wy": -3638.9
+     }
+    ]
+   },
+   {
+    "max": 225,
+    "rango": "Experto",
+    "rangoEn": "Expert",
+    "hechizo": 3812,
+    "habilidad": 125,
+    "nivelPj": 20,
+    "coste": 5000,
+    "instructores": [
+     {
+      "npc": 3007,
+      "nombre": "Una",
+      "titulo": "Artisan Leatherworker",
+      "mapa": 1456,
+      "zona": "Cima del Trueno",
+      "zonaEn": "Thunder Bluff",
+      "sitio": null,
+      "sitioEn": null,
+      "continente": 1,
+      "wx": -1146.2,
+      "wy": 83.5
+     }
+    ]
+   },
+   {
+    "max": 300,
+    "rango": "Artesano",
+    "rangoEn": "Artisan",
+    "hechizo": 10663,
+    "habilidad": 200,
+    "nivelPj": 35,
+    "coste": 50000,
+    "instructores": [
+     {
+      "npc": 11098,
+      "nombre": "Hahrana Ironhide",
+      "titulo": "Master Leatherworker",
+      "mapa": 1444,
+      "zona": "Feralas",
+      "zonaEn": "Feralas",
+      "sitio": "Campamento Mojache",
+      "sitioEn": "Camp Mojache",
+      "continente": 1,
+      "wx": -4364.5,
+      "wy": 273.5
+     }
+    ]
+   }
+  ]
+ }
+}

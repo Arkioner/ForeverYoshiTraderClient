@@ -274,7 +274,7 @@ async function guardarRecetas(uuid: string, rec: unknown) {
 }
 
 // ---------------------------------------------------------------- habilidad de profesion
-// hab[pj] = { t = epoch, l = { {linea, nivel, maximo|false}, ... } }. Una lista mas nueva sustituye a la guardada del (usuario, pj).
+// hab[pj] = { t = epoch, n = nivel del personaje (opcional), l = { {linea, nivel, maximo|false}, ... } }. Una lista mas nueva sustituye a la guardada del (usuario, pj).
 // Una lista sin filas validas se ignora: no borra nada.
 function filasHabilidad(usuario: string, hab: unknown) {
   const ahora = Date.now() / 1000;
@@ -287,12 +287,13 @@ function filasHabilidad(usuario: string, hab: unknown) {
     const t = entero((datos as any).t, 1.5e9, ahora + 86400);
     if (t === null) continue;
     const tIso = new Date(t * 1000).toISOString();
+    const nivelPj = entero((datos as any).n, 1, 200);
     const porLinea = new Map<number, Record<string, unknown>>();
     for (const v of lista((datos as any).l)) {
       const x = lista(v);
       const linea = entero(x[0], 1, 100000), nivel = entero(x[1], 0, 1000);
       if (linea === null || nivel === null) continue;
-      porLinea.set(linea, { usuario, pj, linea, nivel, maximo: entero(x[2], 0, 1000), t: tIso });
+      porLinea.set(linea, { usuario, pj, linea, nivel, maximo: entero(x[2], 0, 1000), nivel_pj: nivelPj, t: tIso });
     }
     if (!porLinea.size) continue;
     out.push({ pj, t: tIso, tms: t * 1000, filas: [...porLinea.values()] });

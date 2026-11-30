@@ -39,6 +39,7 @@ La web y el addon están en español e inglés.
 - **Qué receta aprender:** lo que ganarías con las recetas que aún no sabes (según el juego), lo que cuesta aprenderla y en cuántos días se paga sola.
 - **Alquimia y Peletería:** eliges profesión y personaje; la web lee su nivel y sus recetas aprendidas del juego (por defecto, el de mayor nivel). Si aún no hay lectura, avisa de abrir la ventana de la profesión en el juego (Beneficio usa nivel 300; Subir no se muestra).
   - **Subir:** con un nivel objetivo, el camino más barato nivel a nivel, agrupado en tramos, con la lista de la compra. Solo cuenta vender en subasta lo que el mercado absorbe en los días que indiques (el resto, al vendedor); sin transmutaciones. Las recetas que faltan y se aprenden en un instructor normal entran siempre (con su coste, marcadas "aprender en el instructor"); las de patrón (vendedor, subasta o drop) solo con la casilla "Incluir también patrones".
+  - **Siguiente rango de profesión:** cuando tu habilidad llega al siguiente rango (Oficial, Experto, Artesano), un aviso dice cuál es, cuánto cuesta y dónde aprenderlo: nombre del instructor, sitio y zona, más los otros instructores en un desplegable. Si falta nivel de personaje, lo dice ("Requiere nivel N (tienes M)"). Si el nivel objetivo pasa del tope, el aviso explica por qué. En Beneficio también sale cuando ya estás al tope. Datos de instructores: `src/rangos.json` (CMaNGOS classic-db).
   - **Beneficio:** las recetas rentables y el plan de hoy.
 
 ### Oportunidades
@@ -81,6 +82,7 @@ La web y el addon están en español e inglés.
   - **Subir:** recetas por coste por punto y nivel objetivo con plan por tramos y lista "Trader subir".
   - **Explotar:** recetas por oro al día con la profesión al máximo.
   - Selector de profesión y de personaje.
+  - **Siguiente rango de profesión:** en Subir, un cuadro arriba dice si ya puedes aprender el siguiente rango (o qué nivel te falta), con instructor, zona y coordenadas, un botón "Marcar en el mapa" que pone la marca y la flecha de seguimiento, y un tooltip con todos los instructores.
 - **Planificador** por receta con fases: plan, compra, producción y venta.
 - **Órdenes** de la web, con lo que falta de cada una.
 - **Lo que captura:**
@@ -88,8 +90,9 @@ La web y el addon están en español e inglés.
   - Buzón: ventas, compras, caducadas y canceladas.
   - Ventas y compras a vendedores.
   - Existencias: bolsas, banco y correo.
-  - Recetas aprendidas y nivel de profesión de cada personaje.
+  - Recetas aprendidas y nivel de profesión de cada personaje (con su nivel de personaje).
   - Datos de objetos nuevos de Forever.
+- **Aviso de rango de profesión** en el chat (una vez por personaje y rango): "ya puedes aprender Peletería Artesano (tope 300)…" con instructor y coordenadas; si falta nivel, avisa una vez y otra al llegar a él. El addon aprende la posición real del instructor al abrir su ventana y la prefiere a la calculada. Datos en `Rangos.lua`, generado con `herramientas/rangos_lua.mjs`.
 - Ajustes en una ventana del juego, sin comandos.
 - Registro de diagnóstico.
 

@@ -10,6 +10,8 @@ create table if not exists public.habilidad (
   t       timestamptz not null,
   primary key (usuario, pj, linea)
 );
+-- Nivel del personaje (para saber si ya puede aprender el siguiente rango de la profesión)
+alter table public.habilidad add column if not exists nivel_pj integer;
 alter table public.habilidad enable row level security;
 drop policy if exists propios on public.habilidad;
 create policy propios on public.habilidad for select to authenticated using (usuario = auth.uid());

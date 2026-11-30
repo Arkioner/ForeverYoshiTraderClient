@@ -226,6 +226,8 @@ export interface Habilidad {
   linea: number;
   nivel: number;
   maximo: number | null;
+  /** nivel del personaje (lo sube el addon desde 0.10.20); null = aún no lo conocemos */
+  nivel_pj: number | null;
   t: string;
 }
 let cacheHabilidad: { uid: string; promesa: Promise<Habilidad[]> } | null = null;
@@ -233,7 +235,7 @@ let cacheHabilidad: { uid: string; promesa: Promise<Habilidad[]> } | null = null
 /** Niveles de profesión de tus personajes. Si la tabla aún no existe o falla, se trata como vacía. */
 export function cargarHabilidad(uid: string, forzar = false): Promise<Habilidad[]> {
   if (!forzar && cacheHabilidad && cacheHabilidad.uid === uid) return cacheHabilidad.promesa;
-  const promesa = pedir(() => supabase.from('habilidad').select('pj,linea,nivel,maximo,t').limit(2000))
+  const promesa = pedir(() => supabase.from('habilidad').select('pj,linea,nivel,maximo,nivel_pj,t').limit(2000))
     .then((r) => (r.error ? [] : ((r.data ?? []) as Habilidad[])))
     .catch(() => [] as Habilidad[]);
   cacheHabilidad = { uid, promesa };

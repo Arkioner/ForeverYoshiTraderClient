@@ -10,6 +10,7 @@ import { crearFijado, guardarFijado, leerFijado, progresoFijado, restaurarFilas,
 import PanelSalida from './PantallaSalida';
 import { elegirPersonaje, personajesDeLinea, resumirSabidas, sabidasDePj, tengoReceta, type Sabidas } from './sabidas';
 import PanelSubir from './PanelSubir';
+import AvisoRango from './AvisoRango';
 import { stockAlquimia } from './salida';
 import { correoUnidad, nivelFiab, normalizar } from './calculos';
 import { planATanda } from './tandas';
@@ -404,9 +405,12 @@ export default function Fabricar({ activo }: { activo: boolean }) {
       </div>
 
       {vista === 'subir' && sinNivel && <p className="muted">{tr('Para ver cómo subir la profesión hace falta tu nivel: se lee del juego (ver el aviso de arriba).')}</p>}
+      {vista !== 'subir' && !sinNivel && (
+        <AvisoRango linea={LINEA_PROFESION[profesion]} profesion={nombreProfesion(profesion).toLowerCase()} nivel={nivel} maximo={maximo} nivelPj={pjSel?.nivelPj ?? null} />
+      )}
       {vista === 'subir' && !sinNivel && (
         <PanelSubir
-          recetas={recetasProf} nivel={nivel} maximo={maximo} profesion={nombreProfesion(profesion).toLowerCase()} mercado={mercado} vendedor={vendedor} objetos={datos.objetos}
+          recetas={recetasProf} nivel={nivel} maximo={maximo} linea={LINEA_PROFESION[profesion]} nivelPj={pjSel?.nivelPj ?? null} profesion={nombreProfesion(profesion).toLowerCase()} mercado={mercado} vendedor={vendedor} objetos={datos.objetos}
           tengo={tengo} costeAprender={costeAprenderPrecio} existencias={usarExist && hayExist ? exist.total : null} actualizar={botonActualizar} />
       )}
 
