@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import type { Datos } from './datos';
 import { coincideObjeto } from './buscarObjeto';
 import { NombreObjeto, Precio, nombreObjeto, num, pct, precioTexto } from './formato';
@@ -43,6 +43,15 @@ function Rendimiento({ f }: { f: FilaGanancia }) {
   return <span className={f.rendimiento >= 0 ? 'pos' : 'neg'} title={tr('Por cada 1 oro invertido recuperas {x} oro', { x: num(1 + f.rendimiento, 2) })}>{pct(f.rendimiento)}</span>;
 }
 
+const CLAVE_OCULTOS = 'fyt.ganancia.ocultos';
+function leerOcultos(): Set<string> {
+  try { const v = JSON.parse(localStorage.getItem(CLAVE_OCULTOS) ?? '[]'); return new Set(Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []); }
+  catch { return new Set(); }
+}
+function guardarOcultos(s: Set<string>) {
+  try { localStorage.setItem(CLAVE_OCULTOS, JSON.stringify([...s])); } catch { /* sin almacenamiento: solo dura esta visita */ }
+}
+
 export default function TablaGanancia({ buzon, datos, ahora, periodo, pj, buscar = '' }: { buzon: Buzon[]; datos: Datos | null; ahora: number; periodo: Periodo; pj: string | null; buscar?: string }) {
   const movil = useEsMovil();
   const orden = useEstadoOrden(COLS.map((c) => ({ k: c.k, desc: c.k === 'objeto' ? false : undefined })), 'rend');
@@ -71,18 +80,29 @@ export default function TablaGanancia({ buzon, datos, ahora, periodo, pj, buscar
   }, [buzon, ahora, periodo, pj, datos, porProducto]);
 
   const nombreDe = (f: FilaGanancia) => (f.item !== null ? nombreObjeto(f.item, datos?.objetos.get(f.item)) : f.nombre);
-  // Con búsqueda, la tabla y los totales son solo de los objetos que encajan
-  const vistas = useMemo(() => res.filas.filter((f) => coincideObjeto(buscar, f.item, f.nombre, datos)), [res, buscar, datos]);
+  // Objetos ocultos: se recuerdan en este navegador (preferencia de vista, no datos)
+  const [ocultos, setOcultos] = useState<Set<string>>(leerOcultos);
+  const [verOcultos, setVerOcultos] = useState(false);
+  const alternarOculto = (k: string) => setOcultos((o) => {
+    const n = new Set(o);
+    if (n.has(k)) n.delete(k); else n.add(k);
+    guardarOcultos(n);
+    return n;
+  });
+  const nOcultos = useMemo(() => res.filas.filter((f) => ocultos.has(f.clave)).length, [res, ocultos]);
+  // Con búsqueda, la tabla y los totales son solo de los objetos que encajan; los ocultos no cuentan nunca en el total
+  const vistas = useMemo(() => res.filas.filter((f) => coincideObjeto(buscar, f.item, f.nombre, datos) && (verOcultos || !ocultos.has(f.clave))),
+    [res, buscar, datos, ocultos, verOcultos]);
   const total = useMemo(() => {
-    if (!buscar.trim()) return res.total;
     const t = { invertido: 0, ganancia: 0, rendimiento: null as number | null, excluidas: 0 };
     for (const f of vistas) {
-      if (f.invertido === null || f.ganancia === null) { t.excluidas++; continue; }
+      if (ocultos.has(f.clave)) continue;
+      if (f.invertido === null || f.ganancia === null || f.cantidadDudosa) { t.excluidas++; continue; }
       t.invertido += f.invertido; t.ganancia += f.ganancia;
     }
     t.rendimiento = t.invertido > 0 ? t.ganancia / t.invertido : null;
     return t;
-  }, [res, vistas, buscar]);
+  }, [vistas, ocultos]);
   const filas = useMemo(() => {
     const c = COLS.find((x) => x.k === orden.k) ?? COLS[COLS.length - 1];
     if (c.k !== 'rend') return ordenarPor(vistas, (f) => c.valor(f, nombreDe(f)), orden.desc);
@@ -92,9 +112,17 @@ export default function TablaGanancia({ buzon, datos, ahora, periodo, pj, buscar
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vistas, orden.k, orden.desc, datos]);
 
-  const objeto = (f: FilaGanancia) => f.item !== null
+  const aviso = (f: FilaGanancia) => f.cantidadDudosa
+    ? <span className="ambar" role="img" aria-label={tr('Aviso')} title={tr('Revísalo con ojo: solo hay ventas antiguas de este objeto y se guardaron como 1 unidad aunque fueran más (antes del addon 0.10.22). Las cifras salen de esos datos y no cuentan en el total; se arreglará en cuanto vuelvas a vender.')}>⚠ </span>
+    : null;
+  const objeto = (f: FilaGanancia) => <>{aviso(f)}{f.item !== null
     ? <a href={`#objeto/${f.item}`} className="enlace-objeto"><NombreObjeto id={f.item} objeto={datos?.objetos.get(f.item)} /></a>
-    : <span>{f.nombre}</span>;
+    : <span>{f.nombre}</span>}</>;
+  const casillaOcultar = (f: FilaGanancia) => (
+    <label className="ocultar-fila" title={tr('Ocultar este objeto de la lista y del total')}>
+      <input type="checkbox" checked={ocultos.has(f.clave)} onChange={() => alternarOculto(f.clave)} /> {tr('Ocultar')}
+    </label>
+  );
 
   const explicacion = (f: FilaGanancia): string => {
     switch (f.origen) {
@@ -131,6 +159,11 @@ export default function TablaGanancia({ buzon, datos, ahora, periodo, pj, buscar
             {' · '}{tr('Rendimiento total:')} <b>{total.rendimiento === null ? '-' : pct(total.rendimiento)}</b>
             {total.excluidas > 0 && <span className="muted"> {tr('({n} objetos sin coste o cantidad fiable no cuentan)', { n: total.excluidas })}</span>}
           </p>
+          {nOcultos > 0 && (
+            <label className="ver-ocultos">
+              <input type="checkbox" checked={verOcultos} onChange={(e) => setVerOcultos(e.target.checked)} /> {tr('Mostrar ocultos ({n})', { n: nOcultos })}
+            </label>
+          )}
           {movil ? (
             <div>
               <SelectorOrden opciones={COLS} k={orden.k} desc={orden.desc} onCambio={orden.elegir} onDir={orden.alternar} />
@@ -149,6 +182,7 @@ export default function TablaGanancia({ buzon, datos, ahora, periodo, pj, buscar
                     { etiqueta: tr('Ganancia/ud'), valor: <Ganancia v={f.gananciaUnidad} /> },
                     { etiqueta: tr('Origen del coste'), valor: etiquetaOrigen(f) },
                   ]} />}
+                  acciones={casillaOcultar(f)}
                 />
               ))}
             </div>
@@ -161,11 +195,12 @@ export default function TablaGanancia({ buzon, datos, ahora, periodo, pj, buscar
                       <ThOrden key={c.k} o={orden} k={c.k} title={c.tip ? tr(c.tip) : undefined} className={c.izq ? 'izq' : ''}>{tr(c.titulo)}</ThOrden>
                     ))}
                     <th title={tr('De dónde sale el coste; pasa el ratón para ver el detalle')}>{tr('Origen')}</th>
+                    <th />
                   </tr>
                 </thead>
                 <tbody>
                   {filas.map((f) => (
-                    <tr key={f.clave}>
+                    <tr key={f.clave} className={ocultos.has(f.clave) ? 'fila-oculta' : undefined}>
                       <td className="izq">{objeto(f)}</td>
                       <td>{vendidas(f)}</td>
                       <td><Precio v={f.ingresado} /></td>
@@ -175,6 +210,7 @@ export default function TablaGanancia({ buzon, datos, ahora, periodo, pj, buscar
                       <td><Ganancia v={f.gananciaUnidad} /></td>
                       <td><Rendimiento f={f} /></td>
                       <td>{etiquetaOrigen(f)}</td>
+                      <td>{casillaOcultar(f)}</td>
                     </tr>
                   ))}
                 </tbody>

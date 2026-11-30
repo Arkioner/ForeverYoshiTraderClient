@@ -66,6 +66,7 @@ La web y el addon están en español e inglés.
 - Tandas de fabricación: lo previsto frente a lo real; se crean al fijar un plan y las operaciones se asignan solas.
 - Ocultar personajes.
 - Buscador de objetos (nombre en español o inglés, sin tildes) que filtra la tabla por objeto y la de ganancia por objeto, con sus totales.
+- Ganancia por objeto: casilla "Ocultar" en cada fila (se recuerda en el navegador; los ocultos no cuentan en el total) y "Mostrar ocultos" encima de la tabla para recuperarlos.
 - Balance diario en quesitos (hora de Madrid), con selector de día (hoy por defecto, 14 días atrás, últimos 7 o 30 días):
   - Ingresos: ventas en subasta, ventas a vendedor, oro de botín y oro de misiones.
   - Gastos: compras en subasta, compras a vendedor, depósitos perdidos, reparaciones y entrenador.
@@ -92,7 +93,7 @@ La web y el addon están en español e inglés.
 - **Órdenes** de la web, con lo que falta de cada una.
 - **Lo que captura:**
   - Escaneos de subasta: total, detallado y de Auctionator.
-  - Buzón: ventas (con su cantidad desde 0.10.22; las antiguas guardadas con 1 se corrigen al releer el correo, y si no, la web las aparta de la ganancia por objeto: se calcula con las ventas fiables y, si no hay ninguna, el objeto sale con "?" fuera del total), compras, caducadas y canceladas.
+  - Buzón: ventas (con su cantidad desde 0.10.22; las antiguas guardadas con 1 se corrigen al releer el correo, y si no, la web las aparta de la ganancia por objeto: se calcula con las ventas fiables y, si no hay ninguna, el objeto sale en la lista con ⚠ y "?" pero fuera del total), compras, caducadas y canceladas.
   - Ventas y compras a vendedores.
   - Existencias: bolsas, banco y correo.
   - Recetas aprendidas y nivel de profesión de cada personaje (con su nivel de personaje).

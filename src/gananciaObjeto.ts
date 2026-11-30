@@ -47,8 +47,8 @@ export interface FilaGanancia {
   /** ganancia / invertido; null sin inversión (botín) o con coste desconocido */
   rendimiento: number | null;
   gananciaUnidad: number | null;
-  /** alguna venta guardada con 1 unidad de un objeto que se mueve en montones: hasta el addon 0.10.22 la factura no
-   * traía la cantidad, así que las unidades y la ganancia no son fiables y la fila no cuenta en el total */
+  /** todas sus ventas del periodo se guardaron con 1 unidad siendo un objeto que se mueve en montones (addon anterior a
+   * 0.10.22): se calcula con esos datos pero no son fiables; sale con aviso y no cuenta en el total */
   cantidadDudosa: boolean;
   /** ventas antiguas sin cantidad fiable que se han apartado (no cuentan en unidades ni ingresado si hay ventas fiables) */
   ventasDudosas: number;
@@ -164,7 +164,7 @@ export function gananciaPorObjeto(e: EntradaGanancia): { filas: FilaGanancia[]; 
         else if (hueco) { r.origen = 'desconocido'; r.materiales = hueco.mats; r.cantidadReceta = hueco.cant; }
       }
     }
-    if (r.costeUnidad !== null && !r.cantidadDudosa) {
+    if (r.costeUnidad !== null) {
       r.invertido = r.costeUnidad * r.unidades + r.depositos;
       r.ganancia = r.ingresado - r.invertido;
       // El botín no tiene inversión: aunque pierdas algún depósito, su rendimiento no es comparable (va en el grupo sin coste)
@@ -176,7 +176,7 @@ export function gananciaPorObjeto(e: EntradaGanancia): { filas: FilaGanancia[]; 
   const lista = [...mapa.values()];
   const total: TotalGanancia = { invertido: 0, ganancia: 0, rendimiento: null, excluidas: 0 };
   for (const r of lista) {
-    if (r.invertido === null || r.ganancia === null) { total.excluidas++; continue; }
+    if (r.invertido === null || r.ganancia === null || r.cantidadDudosa) { total.excluidas++; continue; }
     total.invertido += r.invertido; total.ganancia += r.ganancia;
   }
   total.rendimiento = total.invertido > 0 ? total.ganancia / total.invertido : null;
@@ -184,4 +184,4 @@ export function gananciaPorObjeto(e: EntradaGanancia): { filas: FilaGanancia[]; 
 }
 
 /** Grupo de orden: con rendimiento finito (0), sin inversión (1), coste desconocido (2). */
-export const grupoGanancia = (r: FilaGanancia): number => (r.invertido === null || r.cantidadDudosa ? 2 : r.rendimiento === null ? 1 : 0);
+export const grupoGanancia = (r: FilaGanancia): number => (r.invertido === null ? 2 : r.rendimiento === null ? 1 : 0);

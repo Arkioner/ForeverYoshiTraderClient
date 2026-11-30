@@ -403,3 +403,8 @@ tr.fila-aviso td { padding-top: 0; border-top: 0; white-space: normal; }
 .aviso-rango ul { margin: 4px 0 0; padding-left: 20px; }
 .aviso-rango li { margin: 2px 0; overflow-wrap: anywhere; }
 .aviso-rango-suave { font-size: 12.5px; margin: 6px 0; }
+
+/* Ganancia por objeto: ocultar filas */
+.ocultar-fila { display: inline-flex; align-items: center; gap: 4px; font-size: 0.85em; color: var(--muted, inherit); white-space: nowrap; cursor: pointer; }
+.ver-ocultos { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; cursor: pointer; }
+tr.fila-oculta td { opacity: 0.5; }
