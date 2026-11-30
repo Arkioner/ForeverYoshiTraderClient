@@ -98,6 +98,7 @@ La web y el addon están en español e inglés.
   - Recetas aprendidas y nivel de profesión de cada personaje (con su nivel de personaje).
   - Datos de objetos nuevos de Forever.
 - **Aviso de rango de profesión** en el chat (una vez por personaje y rango): "ya puedes aprender Peletería Artesano (tope 300)…" con instructor y coordenadas; si falta nivel, avisa una vez y otra al llegar a él. El addon aprende la posición real del instructor al abrir su ventana y la prefiere a la calculada. Datos en `Rangos.lua`, generado con `herramientas/rangos_lua.mjs`.
+- **Cooldowns de profesión:** transmutaciones de Alquimia (arcanita y demás), salero de Peletería y tela lunar, de cada personaje. Aviso en el chat (y en el centro de la pantalla, desactivable en Ajustes) cuando están listos, resumen al entrar y lista en el tooltip del botón del minimapa.
 - Ajustes en una ventana del juego, sin comandos.
 - Registro de diagnóstico.
 
