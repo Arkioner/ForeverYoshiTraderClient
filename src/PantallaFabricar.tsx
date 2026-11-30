@@ -1,15 +1,16 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDatosCtx, useSesion } from './contexto';
-import { cargarInventario, cargarLibro, cargarRecetasSabidas, recargarPrecioJuego, refrescarPreciosJuego, supabase, type Datos } from './datos';
+import { cargarHabilidad, cargarInventario, cargarLibro, cargarRecetasSabidas, recargarPrecioJuego, refrescarPreciosJuego, supabase, type Datos, type Habilidad } from './datos';
 import {
-  FACTOR_VENTA_MIN, INVERSION_AVISO, RECETAS_ALQUIMIA, calcularRecetas, construirOrdenes, costeMaterial, lineasCompra, materialesNecesarios, mejorOpcion, planDeFilas, planificar, seleccionarCandidatas, vendedorConfirmado,
-  type CtxCompra, type FilaPlan, type LineaMaterial, type Mercado, type OpcionVenta, type OrigenMat, type Plan, type Receta,
+  FACTOR_VENTA_MIN, INVERSION_AVISO, LINEA_PROFESION, PROFESIONES, RECETAS_PROFESION, calcularRecetas, nombreProfesion, profesionDe, construirOrdenes, costeMaterial, lineasCompra, materialesNecesarios, mejorOpcion, planDeFilas, planificar, seleccionarCandidatas, vendedorConfirmado,
+  type CtxCompra, type FilaPlan, type LineaMaterial, type Mercado, type OpcionVenta, type OrigenMat, type Plan, type Profesion, type Receta,
 } from './fabricar';
 import { agruparExistencias, antiguedadExistencias, conLoQueTienes, productosTerminados, textoDetalle, type Existencias, type FilaInventario, type FilaYaTienes, type ProductoTerminado } from './existencias';
 import { crearFijado, guardarFijado, leerFijado, progresoFijado, restaurarFilas, type PlanFijado, type ProgresoMaterial } from './planFijado';
 import PanelSalida from './PantallaSalida';
 import { IconoNota } from './notas';
-import { resumirSabidas, tengoReceta, type Sabidas } from './sabidas';
+import { elegirPersonaje, personajesDeLinea, resumirSabidas, sabidasDePj, tengoReceta, type Sabidas } from './sabidas';
+import PanelSubir from './PanelSubir';
 import { aplicarManual, guardarManual, leerManual } from './salida';
 import { correoUnidad } from './calculos';
 import { planATanda } from './tandas';
@@ -30,7 +31,7 @@ const nombreCasa = (c: CasaId | 0) => (c === 0 ? tr('Vendedor') : CASAS[c].nombr
 
 const tip = {
   pocion: T('Lo que fabricas. "requiere receta" = hay que tener aprendida una receta que se compra aparte; entre paréntesis, lo que cuesta ahora en subasta.'),
-  nivel: T('Nivel de alquimia que pide la receta.'),
+  nivel: T('Nivel de la profesión que pide la receta.'),
   vender: T('Casa de subastas donde más oro al día sale. Pulsa la fila para ver la otra.'),
   coste: T('Lo que cuestan los materiales para fabricar una unidad, comprando lo más barato (vendedor o subasta, con correo si hay que moverlos).'),
   venta: T('Lo que te queda por unidad al vender: precio medio al que se ha vendido de verdad, menos la comisión de la casa.'),
@@ -59,7 +60,15 @@ export default function Fabricar({ activo }: { activo: boolean }) {
   const uid = sesion?.user.id;
   const [prefs] = useState(leerPrefsFabricar);
   const [tengoOvr, setTengoOvr] = useState<Record<number, boolean>>(prefs.tengoOvr);
-  const [nivel, setNivel] = useState(prefs.nivel);
+  const [profesion, setProfesion] = useState<Profesion>(() => (leerLS('fyt.fab.prof', 'alquimia') === 'peleteria' ? 'peleteria' : 'alquimia'));
+  const esAlq = profesion === 'alquimia';
+  const recetasProf = RECETAS_PROFESION[profesion].recetas;
+  const [habilidadFilas, setHabilidadFilas] = useState<Habilidad[]>([]);
+  // Personaje elegido y nivel forzado a mano, por profesión (el nivel manual de alquimia conserva su clave de siempre).
+  const [pjs, setPjs] = useState<Record<Profesion, string>>(() => ({ alquimia: leerLS('fyt.fab.pj.alquimia', ''), peleteria: leerLS('fyt.fab.pj.peleteria', '') }));
+  const [forzar, setForzar] = useState<Record<Profesion, string>>(() => ({ alquimia: leerLS('fyt.fab.forzar.alquimia', ''), peleteria: leerLS('fyt.fab.forzar.peleteria', '') }));
+  const [nivelesManual, setNivelesManual] = useState<Record<Profesion, number>>(() => ({ alquimia: prefs.nivel, peleteria: Number(leerLS('fyt.fab.nivel.peleteria', '300')) || 300 }));
+  const [vistaSel, setVistaSel] = useState<{ clave: string; v: 'subir' | 'beneficio' } | null>(null);
   const [presupuesto, setPresupuesto] = useState(prefs.presupuesto);
   const [soloFiable, setSoloFiable] = useState(true);
   const [margenMin, setMargenMin] = useState(15);
@@ -86,12 +95,12 @@ export default function Fabricar({ activo }: { activo: boolean }) {
 
   const idsLibro = useMemo(() => {
     const s = new Set<number>();
-    for (const r of RECETAS_ALQUIMIA.recetas) {
+    for (const r of recetasProf) {
       s.add(r.producto);
       for (const [id] of r.mats) s.add(id);
     }
     return [...s];
-  }, []);
+  }, [recetasProf]);
   const recargarLibro = useCallback(async () => {
     setEstadoLibro('cargando');
     setErrorLibro(null);
@@ -109,6 +118,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
     try {
       setInv(await cargarInventario(uid, forzar));
       setSabidasFilas(await cargarRecetasSabidas(uid, forzar));
+      setHabilidadFilas(await cargarHabilidad(uid, forzar));
     } catch (e) {
       setErrorInv(mensajeError(e));
     }
@@ -120,6 +130,13 @@ export default function Fabricar({ activo }: { activo: boolean }) {
     void recargarLibro();
     void recargarInv(false);
   }, [activo, uid, recargarLibro, recargarInv]);
+  // Al cambiar de profesión hay que pedir las ofertas de sus objetos.
+  const idsPedidos = useRef(idsLibro);
+  useEffect(() => {
+    if (idsPedidos.current === idsLibro) return;
+    idsPedidos.current = idsLibro;
+    if (empezado.current) void recargarLibro();
+  }, [idsLibro, recargarLibro]);
 
   const actualizar = async () => {
     setRefrescando(true);
@@ -163,7 +180,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
 
   const mercado = useMemo<Mercado>(() => ({ porCasa: datos.porCasa, objetos: datos.objetos, libro }), [datos, libro]);
   const vendedor = useMemo(() => vendedorConfirmado(datos.vendedorItems.values()), [datos]);
-  const resultados = useMemo(() => calcularRecetas(mercado, ahora, vendedor), [mercado, ahora, vendedor]);
+  const resultados = useMemo(() => calcularRecetas(mercado, ahora, vendedor, profesion), [mercado, ahora, vendedor, profesion]);
   const presCobre = presupuesto.trim() !== '' && Number(presupuesto) > 0 ? Math.round(Number(presupuesto) * 10000) : null;
 
   const exist = useMemo(() => agruparExistencias(inv ?? []), [inv]);
@@ -175,8 +192,22 @@ export default function Fabricar({ activo }: { activo: boolean }) {
   const antig = useMemo(() => antiguedadExistencias(inv ?? [], ahora), [inv, ahora]);
   const ctxCompra = useMemo<CtxCompra>(() => ({ mercado, anterior: datosCtx, existencias: usarExist && hayExist ? exist.total : null }), [mercado, datosCtx, usarExist, hayExist, exist]);
 
-  const sabidas = useMemo<Sabidas>(() => resumirSabidas(sabidasFilas), [sabidasFilas]);
-  const tengo = (r: Receta) => tengoReceta(r, tengoOvr, sabidas.hechizos);
+  // Personaje de esta profesión: el elegido, o el de mayor nivel. Sin filas de `habilidad`, se usa el nivel manual.
+  const listaPj = useMemo(() => personajesDeLinea(habilidadFilas, LINEA_PROFESION[profesion]), [habilidadFilas, profesion]);
+  const pjSel = elegirPersonaje(listaPj, pjs[profesion]);
+  const forzarN = forzar[profesion].trim() !== '' ? Math.min(300, Math.max(1, Math.floor(Number(forzar[profesion]) || 0))) : null;
+  const nivel = forzarN ?? pjSel?.nivel ?? nivelesManual[profesion];
+  const maximo = pjSel?.maximo ?? null;
+  const vistaClave = `${profesion}|${pjSel?.pj ?? ''}`;
+  const vista: 'subir' | 'beneficio' = vistaSel?.clave === vistaClave ? vistaSel.v : nivel < (maximo ?? 300) ? 'subir' : 'beneficio';
+  const nombrePj = (pj: string) => (listaPj.filter((x) => x.pj.split('-')[0] === pj.split('-')[0]).length > 1 ? pj : pj.split('-')[0] || pj);
+  // Recetas aprendidas: las del personaje elegido; si no hay personaje o no tiene recetas de esta profesión leídas, el supuesto de siempre.
+  const hechizosProf = useMemo(() => new Set(recetasProf.map((r) => r.hechizo)), [recetasProf]);
+  const sabidas = useMemo<Sabidas>(
+    () => (pjSel ? sabidasDePj(sabidasFilas, pjSel.pj, hechizosProf) : resumirSabidas(sabidasFilas.filter((f) => hechizosProf.has(f.hechizo)))),
+    [sabidasFilas, pjSel, hechizosProf],
+  );
+  const tengo = useCallback((r: Receta) => tengoReceta(r, tengoOvr, sabidas.hechizos), [tengoOvr, sabidas]);
   const marcarTengo = (r: Receta, v: boolean) => {
     guardarLS(`fyt.fab.tengo.${r.hechizo}`, v ? '1' : '0');
     setTengoOvr((o) => ({ ...o, [r.hechizo]: v }));
@@ -215,14 +246,12 @@ export default function Fabricar({ activo }: { activo: boolean }) {
   );
 
   // Con lo que ya tienes
-  const conocidas = useMemo(() => RECETAS_ALQUIMIA.recetas.filter((r) => r.skill <= nivel && tengo(r)),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [nivel, tengoOvr, sabidas]);
+  const conocidas = useMemo(() => recetasProf.filter((r) => r.skill <= nivel && tengo(r)), [recetasProf, nivel, tengo]);
   const yaFilas = useMemo(
     () => (hayExist ? conLoQueTienes(conocidas, exist.total, mercado, (id) => costeMaterial(id, 1, null, mercado, vendedor)?.coste ?? null) : []),
     [hayExist, conocidas, exist, mercado, vendedor],
   );
-  const terminados = useMemo(() => (hayExist ? productosTerminados(RECETAS_ALQUIMIA.recetas, exist.total, mercado) : []), [hayExist, exist, mercado]);
+  const terminados = useMemo(() => (hayExist ? productosTerminados(recetasProf, exist.total, mercado) : []), [hayExist, exist, mercado, recetasProf]);
 
   const filasBase: FilaTabla[] = useMemo(() => candidatas.map((c) => ({
     ...c,
@@ -254,6 +283,17 @@ export default function Fabricar({ activo }: { activo: boolean }) {
 
   const filaPlan = (f: FilaTabla): FilaPlan => ({ receta: f.receta, opcion: f.opcion, unidades: f.unidades });
 
+  const costeAprenderPrecio = useCallback((r: Receta) => costeAprender(r, datos)?.precio ?? null, [datos]);
+  const modoEf: Modo = esAlq ? modo : 'hoy'; // "Dar salida a lo que tengo" solo existe para alquimia
+  const verHoy = vista === 'beneficio' && modoEf === 'hoy';
+  const verSalida = vista === 'beneficio' && modoEf === 'salida';
+  const cambiarProfesion = (p: Profesion) => { setProfesion(p); guardarLS('fyt.fab.prof', p); };
+  const cambiarPj = (pj: string) => { setPjs((o) => ({ ...o, [profesion]: pj })); guardarLS(`fyt.fab.pj.${profesion}`, pj); };
+  const cambiarForzar = (v: string) => { setForzar((o) => ({ ...o, [profesion]: v })); guardarLS(`fyt.fab.forzar.${profesion}`, v); };
+  const cambiarNivelManual = (v: number) => {
+    setNivelesManual((o) => ({ ...o, [profesion]: v }));
+    guardarLS(esAlq ? 'fyt.fab.nivel' : 'fyt.fab.nivel.peleteria', String(v));
+  };
   const cambiarModo = (m: Modo) => { setModo(m); guardarLS('fyt.fab.modo', m); };
   const botonActualizar = (
     <button type="button" onClick={actualizar} disabled={refrescando}>{refrescando ? tr('Actualizando...') : tr('Actualizar precios ahora')}</button>
@@ -281,20 +321,54 @@ export default function Fabricar({ activo }: { activo: boolean }) {
 
   return (
     <section>
-      <h2>{tr('Fabricar (alquimia)')}</h2>
+      <h2>{tr('Fabricar')}</h2>
+      <div className="filtros">
+        <label>{tr('Profesión')}
+          <select value={profesion} onChange={(e) => cambiarProfesion(e.target.value as Profesion)}>
+            {PROFESIONES.map((p) => <option key={p} value={p}>{nombreProfesion(p)}</option>)}
+          </select>
+        </label>
+        {listaPj.length > 0 ? (
+          <>
+            <label>{tr('Personaje')}
+              <select value={pjSel?.pj ?? ''} onChange={(e) => cambiarPj(e.target.value)}>
+                {listaPj.map((x) => <option key={x.pj} value={x.pj}>{nombrePj(x.pj)} ({x.nivel}/{x.maximo ?? '?'})</option>)}
+              </select>
+            </label>
+            <label title={tr('Para probar con otro nivel sin cambiar de personaje. Vacío = el nivel del personaje.')}>{tr('Forzar nivel (vacío = el del personaje)')}
+              <input type="number" min={1} max={300} placeholder={String(pjSel?.nivel ?? '')} value={forzar[profesion]} onChange={(e) => cambiarForzar(e.target.value)} />
+            </label>
+          </>
+        ) : (
+          <label title={tr('Aún no hay niveles leídos del juego para esta profesión: escríbelo a mano.')}>{tr('Mi nivel de {prof}', { prof: nombreProfesion(profesion).toLowerCase() })}
+            <input type="number" min={1} max={300} value={nivelesManual[profesion]}
+              onChange={(e) => cambiarNivelManual(Math.min(300, Math.max(1, Math.floor(Number(e.target.value) || 1))))} />
+          </label>
+        )}
+      </div>
+      <div className="modos" role="group" aria-label={tr('Qué quieres hacer')}>
+        <button type="button" className={vista === 'subir' ? 'on' : ''} aria-pressed={vista === 'subir'} onClick={() => setVistaSel({ clave: vistaClave, v: 'subir' })}>{tr('Subir')}</button>
+        <button type="button" className={vista === 'beneficio' ? 'on' : ''} aria-pressed={vista === 'beneficio'} onClick={() => setVistaSel({ clave: vistaClave, v: 'beneficio' })}>{tr('Beneficio')}</button>
+      </div>
+      {vista === 'beneficio' && esAlq && (
       <div className="modos" role="group" aria-label={tr('Qué quieres hacer')}>
         <button type="button" className={modo === 'hoy' ? 'on' : ''} aria-pressed={modo === 'hoy'} onClick={() => cambiarModo('hoy')}>{tr('Plan de hoy')}</button>
         <button type="button" className={modo === 'salida' ? 'on' : ''} aria-pressed={modo === 'salida'} onClick={() => cambiarModo('salida')}>{tr('Dar salida a lo que tengo')}</button>
       </div>
+      )}
+      {vista === 'beneficio' && (
       <div className="nota">
-        {modo === 'hoy'
+        {modoEf === 'hoy'
           ? <><b>{tr('Compra solo hasta el precio máximo indicado y no fabriques más de lo sugerido:')}</b> {tr('solo contamos con llevarnos el 25 % de las ventas diarias de cada poción.')}</>
           : <><b>{tr('Aquí lo que ya gastaste no cuenta:')}</b> {tr('el plan busca sacar el máximo oro de lo que tienes comprando lo mínimo, y solo cuenta con vender lo que el mercado aguanta cada día.')}</>}
       </div>
+      )}
 
       <p className={sabidas.hechizos.size > 0 ? 'muted' : 'ambar'}>
         {sabidas.hechizos.size > 0
-          ? tr('Recetas aprendidas leídas del juego: {n} (de {pjs}, hace {t})', { n: num(sabidas.hechizos.size), pjs: sabidas.personajes.join(', '), t: duracion(ahora - (sabidas.ultima ?? ahora)) })
+          ? tr('Recetas aprendidas leídas del juego: {n} (de {pjs}, hace {t})', { n: num(sabidas.hechizos.size), pjs: pjSel ? nombrePj(pjSel.pj) : sabidas.personajes.join(', '), t: duracion(ahora - (sabidas.ultima ?? ahora)) })
+          : pjSel
+          ? tr('Aún no he leído las recetas de {prof} de {pj}: doy por sabidas las de instructor. Con el addon, abre la ventana de la profesión con ese personaje una vez y se corrige solo; mientras, desmarca "la tengo" en las que no tengas.', { prof: nombreProfesion(profesion).toLowerCase(), pj: nombrePj(pjSel.pj) })
           : tr('Aún no sé qué recetas tienes aprendidas: doy por sabidas las de instructor. Con el addon 0.10.3, abre la ventana de alquimia una vez y se corrige solo; mientras, desmarca "la tengo" en las que no tengas.')}
       </p>
 
@@ -310,11 +384,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
       </div>
 
       <div className="filtros">
-        <label>{tr('Mi nivel de alquimia')}
-          <input type="number" min={1} max={300} value={nivel}
-            onChange={(e) => { const v = Math.min(300, Math.max(1, Math.floor(Number(e.target.value) || 1))); setNivel(v); guardarLS('fyt.fab.nivel', String(v)); }} />
-        </label>
-        {modo === 'hoy' && (
+        {verHoy && (
           <>
             <label>{tr('Presupuesto de oro (vacío = sin límite)')}
               <input type="number" min={0} step="any" value={presupuesto}
@@ -325,11 +395,13 @@ export default function Fabricar({ activo }: { activo: boolean }) {
             </label>
           </>
         )}
+        {vista === 'beneficio' && (
         <label className="check">
           <input type="checkbox" checked={soloFiable} onChange={(e) => setSoloFiable(e.target.checked)} />
           {tr('Solo fiabilidad media o alta')}
         </label>
-        {modo === 'hoy' && (
+        )}
+        {(verHoy || vista === 'subir') && (
           <label className="check">
             <input type="checkbox" checked={usarExist} onChange={(e) => { setUsarExist(e.target.checked); guardarLS('fyt.fab.existencias', e.target.checked ? '1' : '0'); }} />
             {tr('Tener en cuenta mis existencias')}
@@ -337,7 +409,13 @@ export default function Fabricar({ activo }: { activo: boolean }) {
         )}
       </div>
 
-      {modo === 'salida' && (
+      {vista === 'subir' && (
+        <PanelSubir
+          recetas={recetasProf} nivel={nivel} maximo={maximo} profesion={nombreProfesion(profesion).toLowerCase()} mercado={mercado} vendedor={vendedor} objetos={datos.objetos}
+          tengo={tengo} costeAprender={costeAprenderPrecio} existencias={usarExist && hayExist ? exist.total : null} actualizar={botonActualizar} />
+      )}
+
+      {verSalida && (
         <PanelSalida
           datos={datos} mercado={mercado} vendedor={vendedor} resultados={resultados} nivel={nivel} tengoOvr={tengoOvr} tengo={tengo} marcarTengo={marcarTengo}
           soloFiable={soloFiable} sabidas={sabidas.hechizos} exist={exist} existSalida={existSalida} stock={stock} inv={inv} errorInv={errorInv} antig={antig?.masVieja ?? null}
@@ -347,7 +425,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
           onCrear={(filasPlan, ctx) => setConfirmar({ filas: filasPlan, ctx })} />
       )}
 
-      {modo === 'hoy' && (
+      {verHoy && (
         <>
       <ConLoQueTienes
         inv={inv} error={errorInv} hayExist={hayExist} antig={antig?.masVieja ?? null} filas={yaFilas} terminados={terminados}
@@ -420,7 +498,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
         <table>
           <thead>
             <tr>
-              <th className="izq" title={tr(tip.pocion)}>{tr('Poción')}</th>
+              <th className="izq" title={tr(tip.pocion)}>{esAlq ? tr('Poción') : tr('Objeto')}</th>
               <th title={tr(tip.nivel)}>{tr('Nivel')}</th>
               <th className="izq" title={tr(tip.vender)}>{tr('Vender en')}</th>
               <th title={tr(tip.coste)}>{tr('Coste/u')}</th>
@@ -499,8 +577,8 @@ export default function Fabricar({ activo }: { activo: boolean }) {
           <table className="sinclic">
             <thead>
               <tr>
-                <th className="izq">{tr('Poción')}</th>
-                <th title={tr('Nivel de alquimia que pide la receta.')}>{tr('Nivel')}</th>
+                <th className="izq">{esAlq ? tr('Poción') : tr('Objeto')}</th>
+                <th title={tr('Nivel de la profesión que pide la receta.')}>{tr('Nivel')}</th>
                 <th title={tr('Precio mínimo actual del objeto de receta en subasta (casa más barata), o el precio del vendedor o instructor.')}>{tr('Coste de aprenderla')}</th>
                 <th title={tr('Beneficio por unidad × unidades que fabricarías al día.')}>{tr('Oro/día')}</th>
                 <th title={tr('Coste de aprenderla dividido entre el oro/día estimado.')}>{tr('Se paga sola en')}</th>
@@ -514,7 +592,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
               {aprender.map((a) => (
                 <tr key={a.receta.hechizo}>
                   <td className="izq"><EnlaceObjeto id={a.receta.producto} objeto={datos.objetos.get(a.receta.producto)} /></td>
-                  <td>{a.receta.skill}{a.receta.skill > nivel && <span className="ambar" title={tr('Necesitas alquimia {n}', { n: a.receta.skill })}> · {tr('necesitas nivel {n}', { n: a.receta.skill })}</span>}</td>
+                  <td>{a.receta.skill}{a.receta.skill > nivel && <span className="ambar" title={tr('Necesitas {prof} {n}', { prof: nombreProfesion(profesionDe(a.receta)).toLowerCase(), n: a.receta.skill })}> · {tr('necesitas nivel {n}', { n: a.receta.skill })}</span>}</td>
                   <td>
                     {a.coste ? <><Precio v={a.coste.precio} /> <span className="muted">({a.coste.origen === 'subasta' && a.coste.casa ? tr('subasta {casa}', { casa: CASAS[a.coste.casa].nombre }) : tr(a.coste.origen)})</span></> : <span className="muted">{tr('sin precio')}</span>}
                   </td>
@@ -584,8 +662,11 @@ function costeAprender(r: Receta, datos: Datos): FilaAprender['coste'] {
   if (r.objetoReceta !== false) {
     let mejor: { precio: number; casa: CasaId } | null = null;
     for (const c of CASA_IDS) {
-      const p = datos.porCasa.get(c)?.get(r.objetoReceta)?.precio_min;
-      if (typeof p === 'number' && p > 0 && (!mejor || p < mejor.precio)) mejor = { precio: p, casa: c };
+      const res = datos.porCasa.get(c)?.get(r.objetoReceta);
+      const p = res?.precio_min;
+      // Solo cuenta un precio de subasta reciente (foto de la última semana) y con unidades a la venta.
+      const reciente = !!res && res.listadas > 0 && Date.now() - new Date(res.t_foto).getTime() < 7 * 86400000;
+      if (reciente && typeof p === 'number' && p > 0 && (!mejor || p < mejor.precio)) mejor = { precio: p, casa: c };
     }
     if (mejor) opciones.push({ precio: mejor.precio, origen: 'subasta', casa: mejor.casa });
   }
@@ -815,7 +896,7 @@ function PlanVista({ plan, datos, nombre, existencias, conExistencias, estadoLib
               <FormulaReceta receta={f.receta} opcion={o} objetos={datos.objetos} />
               <p>
                 {trx(crafts === 1 ? 'Repite {n} vez → obtienes {u} pociones.' : 'Repite {n} veces → obtienes {u} pociones.', { n: <b>{num(crafts)}</b>, u: <b>{num(f.unidades)}</b> })}
-                <span className="muted"> {tr('Alquimia')} {f.receta.skill}{f.receta.transmutacion ? tr(' · Transmutación (1 al día)') : ''}.</span>
+                <span className="muted"> {nombreProfesion(profesionDe(f.receta))} {f.receta.skill}{f.receta.transmutacion ? tr(' · Transmutación (1 al día)') : ''}.</span>
               </p>
               {marcarTengo && (
                 <label className="check-mini"><input type="checkbox" checked aria-label={tr('La tengo')} onChange={() => marcarTengo(f.receta, false)} /> {tr('la tengo')} <span className="muted">{tr('(desmarca si no la tienes aprendida)')}</span></label>

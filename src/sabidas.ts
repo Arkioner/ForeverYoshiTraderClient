@@ -31,3 +31,39 @@ export function tengoReceta(r: Receta, ovr: Record<number, boolean>, sabidas: Se
   if (sabidas && sabidas.size > 0) return sabidas.has(r.hechizo);
   return r.objetoReceta === false;
 }
+
+/** Un personaje con la línea de habilidad pedida. */
+export interface PjProfesion {
+  /** "Nombre-Reino" tal cual lo guarda el addon */
+  pj: string;
+  nivel: number;
+  /** tope actual de habilidad; null = desconocido */
+  maximo: number | null;
+  t: string;
+}
+
+/** Personajes con esa línea (una fila por personaje, la más reciente), del mayor nivel al menor. */
+export function personajesDeLinea(filas: { pj: string; linea: number; nivel: number; maximo: number | null; t: string }[], linea: number): PjProfesion[] {
+  const por = new Map<string, PjProfesion>();
+  for (const f of filas) {
+    if (f.linea !== linea || !(f.nivel >= 0)) continue;
+    const ya = por.get(f.pj);
+    if (ya && new Date(ya.t).getTime() >= new Date(f.t).getTime()) continue;
+    por.set(f.pj, { pj: f.pj, nivel: f.nivel, maximo: f.maximo && f.maximo > 0 ? f.maximo : null, t: f.t });
+  }
+  return [...por.values()].sort((a, b) => b.nivel - a.nivel || a.pj.localeCompare(b.pj));
+}
+
+/** El personaje guardado si sigue en la lista; si no, el de mayor nivel (la lista ya viene ordenada). */
+export function elegirPersonaje(lista: PjProfesion[], guardado: string): PjProfesion | null {
+  return lista.find((p) => p.pj === guardado) ?? lista[0] ?? null;
+}
+
+/**
+ * Recetas aprendidas de un personaje (`pj`) entre las `hechizosProfesion` de la profesión pedida. Si ese personaje
+ * no tiene ninguna de esa profesión leída (o no hay personaje), devuelve un conjunto vacío: se usa el supuesto de siempre.
+ */
+export function sabidasDePj(filas: { pj: string; hechizo: number; t: string }[], pj: string | null, hechizosProfesion: Set<number>): Sabidas {
+  const propias = pj === null ? [] : filas.filter((f) => f.pj === pj && hechizosProfesion.has(f.hechizo));
+  return resumirSabidas(propias);
+}

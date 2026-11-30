@@ -199,6 +199,7 @@ export function cargarInventario(uid: string, forzar = false): Promise<FilaInven
 export function olvidarInventario() {
   cacheInventario = null;
   cacheSabidas = null;
+  cacheHabilidad = null;
 }
 
 /** Receta aprendida por un personaje (tabla `receta_sabida`, la rellena el addon). */
@@ -216,6 +217,26 @@ export function cargarRecetasSabidas(uid: string, forzar = false): Promise<Recet
     .then((r) => (r.error ? [] : ((r.data ?? []) as RecetaSabida[])))
     .catch(() => [] as RecetaSabida[]);
   cacheSabidas = { uid, promesa };
+  return promesa;
+}
+
+/** Nivel de una profesión de un personaje (tabla `habilidad`, la rellena el addon). `linea`: 171 alquimia, 165 peletería. */
+export interface Habilidad {
+  pj: string;
+  linea: number;
+  nivel: number;
+  maximo: number | null;
+  t: string;
+}
+let cacheHabilidad: { uid: string; promesa: Promise<Habilidad[]> } | null = null;
+
+/** Niveles de profesión de tus personajes. Si la tabla aún no existe o falla, se trata como vacía. */
+export function cargarHabilidad(uid: string, forzar = false): Promise<Habilidad[]> {
+  if (!forzar && cacheHabilidad && cacheHabilidad.uid === uid) return cacheHabilidad.promesa;
+  const promesa = pedir(() => supabase.from('habilidad').select('pj,linea,nivel,maximo,t').limit(2000))
+    .then((r) => (r.error ? [] : ((r.data ?? []) as Habilidad[])))
+    .catch(() => [] as Habilidad[]);
+  cacheHabilidad = { uid, promesa };
   return promesa;
 }
 

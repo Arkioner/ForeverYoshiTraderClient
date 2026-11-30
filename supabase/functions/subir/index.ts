@@ -103,7 +103,9 @@ async function insertar(tabla: string, filas: unknown[]) {
 }
 
 // ---------------------------------------------------------------- buzón (movimientos de subasta)
-const TIPOS_BUZON = new Set(["vendida", "comprada", "caducada", "cancelada", "vendedor_venta", "vendedor_compra"]);
+// botin_oro, mision_oro, reparacion, entrenador, drop y recolecta los apunta Botin.lua (addon 0.10.15+)
+const TIPOS_BUZON = new Set(["vendida", "comprada", "caducada", "cancelada", "vendedor_venta", "vendedor_compra",
+  "botin_oro", "mision_oro", "reparacion", "entrenador", "drop", "recolecta"]);
 const entero = (v: unknown, min: number, max: number): number | null =>
   typeof v === "number" && Number.isInteger(v) && v >= min && v <= max ? v : null;
 const dinero = (v: unknown): number | null => entero(v, 0, 1e12);
@@ -271,6 +273,55 @@ async function guardarRecetas(uuid: string, rec: unknown) {
   return { pjs: pjs.size, filas, ...(omitidas ? { sin_cambios: omitidas } : {}) };
 }
 
+// ---------------------------------------------------------------- habilidad de profesion
+// hab[pj] = { t = epoch, l = { {linea, nivel, maximo|false}, ... } }. Una lista mas nueva sustituye a la guardada del (usuario, pj).
+// Una lista sin filas validas se ignora: no borra nada.
+function filasHabilidad(usuario: string, hab: unknown) {
+  const ahora = Date.now() / 1000;
+  const out: { pj: string; t: string; tms: number; filas: Record<string, unknown>[] }[] = [];
+  if (!hab || typeof hab !== "object" || Array.isArray(hab)) return out;
+  let pjs = 0;
+  for (const [pj, datos] of Object.entries(hab as Record<string, unknown>)) {
+    if (pj.length < 1 || pj.length > 100 || !datos || typeof datos !== "object") continue;
+    if (++pjs > MAX_PJ) break;
+    const t = entero((datos as any).t, 1.5e9, ahora + 86400);
+    if (t === null) continue;
+    const tIso = new Date(t * 1000).toISOString();
+    const porLinea = new Map<number, Record<string, unknown>>();
+    for (const v of lista((datos as any).l)) {
+      const x = lista(v);
+      const linea = entero(x[0], 1, 100000), nivel = entero(x[1], 0, 1000);
+      if (linea === null || nivel === null) continue;
+      porLinea.set(linea, { usuario, pj, linea, nivel, maximo: entero(x[2], 0, 1000), t: tIso });
+    }
+    if (!porLinea.size) continue;
+    out.push({ pj, t: tIso, tms: t * 1000, filas: [...porLinea.values()] });
+  }
+  return out;
+}
+
+async function guardarHabilidad(uuid: string, hab: unknown) {
+  const listas = filasHabilidad(uuid, hab);
+  const pjs = new Set<string>();
+  let filas = 0, omitidas = 0;
+  for (const f of listas) {
+    const filtro = `usuario=eq.${uuid}&pj=eq.${encodeURIComponent(f.pj)}`;
+    const q = await fetch(`${SB_URL}/rest/v1/habilidad?select=t&${filtro}&order=t.desc&limit=1`, { headers: H });
+    if (!q.ok) throw new Error(`habilidad: ${q.status} ${await q.text()}`);
+    const previa = (await q.json()) as { t: string }[];
+    if (previa.length && new Date(previa[0].t).getTime() >= f.tms) { omitidas++; continue; }
+    const d = await fetch(`${SB_URL}/rest/v1/habilidad?${filtro}`, { method: "DELETE", headers: { ...H, Prefer: "return=minimal" } });
+    if (!d.ok) throw new Error(`habilidad: ${d.status} ${await d.text()}`);
+    const w = await fetch(`${SB_URL}/rest/v1/habilidad`, {
+      method: "POST", headers: { ...H, Prefer: "return=minimal" }, body: JSON.stringify(f.filas),
+    });
+    if (!w.ok) throw new Error(`habilidad: ${w.status} ${await w.text()}`);
+    pjs.add(f.pj);
+    filas += f.filas.length;
+  }
+  return { pjs: pjs.size, filas, ...(omitidas ? { sin_cambios: omitidas } : {}) };
+}
+
 // ---------------------------------------------------------------- objetos nuevos del juego (catálogo compartido)
 // raiz.obj[id] = { n, q, il, ml, st, tx, sp, c, sc, sub } y raiz.objLoc (idioma del cliente). Son datos del catálogo,
 // no de la cuenta: valen con clave común o personal. La RPC objetos_del_juego solo rellena lo que falta y no pisa
@@ -385,14 +436,16 @@ Deno.serve(async (req) => {
       await insertar("obs_libro", libro.filter((l) => claves.has(`${l.casa}|${l.item}|${l.t}`)));
     }
     await insertar("obs_resumen", resumen);
-    // El buzón, las existencias y las recetas no deben tumbar la subida de escaneos: si fallan, se cuenta en la respuesta
+    // El buzón, las existencias, las recetas y la habilidad no deben tumbar la subida de escaneos: si fallan, se cuenta en la respuesta
     let buzon: Record<string, unknown> | null = null;
     let inventario: Record<string, unknown> | null = null;
     let recetas: Record<string, unknown> | null = null;
+    let habilidad: Record<string, unknown> | null = null;
     const mov = lista(raiz.mov);
     const hayInv = !!raiz.inv && typeof raiz.inv === "object" && Object.keys(raiz.inv).length > 0;
     const hayRec = !!raiz.rec && typeof raiz.rec === "object" && Object.keys(raiz.rec).length > 0;
-    if (mov.length || hayInv || hayRec) {
+    const hayHab = !!raiz.hab && typeof raiz.hab === "object" && Object.keys(raiz.hab).length > 0;
+    if (mov.length || hayInv || hayRec || hayHab) {
       let uuid: string | null = null;
       let fallo: string | null = null;
       if (!claveAddon || !cuenta) fallo = "falta la clave personal";
@@ -422,6 +475,13 @@ Deno.serve(async (req) => {
           catch (e) { console.error(e); recetas = { error: String(e) }; }
         }
       }
+      if (hayHab) {
+        if (!uuid) habilidad = sin();
+        else {
+          try { habilidad = await guardarHabilidad(uuid, raiz.hab); }
+          catch (e) { console.error(e); habilidad = { error: String(e) }; }
+        }
+      }
     }
     // Objetos nuevos: catálogo compartido, vale con cualquier clave. No debe tumbar la subida.
     let objetos: number | { error: string } | null = null;
@@ -431,7 +491,7 @@ Deno.serve(async (req) => {
     }
     const ap = await fetch(`${SB_URL}/rest/v1/rpc/fyt_aplicar_libros`, { method: "POST", headers: H, body: "{}" });
     const aplicado = ap.ok ? await ap.json() : { error: ap.status };
-    const info = { envios: envios.length, resumen: resumen.length, libros: nuevosCab.length, aplicado, ...(buzon ? { buzon } : {}), ...(inventario ? { inv: inventario } : {}), ...(recetas ? { rec: recetas } : {}), ...(objetos !== null ? { objetos } : {}) };
+    const info = { envios: envios.length, resumen: resumen.length, libros: nuevosCab.length, aplicado, ...(buzon ? { buzon } : {}), ...(inventario ? { inv: inventario } : {}), ...(recetas ? { rec: recetas } : {}), ...(habilidad ? { hab: habilidad } : {}), ...(objetos !== null ? { objetos } : {}) };
     await insertar("subidas", [{ usuario, cuenta, reino: raiz.reino ?? null, envios: envios.length, nuevos: nuevosCab.length, info }]);
     return Response.json(info);
   } catch (e) {

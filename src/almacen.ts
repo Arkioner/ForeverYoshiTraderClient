@@ -1,4 +1,4 @@
-import { RECETAS_ALQUIMIA } from './fabricar';
+import { RECETAS_ALQUIMIA, RECETAS_PELETERIA } from './fabricar';
 
 export function leerLS(clave: string, defecto: string): string {
   try {
@@ -18,7 +18,7 @@ export function guardarLS(clave: string, valor: string) {
 /** Preferencias de Fabricar guardadas en este navegador (nivel, presupuesto y "la tengo" por receta). */
 export function leerPrefsFabricar(): { nivel: number; presupuesto: string; tengoOvr: Record<number, boolean> } {
   const tengoOvr: Record<number, boolean> = {};
-  for (const r of RECETAS_ALQUIMIA.recetas) {
+  for (const r of [...RECETAS_ALQUIMIA.recetas, ...RECETAS_PELETERIA.recetas]) {
     const v = leerLS(`fyt.fab.tengo.${r.hechizo}`, '');
     if (v === '1' || v === '0') tengoOvr[r.hechizo] = v === '1';
   }

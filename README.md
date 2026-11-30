@@ -34,7 +34,9 @@ La web y el addon están en español e inglés.
   - Tiene un plan fijado por pasos: comprar, fabricar y vender.
   - El modo "Dar salida a lo que tengo" te dice qué hacer con lo que ya tienes.
 - **Qué receta aprender:** lo que ganarías, lo que cuesta aprenderla y en cuántos días se paga sola.
-- **En curso:** Alquimia y Peletería con selector de personaje y su nivel detectado. Habrá un modo **Subir** (nivel objetivo, el camino más barato por tramos y la lista de la compra) y un modo **Beneficio**.
+- **Alquimia y Peletería:** eliges profesión y personaje; la web detecta su nivel y sus recetas aprendidas (por defecto, el de mayor nivel).
+  - **Subir:** con un nivel objetivo, el camino más barato nivel a nivel, agrupado en tramos, con la lista de la compra. Solo cuenta vender en subasta lo que el mercado absorbe en los días que indiques (el resto, al vendedor); sin transmutaciones.
+  - **Beneficio:** las recetas rentables y el plan de hoy.
 
 ### Oportunidades
 - Compra sugerida, gangas y arbitraje Horda ↔ Aguasnegras, con unidades al 25 % prudente de las ventas.
