@@ -92,7 +92,7 @@ La web y el addon están en español e inglés.
 - **Órdenes** de la web, con lo que falta de cada una.
 - **Lo que captura:**
   - Escaneos de subasta: total, detallado y de Auctionator.
-  - Buzón: ventas (con su cantidad desde 0.10.22; las antiguas guardadas con 1 se corrigen al releer el correo, y si no, la web las marca con "?" y no las cuenta en la ganancia por objeto), compras, caducadas y canceladas.
+  - Buzón: ventas (con su cantidad desde 0.10.22; las antiguas guardadas con 1 se corrigen al releer el correo, y si no, la web las aparta de la ganancia por objeto: se calcula con las ventas fiables y, si no hay ninguna, el objeto sale con "?" fuera del total), compras, caducadas y canceladas.
   - Ventas y compras a vendedores.
   - Existencias: bolsas, banco y correo.
   - Recetas aprendidas y nivel de profesión de cada personaje (con su nivel de personaje).

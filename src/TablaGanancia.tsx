@@ -112,7 +112,9 @@ export default function TablaGanancia({ buzon, datos, ahora, periodo, pj, buscar
   };
   const vendidas = (f: FilaGanancia) => f.cantidadDudosa
     ? <span className="ambar" title={tr('Algunas ventas se guardaron como 1 unidad aunque fueran más: hasta el addon 0.10.22 el correo de venta no traía la cantidad. Las unidades, la inversión y la ganancia de este objeto no son fiables y no cuentan en el total; las ventas nuevas ya llegan bien.')}>{num(f.unidades)}?</span>
-    : num(f.unidades);
+    : f.ventasDudosas > 0
+      ? <span title={tr('Sin contar {n} ventas antiguas guardadas como 1 unidad ({oro}): hasta el addon 0.10.22 el correo de venta no traía la cantidad.', { n: f.ventasDudosas, oro: precioTexto(f.ingresadoDudoso) })}>{num(f.unidades)}*</span>
+      : num(f.unidades);
   const etiquetaOrigen = (f: FilaGanancia) => <span className="muted" title={explicacion(f)}>{tr(NOMBRE_ORIGEN[f.origen])}</span>;
 
   return (

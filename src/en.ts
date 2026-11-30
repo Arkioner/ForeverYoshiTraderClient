@@ -1276,4 +1276,5 @@ export const EN: Record<string, string> = {
   "Ningún objeto con ese nombre en este periodo.": "No item with that name in this period.",
   "No has vendido ningún objeto con ese nombre en este periodo (aquí solo salen los vendidos).": "You haven't sold any item with that name in this period (only sold items show here).",
   "Algunas ventas se guardaron como 1 unidad aunque fueran más: hasta el addon 0.10.22 el correo de venta no traía la cantidad. Las unidades, la inversión y la ganancia de este objeto no son fiables y no cuentan en el total; las ventas nuevas ya llegan bien.": "Some sales were saved as 1 unit although they were more: until addon 0.10.22 the sale mail did not carry the quantity. Units, investment and profit for this item are not reliable and are left out of the total; new sales arrive correctly.",
+  "Sin contar {n} ventas antiguas guardadas como 1 unidad ({oro}): hasta el addon 0.10.22 el correo de venta no traía la cantidad.": "Not counting {n} old sales saved as 1 unit ({oro}): until addon 0.10.22 the sale mail did not carry the quantity.",
 };

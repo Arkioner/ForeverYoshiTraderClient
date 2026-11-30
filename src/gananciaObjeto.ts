@@ -50,6 +50,9 @@ export interface FilaGanancia {
   /** alguna venta guardada con 1 unidad de un objeto que se mueve en montones: hasta el addon 0.10.22 la factura no
    * traía la cantidad, así que las unidades y la ganancia no son fiables y la fila no cuenta en el total */
   cantidadDudosa: boolean;
+  /** ventas antiguas sin cantidad fiable que se han apartado (no cuentan en unidades ni ingresado si hay ventas fiables) */
+  ventasDudosas: number;
+  ingresadoDudoso: number;
 }
 
 export interface TotalGanancia {
@@ -111,7 +114,6 @@ export function gananciaPorObjeto(e: EntradaGanancia): { filas: FilaGanancia[]; 
     const id = idFila(f);
     if (f.n >= 20 || (id !== null && e.apilable?.(id) === true)) enMontones.add(llave(f));
   }
-  const unaUnidad = new Set<string>();
 
   const mapa = new Map<string, FilaGanancia>();
   const depositos = new Map<string, number>();
@@ -119,9 +121,10 @@ export function gananciaPorObjeto(e: EntradaGanancia): { filas: FilaGanancia[]; 
     const k = llave(f);
     if (f.tipo === 'vendida') {   // solo ventas en subasta: lo vendido al vendedor no entra (petición del usuario)
       let r = mapa.get(k);
-      if (!r) mapa.set(k, (r = { clave: k, item: idFila(f), nombre: f.nombre, unidades: 0, ingresado: 0, costeUnidad: null, origen: 'desconocido', materiales: null, cantidadReceta: null, depositos: 0, invertido: null, ganancia: null, rendimiento: null, gananciaUnidad: null, cantidadDudosa: false }));
-      r.unidades += f.n; r.ingresado += f.dinero;
-      if (f.tipo === 'vendida' && f.n === 1 && Date.parse(f.subido ?? f.t) < CORTE_CANTIDAD_VENTA) unaUnidad.add(k);
+      if (!r) mapa.set(k, (r = { clave: k, item: idFila(f), nombre: f.nombre, unidades: 0, ingresado: 0, costeUnidad: null, origen: 'desconocido', materiales: null, cantidadReceta: null, depositos: 0, invertido: null, ganancia: null, rendimiento: null, gananciaUnidad: null, cantidadDudosa: false, ventasDudosas: 0, ingresadoDudoso: 0 }));
+      // venta antigua de un objeto apilable guardada con 1 unidad: no se sabe cuántas fueron, se aparta
+      if (f.n === 1 && enMontones.has(k) && Date.parse(f.subido ?? f.t) < CORTE_CANTIDAD_VENTA) { r.ventasDudosas++; r.ingresadoDudoso += f.dinero; }
+      else { r.unidades += f.n; r.ingresado += f.dinero; }
     } else if (f.tipo === 'caducada' || f.tipo === 'cancelada') {
       depositos.set(k, (depositos.get(k) ?? 0) + (depositoDe(f, estimar) ?? 0));
     }
@@ -136,7 +139,9 @@ export function gananciaPorObjeto(e: EntradaGanancia): { filas: FilaGanancia[]; 
 
   for (const r of mapa.values()) {
     r.depositos = depositos.get(r.clave) ?? 0;
-    r.cantidadDudosa = unaUnidad.has(r.clave) && enMontones.has(r.clave);
+    // solo dudosa si no queda ninguna venta fiable: entonces se enseña lo dudoso, marcado y fuera del total
+    r.cantidadDudosa = r.unidades === 0 && r.ventasDudosas > 0;
+    if (r.cantidadDudosa) { r.unidades = r.ventasDudosas; r.ingresado = r.ingresadoDudoso; }
     const comprado = precioCompra(r.item, r.clave);
     if (comprado !== null) {
       r.origen = 'comprado'; r.costeUnidad = comprado;
