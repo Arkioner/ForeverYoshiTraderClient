@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import FormVigilar from './FormVigilar';
 import Fabricarlo from './Fabricarlo';
+import PrecioObjetivoCard from './PrecioObjetivoCard';
 import ParaQue from './ParaQue';
 import { useDatosCtx, useSesion } from './contexto';
 import { arbitraje, capacidadCompra, capacidadVentaDia, correoUnidad, edadMs, oroDia, precioMaximoCompra, precioVentaMedio, tasaVenta, ventasDia, fiabilidad, type Arbitraje } from './calculos';
@@ -156,6 +157,8 @@ export default function PaginaObjeto({ id }: { id: number }) {
           );
         })}
       </div>
+
+      <PrecioObjetivoCard id={id} filas={filas} hist={hist} vendedor={obj?.vendedor} ahora={ahora} />
 
       <div className="tarjeta">
         <h3>{tr('Historial (30 días)')}</h3>
