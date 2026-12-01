@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { avisoPocosDias, analizarHoras, fraseHoras, NOMBRES_DIA, type AnalisisHoras } from './horas';
 import { Precio, num, precioTexto } from './formato';
 import { CASAS, CASA_IDS, type CasaId, type HistorialFila, type Perfil } from './tipos';
+import { perfilPrecio, type PerfilPrecioCasa } from './perfilPrecio';
 import { tr, trx } from './i18n';
 
 const COLOR: Record<CasaId, string> = { 113: '#e5604d', 116: '#4aa3df' };
@@ -64,7 +65,22 @@ function BarrasSemana({ a }: { a: AnalisisHoras }) {
   );
 }
 
-function Casa({ a }: { a: AnalisisHoras }) {
+/** Línea "para comprar": la hora del día con el precio mínimo más bajo frente a la media de su día. */
+function Compra({ p }: { p: PerfilPrecioCasa }) {
+  if (!p.hayDatos || p.mejorCompra === null || p.relCompra === null) return null;
+  if (p.plano) return <p><b>{tr('Para comprar:')}</b> {tr('el precio casi no cambia a lo largo del día, da igual la hora.')}</p>;
+  const abs = p.horas[p.mejorCompra].precioAbs;
+  const pct = `${num(Math.abs(p.relCompra - 1) * 100, 1)} %`;
+  return (
+    <p>
+      <b>{tr('Para comprar:')}</b>{' '}
+      {tr('lo más barato suele estar hacia las {h}:00, un {pct} por debajo de la media del día.', { h: p.mejorCompra, pct })}
+      {abs !== null && <> {trx('Últimamente a esa hora el mínimo ha rondado {p}.', { p: <Precio v={Math.round(abs)} /> })}</>}
+    </p>
+  );
+}
+
+function Casa({ a, p }: { a: AnalisisHoras; p: PerfilPrecioCasa }) {
   const aviso = avisoPocosDias(a);
   return (
     <div className="cuando-casa">
@@ -78,6 +94,7 @@ function Casa({ a }: { a: AnalisisHoras }) {
           {a.tramo && a.tramo.precioTramo !== null && a.tramo.precioResto !== null && (
             <p className="muted">{trx('En ese tramo se ha vendido a {a} de media; el resto del día, a {b}.', { a: <Precio v={Math.round(a.tramo.precioTramo)} />, b: <Precio v={Math.round(a.tramo.precioResto)} /> })}</p>
           )}
+          <Compra p={p} />
           {aviso && <p className="ambar">{aviso}</p>}
           {a.semana && (
             <>
@@ -94,14 +111,15 @@ function Casa({ a }: { a: AnalisisHoras }) {
 /** Tarjeta "¿Cuándo se vende mejor?": ventas por hora del día (horario de Madrid) en cada casa. */
 export default function CuandoSeVende({ hist, perfil }: { hist: HistorialFila[]; perfil?: Perfil }) {
   const analisis = useMemo(() => CASA_IDS.map((c) => analizarHoras(hist, c, perfil)), [hist, perfil]);
+  const precios = useMemo(() => analisis.map((a) => perfilPrecio(perfil, hist, a.casa, a.franjas.map((f) => f.ventasHora))), [analisis, hist, perfil]);
   if (analisis.every((a) => a.estado === 'sin-datos')) return null;
   return (
     <div className="tarjeta">
-      <h3>{tr('¿Cuándo se vende mejor?')}</h3>
+      <h3>{tr('¿Cuándo se vende y cuándo se compra mejor?')}</h3>
       <div className="cuando">
-        {analisis.map((a) => <Casa key={a.casa} a={a} />)}
+        {analisis.map((a, i) => <Casa key={a.casa} a={a} p={precios[i]} />)}
       </div>
-      <p className="muted" style={{ fontSize: 12 }}>{tr('Ventas por hora del día, en horario de Madrid. Barras más altas = se vende más a esa hora. Es una media de los días con datos, no una promesa.')}</p>
+      <p className="muted" style={{ fontSize: 12 }}>{tr('Ventas por hora del día, en horario de Madrid. Barras más altas = se vende más a esa hora. Es una media de los días con datos, no una promesa. La hora de compra sale del precio mínimo de cada hora frente a la media de su día; el detalle está en la tarjeta de abajo.')}</p>
     </div>
   );
 }

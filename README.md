@@ -20,7 +20,7 @@ La web y el addon están en español e inglés.
 - **Página de cada objeto:**
   - Veredicto en una frase, si está caro o barato y cuánto aguanta el mercado.
   - Historial horario y diario.
-  - Mejor hora y mejor día de la semana para vender, con el perfil acumulado.
+  - Mejor hora y mejor día de la semana para vender, con el perfil acumulado, y en la misma tarjeta la hora más barata para comprar en cada casa.
   - Precio y oferta por hora del día (horario de Madrid): cuánto más barato o caro que la media del día está cada hora, la hora más barata para comprar (verde) y la más cara para vender (ámbar, solo entre horas con ventas suficientes), con el precio reciente en oro, una frase por casa y aviso si hay menos de 7 días de datos.
   - Avisos de competencia.
   - Libro de ofertas en directo.
