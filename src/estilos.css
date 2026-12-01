@@ -408,3 +408,8 @@ tr.fila-aviso td { padding-top: 0; border-top: 0; white-space: normal; }
 .ocultar-fila { display: inline-flex; align-items: center; gap: 4px; font-size: 0.85em; color: var(--muted, inherit); white-space: nowrap; cursor: pointer; }
 .ver-ocultos { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; cursor: pointer; }
 tr.fila-oculta td { opacity: 0.5; }
+
+.tabla-precio-hora { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.tabla-precio-hora th, .tabla-precio-hora td { padding: 2px 4px; text-align: right; white-space: nowrap; }
+.tabla-precio-hora th:first-child, .tabla-precio-hora td:first-child { text-align: left; }
+.tabla-precio-hora th { font-weight: 400; color: #9aa1ad; border-bottom: 1px solid #2a2f3a; }

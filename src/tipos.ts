@@ -105,6 +105,8 @@ export interface Perfil {
   horas: { casa: CasaId; hora: number; vend: number; oro: number }[];
   dias: { casa: CasaId; dow: number; vend: number }[];
   obs: { casa: CasaId; hora: number; dow: number; n: number }[];
+  /** Sumas acumuladas por hora (0-23, Madrid): n observaciones, Σ precio relativo × 1000, Σ oferta relativa × 1000. */
+  precios: { casa: CasaId; n: number[]; precio: number[]; oferta: number[] }[];
 }
 
 export interface HistorialFila {

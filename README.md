@@ -21,6 +21,7 @@ La web y el addon están en español e inglés.
   - Veredicto en una frase, si está caro o barato y cuánto aguanta el mercado.
   - Historial horario y diario.
   - Mejor hora y mejor día de la semana para vender, con el perfil acumulado.
+  - Precio y oferta por hora del día (horario de Madrid): cuánto más barato o caro que la media del día está cada hora, la hora más barata para comprar (verde) y la más cara para vender (ámbar, solo entre horas con ventas suficientes), con el precio reciente en oro, una frase por casa y aviso si hay menos de 7 días de datos.
   - Avisos de competencia.
   - Libro de ofertas en directo.
   - Coste de fabricarlo con recetas de todas las profesiones.
@@ -107,6 +108,7 @@ La web y el addon están en español e inglés.
 - Recogida horaria de las subastas de Blizzard, con resumen cada 10 min y compactación diaria a los 3 días.
 - El bruto se archiva 30 días en Storage, y el PC lo descarga y lo guarda sin límite.
 - El script del PC sube lo que captura el addon y baja las órdenes y los precios para el juego.
+- Perfil acumulado de precio y oferta relativos por hora del día (`fyt.perfil_precio`), que `fyt.compactar_dias` rellena cada día con los días que compacta y la web lee en `web_perfil`.
 - Mantenimiento: rellenar objetos cada hora y reindexado diario.
 
 ## Arrancar

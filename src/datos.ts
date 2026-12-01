@@ -281,12 +281,16 @@ export async function cargarHistorial(item: number, dias = 30): Promise<Historia
 export async function cargarPerfil(item: number): Promise<Perfil> {
   const r = await pedir(() => supabase.rpc('web_perfil', { p_item: item }));
   if (r.error) throw new Error(`web_perfil: ${r.error.message}`);
-  const d = (r.data ?? {}) as { horas?: number[][]; dias?: number[][]; obs?: number[][] };
+  const d = (r.data ?? {}) as { horas?: number[][]; dias?: number[][]; obs?: number[][]; precios?: unknown[][] };
   const n = (x: number | undefined) => Number(x) || 0;
   return {
     horas: (d.horas ?? []).map((a) => ({ casa: a[0] as CasaId, hora: n(a[1]), vend: n(a[2]), oro: n(a[3]) })),
     dias: (d.dias ?? []).map((a) => ({ casa: a[0] as CasaId, dow: n(a[1]), vend: n(a[2]) })),
     obs: (d.obs ?? []).map((a) => ({ casa: a[0] as CasaId, hora: n(a[1]), dow: n(a[2]), n: n(a[3]) })),
+    precios: (d.precios ?? []).map((a) => {
+      const v = (x: unknown) => (Array.isArray(x) ? x.map((y) => Number(y) || 0) : []);
+      return { casa: a[0] as CasaId, n: v(a[1]), precio: v(a[2]), oferta: v(a[3]) };
+    }),
   };
 }
 

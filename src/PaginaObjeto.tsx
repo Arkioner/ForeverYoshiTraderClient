@@ -8,6 +8,7 @@ import { cargarHistorial, cargarInventario, cargarPerfil } from './datos';
 import { agruparExistencias, textoDetalle, type DetalleExistencia } from './existencias';
 import Grafico from './Grafico';
 import CuandoSeVende from './CuandoSeVende';
+import PrecioPorHora from './PrecioPorHora';
 import Ayuda from './Ayuda';
 import { compararPrecio, precioHabitual, textoComparacion, veredicto, type Comparacion } from './veredicto';
 import { Fiabilidad, Precio, PrecioMin, duracion, enlaceWowhead, COLOR_CALIDAD, nombreObjeto, num, pct, unas, ventasTxt } from './formato';
@@ -164,6 +165,7 @@ export default function PaginaObjeto({ id }: { id: number }) {
       </div>
 
       {hist && perfil !== undefined && <CuandoSeVende hist={hist} perfil={perfil ?? undefined} />}
+      {hist && perfil !== undefined && <PrecioPorHora hist={hist} perfil={perfil ?? undefined} />}
 
       <Fabricarlo id={id} />
 

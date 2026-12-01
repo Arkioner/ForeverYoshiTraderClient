@@ -112,3 +112,6 @@ Asignación automática (`asignar` en `src/tandas.ts`, se calcula en la web): pr
 
 ## Tabla `movimiento` (sin uso desde 2026-11-30)
 Los apuntes a mano de Resultados y de "Marcar hecha" en Órdenes ya no existen. El progreso de cada orden se calcula del buzón (`src/progresoOrden.ts`) y la web, al abrir Órdenes, sube `orden.hecha` a ese valor (solo hacia arriba) y marca `estado = hecha` al completarla, para que `ordenes_addon` deje de enviarla.
+## Perfil de precio y oferta por hora (`fyt.perfil_precio`)
+
+Tabla acumulada para siempre (SQL en `supabase/perfil_precio.sql`), rellenada por `fyt.compactar_dias` con los días que compacta (más de 3 días de antigüedad). Por casa y hora de Madrid (0-23) guarda `n` observaciones y las sumas de `precio_min / media del día × 1000` y de `unidades en venta / media del día × 1000`. `web_perfil(p_item)` las devuelve en la clave `precios`: `[[casa, n[24], precio[24], oferta[24]], ...]`. El precio relativo medio de la hora h es `precio[h] / n[h] / 1000` (0,95 = un 5 % más barato que la media del día). La web suma a esto la misma razón calculada con las filas horarias recientes de `web_historial` (días con al menos 12 horas), en `src/perfilPrecio.ts`.
