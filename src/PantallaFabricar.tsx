@@ -20,6 +20,7 @@ import { Fiabilidad, NombreObjeto, Precio, PrecioMin, duracion, nombreObjeto, nu
 import { CASAS, CASA_IDS, type CasaId, type Objeto } from './tipos';
 import { guardarLS, leerLS, leerPrefsFabricar } from './almacen';
 import Ayuda from './Ayuda';
+import Transmutaciones from './Transmutaciones';
 import Estrella from './Estrella';
 import { DetalleMovil, TarjetaMovil, ThOrden, useEsMovil, useOrden } from './movil';
 import { T, tr, trx } from './i18n';
@@ -403,6 +404,8 @@ export default function Fabricar({ activo }: { activo: boolean }) {
           </label>
         )}
       </div>
+
+      {esAlq && <Transmutaciones resultados={resultados} tengo={tengo} precioReceta={costeAprenderPrecio} objetos={datos.objetos} />}
 
       {vista === 'subir' && sinNivel && <p className="muted">{tr('Para ver cómo subir la profesión hace falta tu nivel: se lee del juego (ver el aviso de arriba).')}</p>}
       {vista !== 'subir' && !sinNivel && (
