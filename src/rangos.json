@@ -304,6 +304,97 @@
      }
     ]
    }
+  ],
+  "185": [
+   {
+    "max": 150,
+    "rango": "Oficial",
+    "rangoEn": "Journeyman",
+    "hechizo": 3412,
+    "habilidad": 50,
+    "nivelPj": 10,
+    "coste": 500,
+    "instructores": [
+     {
+      "npc": 3399,
+      "nombre": "Zamja",
+      "titulo": "Cooking Trainer",
+      "mapa": 1454,
+      "zona": "Orgrimmar",
+      "zonaEn": "Orgrimmar",
+      "sitio": null,
+      "sitioEn": null,
+      "continente": 1,
+      "wx": 1769.2,
+      "wy": -4485.6
+     },
+     {
+      "npc": 3026,
+      "nombre": "Aska Mistrunner",
+      "titulo": "Cooking Trainer",
+      "mapa": 1456,
+      "zona": "Cima del Trueno",
+      "zonaEn": "Thunder Bluff",
+      "sitio": null,
+      "sitioEn": null,
+      "continente": 1,
+      "wx": -1219.6,
+      "wy": -12.7
+     },
+     {
+      "npc": 4552,
+      "nombre": "Eunice Burch",
+      "titulo": "Cooking Trainer",
+      "mapa": 1458,
+      "zona": "Entrañas",
+      "zonaEn": "Undercity",
+      "sitio": null,
+      "sitioEn": null,
+      "continente": 0,
+      "wx": 1590.5,
+      "wy": 277.0
+     },
+     {
+      "npc": 8306,
+      "nombre": "Duhng",
+      "titulo": "Cook",
+      "mapa": 1413,
+      "zona": "Los Baldíos",
+      "zonaEn": "The Barrens",
+      "sitio": null,
+      "sitioEn": null,
+      "continente": 1,
+      "wx": -534.6,
+      "wy": -2979.6
+     },
+     {
+      "npc": 1382,
+      "nombre": "Mudduk",
+      "titulo": "Superior Cook",
+      "mapa": 1434,
+      "zona": "Vega de Tuercespina",
+      "zonaEn": "Stranglethorn Vale",
+      "sitio": "Grom'gol",
+      "sitioEn": "Grom'gol Base Camp",
+      "continente": 0,
+      "wx": -12358.8,
+      "wy": 220.8
+     },
+     {
+      "npc": 3067,
+      "nombre": "Pyall Silentstride",
+      "titulo": "Cook",
+      "mapa": 1412,
+      "zona": "Mulgore",
+      "zonaEn": "Mulgore",
+      "sitio": "Aldea Sangrecascos",
+      "sitioEn": "Bloodhoof Village",
+      "continente": 1,
+      "wx": -2263.3,
+      "wy": -284.9
+     }
+    ]
+   }
   ]
  }
 }

@@ -1,0 +1,3019 @@
+{
+ "recetas": [
+  {
+   "hechizo": 1255241,
+   "skill": 0,
+   "producto": 252683,
+   "cantidad": 1,
+   "mats": [
+    [
+     252948,
+     1
+    ],
+    [
+     5471,
+     1
+    ],
+    [
+     12207,
+     1
+    ]
+   ],
+   "amarillo": 0,
+   "gris": 0,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Cleansing Stew",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2538,
+   "skill": 1,
+   "producto": 2679,
+   "cantidad": 1,
+   "mats": [
+    [
+     2672,
+     1
+    ]
+   ],
+   "amarillo": 45,
+   "gris": 85,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Charred Wolf Meat",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2540,
+   "skill": 1,
+   "producto": 2681,
+   "cantidad": 1,
+   "mats": [
+    [
+     769,
+     1
+    ]
+   ],
+   "amarillo": 45,
+   "gris": 85,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Roasted Boar Meat",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7751,
+   "skill": 1,
+   "producto": 6290,
+   "cantidad": 1,
+   "mats": [
+    [
+     6291,
+     1
+    ]
+   ],
+   "amarillo": 45,
+   "gris": 85,
+   "objetoReceta": 6325,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Brilliant Smallfish",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7752,
+   "skill": 1,
+   "producto": 787,
+   "cantidad": 1,
+   "mats": [
+    [
+     6303,
+     1
+    ]
+   ],
+   "amarillo": 45,
+   "gris": 85,
+   "objetoReceta": 6326,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Slitherskin Mackerel",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8604,
+   "skill": 1,
+   "producto": 6888,
+   "cantidad": 1,
+   "mats": [
+    [
+     6889,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 45,
+   "gris": 85,
+   "objetoReceta": 6891,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Herb Baked Egg",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15935,
+   "skill": 1,
+   "producto": 12224,
+   "cantidad": 1,
+   "mats": [
+    [
+     12223,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 45,
+   "gris": 85,
+   "objetoReceta": 12226,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Crispy Bat Wing",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 21143,
+   "skill": 1,
+   "producto": 17197,
+   "cantidad": 1,
+   "mats": [
+    [
+     6889,
+     1
+    ],
+    [
+     17194,
+     1
+    ]
+   ],
+   "amarillo": 45,
+   "gris": 85,
+   "objetoReceta": 17200,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gingerbread Cookie",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1229737,
+   "skill": 1,
+   "producto": 279981,
+   "cantidad": 1,
+   "mats": [
+    [
+     4470,
+     1
+    ]
+   ],
+   "amarillo": 1,
+   "gris": 5,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Basic Campfire",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2539,
+   "skill": 10,
+   "producto": 2680,
+   "cantidad": 1,
+   "mats": [
+    [
+     2672,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 90,
+   "objetoReceta": false,
+   "costeInstructor": 50,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Spiced Wolf Meat",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6412,
+   "skill": 10,
+   "producto": 5472,
+   "cantidad": 1,
+   "mats": [
+    [
+     5465,
+     1
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 90,
+   "objetoReceta": 5482,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Kaldorei Spider Kabob",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6413,
+   "skill": 20,
+   "producto": 5473,
+   "cantidad": 1,
+   "mats": [
+    [
+     5466,
+     1
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 100,
+   "objetoReceta": 5483,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Scorpid Surprise",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2795,
+   "skill": 25,
+   "producto": 2888,
+   "cantidad": 1,
+   "mats": [
+    [
+     2886,
+     1
+    ],
+    [
+     2894,
+     1
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 100,
+   "objetoReceta": 2889,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Beer Basted Boar Ribs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249957,
+   "skill": 25,
+   "producto": 249865,
+   "cantidad": 1,
+   "mats": [
+    [
+     159,
+     1
+    ],
+    [
+     2447,
+     2
+    ]
+   ],
+   "amarillo": 30,
+   "gris": 45,
+   "objetoReceta": 249879,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Peace Tea",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249963,
+   "skill": 25,
+   "producto": 249871,
+   "cantidad": 1,
+   "mats": [
+    [
+     159,
+     1
+    ],
+    [
+     2678,
+     1
+    ],
+    [
+     1475,
+     1
+    ]
+   ],
+   "amarillo": 30,
+   "gris": 45,
+   "objetoReceta": 249885,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Venomous Smoothie",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250156,
+   "skill": 25,
+   "producto": 250079,
+   "cantidad": 1,
+   "mats": [
+    [
+     3685,
+     1
+    ],
+    [
+     2678,
+     4
+    ]
+   ],
+   "amarillo": 35,
+   "gris": 75,
+   "objetoReceta": 250187,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Tasty Raptor Bites",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1270633,
+   "skill": 25,
+   "producto": 263509,
+   "cantidad": 1,
+   "mats": [
+    [
+     6889,
+     2
+    ],
+    [
+     10284,
+     1
+    ]
+   ],
+   "amarillo": 30,
+   "gris": 45,
+   "objetoReceta": 263511,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Skywall Souffle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6414,
+   "skill": 35,
+   "producto": 5474,
+   "cantidad": 2,
+   "mats": [
+    [
+     5467,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 75,
+   "gris": 115,
+   "objetoReceta": 5484,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Roasted Kodo Meat",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 21144,
+   "skill": 35,
+   "producto": 17198,
+   "cantidad": 1,
+   "mats": [
+    [
+     6889,
+     1
+    ],
+    [
+     1179,
+     1
+    ],
+    [
+     17196,
+     1
+    ],
+    [
+     17194,
+     1
+    ]
+   ],
+   "amarillo": 75,
+   "gris": 115,
+   "objetoReceta": 17201,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Egg Nog",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1270635,
+   "skill": 35,
+   "producto": 263512,
+   "cantidad": 1,
+   "mats": [
+    [
+     2675,
+     1
+    ],
+    [
+     10284,
+     1
+    ]
+   ],
+   "amarillo": 40,
+   "gris": 55,
+   "objetoReceta": 263513,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Pincer Bites",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8607,
+   "skill": 40,
+   "producto": 6890,
+   "cantidad": 1,
+   "mats": [
+    [
+     3173,
+     1
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 120,
+   "objetoReceta": 6892,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smoked Bear Meat",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2541,
+   "skill": 50,
+   "producto": 2684,
+   "cantidad": 1,
+   "mats": [
+    [
+     2673,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 130,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Coyote Steak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2542,
+   "skill": 50,
+   "producto": 724,
+   "cantidad": 1,
+   "mats": [
+    [
+     723,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 130,
+   "objetoReceta": 2697,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Goretusk Liver Pie",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6415,
+   "skill": 50,
+   "producto": 5476,
+   "cantidad": 2,
+   "mats": [
+    [
+     5468,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 130,
+   "objetoReceta": 5485,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Fillet of Frenzy",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6416,
+   "skill": 50,
+   "producto": 5477,
+   "cantidad": 2,
+   "mats": [
+    [
+     5469,
+     1
+    ],
+    [
+     4536,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 130,
+   "objetoReceta": 5486,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Strider Stew",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6499,
+   "skill": 50,
+   "producto": 5525,
+   "cantidad": 1,
+   "mats": [
+    [
+     5503,
+     1
+    ],
+    [
+     159,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 130,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Boiled Clams",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7753,
+   "skill": 50,
+   "producto": 4592,
+   "cantidad": 1,
+   "mats": [
+    [
+     6289,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 130,
+   "objetoReceta": 6328,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Longjaw Mud Snapper",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7754,
+   "skill": 50,
+   "producto": 6316,
+   "cantidad": 1,
+   "mats": [
+    [
+     6317,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 130,
+   "objetoReceta": 6329,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Loch Frenzy Delight",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7827,
+   "skill": 50,
+   "producto": 5095,
+   "cantidad": 1,
+   "mats": [
+    [
+     6361,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 130,
+   "objetoReceta": 6368,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rainbow Fin Albacore",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3371,
+   "skill": 60,
+   "producto": 3220,
+   "cantidad": 2,
+   "mats": [
+    [
+     3173,
+     1
+    ],
+    [
+     3172,
+     1
+    ],
+    [
+     3174,
+     1
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 140,
+   "objetoReceta": 3679,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Blood Sausage",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9513,
+   "skill": 60,
+   "producto": 7676,
+   "cantidad": 1,
+   "mats": [
+    [
+     2452,
+     1
+    ],
+    [
+     159,
+     1
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 140,
+   "objetoReceta": 18160,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Thistle Tea",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2543,
+   "skill": 75,
+   "producto": 733,
+   "cantidad": 1,
+   "mats": [
+    [
+     729,
+     1
+    ],
+    [
+     730,
+     1
+    ],
+    [
+     731,
+     1
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 155,
+   "objetoReceta": 728,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Westfall Stew",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2544,
+   "skill": 75,
+   "producto": 2683,
+   "cantidad": 1,
+   "mats": [
+    [
+     2674,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 155,
+   "objetoReceta": false,
+   "costeInstructor": 200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Crab Cake",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250154,
+   "skill": 75,
+   "producto": 250077,
+   "cantidad": 1,
+   "mats": [
+    [
+     12184,
+     1
+    ],
+    [
+     2678,
+     2
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 150,
+   "objetoReceta": 250185,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Twice-Spiced Raptor Slice",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250157,
+   "skill": 75,
+   "producto": 250080,
+   "cantidad": 1,
+   "mats": [
+    [
+     6889,
+     1
+    ],
+    [
+     2678,
+     4
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 95,
+   "objetoReceta": 250188,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Breakfast Omelette",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2546,
+   "skill": 80,
+   "producto": 2687,
+   "cantidad": 1,
+   "mats": [
+    [
+     2677,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 160,
+   "objetoReceta": false,
+   "costeInstructor": 150,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dry Pork Ribs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3370,
+   "skill": 80,
+   "producto": 3662,
+   "cantidad": 1,
+   "mats": [
+    [
+     2924,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 160,
+   "objetoReceta": 3678,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Crocolisk Steak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25704,
+   "skill": 80,
+   "producto": 21072,
+   "cantidad": 1,
+   "mats": [
+    [
+     21071,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 160,
+   "objetoReceta": 21099,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smoked Sagefish",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1270632,
+   "skill": 80,
+   "producto": 263507,
+   "cantidad": 1,
+   "mats": [
+    [
+     10284,
+     5
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 85,
+   "objetoReceta": 263505,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Critter Cookie",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2545,
+   "skill": 85,
+   "producto": 2682,
+   "cantidad": 1,
+   "mats": [
+    [
+     2675,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 165,
+   "objetoReceta": 2698,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Cooked Crab Claw",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8238,
+   "skill": 85,
+   "producto": 6657,
+   "cantidad": 1,
+   "mats": [
+    [
+     6522,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 165,
+   "objetoReceta": 6661,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Savory Deviate Delight",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252566,
+   "skill": 85,
+   "producto": 251525,
+   "cantidad": 1,
+   "mats": [
+    [
+     251524,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 165,
+   "objetoReceta": 251526,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Savory Whimsyfin Delight",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3372,
+   "skill": 90,
+   "producto": 3663,
+   "cantidad": 1,
+   "mats": [
+    [
+     1468,
+     2
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 170,
+   "objetoReceta": 3680,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Murloc Fin Soup",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6417,
+   "skill": 90,
+   "producto": 5478,
+   "cantidad": 2,
+   "mats": [
+    [
+     5051,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 170,
+   "objetoReceta": 5487,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dig Rat Stew",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6501,
+   "skill": 90,
+   "producto": 5526,
+   "cantidad": 1,
+   "mats": [
+    [
+     5503,
+     1
+    ],
+    [
+     1179,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 170,
+   "objetoReceta": 5528,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Clam Chowder",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1283400,
+   "skill": 90,
+   "producto": 279961,
+   "cantidad": 1,
+   "mats": [
+    [
+     11291,
+     1
+    ]
+   ],
+   "amarillo": 95,
+   "gris": 95,
+   "objetoReceta": 273087,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Journeyman Campfire",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2547,
+   "skill": 100,
+   "producto": 1082,
+   "cantidad": 1,
+   "mats": [
+    [
+     1081,
+     1
+    ],
+    [
+     1080,
+     1
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 175,
+   "objetoReceta": 2699,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Redridge Goulash",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2549,
+   "skill": 100,
+   "producto": 1017,
+   "cantidad": 3,
+   "mats": [
+    [
+     1015,
+     2
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 180,
+   "objetoReceta": 2701,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Seasoned Wolf Kabob",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6418,
+   "skill": 100,
+   "producto": 5479,
+   "cantidad": 2,
+   "mats": [
+    [
+     5470,
+     1
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 180,
+   "objetoReceta": 5488,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Crispy Lizard Tail",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7755,
+   "skill": 100,
+   "producto": 4593,
+   "cantidad": 1,
+   "mats": [
+    [
+     6308,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 180,
+   "objetoReceta": 6330,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bristle Whisker Catfish",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249958,
+   "skill": 100,
+   "producto": 249866,
+   "cantidad": 1,
+   "mats": [
+    [
+     1179,
+     1
+    ],
+    [
+     785,
+     2
+    ]
+   ],
+   "amarillo": 105,
+   "gris": 125,
+   "objetoReceta": 249880,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Royal Tea",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249964,
+   "skill": 100,
+   "producto": 249872,
+   "cantidad": 1,
+   "mats": [
+    [
+     1179,
+     1
+    ],
+    [
+     2678,
+     2
+    ],
+    [
+     3174,
+     1
+    ]
+   ],
+   "amarillo": 105,
+   "gris": 120,
+   "objetoReceta": 249886,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Slimy Smoothie",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2548,
+   "skill": 110,
+   "producto": 2685,
+   "cantidad": 1,
+   "mats": [
+    [
+     2677,
+     2
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 170,
+   "objetoReceta": 2700,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Succulent Pork Ribs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3377,
+   "skill": 110,
+   "producto": 3666,
+   "cantidad": 1,
+   "mats": [
+    [
+     2251,
+     2
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 190,
+   "objetoReceta": 3683,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gooey Spider Cake",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3397,
+   "skill": 110,
+   "producto": 3726,
+   "cantidad": 1,
+   "mats": [
+    [
+     3730,
+     1
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 190,
+   "objetoReceta": 3734,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Big Bear Steak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6419,
+   "skill": 110,
+   "producto": 5480,
+   "cantidad": 2,
+   "mats": [
+    [
+     5471,
+     1
+    ],
+    [
+     2678,
+     4
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 190,
+   "objetoReceta": 5489,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Lean Venison",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3373,
+   "skill": 120,
+   "producto": 3664,
+   "cantidad": 1,
+   "mats": [
+    [
+     3667,
+     1
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 200,
+   "objetoReceta": 3681,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Crocolisk Gumbo",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3398,
+   "skill": 125,
+   "producto": 3727,
+   "cantidad": 1,
+   "mats": [
+    [
+     3731,
+     1
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 215,
+   "objetoReceta": 3735,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Hot Lion Chops",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6500,
+   "skill": 125,
+   "producto": 5527,
+   "cantidad": 1,
+   "mats": [
+    [
+     5504,
+     1
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 205,
+   "objetoReceta": false,
+   "costeInstructor": 300,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Goblin Deviled Clams",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15853,
+   "skill": 125,
+   "producto": 12209,
+   "cantidad": 1,
+   "mats": [
+    [
+     1015,
+     1
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 205,
+   "objetoReceta": 12227,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Lean Wolf Steak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249959,
+   "skill": 125,
+   "producto": 249867,
+   "cantidad": 1,
+   "mats": [
+    [
+     1205,
+     1
+    ],
+    [
+     3357,
+     2
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 185,
+   "objetoReceta": 249881,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Root Tea",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249965,
+   "skill": 125,
+   "producto": 249873,
+   "cantidad": 1,
+   "mats": [
+    [
+     1205,
+     1
+    ],
+    [
+     2692,
+     2
+    ],
+    [
+     1468,
+     1
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 145,
+   "objetoReceta": 249887,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mrrggl Smrrthle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3376,
+   "skill": 130,
+   "producto": 3665,
+   "cantidad": 1,
+   "mats": [
+    [
+     3685,
+     1
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 210,
+   "objetoReceta": 3682,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Curiously Tasty Omelet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1262978,
+   "skill": 140,
+   "producto": 279957,
+   "cantidad": 1,
+   "mats": [
+    [
+     12037,
+     2
+    ],
+    [
+     12204,
+     1
+    ],
+    [
+     3713,
+     1
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 145,
+   "objetoReceta": 273102,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Cookie's Feast",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3399,
+   "skill": 150,
+   "producto": 3728,
+   "cantidad": 1,
+   "mats": [
+    [
+     3731,
+     2
+    ],
+    [
+     3713,
+     1
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 230,
+   "objetoReceta": 3736,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Tasty Lion Steak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24418,
+   "skill": 150,
+   "producto": 20074,
+   "cantidad": 1,
+   "mats": [
+    [
+     3667,
+     2
+    ],
+    [
+     3713,
+     1
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 200,
+   "objetoReceta": 20075,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Crocolisk Stew",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3400,
+   "skill": 175,
+   "producto": 3729,
+   "cantidad": 1,
+   "mats": [
+    [
+     3712,
+     1
+    ],
+    [
+     3713,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": 3737,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Soothing Turtle Bisque",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 4094,
+   "skill": 175,
+   "producto": 4457,
+   "cantidad": 1,
+   "mats": [
+    [
+     3404,
+     1
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": 4609,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Barbecued Buzzard Wing",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7213,
+   "skill": 175,
+   "producto": 6038,
+   "cantidad": 1,
+   "mats": [
+    [
+     4655,
+     1
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": 6039,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Giant Clam Scorcho",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7828,
+   "skill": 175,
+   "producto": 4594,
+   "cantidad": 1,
+   "mats": [
+    [
+     6362,
+     1
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 230,
+   "objetoReceta": 6369,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rockscale Cod",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15855,
+   "skill": 175,
+   "producto": 12210,
+   "cantidad": 1,
+   "mats": [
+    [
+     12184,
+     1
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": 12228,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Roast Raptor",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15856,
+   "skill": 175,
+   "producto": 13851,
+   "cantidad": 1,
+   "mats": [
+    [
+     12203,
+     1
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": 12229,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Hot Wolf Ribs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15861,
+   "skill": 175,
+   "producto": 12212,
+   "cantidad": 2,
+   "mats": [
+    [
+     12202,
+     1
+    ],
+    [
+     159,
+     1
+    ],
+    [
+     4536,
+     2
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": 12231,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Jungle Stew",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15863,
+   "skill": 175,
+   "producto": 12213,
+   "cantidad": 1,
+   "mats": [
+    [
+     12037,
+     1
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": 12232,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Carrion Surprise",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15865,
+   "skill": 175,
+   "producto": 12214,
+   "cantidad": 1,
+   "mats": [
+    [
+     12037,
+     1
+    ],
+    [
+     2596,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": 12233,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mystery Stew",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20916,
+   "skill": 175,
+   "producto": 8364,
+   "cantidad": 1,
+   "mats": [
+    [
+     8365,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": 17062,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mithril Headed Trout",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25954,
+   "skill": 175,
+   "producto": 21217,
+   "cantidad": 1,
+   "mats": [
+    [
+     21153,
+     1
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": 21219,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Sagefish Delight",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250151,
+   "skill": 175,
+   "producto": 250074,
+   "cantidad": 1,
+   "mats": [
+    [
+     3730,
+     2
+    ],
+    [
+     2692,
+     3
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 220,
+   "objetoReceta": 250182,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bear Brisket",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250155,
+   "skill": 175,
+   "producto": 250078,
+   "cantidad": 1,
+   "mats": [
+    [
+     12207,
+     2
+    ],
+    [
+     2692,
+     4
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 220,
+   "objetoReceta": 250186,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Giant Scrambled Eggs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249960,
+   "skill": 180,
+   "producto": 249868,
+   "cantidad": 1,
+   "mats": [
+    [
+     1708,
+     1
+    ],
+    [
+     3818,
+     2
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 235,
+   "objetoReceta": 249882,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Triage Tea",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249966,
+   "skill": 180,
+   "producto": 249874,
+   "cantidad": 1,
+   "mats": [
+    [
+     1708,
+     1
+    ],
+    [
+     2692,
+     3
+    ],
+    [
+     5637,
+     1
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 195,
+   "objetoReceta": 249888,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Calcified Smoothie",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250150,
+   "skill": 180,
+   "producto": 250073,
+   "cantidad": 1,
+   "mats": [
+    [
+     12184,
+     2
+    ],
+    [
+     2692,
+     3
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 310,
+   "objetoReceta": 250181,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Raging Raptor Ribs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1295834,
+   "skill": 185,
+   "producto": 274976,
+   "cantidad": 1,
+   "mats": [
+    [
+     769,
+     2
+    ],
+    [
+     2678,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 230,
+   "objetoReceta": 274977,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Plain Ol' Paletusk",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15906,
+   "skill": 200,
+   "producto": 12217,
+   "cantidad": 1,
+   "mats": [
+    [
+     12037,
+     1
+    ],
+    [
+     4402,
+     1
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 280,
+   "objetoReceta": 12239,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dragonbreath Chili",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15910,
+   "skill": 200,
+   "producto": 12215,
+   "cantidad": 2,
+   "mats": [
+    [
+     12204,
+     2
+    ],
+    [
+     3713,
+     1
+    ],
+    [
+     159,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 280,
+   "objetoReceta": 12240,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Heavy Kodo Stew",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 21175,
+   "skill": 200,
+   "producto": 17222,
+   "cantidad": 1,
+   "mats": [
+    [
+     12205,
+     2
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 280,
+   "objetoReceta": false,
+   "costeInstructor": 4000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Spider Sausage",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249961,
+   "skill": 200,
+   "producto": 249869,
+   "cantidad": 1,
+   "mats": [
+    [
+     1645,
+     1
+    ],
+    [
+     8838,
+     2
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 250,
+   "objetoReceta": 249883,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sunny Tea",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249967,
+   "skill": 200,
+   "producto": 249875,
+   "cantidad": 1,
+   "mats": [
+    [
+     1645,
+     1
+    ],
+    [
+     3713,
+     3
+    ],
+    [
+     4402,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 225,
+   "objetoReceta": 249889,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Spicy Smoothie",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1291341,
+   "skill": 200,
+   "producto": 279974,
+   "cantidad": 1,
+   "mats": [
+    [
+     272941,
+     1
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 205,
+   "objetoReceta": 273101,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Expert Campfire",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1295805,
+   "skill": 200,
+   "producto": 274971,
+   "cantidad": 1,
+   "mats": [
+    [
+     730,
+     2
+    ],
+    [
+     12206,
+     1
+    ],
+    [
+     2692,
+     1
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 240,
+   "objetoReceta": 274972,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Briny Seafood Stew",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1247741,
+   "skill": 210,
+   "producto": 8957,
+   "cantidad": 1,
+   "mats": [
+    [
+     8959,
+     1
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 220,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Spinefin Halibut",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13028,
+   "skill": 215,
+   "producto": 10841,
+   "cantidad": 4,
+   "mats": [
+    [
+     3821,
+     1
+    ],
+    [
+     159,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Goldthorn Tea",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15915,
+   "skill": 225,
+   "producto": 12216,
+   "cantidad": 1,
+   "mats": [
+    [
+     12206,
+     1
+    ],
+    [
+     2692,
+     2
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 305,
+   "objetoReceta": 16111,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Spiced Chili Crab",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15933,
+   "skill": 225,
+   "producto": 12218,
+   "cantidad": 1,
+   "mats": [
+    [
+     12207,
+     1
+    ],
+    [
+     3713,
+     2
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 305,
+   "objetoReceta": 16110,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Monster Omelet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18238,
+   "skill": 225,
+   "producto": 6887,
+   "cantidad": 1,
+   "mats": [
+    [
+     4603,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 305,
+   "objetoReceta": 13939,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Spotted Yellowtail",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18239,
+   "skill": 225,
+   "producto": 13927,
+   "cantidad": 1,
+   "mats": [
+    [
+     13754,
+     1
+    ],
+    [
+     3713,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 305,
+   "objetoReceta": 13940,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Cooked Glossy Mightfish",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18241,
+   "skill": 225,
+   "producto": 13930,
+   "cantidad": 1,
+   "mats": [
+    [
+     13758,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 305,
+   "objetoReceta": 13941,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filet of Redgill",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20626,
+   "skill": 225,
+   "producto": 16766,
+   "cantidad": 2,
+   "mats": [
+    [
+     7974,
+     2
+    ],
+    [
+     2692,
+     1
+    ],
+    [
+     1179,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 305,
+   "objetoReceta": 16767,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Undermine Clam Chowder",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22480,
+   "skill": 225,
+   "producto": 18045,
+   "cantidad": 1,
+   "mats": [
+    [
+     12208,
+     1
+    ],
+    [
+     3713,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 305,
+   "objetoReceta": 18046,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Tender Wolf Steak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250142,
+   "skill": 225,
+   "producto": 250065,
+   "cantidad": 1,
+   "mats": [
+    [
+     5471,
+     2
+    ],
+    [
+     2692,
+     3
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 245,
+   "objetoReceta": 250173,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Savory Stag Sliders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250153,
+   "skill": 225,
+   "producto": 250076,
+   "cantidad": 1,
+   "mats": [
+    [
+     12184,
+     2
+    ],
+    [
+     2692,
+     4
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 245,
+   "objetoReceta": 250184,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Raptor Rouladen",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1319313,
+   "skill": 225,
+   "producto": 286152,
+   "cantidad": 1,
+   "mats": [
+    [
+     13890,
+     1
+    ],
+    [
+     3713,
+     1
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 255,
+   "objetoReceta": 286153,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Plated Armorfish",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18240,
+   "skill": 240,
+   "producto": 13928,
+   "cantidad": 1,
+   "mats": [
+    [
+     13755,
+     1
+    ],
+    [
+     3713,
+     1
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 320,
+   "objetoReceta": 13942,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Grilled Squid",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18242,
+   "skill": 240,
+   "producto": 13929,
+   "cantidad": 1,
+   "mats": [
+    [
+     13756,
+     1
+    ],
+    [
+     2692,
+     2
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 320,
+   "objetoReceta": 13943,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Hot Smoked Bass",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18243,
+   "skill": 250,
+   "producto": 13931,
+   "cantidad": 1,
+   "mats": [
+    [
+     13759,
+     1
+    ],
+    [
+     159,
+     1
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 330,
+   "objetoReceta": 13945,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Nightfin Soup",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18244,
+   "skill": 250,
+   "producto": 13932,
+   "cantidad": 1,
+   "mats": [
+    [
+     13760,
+     1
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 330,
+   "objetoReceta": 13946,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Poached Sunscale Salmon",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249962,
+   "skill": 250,
+   "producto": 249870,
+   "cantidad": 1,
+   "mats": [
+    [
+     8766,
+     1
+    ],
+    [
+     13465,
+     2
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 290,
+   "objetoReceta": 249884,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sage's Tea",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249968,
+   "skill": 250,
+   "producto": 249876,
+   "cantidad": 1,
+   "mats": [
+    [
+     8766,
+     1
+    ],
+    [
+     3713,
+     4
+    ],
+    [
+     8146,
+     1
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 270,
+   "objetoReceta": 249890,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Wicked Smoothie",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18245,
+   "skill": 275,
+   "producto": 13933,
+   "cantidad": 1,
+   "mats": [
+    [
+     13888,
+     1
+    ],
+    [
+     159,
+     1
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 355,
+   "objetoReceta": 13947,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Lobster Stew",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18246,
+   "skill": 275,
+   "producto": 13934,
+   "cantidad": 1,
+   "mats": [
+    [
+     13893,
+     1
+    ],
+    [
+     2692,
+     1
+    ],
+    [
+     3713,
+     1
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 355,
+   "objetoReceta": 13948,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mightfish Steak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18247,
+   "skill": 275,
+   "producto": 13935,
+   "cantidad": 1,
+   "mats": [
+    [
+     13889,
+     1
+    ],
+    [
+     3713,
+     1
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 355,
+   "objetoReceta": 13949,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Baked Salmon",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22761,
+   "skill": 275,
+   "producto": 18254,
+   "cantidad": 1,
+   "mats": [
+    [
+     18255,
+     1
+    ],
+    [
+     3713,
+     1
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 355,
+   "objetoReceta": 18267,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Runn Tum Tuber Surprise",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250143,
+   "skill": 275,
+   "producto": 250066,
+   "cantidad": 1,
+   "mats": [
+    [
+     3404,
+     3
+    ],
+    [
+     3713,
+     3
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 310,
+   "objetoReceta": 250174,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Soaring Pamplona",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250144,
+   "skill": 275,
+   "producto": 250067,
+   "cantidad": 1,
+   "mats": [
+    [
+     12223,
+     3
+    ],
+    [
+     3713,
+     2
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 310,
+   "objetoReceta": 250175,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bat Hachee",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250145,
+   "skill": 275,
+   "producto": 250068,
+   "cantidad": 1,
+   "mats": [
+    [
+     3712,
+     3
+    ],
+    [
+     3713,
+     3
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 310,
+   "objetoReceta": 250176,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Savory Turtle Stew",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250146,
+   "skill": 275,
+   "producto": 250069,
+   "cantidad": 1,
+   "mats": [
+    [
+     12203,
+     3
+    ],
+    [
+     3713,
+     3
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 315,
+   "objetoReceta": 250177,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Flank au Poivre",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250147,
+   "skill": 275,
+   "producto": 250070,
+   "cantidad": 1,
+   "mats": [
+    [
+     3730,
+     3
+    ],
+    [
+     3713,
+     3
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 310,
+   "objetoReceta": 250178,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bear Bruscitti",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250148,
+   "skill": 275,
+   "producto": 250071,
+   "cantidad": 1,
+   "mats": [
+    [
+     5471,
+     3
+    ],
+    [
+     3713,
+     4
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 310,
+   "objetoReceta": 250179,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Steaming Stag Steak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250149,
+   "skill": 275,
+   "producto": 250072,
+   "cantidad": 1,
+   "mats": [
+    [
+     12202,
+     3
+    ],
+    [
+     3713,
+     2
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 310,
+   "objetoReceta": 250180,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Swiftstrike Steak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250152,
+   "skill": 275,
+   "producto": 250075,
+   "cantidad": 1,
+   "mats": [
+    [
+     12184,
+     3
+    ],
+    [
+     3713,
+     4
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 310,
+   "objetoReceta": 250183,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Prehistoric Pulled Raptor",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1250158,
+   "skill": 275,
+   "producto": 250081,
+   "cantidad": 1,
+   "mats": [
+    [
+     7974,
+     3
+    ],
+    [
+     3713,
+     4
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 310,
+   "objetoReceta": 250189,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Clam Linguine",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1294014,
+   "skill": 275,
+   "producto": 267341,
+   "cantidad": 1,
+   "mats": [
+    [
+     249796,
+     3
+    ],
+    [
+     3713,
+     1
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 285,
+   "objetoReceta": 274415,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sweetpaw Jam",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25659,
+   "skill": 300,
+   "producto": 21023,
+   "cantidad": 5,
+   "mats": [
+    [
+     2692,
+     1
+    ],
+    [
+     9061,
+     1
+    ],
+    [
+     8150,
+     1
+    ],
+    [
+     21024,
+     1
+    ]
+   ],
+   "amarillo": 325,
+   "gris": 365,
+   "objetoReceta": 21025,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dirge's Kickin' Chimaerok Chops",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1263067,
+   "skill": 300,
+   "producto": 279982,
+   "cantidad": 1,
+   "mats": [
+    [
+     10284,
+     10
+    ],
+    [
+     159,
+     5
+    ],
+    [
+     3713,
+     4
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 300,
+   "objetoReceta": 273115,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Iron Oven",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24801,
+   "skill": 325,
+   "producto": 20452,
+   "cantidad": 1,
+   "mats": [
+    [
+     20424,
+     1
+    ],
+    [
+     3713,
+     1
+    ]
+   ],
+   "amarillo": 325,
+   "gris": 365,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smoked Desert Dumplings",
+   "transmutacion": false
+  }
+ ],
+ "vendedor": {
+  "159": 25,
+  "1179": 125,
+  "1205": 500,
+  "1645": 2000,
+  "1708": 1000,
+  "2596": 120,
+  "2678": 10,
+  "2692": 40,
+  "3713": 160,
+  "4470": 38,
+  "4536": 25,
+  "8766": 4000,
+  "10284": 200,
+  "11291": 4500,
+  "17194": 10,
+  "17196": 50,
+  "272941": 200000
+ }
+}

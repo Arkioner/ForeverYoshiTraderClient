@@ -39,9 +39,9 @@ La web y el addon están en español e inglés.
   - Tiene un plan fijado por pasos: comprar, fabricar y vender.
   - El modo "Dar salida a lo que tengo" te dice qué hacer con lo que ya tienes (solo las existencias detectadas por el addon).
 - **Qué receta aprender:** lo que ganarías con las recetas que aún no sabes (según el juego), lo que cuesta aprenderla y en cuántos días se paga sola.
-- **Alquimia y Peletería:** eliges profesión y personaje; la web lee su nivel y sus recetas aprendidas del juego (por defecto, el de mayor nivel). Si aún no hay lectura, avisa de abrir la ventana de la profesión en el juego (Beneficio usa nivel 300; Subir no se muestra).
+- **Alquimia, Peletería y Cocina:** eliges profesión y personaje; la web lee su nivel y sus recetas aprendidas del juego (por defecto, el de mayor nivel). Si aún no hay lectura, avisa de abrir la ventana de la profesión en el juego (Beneficio usa nivel 300; Subir no se muestra).
   - **Subir:** con un nivel objetivo, el camino más barato nivel a nivel, agrupado en tramos, con la lista de la compra. Solo cuenta vender en subasta lo que el mercado absorbe en los días que indiques (el resto, al vendedor); sin transmutaciones. Las recetas que faltan y se aprenden en un instructor normal entran siempre (con su coste, marcadas "aprender en el instructor"); las de patrón (vendedor, subasta o drop) solo con la casilla "Incluir también patrones".
-  - **Siguiente rango de profesión:** cuando tu habilidad llega al siguiente rango (Oficial, Experto, Artesano), un aviso dice cuál es, cuánto cuesta y dónde aprenderlo: nombre del instructor, sitio y zona, más los otros instructores en un desplegable. Si falta nivel de personaje, lo dice ("Requiere nivel N (tienes M)"). Si el nivel objetivo pasa del tope, el aviso explica por qué. En Beneficio también sale cuando ya estás al tope. Datos de instructores: `src/rangos.json` (CMaNGOS classic-db).
+  - **Siguiente rango de profesión:** cuando tu habilidad llega al siguiente rango (Oficial, Experto, Artesano), un aviso dice cuál es, cuánto cuesta y dónde aprenderlo: nombre del instructor, sitio y zona, más los otros instructores en un desplegable. Si falta nivel de personaje, lo dice ("Requiere nivel N (tienes M)"). Si el nivel objetivo pasa del tope, el aviso explica por qué. En Beneficio también sale cuando ya estás al tope. Datos de instructores: `src/rangos.json` (CMaNGOS classic-db). Cocina solo avisa del rango Oficial (150, instructores de cocina de la Horda); Experto (libro "Expert Cookbook" de vendedor) y Artesano (misión) no se aprenden de instructor y no tienen aviso.
   - **Beneficio:** las recetas rentables y el plan de hoy.
   - **Transmutaciones (cooldown diario):** tarjeta fija en Alquimia que compara el beneficio por cooldown de cada transmutación (todas comparten cooldown; se identifican por el campo `transmutacion` de `alquimia.json`) con los mismos costes, comisión y casa de venta que la tabla de Beneficio. Marca cuáles sabe el personaje, avisa de la mejor (si no la sabes, cuánto más deja que la mejor que sabes y en cuántos cooldowns se amortiza la receta) y dice si hay empate (menos de un 3 %). Las de sin precio van al final; en móvil se ven como tarjetas.
 
@@ -63,7 +63,7 @@ La web y el addon están en español e inglés.
   - depósitos perdidos estimados;
   - balance por día en hora de Madrid.
 - Ganancia por objeto (mismo periodo y personaje que el balance): para cada objeto vendido en subasta (no las ventas al vendedor), unidades, ingresado, coste por unidad, invertido, ganancia, ganancia por unidad y rendimiento (ganancia / invertido) para centrarse en lo que más da por oro invertido:
-  - el coste por unidad sale de tus compras del objeto (media ponderada de todo el historial); si no lo compraste y se fabrica (alquimia, peletería), del coste de los materiales (a tu precio de compra, o al más barato del mercado o del vendedor ahora); si no, es botín con coste 0;
+  - el coste por unidad sale de tus compras del objeto (media ponderada de todo el historial); si no lo compraste y se fabrica (alquimia, peletería, cocina), del coste de los materiales (a tu precio de compra, o al más barato del mercado o del vendedor ahora); si no, es botín con coste 0;
   - se suman los depósitos perdidos del objeto; el botín no tiene inversión (∞) y va después de los demás; si a un material no se le conoce precio, el objeto queda sin coste y no cuenta en el total;
   - el origen del coste explica en su tooltip de dónde sale cada precio (tu compra, mercado ahora, vendedor); orden por columnas, resumen con invertido, ganancia y rendimiento total, y tarjetas en móvil.
 - Tandas de fabricación: lo previsto frente a lo real; se crean al fijar un plan y las operaciones se asignan solas.
@@ -84,7 +84,7 @@ La web y el addon están en español e inglés.
 ### Addon en el juego (ForeverYoshiTrader)
 - **Ventana principal:**
   - Vistas de objetos y de recetas.
-  - Filtro por profesión: Alquimia y Peletería.
+  - Filtro por profesión: Alquimia, Peletería y Cocina (sección `Secciones/Cocina.lua`, 125 recetas, productos de tipo consumible como Alquimia).
   - Escaneo detallado que sigue ese filtro.
   - Lista para Auctionator.
 - **Oportunidades:** compra sugerida, gangas, arbitraje, inventario y una pestaña por profesión.

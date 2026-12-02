@@ -1,6 +1,6 @@
 // Uso: node herramientas/recetas_profesion.mjs [<Seccion.lua> <salida.json> [--transmutaciones]]
 // Lee las recetas de una profesión del addon (Secciones/*.lua) y genera el JSON de src/recetas/.
-// Sin argumentos genera las dos: Alquimia.lua -> alquimia.json (con transmutaciones) y Peleteria.lua -> peleteria.json.
+// Sin argumentos genera las tres: Alquimia.lua -> alquimia.json (con transmutaciones), Peleteria.lua -> peleteria.json y Cocina.lua -> cocina.json.
 // El bloque `vendedor` es opcional (si no está, queda vacío).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -50,6 +50,7 @@ const args = process.argv.slice(2);
 if (args.length === 0) {
   generar(resolve(aqui, 'datos/Alquimia.lua'), resolve(aqui, '../src/recetas/alquimia.json'), true);
   generar(resolve(aqui, 'datos/Peleteria.lua'), resolve(aqui, '../src/recetas/peleteria.json'), false);
+  generar(resolve(aqui, 'datos/Cocina.lua'), resolve(aqui, '../src/recetas/cocina.json'), false);
 } else {
   const pos = args.filter((a) => !a.startsWith('--'));
   if (pos.length < 2) throw new Error('Uso: recetas_profesion.mjs <Seccion.lua> <salida.json> [--transmutaciones]');

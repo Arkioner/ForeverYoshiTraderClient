@@ -18,7 +18,7 @@ export interface PropsSubir {
   nivel: number;
   /** tope actual de habilidad del personaje; null = desconocido */
   maximo: number | null;
-  /** línea de habilidad de la profesión (171 alquimia, 165 peletería) */
+  /** línea de habilidad de la profesión (171 alquimia, 165 peletería, 185 cocina) */
   linea: number;
   /** nivel del personaje; null = desconocido */
   nivelPj: number | null;

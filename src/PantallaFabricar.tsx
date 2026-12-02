@@ -60,12 +60,12 @@ export default function Fabricar({ activo }: { activo: boolean }) {
   const { sesion, abrirOrden } = useSesion();
   const uid = sesion?.user.id;
   const [prefs] = useState(leerPrefsFabricar);
-  const [profesion, setProfesion] = useState<Profesion>(() => (leerLS('fyt.fab.prof', 'alquimia') === 'peleteria' ? 'peleteria' : 'alquimia'));
+  const [profesion, setProfesion] = useState<Profesion>(() => PROFESIONES.find((p) => p === leerLS('fyt.fab.prof', 'alquimia')) ?? 'alquimia');
   const esAlq = profesion === 'alquimia';
   const recetasProf = RECETAS_PROFESION[profesion].recetas;
   const [habilidadFilas, setHabilidadFilas] = useState<Habilidad[]>([]);
   // Personaje elegido por profesión (solo cuál mirar; el nivel y las recetas salen del juego).
-  const [pjs, setPjs] = useState<Record<Profesion, string>>(() => ({ alquimia: leerLS('fyt.fab.pj.alquimia', ''), peleteria: leerLS('fyt.fab.pj.peleteria', '') }));
+  const [pjs, setPjs] = useState<Record<Profesion, string>>(() => ({ alquimia: leerLS('fyt.fab.pj.alquimia', ''), peleteria: leerLS('fyt.fab.pj.peleteria', ''), cocina: leerLS('fyt.fab.pj.cocina', '') }));
   const [vistaSel, setVistaSel] = useState<{ clave: string; v: 'subir' | 'beneficio' } | null>(null);
   const [presupuesto, setPresupuesto] = useState(prefs.presupuesto);
   const [soloFiable, setSoloFiable] = useState(true);

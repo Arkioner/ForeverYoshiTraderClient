@@ -3,7 +3,7 @@ import { tr, trx, useIdioma } from './i18n';
 import { lugarInstructor, nombreRango, proximoRango, siguienteRango, type InstructorRango } from './rangos';
 
 interface Props {
-  /** línea de habilidad de la profesión (171 alquimia, 165 peletería) */
+  /** línea de habilidad de la profesión (171 alquimia, 165 peletería, 185 cocina) */
   linea: number;
   profesion: string;
   nivel: number;

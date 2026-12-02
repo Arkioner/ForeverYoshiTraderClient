@@ -4,7 +4,7 @@
 create table if not exists public.habilidad (
   usuario uuid not null references auth.users(id) on delete cascade,
   pj      text not null,
-  linea   integer not null,   -- skill line de la profesión (171 alquimia, 165 peletería...)
+  linea   integer not null,   -- skill line de la profesión (171 alquimia, 165 peletería, 185 cocina...)
   nivel   integer not null,
   maximo  integer,
   t       timestamptz not null,
