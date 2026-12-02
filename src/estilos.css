@@ -107,6 +107,9 @@ dl.metricas dd { margin: 0; text-align: right; font-variant-numeric: tabular-num
 .tip { position: absolute; pointer-events: none; background: #0b0d11ee; border: 1px solid var(--borde); border-radius: 6px; padding: 6px 9px; font-size: 12px; z-index: 5; white-space: nowrap; }
 .leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 6px; font-size: 12.5px; }
 .leyenda i { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 5px; }
+.chips-serie { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 8px; }
+.chip-serie { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 3px 9px; border-radius: 14px; background: transparent; color: var(--suave); border: 1px solid var(--borde); max-width: 100%; }
+.chip-serie[aria-pressed="true"] { color: var(--texto); border-color: var(--acento); background: var(--tarjeta2); }
 .veredicto { padding: 8px 12px; border-radius: 8px; margin: 8px 0; border: 1px solid var(--borde); background: var(--tarjeta2); }
 .veredicto.bien { border-color: #2c6b3a; } .veredicto.mal { border-color: #6d2428; }
 .guia h3 { margin-top: 1.2em; }

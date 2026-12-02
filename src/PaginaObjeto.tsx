@@ -11,10 +11,13 @@ import Grafico from './Grafico';
 import CuandoSeVende from './CuandoSeVende';
 import PrecioPorHora from './PrecioPorHora';
 import Ayuda from './Ayuda';
+import { preciosVenta } from './preciosVenta';
 import { compararPrecio, precioHabitual, textoComparacion, veredicto, type Comparacion } from './veredicto';
 import { Fiabilidad, Precio, PrecioMin, duracion, enlaceWowhead, COLOR_CALIDAD, nombreObjeto, num, pct, unas, ventasTxt } from './formato';
 import { CASAS, CASA_IDS, type CasaId, type HistorialFila, type Perfil } from './tipos';
 import { T, tr, trx } from './i18n';
+
+const redondea = (v: number | null) => (v === null ? null : Math.round(v));
 
 export default function PaginaObjeto({ id }: { id: number }) {
   const { datos, ahora } = useDatosCtx();
@@ -80,6 +83,13 @@ export default function PaginaObjeto({ id }: { id: number }) {
   }, [hist, datos, ahora]);
   const habituales: Partial<Record<CasaId, number>> = {};
   for (const c of CASA_IDS) { const h = comps[c]?.habitual.precio; if (h) habituales[c] = h; }
+  const ventas = useMemo(() => {
+    const out = {} as Record<CasaId, ReturnType<typeof preciosVenta> | null>;
+    for (const c of CASA_IDS) out[c] = hist ? preciosVenta(hist, c, ahora) : null;
+    return out;
+  }, [hist, ahora]);
+  const ventaHabitual: Partial<Record<CasaId, number>> = {};
+  for (const c of CASA_IDS) { const h = ventas[c]?.ventaHabitual; if (h) ventaHabitual[c] = h; }
   const vered = veredicto(filas, comps, ahora);
 
   return (
@@ -128,12 +138,17 @@ export default function PaginaObjeto({ id }: { id: number }) {
                 {hist && (comps[c] ? (
                   <p className={`etiqueta-precio ${comps[c]!.situacion}`}>
                     {textoComparacion(comps[c]!)}
-                    <span className="habitual">{tr('Habitual:')} <Precio v={Math.round(comps[c]!.habitual.precio)} /> <Ayuda t="habitual" /></span>
+                    <span className="habitual">{tr('Habitual de ofertas:')} <Precio v={Math.round(comps[c]!.habitual.precio)} /> <Ayuda t="habitual" /></span>
                   </p>
                 ) : <p className="muted etiqueta-sin">{tr('Pocos datos para saber si está caro o barato.')}</p>)}
                 <dl className="metricas">
                   <dt>{tr('Precio mín')} <Ayuda t="precioMin" /></dt><dd><PrecioMin r={r} /></dd>
-                  <dt>{tr('Mediana')} <Ayuda t="mediana" /></dt><dd><Precio v={r.mediana} /></dd>
+                  <dt>{tr('Mediana de ofertas')} <Ayuda t="medianaOfertas" /></dt><dd><Precio v={r.mediana} /></dd>
+                  {ventas[c] && <>
+                    <dt>{tr('Venta mínima (24 h)')} <Ayuda t="ventaMin24h" /></dt><dd><Precio v={ventas[c]!.ventaMin24h} /></dd>
+                    <dt>{tr('Venta mediana (24 h)')} <Ayuda t="ventaMediana24h" /></dt><dd><Precio v={redondea(ventas[c]!.ventaMediana24h)} /></dd>
+                    <dt>{tr('Venta habitual')} <Ayuda t="ventaHabitual" /></dt><dd><Precio v={redondea(ventas[c]!.ventaHabitual)} /></dd>
+                  </>}
                   <dt>{tr('En venta')} <Ayuda t="enVenta" /></dt><dd>{tr('{n} ({o} subastas)', { n: num(r.listadas), o: num(r.ofertas) })}</dd>
                   <dt>{tr('Profundidad')} <Ayuda t="profundidad" /></dt><dd>{num(r.profundidad)}</dd>
                   <dt>{tr('Ventas/día')} <Ayuda t="ventasDia" /></dt><dd>{ventasTxt(ventasDia(r))}</dd>
@@ -164,7 +179,7 @@ export default function PaginaObjeto({ id }: { id: number }) {
         <h3>{tr('Historial (30 días)')}</h3>
         {!hist && !error && <div className="cargando">{tr('Cargando historial...')}</div>}
         {error && <div className="error">{tr('No se pudo cargar el historial: {error}', { error })}</div>}
-        {hist && <Grafico filas={hist} finMs={finMs} habitual={habituales} />}
+        {hist && <Grafico filas={hist} finMs={finMs} habitual={habituales} ventaHabitual={ventaHabitual} />}
       </div>
 
       {hist && perfil !== undefined && <CuandoSeVende hist={hist} perfil={perfil ?? undefined} />}

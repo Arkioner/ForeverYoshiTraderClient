@@ -19,6 +19,26 @@ export const GLOSARIO = {
     texto: T('El precio "normal": la mitad de las unidades en venta cuestan menos y la otra mitad más. Se deja engañar menos que el mínimo.'),
     ejemplo: T('Mínimo 1 oro y mediana 3 oro: solo unas pocas unidades están baratas; la mayoría cuesta unos 3 oro.'),
   },
+  medianaOfertas: {
+    titulo: T('Mediana de ofertas'),
+    texto: T('El precio "normal" de lo que está puesto a la venta ahora: la mitad de las unidades en venta cuestan menos y la otra mitad más. Son ofertas, no ventas hechas.'),
+    ejemplo: T('Mínimo 1 oro y mediana de ofertas 3 oro: solo unas pocas unidades están baratas; la mayoría cuesta unos 3 oro.'),
+  },
+  ventaMin24h: {
+    titulo: T('Venta mínima (24 h)'),
+    texto: T('El precio más bajo al que se ha vendido alguna unidad en las últimas 24 horas. Sale de ventas reales, no de ofertas.'),
+    ejemplo: T('Si pone 4 oro, ayer a alguien se le vendió una unidad a 4 oro, aunque ahora haya ofertas más baratas o más caras.'),
+  },
+  ventaMediana24h: {
+    titulo: T('Venta mediana (24 h)'),
+    texto: T('El precio "normal" al que se ha vendido en las últimas 24 horas, de ventas reales. No hay precio de cada venta suelta: es la mediana (ponderada por unidades) de los precios medios de venta de cada hora.'),
+    ejemplo: T('Si pone 6 oro, la mitad de las unidades vendidas ayer se pagaron a 6 oro o menos.'),
+  },
+  ventaHabitual: {
+    titulo: T('Venta habitual'),
+    texto: T('El precio al que suele venderse: la misma mediana de ventas reales pero de los últimos 7 días (30 si en 7 se vendieron menos de 20 unidades).'),
+    ejemplo: T('Si la venta habitual es 6 oro y las ofertas están a 9 oro, lo normal es que se venda por menos de lo que se pide.'),
+  },
   enVenta: {
     titulo: T('En venta'),
     texto: T('Unidades que hay ahora mismo a la venta, y entre paréntesis en cuántas subastas están repartidas.'),

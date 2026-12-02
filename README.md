@@ -19,7 +19,7 @@ La web y el addon están en español e inglés.
 - **Mercado:** todos los objetos de las dos casas, con precio mínimo, p25, mediana, unidades en venta y ventas al día. En móvil se ve como tarjetas.
 - **Página de cada objeto:**
   - Veredicto en una frase, si está caro o barato y cuánto aguanta el mercado.
-  - Historial horario y diario.
+  - Historial horario y diario con gráfico de 30 días por casa: precio mínimo, mediana y habitual de las ofertas, y los precios a los que se ha vendido de verdad (venta mínima, precio de venta de cada hora y venta habitual). Chips para encender/apagar cada serie (se recuerda en el navegador). Cada casa muestra además venta mínima y mediana de 24 h y venta habitual (mediana ponderada por unidades de los precios medios de venta, 7 días o 30 si hay menos de 20 unidades; `src/preciosVenta.ts`).
   - Mejor hora y mejor día de la semana para vender, con el perfil acumulado, y en la misma tarjeta la hora más barata para comprar en cada casa.
   - Precio y oferta por hora del día (horario de Madrid): cuánto más barato o caro que la media del día está cada hora, la hora más barata para comprar (verde) y la más cara para vender (ámbar, solo entre horas con ventas suficientes), con el precio reciente en oro, una frase por casa y aviso si hay menos de 7 días de datos.
   - Avisos de competencia.
