@@ -116,7 +116,7 @@ La web y el addon están en español e inglés.
 
 ## Arrancar
 
-La web publicada habla con la base del Docker del PC (`http://localhost:8000`), así que se usa desde ese PC con el Docker en marcha (`local/LEEME.md`). El enlace de entrada llega al buzón local http://localhost:8025.
+Todo corre en el PC con Docker (`local/LEEME.md`): **`arrancar.bat`** hace `git pull` y levanta base, funciones y web; **`apagar.bat`** lo para sin borrar datos. La web se sirve en http://localhost:4173/ForeverYoshiTraderClient/ (ya no hay GitHub Pages) y el enlace de entrada llega al buzón local http://localhost:8025.
 
 ```
 npm ci

@@ -1,5 +1,5 @@
-// Desde el 2026-12-03 la base vive en el Docker del PC (local/, ver local/LEEME.md): la web publicada en GitHub Pages
-// habla con http://localhost:8000, así que solo funciona en el PC donde corre ese Docker.
+// Desde el 2026-12-03 la base vive en el Docker del PC (local/, ver local/LEEME.md) y la web la sirve ese mismo Docker
+// (servicio web, construido con VITE_SUPABASE_URL y VITE_SUPABASE_KEY). Por defecto, http://localhost:8000.
 // La clave es la ANON_KEY de esa instalación local (local/.env): es pública por diseño, como la publicable de Supabase.
 // Nunca pongas aquí la SERVICE_ROLE_KEY.
 // Para otra instalación, crea .env.local en la raíz con VITE_SUPABASE_URL y VITE_SUPABASE_KEY y arranca con npm run dev.
