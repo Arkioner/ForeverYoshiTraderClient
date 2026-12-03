@@ -1,0 +1,10 @@
+## Interface: 16001, 120105, 120100
+## Title: |cff33ff99Trader|r - Datos API
+## Notes: Subastas de la API de Blizzard recogidas por tu base local (Horda y Aguasnegras JcJ). Se actualiza con /reload; los archivos los baja la tarea programada de descargar.ps1.
+## Author: Arkioner
+## Version: 0.7.0
+
+113.lua
+116.lua
+Fusion.lua
+Ordenes.lua

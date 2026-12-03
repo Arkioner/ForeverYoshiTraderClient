@@ -1,1 +1,5 @@
 *.bat text eol=crlf
+*.ps1 text eol=crlf
+*.vbs text eol=crlf
+pc/*.toc text eol=crlf
+pc/config.ejemplo.txt text eol=crlf

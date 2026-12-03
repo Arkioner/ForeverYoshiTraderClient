@@ -110,6 +110,7 @@ La web y el addon están en español e inglés.
 - Recogida horaria de las subastas de Blizzard, con resumen cada 10 min y compactación diaria a los 3 días.
 - El bruto se archiva 30 días en Storage, y el PC lo descarga y lo guarda sin límite.
 - El script del PC sube lo que captura el addon y baja las órdenes y los precios para el juego.
+- Programa del PC en `pc/` (`descargar.ps1` 0.7.0, tarea programada, `config.ejemplo.txt`; se instala con `instalar_programa_pc.bat`): lee URL y claves del `local\.env` del Docker, sin nada escrito a mano. Ver `pc/LEEME.md`.
 - Perfil acumulado de precio y oferta relativos por hora del día (`fyt.perfil_precio`), que `fyt.compactar_dias` rellena cada día con los días que compacta y la web lee en `web_perfil`.
 - Mantenimiento: rellenar objetos cada hora y reindexado diario.
 - Base de datos local en tu PC con Docker (Supabase autoalojado, enlace mágico por Mailpit, copias de seguridad). **Se crea de cero** con `local/iniciar.ps1` + `local/crear_de_cero.ps1 -Email ...` (tablas, funciones, cron de recogida, secretos de Vault y usuario administrador, a partir de los `.sql` del repo; sin histórico); restaurar de la nube es opcional. La base se alimenta de la caché de fotos crudas de la nube y/o del archivo del PC (Edge Function `ingerir` cada 5 min, `fyt.procesar_foto`: se pone al día con lo que se perdió con el PC apagado, sin duplicar y en orden; `MODO_RECOGIDA=directo` vuelve a bajar de Blizzard). La web apunta a local con `VITE_SUPABASE_URL` / `VITE_SUPABASE_KEY` en `.env.local`. Ver `local/LEEME.md`.

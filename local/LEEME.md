@@ -154,21 +154,8 @@ administrador, ábrelo desde http://localhost:8025 y entras. Sin `.env.local` (o
 publicada en GitHub Pages sigue apuntando a la nube: para usar la local abre la web desde tu PC.
 
 ### El programa del PC (`descargar.ps1`)
-El script del programa del PC (el de la tarea programada, p. ej. el de `instalar-0.6.7`) tiene la dirección de la nube escrita en
-varios sitios (la bajada de `113.lua`/`116.lua`, `functions/v1/subir`, `functions/v1/archivo`, `rest/v1/rpc/ordenes_addon`) y la clave
-publicable en la cabecera `apikey`. Cambia todas las apariciones (haz antes una copia del archivo):
-
-```powershell
-$f = 'C:\ruta\a\descargar.ps1'
-Copy-Item $f "$f.nube"
-$t = [IO.File]::ReadAllText($f)
-$t = $t.Replace('https://epudjyptckzvhganqtsx.supabase.co', 'http://localhost:8000')
-$t = $t.Replace('sb_publishable_OFeBdQOOoQgK8MWM2Jeq3A_HWhKaneA', '<ANON_KEY de local\.env>')
-[IO.File]::WriteAllText($f, $t, (New-Object System.Text.UTF8Encoding($true)))
-```
-
-En el `config.txt` del programa: `CLAVE_SUBIDA=` debe valer lo mismo que `CLAVE_SUBIDA` de `local\.env` (se generó una nueva).
-`ORDENES_CLAVE` sigue valiendo si restauraste la nube (las claves personales vienen en `fyt.clave_addon`).
+Desde la versión 0.7.0 (carpeta `pc/` del repositorio) el programa lee la URL y las claves de este `local\.env` (`FYT_ENV` en su `config.txt`),
+así que no hay nada que editar a mano: ejecuta `instalar_programa_pc.bat` en la raíz del repo. Ver `pc/LEEME.md`.
 El addon dentro del juego no cambia nada.
 
 ## 6. Qué corre y de dónde sale

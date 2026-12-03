@@ -1,0 +1,19 @@
+# Copia este fichero como config.txt (en la misma carpeta) y rellena lo que uses. Una clave por linea, CLAVE=valor.
+# Nunca subas config.txt a Git: lleva claves.
+
+# Ruta al local\.env del Docker (de ahi salen la URL, ANON_KEY, CLAVE_SUBIDA y la cache). Si falta, se usa
+# C:\Users\IONER\Desktop\hermes\pi\ForeverYoshiTrader\local\.env
+FYT_ENV=
+
+# Tu nombre de usuario para las subidas del addon
+USUARIO=
+
+# Clave de tus ordenes (se genera en la web). Sin ella no se bajan ordenes.
+ORDENES_CLAVE=
+
+# Antiguo: la CLAVE_SUBIDA del .env del Docker manda sobre esta
+CLAVE_SUBIDA=
+
+# ARCHIVO=no desactiva el archivo local; ARCHIVO_CARPETA cambia donde se guarda
+ARCHIVO=
+ARCHIVO_CARPETA=
