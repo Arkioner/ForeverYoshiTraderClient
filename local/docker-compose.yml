@@ -362,8 +362,10 @@ services:
       - db-data:/var/lib/postgresql/data
       # clave de pgsodium (la usa Vault): debe conservarse entre reinicios
       - db-config:/etc/postgresql-custom
-      # SQL de apoyo (extensiones, buckets): lo ejecuta iniciar.ps1 con docker exec
+      # SQL de apoyo (extensiones, buckets, crear_de_cero): lo ejecutan iniciar.ps1 y crear_de_cero.ps1 con docker exec
       - ./esquema:/esquema:ro
+      # los .sql del esquema de la web (../supabase/*.sql) para crear_de_cero.sh
+      - ../supabase:/supabase:ro
     ports:
       # Para psql / DBeaver desde este PC. Usuario postgres, contraseña POSTGRES_PASSWORD
       - 127.0.0.1:${DB_PORT_HOST:-54322}:5432

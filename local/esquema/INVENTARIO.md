@@ -1,7 +1,8 @@
 # Inventario del esquema que hay en archivos
 
 Qué objetos de base de datos se crean en los `.sql` del repo y cuáles se usan sin que su SQL esté en ningún archivo (HUECOS).
-Esto decide si la base se puede reconstruir **sin** una copia de la nube. Resumen: **no del todo**. Las tablas de datos
+**Actualización (2026-12-03): la base ya se crea de cero con `crear_de_cero.ps1` / `crear_de_cero.sh` y se ha probado en Docker (sección 4).**
+Lo que sigue describe qué hacía falta y por qué. Esto decide si la base se puede reconstruir **sin** una copia de la nube. Resumen original: **no del todo**. Las tablas de datos
 `public.hora` y `public.dia`, la función `fyt.token()`, la tabla `fyt.cache`, el esquema `fyt`, las extensiones, los buckets,
 los secretos de Vault y casi todas las tareas de cron no están en ningún archivo (sección 2). Con copia de la nube todo eso
 viene en la copia; sin copia, `huecos_inferidos.sql` y `cron_inferido.sql` son una reconstrucción deducida y sin probar.
@@ -122,19 +123,21 @@ Ninguna.
 ### Datos semilla
 `insert into fyt.admin select id from auth.users order by created_at limit 1` (web_actividad.sql) y `select fyt.limpiar()` (limpieza.sql). Nada más.
 
-### Orden de ejecución si hubiera que reconstruir (sin copia de la nube)
-1. `esquema/00_extensiones_y_buckets.sql` (lo hace iniciar.ps1) y `esquema/huecos_inferidos.sql` (**deducido**; crea `fyt`, `fyt.cache`, `public.hora`, `public.dia`, `fyt.token()`).
-2. NUBE/capa2.sql, NUBE/obs_juego.sql.
-3. web_fase1.sql, web_fase2.sql, web_cerrar_anon.sql.
-4. web_buzon.sql, web_buzon_tipos.sql, web_buzon_cantidad.sql, web_existencias.sql (usa `buzon_oculto` y `buzon_filtrar_oculto` de web_buzon.sql).
-5. web_actividad.sql, web_subidas_cuenta.sql, web_mejoras.sql, web_fuentes.sql, web_nombre_en.sql, web_nota_item.sql, web_vendedor.sql, web_tandas.sql, web_recetas_sabidas.sql.
-6. web_lector.sql (después de todas las tablas de usuario), web_habilidad.sql (necesita `es_lector()`).
-7. semana_y_perfil.sql, perfil_precio.sql, web_historial_dia.sql (`create index concurrently`: no dentro de una transacción), objetos_del_juego.sql, ordenes_addon_lua.sql, fyt_aplicar_libros.sql.
-8. NUBE/capa4_lua.sql, fyt_lua_cuantiles.sql (la vigente de `fyt.lua`; `fyt_lua_faltan.sql` ya no hace falta).
-9. fyt_limpiar.sql (vigente), NUBE/limpieza.sql solo por su `cron.schedule` (o ejecutarlo antes que fyt_limpiar.sql), cron_mantenimiento.sql.
-10. Cambiar la URL de la nube dentro de `fyt.publicar_lua` (ver HUECOS, punto 9) y crear a mano los secretos de Vault.
+### Orden de ejecución (el de `crear_de_cero.sh`, **comprobado** contra una base real recién creada)
+Los `.sql` de `NUBE/` están copiados en `local/esquema/nube/` (el repo es autosuficiente). Cada archivo se aplica con `psql -v ON_ERROR_STOP=1`.
+1. `esquema/00_extensiones_y_buckets.sql`, `esquema/secretos_vault.sql` (secretos de Vault desde variables de entorno).
+2. `esquema/huecos_inferidos.sql` (**deducido**: `fyt`, `fyt.cache`, `public.hora`, `public.dia`, `fyt.token()`).
+3. `nube/capa2.sql`, `nube/obs_juego.sql`.
+4. `web_fase1.sql`, `web_fase2.sql`, `web_cerrar_anon.sql`.
+5. `web_buzon.sql`, `web_buzon_tipos.sql`, `web_buzon_cantidad.sql`, `web_existencias.sql`.
+6. `esquema/reaplicar_antes.sql` (solo al repetir: borra `web_actividad()`), `web_actividad.sql`, `web_subidas_cuenta.sql`, `web_mejoras.sql`, `web_fuentes.sql`, `web_nombre_en.sql`, `web_nota_item.sql`, `web_vendedor.sql`, `web_tandas.sql`, `web_recetas_sabidas.sql`.
+7. `web_lector.sql`, `web_habilidad.sql`.
+8. `semana_y_perfil.sql`, `perfil_precio.sql`, `web_historial_dia.sql`, `objetos_del_juego.sql`, `ordenes_addon_lua.sql`, `fyt_aplicar_libros.sql`.
+9. `nube/capa4_lua.sql` (con la URL local), `fyt_lua_cuantiles.sql`.
+10. `nube/limpieza.sql` y **después** `fyt_limpiar.sql` (si fuera al revés, `limpieza.sql` pisaría la versión nueva de `fyt.limpiar`), `cron_mantenimiento.sql`.
+11. `esquema/cron_inferido.sql` (cron de recogida, ahora activo), `esquema/crear_admin.sql` (usuario administrador).
 
-Sin ejecutar, no se ha comprobado que este orden sea el correcto contra una base real: es el que sale de las dependencias que se ven en el código.
+El orden deducido de antes (secciones 3 a 8) resultó correcto tal cual. Único cambio de orden: `limpieza.sql` antes que `fyt_limpiar.sql`.
 
 ## 2. HUECOS: objetos que el código usa y no se crean en ningún archivo
 
@@ -172,3 +175,23 @@ Ordenados por gravedad. "Evidencia" = dónde se usa.
 ## 3. Cómo leer esto para decidir
 - **Con copia de la nube** (el camino recomendado): `restaurar_de_la_nube.ps1` trae `hora`, `dia`, `fyt.cache`, `fyt.token()`, los cron y los secretos de Vault. Los HUECOS 1-7, 9 y 11 dejan de importar, salvo comprobar el 7 (secretos) y que `fyt.token()` encuentre las credenciales de Blizzard.
 - **Sin copia**: se puede levantar un sistema que funcione para el futuro (huecos_inferidos.sql + los 28 archivos + cron_inferido.sql + crear secretos de Blizzard en Vault), pero **sin histórico** (`hora`, `dia`, perfiles, buzón, órdenes, usuarios) y con `public.hora`, `public.dia` y `fyt.token()` como suposiciones sin verificar.
+
+## 4. Lo confirmado y lo que sigue siendo deducido (tras crear la base de cero en Docker)
+
+**Confirmado (probado en marcha, Postgres 17.6 de Supabase, GoTrue 2.199, PostgREST 14):**
+- Los 28 `supabase/*.sql` y los 4 de `nube/` se aplican sin error sobre base vacía, en el orden de arriba, y se pueden volver a aplicar (único conflicto: `web_actividad()` cambia su tipo de retorno; resuelto con `reaplicar_antes.sql`).
+- Todas las `.rpc(...)` y `.from(...)` de `src/` existen y responden con la sesión de un administrador; `anon` queda sin acceso a `resumen`, `hora` y a las RPC de administrador.
+- Las Edge Functions `subir` (con clave común y con clave personal: buzón, inventario) y `archivo` funcionan; `fyt.publicar_lua` sube `113.lua` al bucket `datos` por la pasarela local con la clave de Vault.
+- `public.hora`, `public.dia`, `fyt.activa` y `fyt.cache` **sirven para el código existente**: con un Blizzard simulado, `fyt.procesar` (3 fotos, ventas detectadas), `refrescar_resumen`, `fyt.lua`, `compactar_dias` (el `insert ... select` posicional de `public.dia` encaja en tipos y orden) y `web_historial` se ejecutan sin error. Esto confirma el *orden y los tipos* de columnas, no los nombres que no se usan en ningún SQL.
+- `web_invitar`/`crear_admin`: el insert a mano en `auth.users` + `auth.identities` funciona con esta versión de GoTrue y el enlace mágico canjea sesión.
+- Cambios necesarios que salieron al probar: GoTrue no puede autenticarse por SMTP sin cifrado (`unencrypted connection`) -> `SMTP_USER`/`SMTP_PASS` vacíos; el compose monta `../supabase` en `/supabase`.
+
+**Sigue siendo deducido (INFERIDO) y su riesgo:**
+| qué | riesgo |
+|---|---|
+| `fyt.token()` completa: URL `oauth.battle.net/token`, Basic con id:secreto, nombres de Vault `blizzard_client_id`/`blizzard_client_secret`, caché de `expires_in - 900` s | **Medio.** Es lo único que no se pudo probar (sin red hacia Blizzard ni credenciales). El formato estándar OAuth client-credentials de Blizzard es conocido, pero el primer arranque real puede mostrar un error distinto. Se ve en `select * from cron.job_run_details order by start_time desc` y `fyt.registro` |
+| Nombre de la columna 18 de `public.dia` (`venta_media`) y los **índices secundarios**, particiones y permisos finos de `public.hora`/`public.dia` | Bajo para los datos; **medio para el rendimiento**: sin los índices que hubiera en la nube, las consultas de `web_historial` sobre mucho histórico pueden ir más lentas. Solo la clave primaria está |
+| Nombres y horarios de los cron de recogida; `compactar_dias(3, 30)` (la función por defecto es 8 y 365) | Bajo. Cambia `cron_inferido.sql` y repite `crear_de_cero`. Con 30 días diarios se pierde histórico diario más antiguo que en la nube (era hasta 365) |
+| Rendimiento de `fyt.procesar` con una foto real (~170 000 subastas) y `work_mem` del contenedor | Medio: en la nube se ajustó a mano (comentarios en `capa2.sql`). `shared_buffers` se fija en `.env` (`PG_SHARED_BUFFERS`) |
+| Buckets `estado`/`datos` con valores por defecto (sin límite de tamaño ni tipos MIME) | Bajo |
+| `statement_timeout` de `authenticated` (la nube lo tenía en 8 s según un comentario) | Bajo: la imagen local trae el estándar de Supabase |

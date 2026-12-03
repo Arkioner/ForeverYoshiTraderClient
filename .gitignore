@@ -5,3 +5,9 @@ dist
 local/.env
 local/respaldo/
 local/volumes/snippets/
+
+# Solo para probar en entornos con proxy
+local/docker-compose.override.yml
+
+# Apunta la web a la base local (ver local/LEEME.md)
+.env.local

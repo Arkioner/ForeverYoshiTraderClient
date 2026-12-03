@@ -111,4 +111,5 @@ Write-Host "  Postgres (DBeaver/psql, usuario postgres):        localhost:$puert
 Write-Host ""
 Write-Host "  Estado de los contenedores:  docker compose ps"
 Write-Host "  Parar:                       .\parar.ps1"
-Write-Host "  Copia de la nube:            .\restaurar_de_la_nube.ps1   (solo con la base recién creada)"
+Write-Host "  Crear las tablas (primera vez):  .\crear_de_cero.ps1 -Email tu@correo   (camino normal, sin copia de la nube)"
+Write-Host "  Copia de la nube (opcional):     .\restaurar_de_la_nube.ps1   (solo con la base recién creada y sin crear_de_cero)"

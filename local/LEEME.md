@@ -6,6 +6,11 @@ Esto levanta en tu PC con Windows lo mismo que tenías en la nube de Supabase: b
 
 Solo funciona desde este PC (todo escucha en `127.0.0.1`). Con el PC apagado, o con Docker parado, no se recoge nada.
 
+**Camino principal: crear todo de cero** (la base de la nube se perdió y no hay copia). `iniciar.ps1` arranca la pila vacía y
+`crear_de_cero.ps1` crea las tablas, funciones, tareas de cron, secretos y tu usuario administrador a partir de los `.sql` del repositorio.
+Se empieza **sin histórico**: lo que había en la nube (`public.hora`, `public.dia`, perfiles, buzón, órdenes, usuarios) no se recupera;
+vuelve a acumularse desde la primera foto de Blizzard. Restaurar de la nube (sección 7) es solo una alternativa si algún día vuelve a responder.
+
 ## 1. Requisitos
 
 - Windows 10/11 con **Docker Desktop** (con el motor WSL 2, que es lo normal) abierto.
@@ -18,16 +23,47 @@ Solo funciona desde este PC (todo escucha en `127.0.0.1`). Con el PC apagado, o 
 - Opcional: arranque automático. En Docker Desktop, Settings > General > "Start Docker Desktop when you sign in".
   Los contenedores llevan `restart: unless-stopped`, así que vuelven solos al arrancar Docker.
 
-## 2. Pasos
+## 2. Pasos (de cero)
 
 Abre PowerShell en esta carpeta (`local\` del repositorio):
 
 ```powershell
-.\iniciar.ps1                 # crea .env con claves aleatorias, descarga las imágenes y arranca todo
-.\restaurar_de_la_nube.ps1    # solo cuando la nube vuelva a responder: copia los datos (ver sección 7)
+.\iniciar.ps1                              # crea .env con claves aleatorias, descarga las imágenes y arranca todo
+notepad .env                               # opcional ahora, necesario para recoger datos: BLIZZARD_CLIENT_ID y BLIZZARD_CLIENT_SECRET
+.\crear_de_cero.ps1 -Email tu@correo.com   # tablas, funciones, cron, secretos de Vault y el usuario administrador
 ```
 
+`crear_de_cero.ps1` (que ejecuta `esquema/crear_de_cero.sh` dentro del contenedor `fyt-db`) aplica 37 archivos en orden (lista en el propio
+script y en `esquema/INVENTARIO.md`) y al final enseña las tareas de cron creadas y comprueba que `fyt.token()` falla con un mensaje claro
+mientras no haya credenciales de Blizzard. **Es idempotente**: puedes repetirlo (p. ej. tras rellenar `.env` con las credenciales)
+sin perder datos. Si `public.hora` ya tiene datos que no creó él (una restauración de la nube) se niega; `-Forzar` lo aplica igualmente.
+
+Credenciales de Blizzard (las pides tú en https://develop.battle.net): `crear_de_cero` las copia de `.env` a Vault sin mostrarlas,
+con los nombres `blizzard_client_id` y `blizzard_client_secret`, que es lo que lee `fyt.token()`. Más secretos en Vault: `service_role`
+(la clave service_role local, que usa `fyt.publicar_lua`) y `clave_cron`. Para ponerlos a mano: Studio > SQL editor,
+`select vault.create_secret('<valor>', 'blizzard_client_id');` (o `vault.update_secret` si ya existe).
+
 `iniciar.ps1` se puede repetir sin miedo. `.\parar.ps1` para; `.\parar.ps1 -BorrarDatos` para y borra todo (pide escribir BORRAR).
+Sin PowerShell (Linux, macOS, Git Bash) hay equivalentes: `bash herramientas/generar_env.sh` crea el `.env`, y
+`docker exec -e SERVICE_ROLE_KEY -e ADMIN_EMAIL -e BLIZZARD_CLIENT_ID -e BLIZZARD_CLIENT_SECRET -e CLAVE_CRON fyt-db bash /esquema/crear_de_cero.sh`
+(con esas variables exportadas) hace lo mismo que `crear_de_cero.ps1`.
+
+### Qué se recoge y cuándo (cron)
+Tareas creadas (`select jobname, schedule from cron.job;`). Blizzard publica cada hora hacia el minuto :22; cada fuente se consulta cada 10 minutos
+con `If-Modified-Since` (si no hay foto nueva responde 304 y no cuesta nada), escalonadas 2 minutos para no solapar las consultas pesadas:
+
+| tarea | horario (minutos de cada hora) | qué hace |
+|---|---|---|
+| `fyt-procesar-113c`, `-113i`, `-116c`, `-116i` | :03 :05 :07 :09 y cada 10 min | `fyt.procesar(casa, tipo)`: baja la foto de Blizzard (`c` commodities, `i` subastas) y rellena `public.hora` y `fyt.activa` |
+| `fyt-resumen` | cada 10 min en punto | `fyt.refrescar_resumen()` (resumen para la web) |
+| `fyt-lua-113`, `fyt-lua-116` | :02 / :04 y cada 10 min | `fyt.publicar_lua(casa)`: sube `113.lua` / `116.lua` al bucket `datos` (solo si hay foto nueva) |
+| `fyt-libros` | :01 y cada 10 min | `fyt_aplicar_libros()` (red de seguridad; `subir` ya lo llama) |
+| `fyt-compactar` | 04:20 (hora del servidor, UTC) | `fyt.compactar_dias(3, 30)` |
+| `fyt-limpiar` / `fyt-reindex` | 04:40 / 04:50 | limpieza y reindexado |
+| `fyt-objetos` | :35 cada hora | fichas y nombres en inglés de objetos nuevos (necesita Blizzard) |
+
+Los horarios y `compactar_dias(3, 30)` son una propuesta deducida (ver `esquema/INVENTARIO.md`): se cambian en `esquema/cron_inferido.sql` y se repite `crear_de_cero`.
+La función Edge `recoger` (fotos crudas a Storage) no se programa en local: no hace falta, `fyt.procesar` baja directo.
 
 **Guarda una copia de `.env` fuera del repositorio** (contiene las contraseñas): sin él no se abre una base ya creada.
 Nunca se sube a Git (`.gitignore`). Nunca pongas la `SERVICE_ROLE_KEY` en la web ni en el programa del PC.
@@ -52,9 +88,12 @@ No hay correo real: GoTrue envía los correos a **Mailpit**, un buzón de prueba
 3. Te devuelve a la web ya con sesión.
 
 Detalles:
-- La web usa `shouldCreateUser: false`: el email **tiene que existir ya** en `auth.users`. Con la copia de la nube existen los de siempre.
-  En una instalación sin copia, crea la primera cuenta en Studio: Authentication > Users > Add user, marcando "Auto Confirm User".
-  La primera cuenta no es administradora automáticamente: añade su id a `fyt.admin` (`insert into fyt.admin values ('<uuid>')`).
+- La web usa `shouldCreateUser: false`: el email **tiene que existir ya** en `auth.users`. `crear_de_cero.ps1 -Email ...` crea ese usuario
+  (igual que `web_invitar`: `auth.users` + `auth.identities`, sin contraseña) y lo apunta en `fyt.admin`; desde la web, ese administrador invita
+  al resto en la pestaña Cuentas. Con la copia de la nube existen los de siempre.
+- Sin la web, para obtener una sesión (JWT) desde la línea de comandos: `bash herramientas/sesion_prueba.sh tu@correo.com` (pide el enlace,
+  lo lee en Mailpit, lo canjea e imprime el `access_token`).
+- GoTrue envía sin usuario ni contraseña SMTP (`SMTP_USER`/`SMTP_PASS` vacíos en `.env`): con ellos exigiría cifrado y Mailpit local no lo tiene.
 - `SITE_URL` y la lista de redirecciones admiten `http://localhost:5173/ForeverYoshiTraderClient/` (npm run dev),
   `http://localhost:4173/ForeverYoshiTraderClient/` (npm run preview) y `https://arkioner.github.io/ForeverYoshiTraderClient/`
   (con y sin `/**`). Se cambian en `.env` (`ADDITIONAL_REDIRECT_URLS`) y se aplican con `docker compose up -d`.
@@ -64,17 +103,19 @@ Detalles:
 
 ## 5. Apuntar la web y el programa del PC a local
 
-### La web (`src/config.ts`)
-Hoy tiene la URL y la clave publicable de la nube. Para local cambia las dos constantes:
+### La web contra local
+`src/config.ts` usa la nube por defecto, pero lee dos variables de Vite si existen. Crea en la raíz del repositorio (no en `local\`) un
+`.env.local` (está en `.gitignore`, no se sube):
 
-```ts
-export const SUPABASE_URL = 'http://localhost:8000';
-export const SUPABASE_KEY = '<el valor de ANON_KEY de local\.env>';   // es pública por diseño (es la "anon")
+```
+VITE_SUPABASE_URL=http://localhost:8000
+VITE_SUPABASE_KEY=<el valor de ANON_KEY de local\.env>
 ```
 
-y arranca con `npm run dev` (http://localhost:5173/ForeverYoshiTraderClient/) o `npm run build` + `npm run preview` (puerto 4173).
-Para no subir esto a GitHub por accidente: `git update-index --skip-worktree src/config.ts` (se deshace con `--no-skip-worktree`).
-La web publicada en GitHub Pages sigue apuntando a la nube: para usar la local abre la web desde tu PC.
+(la `ANON_KEY` es pública por diseño; **nunca** pongas ahí la `SERVICE_ROLE_KEY`). Después `npm run dev` y abre
+http://localhost:5173/ForeverYoshiTraderClient/ ; o `npm run build` + `npm run preview` (puerto 4173). Pide el enlace con el email del
+administrador, ábrelo desde http://localhost:8025 y entras. Sin `.env.local` (o borrándolo) la web vuelve a apuntar a la nube. La web
+publicada en GitHub Pages sigue apuntando a la nube: para usar la local abre la web desde tu PC.
 
 ### El programa del PC (`descargar.ps1`)
 El script del programa del PC (el de la tarea programada, p. ej. el de `instalar-0.6.7`) tiene la dirección de la nube escrita en
@@ -125,9 +166,10 @@ del runtime (oficial). Lo que lee cada una con `Deno.env.get` (valores en `.env`
 `FUNCTIONS_VERIFY_JWT=false` es obligatorio: el programa del PC llama a `subir` y `archivo` solo con la cabecera `x-clave`.
 Después de cambiar una función o `.env`: `docker compose up -d` (y `docker compose restart functions` si solo cambiaste el código).
 
-## 7. Restaurar la copia de la nube
+## 7. Restaurar la copia de la nube (opcional: alternativa a crear de cero)
 
-Cuando la nube vuelva a responder (hay que liberar disco o ampliarlo en el panel de Supabase, o pedir a soporte que la deje leer):
+Solo si la nube vuelve a responder y quieres traer el histórico. **No se combina con `crear_de_cero`**: usa la base recién creada
+que deja `iniciar.ps1`, sin ejecutar `crear_de_cero.ps1` (que se niega si ya hay datos). Cuando la nube vuelva a responder (hay que liberar disco o ampliarlo en el panel de Supabase, o pedir a soporte que la deje leer):
 
 1. `.\iniciar.ps1` con la base **recién creada** (sin datos).
 2. En el panel de Supabase: Connect > **Session pooler** (puerto 5432). Copia el "connection string" y sustituye `[YOUR-PASSWORD]`
@@ -142,8 +184,8 @@ secretos de las Edge Functions, sesiones abiertas (vuelves a entrar con el enlac
 
 **Pasos manuales que quedan**
 - `BLIZZARD_CLIENT_ID` / `BLIZZARD_CLIENT_SECRET` en `.env` (para `recoger`). Para `fyt.token()` y el procesado dentro de Postgres, mira
-  si las credenciales vinieron en Vault: en Studio > SQL editor, `select name from vault.secrets;` (no se sabe qué nombres usa `fyt.token()`
-  porque su SQL no está en el repo; ver `esquema/INVENTARIO.md`). Si el cron falla con "faltan credenciales", créalas con `vault.create_secret(...)`.
+  si las credenciales vinieron en Vault: en Studio > SQL editor, `select name from vault.secrets;` (la `fyt.token()` real de la nube viene en
+  la copia y puede usar otros nombres que los `blizzard_client_*` de `crear_de_cero`). Si el cron falla con "faltan credenciales", créalas con `vault.create_secret(...)`.
 - Comprobar que los trabajos de cron corren: `select jobname, schedule from cron.job;` y `select * from cron.job_run_details order by start_time desc limit 20;`.
 - **Archivos de Storage** (opcional): `datos/113.lua` y `116.lua` los regenera `fyt.publicar_lua` solos. En `estado` están el estado de la
   recogida (se rehace solo) y el archivo `crudo/` de hasta 30 días, que el PC ya descarga a disco con `archivo`. Si quieres traerlo,
@@ -190,13 +232,24 @@ Programa la copia (Programador de tareas de Windows) a diario si quieres tener a
 | `iniciar.ps1`: "Docker no responde" | abre Docker Desktop y espera a "Engine running" |
 | un contenedor se reinicia | `docker compose logs <servicio>` (db, auth, storage, functions) |
 | error de contraseña de Postgres al arrancar tras borrar `.env` | la base ya creada usa las claves antiguas: restaura tu copia de `.env`, o `.\parar.ps1 -BorrarDatos` |
-| la web dice que el email no tiene acceso | no existe en `auth.users`: restaura la nube o crea el usuario en Studio |
+| la web dice que el email no tiene acceso | no existe en `auth.users`: `.\crear_de_cero.ps1 -Email ...` (o invítalo desde Cuentas) |
+| `fyt.token()`: "faltan los secretos de Vault blizzard_client_id / blizzard_client_secret" | rellena `BLIZZARD_*` en `.env` y repite `.\crear_de_cero.ps1 -Email ...` |
+| `crear_de_cero`: "public.hora ya tiene datos" | la base ya tiene datos de otra restauración; `-Forzar` solo si sabes lo que haces |
+| `docker compose up` en una red con proxy que cambia certificados: `functions` se reinicia con "UnknownIssuer" | el runtime no confía en la CA del proxy: monta la CA con un `docker-compose.override.yml` (ver el de prueba en `.gitignore`: `DENO_CERT` y `/etc/ssl/certs/ca-certificates.crt`) |
 | no llega el enlace | `docker compose logs auth` (error SMTP), y espera 5 s entre intentos |
 | 401 al llamar a `/rest/v1` | la web usa una `SUPABASE_KEY` que no es la `ANON_KEY` de este `.env` |
 | `recoger` o el cron no bajan datos | credenciales de Blizzard (sección 7) y `cron.job_run_details` |
 
-## 11. Qué se ha probado y qué no (preparación hecha sin Docker en marcha)
+## 11. Qué se ha probado y qué no
 
-Probado: `docker compose config` con un `.env` de prueba; sintaxis del script de restauración (`bash -n`); que las etiquetas de imagen existen
-en Docker Hub. **No probado**: arranque real, el enlace mágico con Mailpit, los scripts de PowerShell (sin PowerShell para validarlos),
-la restauración, ni las Edge Functions en el runtime local. La primera vez, ve paso a paso y mira `docker compose logs`.
+Probado en un Linux con Docker (no en Windows), de principio a fin sobre una base recién creada (`docker compose down -v` + `up` + `crear_de_cero`):
+- Arranque de los 9 servicios (todos sanos), `crear_de_cero.sh` completo sin errores (37 archivos), repetido una segunda vez sin errores (idempotente).
+- Cron: las 12 tareas existen; `fyt-lua-113` se ejecutó solo y subió `113.lua` al bucket público `datos` (la URL local de `fyt.publicar_lua` y la clave de Vault funcionan).
+- Enlace mágico completo con Mailpit (`herramientas/sesion_prueba.sh`) y también desde la web con Playwright; la pantalla de inicio carga sin errores de consola ni respuestas 4xx.
+- `herramientas/prueba_de_humo.sh`: 15 RPC de la web, 11 tablas, permisos de `anon`, Edge Functions `subir` y `archivo`, Storage: todo OK.
+- Con un servidor Blizzard simulado (solo en la prueba, no está en el repo): `fyt.procesar` con 3 fotos seguidas, `refrescar_resumen`, `publicar_lua`,
+  `compactar_dias` y `fyt.lua` funcionan sobre las tablas `public.hora`/`public.dia` deducidas.
+
+**No probado**: los scripts de PowerShell (`iniciar.ps1`, `crear_de_cero.ps1`, etc.: no hay PowerShell aquí; se escribieron para 5.1 y se revisó que no usen sintaxis nueva);
+Docker Desktop en Windows (rutas montadas, finales de línea: `.gitattributes` fuerza LF en `.sh`/`.sql`); la recogida real de Blizzard (`fyt.token()` con credenciales y el
+formato exacto de su respuesta); el rendimiento con una foto real de ~170 000 subastas; la restauración de la nube. La primera vez, mira `docker compose logs`.
