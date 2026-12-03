@@ -127,3 +127,4 @@ npm run preview   # sirve dist/ en local
 
 Cada push a `main` ejecuta `.github/workflows/pages.yml`, que compila y publica `dist/` en GitHub Pages
 (en Settings > Pages, origen: GitHub Actions). La web solo usa la clave publicable de Supabase (`src/config.ts`).
+- Caché de Blizzard en Supabase (solo fotos crudas, recoger + archivo + cron): `nube/`, se rehace con `nube/montar_cache.sh`; el Docker del PC se alimenta de ella.
