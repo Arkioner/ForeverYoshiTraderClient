@@ -22,3 +22,7 @@ que se alimenta de esta caché con la función local `ingerir` (ver `local/LEEME
 ## Comprobar
 - Tareas: `select jobname, schedule from cron.job;`
 - Últimas llamadas: `select id, status_code, left(content, 200) from net._http_response order by id desc limit 8;`
+
+## Tamaño
+`FYT_CRUDO_DIAS=30`: el archivo real pesa unos 20 MB por día (4 fuentes), así que 30 días son unos 600 MB del GB gratis de
+Storage. Si crece el mercado, mira el tamaño del bucket `estado` en el panel (Storage) y baja los días antes de llegar al límite.

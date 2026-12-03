@@ -10,7 +10,7 @@
 #   CLAVE_SUBIDA            x-clave de archivo (la que pone el PC en CACHE_CLAVE). Si falta, NO se toca la que haya.
 #   BLIZZARD_CLIENT_ID / BLIZZARD_CLIENT_SECRET   si faltan, NO se tocan (se pueden pegar en el panel:
 #                           Edge Functions > Secrets).
-#   FYT_CRUDO_DIAS          días de fotos crudas que se guardan (por defecto 14; Storage gratis = 1 GB, ~25 MB/día).
+#   FYT_CRUDO_DIAS          días de fotos crudas que se guardan (por defecto 30: ~20 MB/día = ~600 MB de 1 GB gratis de Storage).
 set -euo pipefail
 : "${REF:?falta REF}"
 DIR=$(cd "$(dirname "$0")/.." && pwd)
@@ -27,11 +27,11 @@ done
 
 echo "== 2/3 Secretos"
 CLAVE_CRON=${CLAVE_CRON:-$(python3 -c "import secrets;print(secrets.token_urlsafe(32))")}
-export CLAVE_CRON REF FYT_CRUDO_DIAS=${FYT_CRUDO_DIAS:-14}
+export CLAVE_CRON REF FYT_CRUDO_DIAS=${FYT_CRUDO_DIAS:-30}
 python3 - "$API" <<'PY' > /tmp/secretos.json
 import json, os, sys
 s = [{"name": "CLAVE_CRON", "value": os.environ["CLAVE_CRON"]},
-     {"name": "FYT_CRUDO_DIAS", "value": os.environ.get("FYT_CRUDO_DIAS") or "14"}]
+     {"name": "FYT_CRUDO_DIAS", "value": os.environ.get("FYT_CRUDO_DIAS") or "30"}]
 for k in ("CLAVE_SUBIDA", "BLIZZARD_CLIENT_ID", "BLIZZARD_CLIENT_SECRET"):
     if os.environ.get(k): s.append({"name": k, "value": os.environ[k]})
 print(json.dumps(s))
