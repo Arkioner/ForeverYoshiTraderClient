@@ -133,7 +133,13 @@ Detalles:
 
 ## 5. Apuntar la web y el programa del PC a local
 
-### La web contra local
+### La web servida desde este PC (sin GitHub Pages)
+El compose trae el servicio `web` (`fyt-web`, `web/Dockerfile`): construye la web con `SUPABASE_PUBLIC_URL` y la `ANON_KEY` de `.env`
+y la sirve con nginx en **http://localhost:4173/ForeverYoshiTraderClient/** (puerto `WEB_PORT`, solo 127.0.0.1; esa URL ya está en
+`ADDITIONAL_REDIRECT_URLS` para el enlace mágico). Arranca con lo demás (`iniciar.ps1` / `docker compose up -d`). Tras cambiar el código
+de la web: `docker compose up -d --build web`. No hace falta Node.js en el PC.
+
+### La web contra local (desarrollo)
 `src/config.ts` usa la nube por defecto, pero lee dos variables de Vite si existen. Crea en la raíz del repositorio (no en `local\`) un
 `.env.local` (está en `.gitignore`, no se sube):
 
