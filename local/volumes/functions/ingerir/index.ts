@@ -185,7 +185,13 @@ async function ingerirFuente(sql: ReturnType<typeof postgres>, fuente: string, l
         }
         aplicarDelta(estado, c);
         if (c.n_total !== undefined && c.n_total !== estado.size) {
-          falla = anotar(`delta ${clave(e)}: tamaño ${estado.size} y debería ser ${c.n_total}`); estado = null; continue;
+          // Blizzard a veces repite un id de subasta en la misma foto: recoger lo guarda dos veces (n_total lo cuenta)
+          // pero el estado por id solo una. Una diferencia pequeña es eso y la foto vale; una grande es un eslabón roto.
+          const dif = Math.abs(c.n_total - estado.size);
+          if (dif > Math.max(20, c.n_total * 0.001)) {
+            falla = anotar(`delta ${clave(e)}: tamaño ${estado.size} y debería ser ${c.n_total}`); estado = null; continue;
+          }
+          anotar(`aviso: delta ${clave(e)} con ${dif} subastas de id repetido (tamaño ${estado.size}, n_total ${c.n_total}); se procesa`);
         }
         falla = null;
       }
