@@ -355,6 +355,7 @@ services:
   # protocolo que la función "archivo" (?lista=1 y ?f=). Solo escucha dentro de la red de Docker. Vacía = carpeta vacía del repo.
   archivo-pc:
     container_name: fyt-archivo-pc
+    init: true   # para que Python atienda la señal de parada (si no, tarda 10 s y sale con 137)
     image: python:3.12-alpine
     restart: unless-stopped
     mem_limit: 128m
