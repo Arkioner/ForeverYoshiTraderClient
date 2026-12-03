@@ -1,7 +1,8 @@
 # Datos (Supabase)
 
-Proyecto Supabase `ForeverYoshiTradePlugin` (ref `epudjyptckzvhganqtsx`, URL `https://epudjyptckzvhganqtsx.supabase.co`).
-La web usa solo la **clave publicable** (`src/config.ts`). Las tablas crudas (`hora`, `fyt.*`) no son legibles con ella.
+Desde el 2026-12-03 la base es un Supabase autoalojado en Docker en el PC (`local/`, API en `http://localhost:8000`).
+En la nube (proyecto `ForeverYoshiTradePlugin`, ref `vkgvqngpykezkryhvmrn`) solo queda la caché de fotos crudas de Blizzard (`nube/`).
+La web usa solo la **clave anon** de la instalación local (`src/config.ts`). Las tablas crudas (`hora`, `fyt.*`) no son legibles con ella.
 
 Casas de subastas (ruleset PvP): **113 Horda** (comisión 5 %) y **116 Aguasnegras / goblin** (comisión 15 %).
 Mover mercancía entre casas va por correo a un alt: 30 cobre por pila.

@@ -116,6 +116,8 @@ La web y el addon están en español e inglés.
 
 ## Arrancar
 
+La web publicada habla con la base del Docker del PC (`http://localhost:8000`), así que se usa desde ese PC con el Docker en marcha (`local/LEEME.md`). El enlace de entrada llega al buzón local http://localhost:8025.
+
 ```
 npm ci
 npm run dev       # desarrollo

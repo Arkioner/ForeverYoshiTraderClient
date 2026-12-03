@@ -1,9 +1,11 @@
-// Clave publicable de Supabase: es pública por diseño. Nunca pongas aquí la service key.
-// Para apuntar la web a la base local (Docker, ver local/LEEME.md) crea .env.local en la raíz con
-//   VITE_SUPABASE_URL=http://localhost:8000
-//   VITE_SUPABASE_KEY=<ANON_KEY de local/.env>
-// y arranca con npm run dev. Sin esas variables se usa la nube de siempre.
-const urlLocal = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const claveLocal = import.meta.env.VITE_SUPABASE_KEY as string | undefined;
-export const SUPABASE_URL = urlLocal || 'https://epudjyptckzvhganqtsx.supabase.co';
-export const SUPABASE_KEY = claveLocal || 'sb_publishable_OFeBdQOOoQgK8MWM2Jeq3A_HWhKaneA';
+// Desde el 2026-12-03 la base vive en el Docker del PC (local/, ver local/LEEME.md): la web publicada en GitHub Pages
+// habla con http://localhost:8000, así que solo funciona en el PC donde corre ese Docker.
+// La clave es la ANON_KEY de esa instalación local (local/.env): es pública por diseño, como la publicable de Supabase.
+// Nunca pongas aquí la SERVICE_ROLE_KEY.
+// Para otra instalación, crea .env.local en la raíz con VITE_SUPABASE_URL y VITE_SUPABASE_KEY y arranca con npm run dev.
+const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+const clave = import.meta.env.VITE_SUPABASE_KEY as string | undefined;
+export const SUPABASE_URL = url || 'http://localhost:8000';
+export const SUPABASE_KEY =
+  clave ||
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzk2MzExNTI2LCJleHAiOjIxMTE2NzE1MjZ9.p6zSIg6CdTW_rHIDMosLTIRrn1bI7Yl_5_nVkdFObds';
