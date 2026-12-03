@@ -59,11 +59,11 @@ en `.env` (sección "De dónde salen los datos"): en modo `cache` (por defecto) 
 | `fyt-resumen` | cada 10 min en punto | `fyt.refrescar_resumen()` (resumen para la web) |
 | `fyt-lua-113`, `fyt-lua-116` | :02 / :04 y cada 10 min | `fyt.publicar_lua(casa)`: sube `113.lua` / `116.lua` al bucket `datos` (solo si hay foto nueva) |
 | `fyt-libros` | :01 y cada 10 min | `fyt_aplicar_libros()` (red de seguridad; `subir` ya lo llama) |
-| `fyt-compactar` | 04:20 (hora del servidor, UTC) | `fyt.compactar_dias(3, 30)` |
+| `fyt-compactar` | 04:20 (hora del servidor, UTC) | `fyt.compactar_dias(14, 3650)` |
 | `fyt-limpiar` / `fyt-reindex` | 04:40 / 04:50 | limpieza y reindexado |
 | `fyt-objetos` | :35 cada hora | fichas y nombres en inglés de objetos nuevos (necesita Blizzard) |
 
-Los horarios y `compactar_dias(3, 30)` son una propuesta deducida (ver `esquema/INVENTARIO.md`): se cambian en `esquema/cron_inferido.sql` y se repite `crear_de_cero`.
+Los horarios y `compactar_dias(14, 3650)` (14 días por hora, 10 años por día) son una propuesta (ver `esquema/INVENTARIO.md`): se cambian en `esquema/cron_inferido.sql` y se repite `crear_de_cero`.
 La función Edge `recoger` (fotos crudas a Storage) no se programa en local: la que recoge es la de la nube (modo `cache`) o `fyt.procesar` (modo `directo`).
 
 ### De dónde salen los datos

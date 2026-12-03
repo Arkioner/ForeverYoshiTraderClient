@@ -47,9 +47,9 @@ select cron.schedule('fyt-lua-116', '4-59/10 * * * *', $$set statement_timeout='
 select cron.schedule('fyt-libros', '1-59/10 * * * *', $$set statement_timeout='120s'; select public.fyt_aplicar_libros()$$);
 
 -- Una vez al día (hora del servidor, UTC): compactar horas en días y acumular los perfiles.
--- INFERIDO: compactar_dias(3, 30) = dejar 3 días con detalle por hora y 30 por día. La nube pudo usar otros números
+-- compactar_dias(14, 3650) = 14 días con detalle por hora y 10 años por día. En local el disco no limita (la nube gratis usaba 3 y 30 por espacio)
 -- (el valor por defecto de la función es 8 y 365; cambiar aquí si se quiere conservar más detalle).
-select cron.schedule('fyt-compactar', '20 4 * * *', $$set statement_timeout='1800s'; select fyt.compactar_dias(3, 30)$$);
+select cron.schedule('fyt-compactar', '20 4 * * *', $$set statement_timeout='1800s'; select fyt.compactar_dias(14, 3650)$$);
 
 -- Ya creados por sus propios archivos (no se repiten aquí): fyt-limpiar (nube/limpieza.sql), fyt-objetos y fyt-reindex
 -- (../../supabase/cron_mantenimiento.sql).
