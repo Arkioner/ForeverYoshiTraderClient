@@ -1,2 +1,7 @@
 node_modules
 dist
+
+# Paquete local (Docker): secretos y copias
+local/.env
+local/respaldo/
+local/volumes/snippets/

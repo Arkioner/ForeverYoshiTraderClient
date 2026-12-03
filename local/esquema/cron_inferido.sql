@@ -1,0 +1,24 @@
+-- TAREAS PROGRAMADAS (pg_cron) QUE EL CÓDIGO DA POR EXISTENTES PERO CUYO cron.schedule NO ESTÁ EN NINGÚN ARCHIVO.
+--
+-- Solo para una instalación SIN copia de la nube. Si restauras la nube, restaurar_de_la_nube.ps1 ya vuelve a crear
+-- los trabajos reales (con su horario exacto) y esto no hay que ejecutarlo.
+--
+-- Qué SÍ está en el repo (y se crea con sus propios .sql): fyt-limpiar (limpieza.sql), fyt-objetos y fyt-reindex
+-- (cron_mantenimiento.sql).
+--
+-- Qué se sabe de los que faltan (por comentarios en el código): "se llama cada 10 minutos por fuente, escalonadas"
+-- (recoger/index.ts), "cron fyt-resumen" cada 10 min (web_fuentes.sql), compactación diaria a los 3 días (README).
+-- Todo lo que sigue es una PROPUESTA con horarios deducidos; se deja comentado a propósito.
+--
+-- select cron.schedule('fyt-procesar-113c', '2-59/10 * * * *', $$select fyt.procesar(113::smallint, 'c')$$);
+-- select cron.schedule('fyt-procesar-113i', '4-59/10 * * * *', $$select fyt.procesar(113::smallint, 'i')$$);
+-- select cron.schedule('fyt-procesar-116c', '6-59/10 * * * *', $$select fyt.procesar(116::smallint, 'c')$$);
+-- select cron.schedule('fyt-procesar-116i', '8-59/10 * * * *', $$select fyt.procesar(116::smallint, 'i')$$);
+-- select cron.schedule('fyt-resumen', '1-59/10 * * * *', $$select fyt.refrescar_resumen()$$);
+-- select cron.schedule('fyt-lua', '3-59/10 * * * *', $$select fyt.publicar_lua(113::smallint); select fyt.publicar_lua(116::smallint)$$);
+-- select cron.schedule('fyt-compactar', '20 4 * * *', $$select fyt.compactar_dias(3)$$);
+--
+-- Opcional, solo si quieres también el crudo en Storage (función recoger; necesita CLAVE_CRON y BLIZZARD_* en .env):
+-- select cron.schedule('fyt-recoger-113c', '5-59/10 * * * *', $$select net.http_post(
+--   url := 'http://api-gw:8000/functions/v1/recoger?fuente=113c',
+--   headers := jsonb_build_object('x-clave', (select decrypted_secret from vault.decrypted_secrets where name = 'clave_cron')))$$);

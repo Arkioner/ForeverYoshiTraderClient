@@ -112,6 +112,7 @@ La web y el addon están en español e inglés.
 - El script del PC sube lo que captura el addon y baja las órdenes y los precios para el juego.
 - Perfil acumulado de precio y oferta relativos por hora del día (`fyt.perfil_precio`), que `fyt.compactar_dias` rellena cada día con los días que compacta y la web lee en `web_perfil`.
 - Mantenimiento: rellenar objetos cada hora y reindexado diario.
+- Copia local de todo esto en tu PC con Docker (Supabase autoalojado, enlace mágico por Mailpit, restauración desde la nube y copias de seguridad): ver `local/LEEME.md`.
 
 ## Arrancar
 
