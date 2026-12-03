@@ -395,7 +395,11 @@ Deno.serve({ onError }, async (req: Request) => {
     )
   }
 
-  const memoryLimitMb = 256
+  // ingerir (local) procesa fotos de ~160.000 subastas: con los límites de CPU por defecto del runtime
+  // (~2 s) se cortaba con "CPU time hard limit reached". Solo ella recibe más CPU y memoria.
+  const pesada = service_name === 'ingerir'
+  const memoryLimitMb = pesada ? 1024 : 256
+  const cpuLimits = pesada ? { cpuTimeSoftLimitMs: 300_000, cpuTimeHardLimitMs: 360_000 } : {}
   // Keep the wall clock above the 150s request idle timeout configured in Compose.
   const workerTimeoutMs = 400_000
   const requestAbsentTimeoutMs = 60_000
@@ -424,6 +428,7 @@ Deno.serve({ onError }, async (req: Request) => {
         servicePath,
         memoryLimitMb,
         workerTimeoutMs,
+        ...cpuLimits,
         context: { supervisor: { requestAbsentTimeoutMs } },
         noModuleCache,
         importMapPath,
