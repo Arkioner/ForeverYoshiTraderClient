@@ -102,8 +102,8 @@ echo "== Modo de recogida: $MODO_RECOGIDA"
 if [ "$MODO_RECOGIDA" = cache ] && [ -z "$CLAVE_CRON" ]; then
   echo "   AVISO: falta CLAVE_CRON en .env: la tarea fyt-ingerir no podrá llamar a la función ingerir."
 fi
-echo "== fyt.token() sin credenciales de Blizzard debe fallar con un mensaje claro:"
-P -Atc "select fyt.token()" 2>&1 | sed 's/^/   /' | head -3
+echo "== fyt.token(): t = hay token de Blizzard; sin credenciales falla con un mensaje claro (nunca se muestra el token):"
+P -Atc "select length(fyt.token()) > 0" 2>&1 | sed 's/^/   /' | head -3
 if [ "$MODO_RECOGIDA" = cache ]; then
   echo "== Listo. Base creada sin datos: se llenará con la caché de la nube (CACHE_URL/CACHE_CLAVE) y/o el archivo del PC (ARCHIVO_CARPETA); LEEME.md."
 else
