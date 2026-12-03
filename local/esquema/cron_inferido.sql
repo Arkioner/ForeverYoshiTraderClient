@@ -5,18 +5,37 @@
 -- compactación diaria a los 3 días) y de que Blizzard publica cada hora hacia el minuto :22.
 -- Lo aplica crear_de_cero.sh (como postgres). Se puede repetir: cron.schedule con el mismo nombre sustituye la tarea.
 --
--- Cada 10 minutos se pregunta a Blizzard por cada fuente con If-Modified-Since: si no hay foto nueva responde 304 y
--- fyt.procesar sale en milisegundos, así que da igual cuándo publique exactamente. Las cuatro fuentes se escalonan
--- 2 minutos para que no corran a la vez las consultas pesadas (la Horda tarda varios minutos con foto nueva).
---
--- fyt.procesar baja de Blizzard directamente (extensión http) usando fyt.token(), que lee de Vault los secretos
--- 'blizzard_client_id' y 'blizzard_client_secret' (los carga crear_de_cero.sh desde BLIZZARD_CLIENT_ID/SECRET de .env).
+-- En modo directo, cada 10 minutos se pregunta a Blizzard por cada fuente con If-Modified-Since: si no hay foto nueva responde 304
+-- y fyt.procesar sale en milisegundos. fyt.procesar usa fyt.token(), que lee de Vault 'blizzard_client_id' y 'blizzard_client_secret'
+-- (los carga crear_de_cero.sh desde BLIZZARD_CLIENT_ID/SECRET de .env). En modo cache no hace falta Blizzard.
 
--- Recogida por fuente: c = commodities (toda la casa), i = subastas individuales de la casa
-select cron.schedule('fyt-procesar-113c', '3-59/10 * * * *', $$set statement_timeout='900s'; select fyt.procesar(113::smallint, 'c')$$);
-select cron.schedule('fyt-procesar-113i', '5-59/10 * * * *', $$set statement_timeout='900s'; select fyt.procesar(113::smallint, 'i')$$);
-select cron.schedule('fyt-procesar-116c', '7-59/10 * * * *', $$set statement_timeout='900s'; select fyt.procesar(116::smallint, 'c')$$);
-select cron.schedule('fyt-procesar-116i', '9-59/10 * * * *', $$set statement_timeout='900s'; select fyt.procesar(116::smallint, 'i')$$);
+-- Recogida, según MODO_RECOGIDA de .env (crear_de_cero.sh lo exporta; por defecto "cache"). Se crean las tareas de un modo y se
+-- quitan las del otro, así que cambiar de modo es cambiar la variable y repetir crear_de_cero.
+--   cache   fyt-ingerir cada 5 min: llama a la Edge Function "ingerir" (por pg_net, con la URL interna de la pasarela y la
+--           clave_cron de Vault), que lee las fotos crudas de la caché de la nube (CACHE_URL/CACHE_CLAVE) y/o del archivo del PC
+--           (ARCHIVO_CARPETA) y las procesa en orden con fyt.procesar_foto. Se pone al día con todo lo que se perdió.
+--   directo cuatro tareas fyt-procesar-*: cada 10 min por fuente, fyt.procesar baja la foto de Blizzard (c = commodities de toda
+--           la región de la casa, i = subastas de la casa), escalonadas 2 minutos para que no corran a la vez las consultas pesadas.
+\getenv modo MODO_RECOGIDA
+select coalesce(nullif(:'modo', ''), 'cache') = 'directo' as directo \gset
+select :'modo' not in ('', 'cache', 'directo') as modo_malo \gset
+\if :modo_malo
+  \echo 'ERROR: MODO_RECOGIDA debe ser cache o directo'
+  select 1/0;
+\endif
+\if :directo
+  select cron.unschedule(jobid) from cron.job where jobname = 'fyt-ingerir';
+  select cron.schedule('fyt-procesar-113c', '3-59/10 * * * *', $$set statement_timeout='900s'; select fyt.procesar(113::smallint, 'c')$$);
+  select cron.schedule('fyt-procesar-113i', '5-59/10 * * * *', $$set statement_timeout='900s'; select fyt.procesar(113::smallint, 'i')$$);
+  select cron.schedule('fyt-procesar-116c', '7-59/10 * * * *', $$set statement_timeout='900s'; select fyt.procesar(116::smallint, 'c')$$);
+  select cron.schedule('fyt-procesar-116i', '9-59/10 * * * *', $$set statement_timeout='900s'; select fyt.procesar(116::smallint, 'i')$$);
+\else
+  select cron.unschedule(jobid) from cron.job where jobname like 'fyt-procesar-%';
+  select cron.schedule('fyt-ingerir', '*/5 * * * *', $$select net.http_post(
+    url := 'http://api-gw:8000/functions/v1/ingerir',
+    headers := jsonb_build_object('x-clave', (select decrypted_secret from vault.decrypted_secrets where name = 'clave_cron')),
+    timeout_milliseconds := 900000)$$);
+\endif
 
 -- Resumen para la web (public.resumen, fyt.fuentes_web, precio_juego) y los .lua del addon: tras las cuatro fuentes.
 -- Las dos funciones comparan con la hora de la última foto y devuelven 'sin cambios' si no hay nada nuevo.
@@ -35,8 +54,8 @@ select cron.schedule('fyt-compactar', '20 4 * * *', $$set statement_timeout='180
 -- Ya creados por sus propios archivos (no se repiten aquí): fyt-limpiar (nube/limpieza.sql), fyt-objetos y fyt-reindex
 -- (../../supabase/cron_mantenimiento.sql).
 --
--- La función Edge "recoger" (baja las fotos crudas a Storage) NO se programa: en local no hace falta, porque
--- fyt.procesar baja directo de Blizzard. Para usarla igualmente (requiere BLIZZARD_* y CLAVE_CRON en .env):
+-- La función Edge "recoger" (baja las fotos crudas a Storage) NO se programa en local: la que recoge es la de la nube
+-- (modo cache) o fyt.procesar (modo directo). Para usarla igualmente (requiere BLIZZARD_* y CLAVE_CRON en .env):
 -- select cron.schedule('fyt-recoger-113c', '5-59/10 * * * *', $$select net.http_post(
 --   url := 'http://api-gw:8000/functions/v1/recoger?fuente=113c',
 --   headers := jsonb_build_object('x-clave', (select decrypted_secret from vault.decrypted_secrets where name = 'clave_cron')))$$);

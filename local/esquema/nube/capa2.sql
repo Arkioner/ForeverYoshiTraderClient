@@ -1,4 +1,8 @@
--- COPIA sin cambios de /mnt/project-files/forever-yoshi-trader/subastas-api/nube/sql/capa2.sql
+-- Copia de /mnt/project-files/forever-yoshi-trader/subastas-api/nube/sql/capa2.sql con UN cambio de estructura (la lógica es la misma):
+-- fyt.procesar se parte en fyt.procesar_foto (todo el ciclo de vida a partir de una foto ya en la mano; lo usa la
+-- Edge Function "ingerir" con las fotos de la caché o del archivo del PC) y fyt.procesar (envoltorio: baja de Blizzard y llama a procesar_foto).
+-- En procesar_foto la hora de la foto es p_t (Last-Modified), nunca now(): el único now() de la función original
+-- era el respaldo "coalesce(Last-Modified, now())", que queda en el envoltorio. clock_timestamp() solo mide tiempos (t0).
 -- Capa 2 en Postgres: Postgres descarga la foto de Blizzard, sigue cada subasta (fyt.activa)
 -- y escribe filas por objeto y hora en public.hora. Ver auction-lifecycle en la memoria del proyecto.
 
@@ -17,29 +21,26 @@ $$ select (array['0 min','30 min','2 hours','12 hours'])[b+1]::interval $$;
 create or replace function fyt.banda_hi(b smallint) returns interval language sql immutable as
 $$ select (array['30 min','2 hours','12 hours','24 hours'])[b+1]::interval $$;
 
-create or replace function fyt.procesar(p_casa smallint, p_tipo char(1)) returns jsonb
+-- Procesa UNA foto (formato Blizzard {"auctions":[...]}) de una fuente. p_t = hora de la foto (Last-Modified), p_lm = su texto.
+-- Idempotente y en orden: una foto con p_t igual o anterior a la última procesada de esa fuente se rechaza sin error.
+create or replace function fyt.procesar_foto(p_casa smallint, p_tipo char(1), p_datos jsonb, p_lm text, p_t timestamptz) returns jsonb
 language plpgsql security definer set search_path = public, extensions as $$
 declare
-  f fyt.fuente; r extensions.http_response; v_lm text; v_t timestamptz; v_comp boolean; v_horas real;
+  f fyt.fuente; v_lm text := p_lm; v_t timestamptz := p_t; v_comp boolean; v_horas real;
   tol numeric := case when p_tipo = 'c' then 0.98 else 0.90 end; info jsonb;
   t0 timestamptz := clock_timestamp(); pasos jsonb := '{}';
-  url text := 'https://eu.api.blizzard.com/data/wow/ruleset/1/auctions/' || p_casa ||
-              case when p_tipo = 'c' then '/commodities' else '' end || '?namespace=dynamic-forever-eu';
 begin
-  perform set_config('http.timeout_msec', '180000', true);
+  if p_t is null then raise exception 'procesar_foto: falta p_t'; end if;
+  -- una sola foto a la vez por fuente (dos llamadas solapadas de ingerir): la segunda se aparta sin error
+  if not pg_try_advisory_xact_lock(hashtextextended('fyt.foto:' || p_casa || p_tipo, 0)) then
+    return jsonb_build_object('nuevo', false, 'motivo', 'ocupada');
+  end if;
   -- el work_mem por defecto (2 MB) hace que los cruces de 170k subastas vayan a disco
   perform set_config('work_mem', '48MB', true);
   select * into f from fyt.fuente where casa = p_casa and tipo = p_tipo;
-  select * into r from extensions.http(('GET', url,
-      array[extensions.http_header('Authorization', 'Bearer ' || fyt.token())]
-      || case when f.lm is not null then array[extensions.http_header('If-Modified-Since', f.lm)] else array[]::extensions.http_header[] end,
-      null, null)::extensions.http_request);
-  if r.status = 304 then return jsonb_build_object('nuevo', false); end if;
-  if r.status = 401 then delete from fyt.cache where clave = 'token'; end if;
-  if r.status <> 200 then raise exception 'blizzard %', r.status; end if;
-  select value into v_lm from unnest(r.headers) where field ilike 'last-modified';
-  v_t := coalesce(v_lm::timestamptz, now());
-  if f.t is not null and v_t <= f.t then return jsonb_build_object('nuevo', false); end if;
+  if f.t is not null and v_t <= f.t then
+    return jsonb_build_object('nuevo', false, 'motivo', 'foto_repetida_o_antigua', 'lm', p_lm, 't', v_t, 'ultima_t', f.t, 'ultima_lm', f.lm);
+  end if;
   v_horas := extract(epoch from (v_t - f.t)) / 3600;
   v_comp := f.t is not null and v_horas > 0 and v_horas <= 3;
 
@@ -52,7 +53,7 @@ begin
          (a->'item'->>'id') || case when p_tipo = 'i' and (a->'item' ? 'bonus_lists' or a->'item' ? 'modifiers')
            then '|' || coalesce((select string_agg(x, ',' order by x::int) from jsonb_array_elements_text(a->'item'->'bonus_lists') x), '')
                 || '|' || coalesce(a->'item'->>'modifiers', '') else '' end clave
-  from jsonb_array_elements((r.content::jsonb)->'auctions') a;
+  from jsonb_array_elements(p_datos->'auctions') a;
   create index on nueva (id);
   analyze nueva;
   pasos := pasos || jsonb_build_object('descarga', round(extract(epoch from clock_timestamp() - t0)::numeric, 1));
@@ -149,5 +150,28 @@ begin
     'subastas', (select count(*) from nueva), 'vendidas', (select coalesce(sum(vend),0) from mov), 'seg', pasos);
   insert into fyt.registro (casa, tipo, info) values (p_casa, p_tipo, info);
   return info;
+end $$;
+revoke all on function fyt.procesar_foto(smallint, char, jsonb, text, timestamptz) from public, anon, authenticated;
+
+-- Modo "directo": baja la foto de Blizzard y la procesa. Alternativa a la ingesta desde la caché (Edge Function "ingerir").
+create or replace function fyt.procesar(p_casa smallint, p_tipo char(1)) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
+declare
+  f fyt.fuente; r extensions.http_response; v_lm text; v_t timestamptz;
+  url text := 'https://eu.api.blizzard.com/data/wow/ruleset/1/auctions/' || p_casa ||
+              case when p_tipo = 'c' then '/commodities' else '' end || '?namespace=dynamic-forever-eu';
+begin
+  perform set_config('http.timeout_msec', '180000', true);
+  select * into f from fyt.fuente where casa = p_casa and tipo = p_tipo;
+  select * into r from extensions.http(('GET', url,
+      array[extensions.http_header('Authorization', 'Bearer ' || fyt.token())]
+      || case when f.lm is not null then array[extensions.http_header('If-Modified-Since', f.lm)] else array[]::extensions.http_header[] end,
+      null, null)::extensions.http_request);
+  if r.status = 304 then return jsonb_build_object('nuevo', false); end if;
+  if r.status = 401 then delete from fyt.cache where clave = 'token'; end if;
+  if r.status <> 200 then raise exception 'blizzard %', r.status; end if;
+  select value into v_lm from unnest(r.headers) where field ilike 'last-modified';
+  v_t := coalesce(v_lm::timestamptz, now());   -- sin Last-Modified: la hora de la descarga es la de la foto
+  return fyt.procesar_foto(p_casa, p_tipo, r.content::jsonb, v_lm, v_t);
 end $$;
 revoke all on function fyt.procesar(smallint, char) from public, anon, authenticated;

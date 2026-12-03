@@ -8,7 +8,7 @@ set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 email="${1:?uso: prueba_de_humo.sh <email del administrador>}"
 val() { grep "^$1=" .env | head -1 | cut -d= -f2-; }
-anon=$(val ANON_KEY); subida=$(val CLAVE_SUBIDA); pgw=$(val API_GW_HTTP_PORT); pgw=${pgw:-8000}
+anon=$(val ANON_KEY); subida=$(val CLAVE_SUBIDA); cron=$(val CLAVE_CRON); pgw=$(val API_GW_HTTP_PORT); pgw=${pgw:-8000}
 api="http://localhost:$pgw"
 tok=$(bash herramientas/sesion_prueba.sh "$email") || { echo "No se pudo obtener sesión"; exit 99; }
 
@@ -62,6 +62,8 @@ llamar POST /functions/v1/subir "$lua" "x-clave: $subida" "x-usuario: humo" "x-c
 llamar POST /functions/v1/subir "$lua" "x-clave: mala"; fila "edge subir clave mala (debe ser 401)" "401"
 llamar GET "/functions/v1/archivo?lista=1" "" "x-clave: $subida"; fila "edge archivo ?lista=1" "200"
 llamar GET "/functions/v1/archivo?lista=1" "" "x-clave: mala"; fila "edge archivo clave mala (401)" "401"
+llamar GET "/functions/v1/ingerir?seco=1" "" "x-clave: $cron"; fila "edge ingerir ?seco=1 (x-clave cron)" "200" 120
+llamar GET "/functions/v1/ingerir?seco=1" "" "x-clave: mala"; fila "edge ingerir clave mala (401)" "401"
 # fyt.publicar_lua es solo para el servidor: se lanza dentro del contenedor (el cron lo hace solo cada 10 minutos)
 docker exec fyt-db psql -X -q -At -U postgres -d postgres -c "select fyt.publicar_lua(113::smallint, true)" > /dev/null 2>&1
 curl -s -o /tmp/humo.lua -w '%{http_code}' "$api/storage/v1/object/public/datos/113.lua" > /tmp/humo.cod

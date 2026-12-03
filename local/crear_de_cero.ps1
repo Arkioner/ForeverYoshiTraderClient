@@ -61,6 +61,7 @@ $vars = @{
   'CLAVE_CRON'             = (Get-ValorEnv 'CLAVE_CRON')
   'BLIZZARD_CLIENT_ID'     = (Get-ValorEnv 'BLIZZARD_CLIENT_ID')
   'BLIZZARD_CLIENT_SECRET' = (Get-ValorEnv 'BLIZZARD_CLIENT_SECRET')
+  'MODO_RECOGIDA'          = (Get-ValorEnv 'MODO_RECOGIDA')
   'ADMIN_EMAIL'            = $Email
 }
 if (-not $vars['SERVICE_ROLE_KEY']) { Fallar "Falta SERVICE_ROLE_KEY en .env" }

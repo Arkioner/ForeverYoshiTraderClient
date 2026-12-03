@@ -2,7 +2,7 @@
 
 Esto levanta en tu PC con Windows lo mismo que tenías en la nube de Supabase: base de datos Postgres 17 con sus tareas
 (pg_cron), inicio de sesión con enlace mágico, API REST, Storage (buckets `estado` y `datos`) y las Edge Functions
-`recoger`, `subir` y `archivo`. Además trae Studio, un panel para mirar las tablas.
+`recoger`, `subir`, `archivo` e `ingerir`. Además trae Studio, un panel para mirar las tablas.
 
 Solo funciona desde este PC (todo escucha en `127.0.0.1`). Con el PC apagado, o con Docker parado, no se recoge nada.
 
@@ -33,7 +33,7 @@ notepad .env                               # opcional ahora, necesario para reco
 .\crear_de_cero.ps1 -Email tu@correo.com   # tablas, funciones, cron, secretos de Vault y el usuario administrador
 ```
 
-`crear_de_cero.ps1` (que ejecuta `esquema/crear_de_cero.sh` dentro del contenedor `fyt-db`) aplica 37 archivos en orden (lista en el propio
+`crear_de_cero.ps1` (que ejecuta `esquema/crear_de_cero.sh` dentro del contenedor `fyt-db`) aplica 38 archivos en orden (lista en el propio
 script y en `esquema/INVENTARIO.md`) y al final enseña las tareas de cron creadas y comprueba que `fyt.token()` falla con un mensaje claro
 mientras no haya credenciales de Blizzard. **Es idempotente**: puedes repetirlo (p. ej. tras rellenar `.env` con las credenciales)
 sin perder datos. Si `public.hora` ya tiene datos que no creó él (una restauración de la nube) se niega; `-Forzar` lo aplica igualmente.
@@ -49,12 +49,13 @@ Sin PowerShell (Linux, macOS, Git Bash) hay equivalentes: `bash herramientas/gen
 (con esas variables exportadas) hace lo mismo que `crear_de_cero.ps1`.
 
 ### Qué se recoge y cuándo (cron)
-Tareas creadas (`select jobname, schedule from cron.job;`). Blizzard publica cada hora hacia el minuto :22; cada fuente se consulta cada 10 minutos
-con `If-Modified-Since` (si no hay foto nueva responde 304 y no cuesta nada), escalonadas 2 minutos para no solapar las consultas pesadas:
+Tareas creadas (`select jobname, schedule from cron.job;`). Blizzard publica cada hora hacia el minuto :22. Qué tarea recoge depende de `MODO_RECOGIDA`
+en `.env` (sección "De dónde salen los datos"): en modo `cache` (por defecto) es `fyt-ingerir`; en modo `directo` son las cuatro `fyt-procesar-*`.
 
 | tarea | horario (minutos de cada hora) | qué hace |
 |---|---|---|
-| `fyt-procesar-113c`, `-113i`, `-116c`, `-116i` | :03 :05 :07 :09 y cada 10 min | `fyt.procesar(casa, tipo)`: baja la foto de Blizzard (`c` commodities, `i` subastas) y rellena `public.hora` y `fyt.activa` |
+| `fyt-ingerir` (modo `cache`) | cada 5 min | llama a la Edge Function `ingerir`, que procesa en orden las fotos nuevas de la caché de la nube y/o del archivo del PC con `fyt.procesar_foto` y rellena `public.hora` y `fyt.activa` |
+| `fyt-procesar-113c`, `-113i`, `-116c`, `-116i` (modo `directo`) | :03 :05 :07 :09 y cada 10 min | `fyt.procesar(casa, tipo)`: baja la foto de Blizzard (`c` commodities, `i` subastas; `If-Modified-Since`: sin foto nueva responde 304) y llama a `fyt.procesar_foto` |
 | `fyt-resumen` | cada 10 min en punto | `fyt.refrescar_resumen()` (resumen para la web) |
 | `fyt-lua-113`, `fyt-lua-116` | :02 / :04 y cada 10 min | `fyt.publicar_lua(casa)`: sube `113.lua` / `116.lua` al bucket `datos` (solo si hay foto nueva) |
 | `fyt-libros` | :01 y cada 10 min | `fyt_aplicar_libros()` (red de seguridad; `subir` ya lo llama) |
@@ -63,7 +64,36 @@ con `If-Modified-Since` (si no hay foto nueva responde 304 y no cuesta nada), es
 | `fyt-objetos` | :35 cada hora | fichas y nombres en inglés de objetos nuevos (necesita Blizzard) |
 
 Los horarios y `compactar_dias(3, 30)` son una propuesta deducida (ver `esquema/INVENTARIO.md`): se cambian en `esquema/cron_inferido.sql` y se repite `crear_de_cero`.
-La función Edge `recoger` (fotos crudas a Storage) no se programa en local: no hace falta, `fyt.procesar` baja directo.
+La función Edge `recoger` (fotos crudas a Storage) no se programa en local: la que recoge es la de la nube (modo `cache`) o `fyt.procesar` (modo `directo`).
+
+### De dónde salen los datos
+Toda foto, venga de donde venga, acaba en `fyt.procesar_foto(casa, tipo, foto, lm, t)` (el ciclo de vida de las subastas: `fyt.activa`, `public.hora`, ventas...),
+que usa `t` (el Last-Modified de la foto) como hora de la foto y **rechaza sin error** una foto igual o anterior a la última de esa fuente: procesar dos veces lo mismo no duplica nada.
+
+**1. Caché en la nube (modo `cache`, el normal).** La nube solo ejecuta la función `recoger` (cada 10 min por fuente: baja de Blizzard y guarda la foto cruda en el
+bucket privado `estado`) y la función `archivo` (lista y sirve esos ficheros). Con el PC apagado la nube sigue recogiendo; al volver, `fyt-ingerir` (cada 5 min) llama a
+la función local `ingerir`, que mira qué fotos hay posteriores a la última procesada de cada fuente, las baja en orden y las procesa. Se activa poniendo en `.env`
+`CACHE_URL` (la dirección de la función `archivo` de la nube, p. ej. `https://<proyecto>.supabase.co/functions/v1/archivo`) y `CACHE_CLAVE` (su `CLAVE_SUBIDA`). Vacías = desactivada.
+La nube guarda `FYT_CRUDO_DIAS` días (3): si el PC está parado más tiempo, lo que ya se borró de la nube se recupera del archivo del PC (punto 2).
+
+**2. Archivo del PC.** El programa del PC ya tiene descargadas copias de esos ficheros (`crudo\<fuente>\<día>\<HHMM>.(completa|delta).json.gz`). Pon en `.env`
+`ARCHIVO_CARPETA=X:/World of Warcraft/_forever_/ForeverYoshiTrader_Archivo` (la carpeta que contiene `crudo`, con barras normales) y `docker compose up -d`.
+Las Edge Functions no pueden leer el disco (corren en un sistema de ficheros virtual), así que la carpeta se monta de solo lectura en el servicio `archivo-pc`
+(`volumes/archivo_pc/servidor.py`, un servidor de 80 líneas con el mismo protocolo que `archivo`, solo accesible dentro de la red de Docker) y `ingerir` lo lee por HTTP.
+Con la variable vacía se monta una carpeta vacía del repositorio y no pasa nada. La caché y el archivo se unen por (fuente, día, HHMM) sin duplicar; si un fichero está
+en los dos se lee del PC.
+Para importar el archivo entero (muchos días) sin esperar a las tareas de 5 min: `.\ingerir_todo.ps1` (o `bash herramientas/ingerir_todo.sh`), que repite la llamada hasta que no queda nada.
+
+**Cómo se reconstruye cada foto.** Los ficheros son formato v2: una `completa` (la primera del día, columnas ordenadas por id) y `delta` cada hora (ids que desaparecen +
+registros nuevos o cambiados, con `base_lm` = la foto de la que parten). `ingerir` toma la última completa, aplica los deltas encadenados (comprueba `base_lm` y `n_total`)
+y vuelve al JSON de Blizzard (`{auctions:[{id,item:{id,...},quantity,buyout|unit_price,bid,time_left}]}`). Si falta un eslabón (un delta cuya base no es la foto anterior), se salta hasta la
+siguiente completa y queda anotado en `fyt.ingesta.ultimo_error` y en `fyt.registro`. Un fichero sin `v: 2` solo se admite si es una foto de Blizzard tal cual (`{auctions:[...]}`); otro formato se salta y se anota.
+Cada llamada procesa como mucho 3 fotos por fuente y unos 240 s (`?max=` y `?seg=` lo cambian; `?fuente=113i` limita a una; `?seco=1` solo enseña lo pendiente), y la siguiente continúa donde se quedó.
+Estado: `select * from fyt.ingesta;` (último lm, último fichero y de dónde vino, nº de fotos, errores) y `fyt.registro` (una fila por llamada con novedades).
+
+**3. Modo directo (sin caché).** Si no quieres depender de la nube: pon `MODO_RECOGIDA=directo` en `.env` (con `BLIZZARD_CLIENT_ID/SECRET` rellenos) y repite
+`.\crear_de_cero.ps1 -Email ...` (es idempotente): quita `fyt-ingerir` y crea las cuatro `fyt-procesar-*`, que bajan de Blizzard directamente como antes. Para volver,
+`MODO_RECOGIDA=cache` y repetir. Los dos modos escriben en las mismas tablas y se pueden alternar sin perder nada (una foto ya procesada se rechaza).
 
 **Guarda una copia de `.env` fuera del repositorio** (contiene las contraseñas): sin él no se abre una base ya creada.
 Nunca se sube a Git (`.gitignore`). Nunca pongas la `SERVICE_ROLE_KEY` en la web ni en el programa del PC.
@@ -145,7 +175,8 @@ Basado en el compose oficial de autoalojamiento de Supabase (`docker/` del repo 
 | auth | `supabase/gotrue:v2.199.0` | enlace mágico |
 | rest | `postgrest/postgrest:v14.18` | `/rest/v1` (RPC y tablas con RLS) |
 | storage | `supabase/storage-api:v1.98.7` | buckets `estado` (privado) y `datos` (público). Sin imgproxy |
-| functions | `supabase/edge-runtime:v1.79.2` | `recoger`, `subir`, `archivo` |
+| functions | `supabase/edge-runtime:v1.79.2` | `recoger`, `subir`, `archivo`, `ingerir` |
+| archivo-pc | `python:3.12-alpine` | sirve (solo lectura, solo dentro de la red de Docker) la carpeta `ARCHIVO_CARPETA` a `ingerir` |
 | api-gw | `envoyproxy/envoy:v1.39.6` | pasarela (el compose oficial ya no usa Kong por defecto; tiene el alias de red `kong`) |
 | meta, studio | `supabase/postgres-meta:v0.100.1`, `supabase/studio:2026.11.30-sha-2135b29` | panel para ver datos |
 | mailpit | `axllent/mailpit:v1.27.0` | buzón de correo de pruebas |
@@ -161,6 +192,7 @@ del runtime (oficial). Lo que lee cada una con `Deno.env.get` (valores en `.env`
 |---|---|
 | `subir` | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (las pone el compose), `CLAVE_SUBIDA` |
 | `archivo` | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `CLAVE_SUBIDA` |
+| `ingerir` | `SUPABASE_DB_URL`, `CLAVE_CRON` (cabecera `x-clave`), `CACHE_URL`, `CACHE_CLAVE`, `ARCHIVO_URL` (las pone el compose desde `.env`). Se conecta a Postgres directamente (`npm:postgres`) para poder alargar el `statement_timeout`; mientras trabaja manda espacios en blanco para que no caduque la conexión |
 | `recoger` | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `BLIZZARD_CLIENT_ID`, `BLIZZARD_CLIENT_SECRET`, `CLAVE_CRON`; opcionales `FYT_REGION` (eu), `FYT_RULESET` (1), `FYT_DIAS` (14), `FYT_CRUDO_DIAS` (3) |
 
 `FUNCTIONS_VERIFY_JWT=false` es obligatorio: el programa del PC llama a `subir` y `archivo` solo con la cabecera `x-clave`.
@@ -238,15 +270,19 @@ Programa la copia (Programador de tareas de Windows) a diario si quieres tener a
 | `docker compose up` en una red con proxy que cambia certificados: `functions` se reinicia con "UnknownIssuer" | el runtime no confía en la CA del proxy: monta la CA con un `docker-compose.override.yml` (ver el de prueba en `.gitignore`: `DENO_CERT` y `/etc/ssl/certs/ca-certificates.crt`) |
 | no llega el enlace | `docker compose logs auth` (error SMTP), y espera 5 s entre intentos |
 | 401 al llamar a `/rest/v1` | la web usa una `SUPABASE_KEY` que no es la `ANON_KEY` de este `.env` |
-| `recoger` o el cron no bajan datos | credenciales de Blizzard (sección 7) y `cron.job_run_details` |
+| `recoger` o el cron no bajan datos (modo `directo`) | credenciales de Blizzard (sección 7) y `cron.job_run_details` |
+| `fyt-ingerir` no procesa nada (modo `cache`) | `select * from fyt.ingesta;` (último error), `.\ingerir_todo.ps1`, `docker compose logs functions archivo-pc`; mira que `CACHE_URL`/`CACHE_CLAVE` o `ARCHIVO_CARPETA` estén rellenos y que `CLAVE_CRON` exista en Vault (`clave_cron`) |
+| cambias `index.ts` de una función y no se nota | `docker compose restart functions` (el runtime guarda el módulo en caché) |
 
 ## 11. Qué se ha probado y qué no
 
 Probado en un Linux con Docker (no en Windows), de principio a fin sobre una base recién creada (`docker compose down -v` + `up` + `crear_de_cero`):
-- Arranque de los 9 servicios (todos sanos), `crear_de_cero.sh` completo sin errores (37 archivos), repetido una segunda vez sin errores (idempotente).
+- Arranque de los 9 servicios (todos sanos), `crear_de_cero.sh` completo sin errores (38 archivos), repetido una segunda vez sin errores (idempotente).
 - Cron: las 12 tareas existen; `fyt-lua-113` se ejecutó solo y subió `113.lua` al bucket público `datos` (la URL local de `fyt.publicar_lua` y la clave de Vault funcionan).
 - Enlace mágico completo con Mailpit (`herramientas/sesion_prueba.sh`) y también desde la web con Playwright; la pantalla de inicio carga sin errores de consola ni respuestas 4xx.
 - `herramientas/prueba_de_humo.sh`: 15 RPC de la web, 11 tablas, permisos de `anon`, Edge Functions `subir` y `archivo`, Storage: todo OK.
+- Ingesta (`ingerir` + `fyt.procesar_foto`) con fotos sintéticas hechas con las funciones `crudo()`/`delta()` de `recoger`: caché y archivo mezclados, sin duplicar, reanudando entre llamadas,
+  un eslabón perdido, formatos antiguos, resultado idéntico a procesar las fotos Blizzard originales directamente, y una foto de 170 000 subastas (~6 s de SQL). Pasa también por la tarea de cron (pg_net).
 - Con un servidor Blizzard simulado (solo en la prueba, no está en el repo): `fyt.procesar` con 3 fotos seguidas, `refrescar_resumen`, `publicar_lua`,
   `compactar_dias` y `fyt.lua` funcionan sobre las tablas `public.hora`/`public.dia` deducidas.
 

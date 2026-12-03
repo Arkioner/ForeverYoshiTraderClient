@@ -112,7 +112,7 @@ La web y el addon están en español e inglés.
 - El script del PC sube lo que captura el addon y baja las órdenes y los precios para el juego.
 - Perfil acumulado de precio y oferta relativos por hora del día (`fyt.perfil_precio`), que `fyt.compactar_dias` rellena cada día con los días que compacta y la web lee en `web_perfil`.
 - Mantenimiento: rellenar objetos cada hora y reindexado diario.
-- Base de datos local en tu PC con Docker (Supabase autoalojado, enlace mágico por Mailpit, copias de seguridad). **Se crea de cero** con `local/iniciar.ps1` + `local/crear_de_cero.ps1 -Email ...` (tablas, funciones, cron de recogida, secretos de Vault y usuario administrador, a partir de los `.sql` del repo; sin histórico); restaurar de la nube es opcional. La web apunta a local con `VITE_SUPABASE_URL` / `VITE_SUPABASE_KEY` en `.env.local`. Ver `local/LEEME.md`.
+- Base de datos local en tu PC con Docker (Supabase autoalojado, enlace mágico por Mailpit, copias de seguridad). **Se crea de cero** con `local/iniciar.ps1` + `local/crear_de_cero.ps1 -Email ...` (tablas, funciones, cron de recogida, secretos de Vault y usuario administrador, a partir de los `.sql` del repo; sin histórico); restaurar de la nube es opcional. La base se alimenta de la caché de fotos crudas de la nube y/o del archivo del PC (Edge Function `ingerir` cada 5 min, `fyt.procesar_foto`: se pone al día con lo que se perdió con el PC apagado, sin duplicar y en orden; `MODO_RECOGIDA=directo` vuelve a bajar de Blizzard). La web apunta a local con `VITE_SUPABASE_URL` / `VITE_SUPABASE_KEY` en `.env.local`. Ver `local/LEEME.md`.
 
 ## Arrancar
 

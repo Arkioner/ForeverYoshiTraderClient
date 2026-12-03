@@ -2,13 +2,14 @@
 # Crea TODO el esquema de ForeverYoshiTrader sobre la base local recién arrancada, sin copia de la nube.
 # Se ejecuta DENTRO del contenedor fyt-db (psql por el socket, sin contraseñas; ./esquema y ../supabase van montados en
 # /esquema y /supabase). Lo lanza ../crear_de_cero.ps1 (Windows) o:
-#     docker exec -e SERVICE_ROLE_KEY -e ADMIN_EMAIL -e BLIZZARD_CLIENT_ID -e BLIZZARD_CLIENT_SECRET -e CLAVE_CRON fyt-db bash /esquema/crear_de_cero.sh
+#     docker exec -e SERVICE_ROLE_KEY -e ADMIN_EMAIL -e BLIZZARD_CLIENT_ID -e BLIZZARD_CLIENT_SECRET -e CLAVE_CRON -e MODO_RECOGIDA fyt-db bash /esquema/crear_de_cero.sh
 #
 # Variables de entorno (llegan solo a este proceso; ninguna se imprime):
 #   SERVICE_ROLE_KEY         obligatoria: la clave service_role local (la de .env); va a Vault ('service_role')
 #   ADMIN_EMAIL              email del administrador de la web (enlace mágico). Si falta, no se crea usuario
 #   BLIZZARD_CLIENT_ID/SECRET  credenciales de Blizzard -> Vault ('blizzard_client_id', 'blizzard_client_secret'). Opcionales
 #   CLAVE_CRON               opcional -> Vault ('clave_cron')
+#   MODO_RECOGIDA            cache (por defecto: tarea fyt-ingerir, alimenta la base de la caché/archivo) o directo (fyt-procesar-*, baja de Blizzard)
 #   FORZAR=1                 aplicar aunque public.hora ya tenga filas sin haberlo creado este script (p. ej. tras restaurar la nube)
 #
 # Idempotente: todo es "create ... if not exists" / "create or replace" / upsert, el cron se reemplaza por nombre y
@@ -18,6 +19,8 @@ export PGOPTIONS='-c client_min_messages=warning'
 
 : "${SERVICE_ROLE_KEY:?falta SERVICE_ROLE_KEY (la clave service_role de .env)}"
 # psql \getenv no define la variable si no existe en el entorno: que existan siempre, aunque vacías
+export MODO_RECOGIDA="${MODO_RECOGIDA:-cache}"   # cache | directo: qué tareas de recogida crea cron_inferido.sql
+case "$MODO_RECOGIDA" in cache|directo) ;; *) echo "ERROR: MODO_RECOGIDA debe ser cache o directo (vale '$MODO_RECOGIDA')" >&2; exit 1;; esac
 export ADMIN_EMAIL="${ADMIN_EMAIL:-}" BLIZZARD_CLIENT_ID="${BLIZZARD_CLIENT_ID:-}" BLIZZARD_CLIENT_SECRET="${BLIZZARD_CLIENT_SECRET:-}" CLAVE_CRON="${CLAVE_CRON:-}"
 P() { psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres "$@"; }
 A() { psql -X -q -v ON_ERROR_STOP=1 -U supabase_admin -d postgres "$@"; }
@@ -29,7 +32,8 @@ ORDEN=(
   "A /esquema/00_extensiones_y_buckets.sql"       # extensiones http, pg_cron, pg_net, vault; buckets estado y datos
   "A /esquema/secretos_vault.sql"                 # service_role, blizzard_*, clave_cron (desde variables de entorno)
   "P /esquema/huecos_inferidos.sql"               # INFERIDO: esquema fyt, fyt.cache, public.hora, public.dia, fyt.token()
-  "P /esquema/nube/capa2.sql"                     # fyt.activa/fuente/registro, fyt.procesar
+  "P /esquema/nube/capa2.sql"                     # fyt.activa/fuente/registro, fyt.procesar_foto, fyt.procesar (envoltorio)
+  "P /esquema/ingesta.sql"                        # fyt.ingesta (estado de la función Edge "ingerir")
   "P /esquema/nube/obs_juego.sql"                 # obs_*, subidas, columnas visto/fin_antes de activa
   "P /supabase/web_fase1.sql"                     # public.objeto, public.resumen, web_estado, web_historial (1ª versión)
   "P /supabase/web_fase2.sql"                     # orden, fyt.clave_addon, ordenes_addon
@@ -61,7 +65,7 @@ ORDEN=(
   "P /esquema/nube/limpieza.sql"                  # fyt.limpiar (antigua) + cron fyt-limpiar; DEBE ir antes que fyt_limpiar.sql
   "P /supabase/fyt_limpiar.sql"                   # fyt.limpiar vigente (guarda 1 día de escaneos)
   "P /supabase/cron_mantenimiento.sql"            # cron fyt-objetos, fyt-reindex
-  "P /esquema/cron_inferido.sql"                  # INFERIDO: cron de recogida, resumen, lua, compactar, libros
+  "P /esquema/cron_inferido.sql"                  # INFERIDO: cron de recogida (según MODO_RECOGIDA), resumen, lua, compactar, libros
   "A /esquema/crear_admin.sql"                    # usuario administrador (ADMIN_EMAIL)
 )
 
@@ -94,6 +98,14 @@ A -qc "notify pgrst, 'reload schema'" > /dev/null
 echo
 echo "== Tareas de cron:"
 P -Atc "select '   ' || rpad(jobname, 20) || rpad(schedule, 16) || case when active then '' else '(INACTIVA)' end from cron.job order by jobname"
+echo "== Modo de recogida: $MODO_RECOGIDA"
+if [ "$MODO_RECOGIDA" = cache ] && [ -z "$CLAVE_CRON" ]; then
+  echo "   AVISO: falta CLAVE_CRON en .env: la tarea fyt-ingerir no podrá llamar a la función ingerir."
+fi
 echo "== fyt.token() sin credenciales de Blizzard debe fallar con un mensaje claro:"
 P -Atc "select fyt.token()" 2>&1 | sed 's/^/   /' | head -3
-echo "== Listo. Base creada sin datos: la recogida empieza en cuanto haya credenciales de Blizzard en Vault (LEEME.md)."
+if [ "$MODO_RECOGIDA" = cache ]; then
+  echo "== Listo. Base creada sin datos: se llenará con la caché de la nube (CACHE_URL/CACHE_CLAVE) y/o el archivo del PC (ARCHIVO_CARPETA); LEEME.md."
+else
+  echo "== Listo. Base creada sin datos: la recogida empieza en cuanto haya credenciales de Blizzard en Vault (LEEME.md)."
+fi

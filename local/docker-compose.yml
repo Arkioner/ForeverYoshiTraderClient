@@ -333,6 +333,11 @@ services:
       FYT_RULESET: ${FYT_RULESET:-1}
       FYT_DIAS: ${FYT_DIAS:-14}
       FYT_CRUDO_DIAS: ${FYT_CRUDO_DIAS:-3}
+      # Función "ingerir": caché en la nube (la función "archivo" de la nube). Vacías = desactivada
+      CACHE_URL: ${CACHE_URL:-}
+      CACHE_CLAVE: ${CACHE_CLAVE:-}
+      # Y archivo del PC: lo sirve el servicio archivo-pc (los workers de las Edge Functions no ven el disco)
+      ARCHIVO_URL: http://archivo-pc:8080
     command:
       [
         "start",
@@ -343,6 +348,23 @@ services:
         "--main-service",
         "/home/deno/functions/main"
       ]
+
+  # ---------------------------------------------------------------- Archivo del PC (solo lectura) para la función "ingerir"
+  # Las Edge Functions corren en un sistema de ficheros virtual y no pueden leer carpetas del PC, así que esta carpeta
+  # (ARCHIVO_CARPETA de .env: crudo/<fuente>/<día>/<HHMM>.completa|delta.json.gz) la sirve un servidor mínimo en Python con el mismo
+  # protocolo que la función "archivo" (?lista=1 y ?f=). Solo escucha dentro de la red de Docker. Vacía = carpeta vacía del repo.
+  archivo-pc:
+    container_name: fyt-archivo-pc
+    image: python:3.12-alpine
+    restart: unless-stopped
+    mem_limit: 128m
+    command: ["python", "-u", "/srv/servidor.py", "/archivo"]
+    volumes:
+      - ./volumes/archivo_pc/servidor.py:/srv/servidor.py:ro
+      - type: bind
+        source: ${ARCHIVO_CARPETA:-./volumes/archivo_vacio}
+        target: /archivo
+        read_only: true
 
   # ---------------------------------------------------------------- Base de datos (Postgres 17, imagen de Supabase)
   db:
