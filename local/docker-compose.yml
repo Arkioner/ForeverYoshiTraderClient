@@ -366,6 +366,26 @@ services:
         target: /archivo
         read_only: true
 
+  # ---------------------------------------------------------------- Web (sustituye a GitHub Pages): http://localhost:4173/ForeverYoshiTraderClient/
+  # Se construye con la URL de la pasarela local y la ANON_KEY de .env. Tras cambiar la web: docker compose up -d --build web
+  web:
+    container_name: fyt-web
+    build:
+      context: ..
+      dockerfile: local/web/Dockerfile
+      args:
+        VITE_SUPABASE_URL: ${SUPABASE_PUBLIC_URL:-http://localhost:8000}
+        VITE_SUPABASE_KEY: ${ANON_KEY}
+    restart: unless-stopped
+    mem_limit: 64m
+    ports:
+      - 127.0.0.1:${WEB_PORT:-4173}:80
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/ForeverYoshiTraderClient/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
   # ---------------------------------------------------------------- Base de datos (Postgres 17, imagen de Supabase)
   db:
     container_name: fyt-db
