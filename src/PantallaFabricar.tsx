@@ -65,7 +65,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
   const recetasProf = RECETAS_PROFESION[profesion].recetas;
   const [habilidadFilas, setHabilidadFilas] = useState<Habilidad[]>([]);
   // Personaje elegido por profesión (solo cuál mirar; el nivel y las recetas salen del juego).
-  const [pjs, setPjs] = useState<Record<Profesion, string>>(() => ({ alquimia: leerLS('fyt.fab.pj.alquimia', ''), peleteria: leerLS('fyt.fab.pj.peleteria', ''), cocina: leerLS('fyt.fab.pj.cocina', '') }));
+  const [pjs, setPjs] = useState<Record<Profesion, string>>(() => ({ alquimia: leerLS('fyt.fab.pj.alquimia', ''), peleteria: leerLS('fyt.fab.pj.peleteria', ''), cocina: leerLS('fyt.fab.pj.cocina', ''), primeros_auxilios: leerLS('fyt.fab.pj.primeros_auxilios', '') }));
   const [vistaSel, setVistaSel] = useState<{ clave: string; v: 'subir' | 'beneficio' } | null>(null);
   const [presupuesto, setPresupuesto] = useState(prefs.presupuesto);
   const [soloFiable, setSoloFiable] = useState(true);
