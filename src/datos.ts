@@ -220,7 +220,7 @@ export function cargarRecetasSabidas(uid: string, forzar = false): Promise<Recet
   return promesa;
 }
 
-/** Nivel de una profesión de un personaje (tabla `habilidad`, la rellena el addon). `linea`: 171 alquimia, 165 peletería, 185 cocina. */
+/** Nivel de una profesión de un personaje (tabla `habilidad`, la rellena el addon). `linea`: 171 alquimia, 165 peletería, 185 cocina, 129 primeros auxilios. */
 export interface Habilidad {
   pj: string;
   linea: number;
