@@ -7,6 +7,7 @@ import { CASAS, CASA_IDS, type CasaId, type Objeto, type Resumen } from './tipos
 import rawRecetas from './recetas/alquimia.json';
 import rawPeleteria from './recetas/peleteria.json';
 import rawCocina from './recetas/cocina.json';
+import rawPrimerosAuxilios from './recetas/primeros_auxilios.json';
 import { tr } from './i18n';
 
 export const FRACCION_VENTAS = 0.25; // parte de las ventas diarias que intentamos llevarnos
@@ -37,18 +38,22 @@ export interface DatosRecetas {
 export const RECETAS_ALQUIMIA = rawRecetas as unknown as DatosRecetas;
 export const RECETAS_PELETERIA = rawPeleteria as unknown as DatosRecetas;
 export const RECETAS_COCINA = rawCocina as unknown as DatosRecetas;
+export const RECETAS_PRIMEROS_AUXILIOS = rawPrimerosAuxilios as unknown as DatosRecetas;
 
-export type Profesion = 'alquimia' | 'peleteria' | 'cocina';
-export const PROFESIONES: Profesion[] = ['alquimia', 'peleteria', 'cocina'];
+export type Profesion = 'alquimia' | 'peleteria' | 'cocina' | 'primeros_auxilios';
+export const PROFESIONES: Profesion[] = ['alquimia', 'peleteria', 'cocina', 'primeros_auxilios'];
 /** Líneas de habilidad del juego (tabla `habilidad`). */
-export const LINEA_PROFESION: Record<Profesion, number> = { alquimia: 171, peleteria: 165, cocina: 185 };
-export const RECETAS_PROFESION: Record<Profesion, DatosRecetas> = { alquimia: RECETAS_ALQUIMIA, peleteria: RECETAS_PELETERIA, cocina: RECETAS_COCINA };
+export const LINEA_PROFESION: Record<Profesion, number> = { alquimia: 171, peleteria: 165, cocina: 185, primeros_auxilios: 129 };
+export const RECETAS_PROFESION: Record<Profesion, DatosRecetas> = { alquimia: RECETAS_ALQUIMIA, peleteria: RECETAS_PELETERIA, cocina: RECETAS_COCINA, primeros_auxilios: RECETAS_PRIMEROS_AUXILIOS };
 const HECHIZOS_PELETERIA = new Set(RECETAS_PELETERIA.recetas.map((r) => r.hechizo));
 const HECHIZOS_COCINA = new Set(RECETAS_COCINA.recetas.map((r) => r.hechizo));
-export const profesionDe = (r: Pick<Receta, 'hechizo'>): Profesion => (HECHIZOS_PELETERIA.has(r.hechizo) ? 'peleteria' : HECHIZOS_COCINA.has(r.hechizo) ? 'cocina' : 'alquimia');
-export const nombreProfesion = (p: Profesion) => (p === 'alquimia' ? tr('Alquimia') : p === 'cocina' ? tr('Cocina') : tr('Peletería'));
-/** Profesiones cuyo producto es equipo (pocas ventas al día): alquimia y cocina son consumibles apilables. */
-const ES_EQUIPO: Record<Profesion, boolean> = { alquimia: false, peleteria: true, cocina: false };
+const HECHIZOS_PRIMEROS_AUXILIOS = new Set(RECETAS_PRIMEROS_AUXILIOS.recetas.map((r) => r.hechizo));
+export const profesionDe = (r: Pick<Receta, 'hechizo'>): Profesion =>
+  HECHIZOS_PELETERIA.has(r.hechizo) ? 'peleteria' : HECHIZOS_COCINA.has(r.hechizo) ? 'cocina' : HECHIZOS_PRIMEROS_AUXILIOS.has(r.hechizo) ? 'primeros_auxilios' : 'alquimia';
+export const nombreProfesion = (p: Profesion) =>
+  p === 'alquimia' ? tr('Alquimia') : p === 'cocina' ? tr('Cocina') : p === 'primeros_auxilios' ? tr('Primeros auxilios') : tr('Peletería');
+/** Profesiones cuyo producto es equipo (pocas ventas al día): alquimia, cocina y primeros auxilios son consumibles apilables. */
+const ES_EQUIPO: Record<Profesion, boolean> = { alquimia: false, peleteria: true, cocina: false, primeros_auxilios: false };
 
 /** Lo mínimo que necesita el cálculo de los datos cargados (así se puede probar con datos falsos). */
 export interface Mercado {
@@ -133,7 +138,7 @@ export function costeMaterial(id: number, n: number, venta: CasaId | null, m: Me
 
 /**
  * `capMin1`: con pocas ventas al día (equipo, 1 a 3) se permite fabricar al menos 1 al día (capacidadVentaDia); sin
- * esto, el 25 % de menos de 4 ventas diarias da 0 unidades. Alquimia y cocina (consumibles) lo dejan desactivado.
+ * esto, el 25 % de menos de 4 ventas diarias da 0 unidades. Alquimia, cocina y primeros auxilios (consumibles) lo dejan desactivado.
  */
 export function calcularReceta(receta: Receta, m: Mercado, ahora: number, vendedor: Record<string, number> = RECETAS_ALQUIMIA.vendedor, capMin1 = false): ResultadoReceta {
   const faltan = receta.mats
@@ -490,7 +495,7 @@ export function construirOrdenes(filas: FilaPlan[], nombre: (id: number) => stri
 
 /** Precio de vendedor por id: el de las recetas más lo que el addon vio en un vendedor. */
 export function vendedorConfirmado(items: Iterable<{ item: number; precio: number }>): Record<string, number> {
-  const vendedor: Record<string, number> = { ...RECETAS_ALQUIMIA.vendedor, ...RECETAS_PELETERIA.vendedor, ...RECETAS_COCINA.vendedor };
+  const vendedor: Record<string, number> = { ...RECETAS_ALQUIMIA.vendedor, ...RECETAS_PELETERIA.vendedor, ...RECETAS_COCINA.vendedor, ...RECETAS_PRIMEROS_AUXILIOS.vendedor };
   for (const v of items) vendedor[String(v.item)] = v.precio;
   return vendedor;
 }

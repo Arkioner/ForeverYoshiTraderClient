@@ -1,0 +1,759 @@
+{
+ "recetas": [
+  {
+   "hechizo": 30021,
+   "skill": 0,
+   "producto": 23684,
+   "cantidad": 4,
+   "mats": [
+    [
+     23567,
+     1
+    ],
+    [
+     14047,
+     10
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 360,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Crystal Infused Bandage",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3275,
+   "skill": 1,
+   "producto": 1251,
+   "cantidad": 1,
+   "mats": [
+    [
+     2589,
+     1
+    ]
+   ],
+   "amarillo": 30,
+   "gris": 60,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Linen Bandage",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1244431,
+   "skill": 1,
+   "producto": 118,
+   "cantidad": 1,
+   "mats": [
+    [
+     3371,
+     1
+    ],
+    [
+     2678,
+     1
+    ],
+    [
+     2447,
+     1
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 95,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Minor Healing Potion",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1230117,
+   "skill": 20,
+   "producto": 279968,
+   "cantidad": 1,
+   "mats": [
+    [
+     1251,
+     3
+    ],
+    [
+     159,
+     1
+    ]
+   ],
+   "amarillo": 20,
+   "gris": 20,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "First Aid Kit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3276,
+   "skill": 40,
+   "producto": 2581,
+   "cantidad": 1,
+   "mats": [
+    [
+     2589,
+     2
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 100,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Linen Bandage",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1244432,
+   "skill": 55,
+   "producto": 858,
+   "cantidad": 1,
+   "mats": [
+    [
+     3371,
+     1
+    ],
+    [
+     2678,
+     2
+    ],
+    [
+     2450,
+     1
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 125,
+   "objetoReceta": false,
+   "costeInstructor": 150,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Lesser Healing Potion",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3277,
+   "skill": 80,
+   "producto": 3530,
+   "cantidad": 1,
+   "mats": [
+    [
+     2592,
+     1
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 150,
+   "objetoReceta": false,
+   "costeInstructor": 250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Wool Bandage",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7934,
+   "skill": 80,
+   "producto": 6452,
+   "cantidad": 3,
+   "mats": [
+    [
+     1475,
+     1
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 150,
+   "objetoReceta": false,
+   "costeInstructor": 250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Anti-Venom",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1259342,
+   "skill": 90,
+   "producto": 255716,
+   "cantidad": 3,
+   "mats": [
+    [
+     3174,
+     1
+    ],
+    [
+     2678,
+     1
+    ],
+    [
+     2723,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 160,
+   "objetoReceta": false,
+   "costeInstructor": 250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Simple Poultice",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1244433,
+   "skill": 110,
+   "producto": 929,
+   "cantidad": 1,
+   "mats": [
+    [
+     3372,
+     1
+    ],
+    [
+     2692,
+     1
+    ],
+    [
+     2453,
+     1
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 175,
+   "objetoReceta": false,
+   "costeInstructor": 800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Healing Potion",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3278,
+   "skill": 115,
+   "producto": 3531,
+   "cantidad": 1,
+   "mats": [
+    [
+     2592,
+     2
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 185,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Wool Bandage",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1259347,
+   "skill": 120,
+   "producto": 255720,
+   "cantidad": 1,
+   "mats": [
+    [
+     2592,
+     2
+    ],
+    [
+     2321,
+     2
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 190,
+   "objetoReceta": false,
+   "costeInstructor": 1200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Woolen Tourniquet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7935,
+   "skill": 130,
+   "producto": 6453,
+   "cantidad": 3,
+   "mats": [
+    [
+     1288,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 200,
+   "objetoReceta": 6454,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Strong Anti-Venom",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1259343,
+   "skill": 140,
+   "producto": 255717,
+   "cantidad": 3,
+   "mats": [
+    [
+     1468,
+     1
+    ],
+    [
+     3713,
+     1
+    ],
+    [
+     2686,
+     1
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 220,
+   "objetoReceta": 255724,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Clever Poultice",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1262996,
+   "skill": 140,
+   "producto": 279940,
+   "cantidad": 1,
+   "mats": [
+    [
+     6452,
+     1
+    ],
+    [
+     8544,
+     2
+    ],
+    [
+     4470,
+     2
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 140,
+   "objetoReceta": 273105,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Toxin Study",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7928,
+   "skill": 150,
+   "producto": 6450,
+   "cantidad": 1,
+   "mats": [
+    [
+     4306,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 210,
+   "objetoReceta": false,
+   "costeInstructor": 5000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Silk Bandage",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1244434,
+   "skill": 155,
+   "producto": 1710,
+   "cantidad": 1,
+   "mats": [
+    [
+     3372,
+     1
+    ],
+    [
+     2692,
+     3
+    ],
+    [
+     3357,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 215,
+   "objetoReceta": 255723,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Greater Healing Potion",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7929,
+   "skill": 180,
+   "producto": 6451,
+   "cantidad": 1,
+   "mats": [
+    [
+     4306,
+     2
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 240,
+   "objetoReceta": 16112,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Silk Bandage",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1259348,
+   "skill": 200,
+   "producto": 255721,
+   "cantidad": 1,
+   "mats": [
+    [
+     4304,
+     2
+    ],
+    [
+     4291,
+     2
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 280,
+   "objetoReceta": 255726,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Leather Tourniquet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 10840,
+   "skill": 210,
+   "producto": 8544,
+   "cantidad": 1,
+   "mats": [
+    [
+     4338,
+     1
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 270,
+   "objetoReceta": 16113,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mageweave Bandage",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1259344,
+   "skill": 210,
+   "producto": 255718,
+   "cantidad": 3,
+   "mats": [
+    [
+     7070,
+     1
+    ],
+    [
+     2692,
+     1
+    ],
+    [
+     2596,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 285,
+   "objetoReceta": 255727,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Superior Poultice",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1244435,
+   "skill": 215,
+   "producto": 3928,
+   "cantidad": 1,
+   "mats": [
+    [
+     8925,
+     1
+    ],
+    [
+     3713,
+     1
+    ],
+    [
+     8838,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 270,
+   "objetoReceta": 255725,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Superior Healing Potion",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1259341,
+   "skill": 215,
+   "producto": 255715,
+   "cantidad": 3,
+   "mats": [
+    [
+     255645,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 290,
+   "objetoReceta": 255728,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Potent Anti-Venom",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 10841,
+   "skill": 240,
+   "producto": 8545,
+   "cantidad": 1,
+   "mats": [
+    [
+     4338,
+     2
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 300,
+   "objetoReceta": false,
+   "costeInstructor": 100000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Mageweave Bandage",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18629,
+   "skill": 260,
+   "producto": 14529,
+   "cantidad": 1,
+   "mats": [
+    [
+     14047,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 320,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runecloth Bandage",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1259349,
+   "skill": 265,
+   "producto": 255722,
+   "cantidad": 1,
+   "mats": [
+    [
+     8170,
+     2
+    ],
+    [
+     14047,
+     2
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 340,
+   "objetoReceta": 255730,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Surgical Tourniquet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1244436,
+   "skill": 275,
+   "producto": 13446,
+   "cantidad": 1,
+   "mats": [
+    [
+     8925,
+     1
+    ],
+    [
+     3713,
+     3
+    ],
+    [
+     13464,
+     1
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 330,
+   "objetoReceta": 255729,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Major Healing Potion",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1259345,
+   "skill": 280,
+   "producto": 255719,
+   "cantidad": 3,
+   "mats": [
+    [
+     7080,
+     1
+    ],
+    [
+     2692,
+     1
+    ],
+    [
+     2594,
+     1
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 355,
+   "objetoReceta": 255731,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Powerful Poultice",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18630,
+   "skill": 290,
+   "producto": 14530,
+   "cantidad": 1,
+   "mats": [
+    [
+     14047,
+     2
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 350,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Runecloth Bandage",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23787,
+   "skill": 300,
+   "producto": 19440,
+   "cantidad": 3,
+   "mats": [
+    [
+     19441,
+     1
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 360,
+   "objetoReceta": 19442,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Powerful Anti-Venom",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1263001,
+   "skill": 300,
+   "producto": 279951,
+   "cantidad": 1,
+   "mats": [
+    [
+     4470,
+     2
+    ],
+    [
+     6453,
+     2
+    ],
+    [
+     14530,
+     5
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 300,
+   "objetoReceta": 273118,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Plague Doctor's Laboratory",
+   "transmutacion": false
+  }
+ ],
+ "vendedor": {
+  "159": 25,
+  "2321": 100,
+  "2596": 120,
+  "2678": 10,
+  "2692": 40,
+  "2723": 50,
+  "3371": 20,
+  "3372": 200,
+  "3713": 160,
+  "4291": 500,
+  "4470": 38,
+  "8343": 2000,
+  "8925": 2500
+ }
+}
