@@ -24,5 +24,5 @@ que se alimenta de esta caché con la función local `ingerir` (ver `local/LEEME
 - Últimas llamadas: `select id, status_code, left(content, 200) from net._http_response order by id desc limit 8;`
 
 ## Tamaño
-`FYT_CRUDO_DIAS=30`: el archivo real pesa unos 20 MB por día (4 fuentes), así que 30 días son unos 600 MB del GB gratis de
+`FYT_CRUDO_DIAS=15` (bajado de 30 el 2026-12-07): el archivo real pesa unos 26 MB por día (4 fuentes), así que 15 días son unos 400 MB del GB gratis de
 Storage. Si crece el mercado, mira el tamaño del bucket `estado` en el panel (Storage) y baja los días antes de llegar al límite.
