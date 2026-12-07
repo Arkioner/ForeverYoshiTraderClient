@@ -10,6 +10,7 @@ import { crearFijado, guardarFijado, leerFijado, progresoFijado, restaurarFilas,
 import PanelSalida from './PantallaSalida';
 import { elegirPersonaje, personajesDeLinea, resumirSabidas, sabidasDePj, tengoReceta, type Sabidas } from './sabidas';
 import PanelSubir from './PanelSubir';
+import { esServicio } from './servicios';
 import AvisoRango from './AvisoRango';
 import { stockAlquimia } from './salida';
 import { correoUnidad, nivelFiab, normalizar } from './calculos';
@@ -65,7 +66,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
   const recetasProf = RECETAS_PROFESION[profesion].recetas;
   const [habilidadFilas, setHabilidadFilas] = useState<Habilidad[]>([]);
   // Personaje elegido por profesión (solo cuál mirar; el nivel y las recetas salen del juego).
-  const [pjs, setPjs] = useState<Record<Profesion, string>>(() => ({ alquimia: leerLS('fyt.fab.pj.alquimia', ''), peleteria: leerLS('fyt.fab.pj.peleteria', ''), cocina: leerLS('fyt.fab.pj.cocina', ''), primeros_auxilios: leerLS('fyt.fab.pj.primeros_auxilios', '') }));
+  const [pjs, setPjs] = useState<Record<Profesion, string>>(() => Object.fromEntries(PROFESIONES.map((p) => [p, leerLS(`fyt.fab.pj.${p}`, '')])) as Record<Profesion, string>);
   const [vistaSel, setVistaSel] = useState<{ clave: string; v: 'subir' | 'beneficio' } | null>(null);
   const [presupuesto, setPresupuesto] = useState(prefs.presupuesto);
   const [soloFiable, setSoloFiable] = useState(true);
@@ -93,7 +94,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
   const idsLibro = useMemo(() => {
     const s = new Set<number>();
     for (const r of recetasProf) {
-      s.add(r.producto);
+      if (!esServicio(r.producto)) s.add(r.producto); // los servicios (encantamientos) no están en la subasta
       for (const [id] of r.mats) s.add(id);
     }
     return [...s];
@@ -612,14 +613,16 @@ export default function Fabricar({ activo }: { activo: boolean }) {
       </details>
 
       <details className="tarjeta" style={{ marginTop: 14 }}>
-        <summary>{tr('{n} recetas no recomendadas (sin datos o sin ventas)', { n: num(sinDatos.length) })}</summary>
+        <summary>{tr('{n} recetas no recomendadas (sin datos, sin ventas o servicios)', { n: num(sinDatos.length) })}</summary>
         <ul>
           {sinDatos.map((r) => (
             <li key={r.receta.hechizo}>
               {nombre(r.receta.producto)} ({tr('nivel {n}', { n: r.receta.skill })}):{' '}
               {r.motivo === 'sin-datos'
                 ? tr('falta precio de {lista}', { lista: r.faltan.map(nombre).join(', ') })
-                : tr('aún no hay ventas registradas, no se recomienda')}
+                : r.motivo === 'servicio'
+                  ? trx('servicio sin precio de mercado ni beneficio; materiales {coste}', { coste: <Precio v={Math.round(r.receta.mats.reduce((t, [id, n]) => t + n * (costeMaterial(id, n, null, mercado, vendedor)?.coste ?? 0), 0))} /> })
+                  : tr('aún no hay ventas registradas, no se recomienda')}
             </li>
           ))}
         </ul>
@@ -668,6 +671,7 @@ function costeAprender(r: Receta, datos: Datos): FilaAprender['coste'] {
 }
 
 export function EnlaceObjeto({ id, objeto }: { id: number; objeto?: Objeto }) {
+  if (esServicio(id)) return <NombreObjeto id={id} objeto={objeto} />; // sin página de objeto
   return <a href={`#objeto/${id}`} className="enlace-objeto"><NombreObjeto id={id} objeto={objeto} /></a>;
 }
 

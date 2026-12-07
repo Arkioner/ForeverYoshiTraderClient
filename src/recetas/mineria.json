@@ -1,0 +1,392 @@
+{
+ "recetas": [
+  {
+   "hechizo": 2657,
+   "skill": 1,
+   "producto": 2840,
+   "cantidad": 1,
+   "mats": [
+    [
+     2770,
+     1
+    ]
+   ],
+   "amarillo": 25,
+   "gris": 70,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smelt Copper",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1230161,
+   "skill": 20,
+   "producto": 279960,
+   "cantidad": 1,
+   "mats": [
+    [
+     2835,
+     1
+    ],
+    [
+     2840,
+     1
+    ]
+   ],
+   "amarillo": 20,
+   "gris": 20,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Lodestone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2659,
+   "skill": 65,
+   "producto": 2841,
+   "cantidad": 2,
+   "mats": [
+    [
+     2840,
+     1
+    ],
+    [
+     3576,
+     1
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 115,
+   "objetoReceta": false,
+   "costeInstructor": 200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smelt Bronze",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3304,
+   "skill": 65,
+   "producto": 3576,
+   "cantidad": 1,
+   "mats": [
+    [
+     2771,
+     1
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 75,
+   "objetoReceta": false,
+   "costeInstructor": 50,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smelt Tin",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2658,
+   "skill": 75,
+   "producto": 2842,
+   "cantidad": 1,
+   "mats": [
+    [
+     2775,
+     1
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 125,
+   "objetoReceta": false,
+   "costeInstructor": 200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smelt Silver",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3307,
+   "skill": 125,
+   "producto": 3575,
+   "cantidad": 1,
+   "mats": [
+    [
+     2772,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 140,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smelt Iron",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1262975,
+   "skill": 140,
+   "producto": 279948,
+   "cantidad": 1,
+   "mats": [
+    [
+     2838,
+     2
+    ],
+    [
+     2772,
+     1
+    ],
+    [
+     2842,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 140,
+   "objetoReceta": 273097,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rock Garden",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3308,
+   "skill": 155,
+   "producto": 3577,
+   "cantidad": 1,
+   "mats": [
+    [
+     2776,
+     1
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 185,
+   "objetoReceta": false,
+   "costeInstructor": 2500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smelt Gold",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3569,
+   "skill": 165,
+   "producto": 3859,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     1
+    ],
+    [
+     3857,
+     1
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 165,
+   "objetoReceta": false,
+   "costeInstructor": 2500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smelt Steel",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 10097,
+   "skill": 175,
+   "producto": 3860,
+   "cantidad": 1,
+   "mats": [
+    [
+     3858,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 175,
+   "objetoReceta": false,
+   "costeInstructor": 5000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smelt Mithril",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 10098,
+   "skill": 230,
+   "producto": 6037,
+   "cantidad": 1,
+   "mats": [
+    [
+     7911,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 230,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smelt Truesilver",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 14891,
+   "skill": 230,
+   "producto": 11371,
+   "cantidad": 1,
+   "mats": [
+    [
+     11370,
+     8
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 230,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smelt Dark Iron",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16153,
+   "skill": 250,
+   "producto": 12359,
+   "cantidad": 1,
+   "mats": [
+    [
+     10620,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 250,
+   "objetoReceta": false,
+   "costeInstructor": 20000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smelt Thorium",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249637,
+   "skill": 275,
+   "producto": 249726,
+   "cantidad": 1,
+   "mats": [
+    [
+     249426,
+     2
+    ],
+    [
+     3857,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 275,
+   "objetoReceta": false,
+   "costeInstructor": 50000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smelt Azerothium",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1263071,
+   "skill": 300,
+   "producto": 279952,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     5
+    ],
+    [
+     12365,
+     2
+    ],
+    [
+     6037,
+     1
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 300,
+   "objetoReceta": 273122,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Molten Foundry",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306126,
+   "skill": 300,
+   "producto": 251291,
+   "cantidad": 1,
+   "mats": [
+    [
+     248815,
+     1
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 315,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smelt Heavy Thorium",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22967,
+   "skill": 310,
+   "producto": 17771,
+   "cantidad": 1,
+   "mats": [
+    [
+     18562,
+     1
+    ],
+    [
+     12360,
+     10
+    ],
+    [
+     17010,
+     1
+    ],
+    [
+     18567,
+     3
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 320,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smelt Elementium",
+   "transmutacion": false
+  }
+ ],
+ "vendedor": {
+  "3857": 500,
+  "18567": 150000
+ }
+}

@@ -1,6 +1,7 @@
 // Uso: node herramientas/recetas_profesion.mjs [<Seccion.lua> <salida.json> [--transmutaciones]]
 // Lee las recetas de una profesión del addon (Secciones/*.lua) y genera el JSON de src/recetas/.
-// Sin argumentos genera las cuatro: Alquimia.lua -> alquimia.json (con transmutaciones), Peleteria.lua -> peleteria.json, Cocina.lua -> cocina.json y PrimerosAuxilios.lua -> primeros_auxilios.json.
+// Sin argumentos genera las doce (herramientas/datos/<Seccion>.lua -> src/recetas/<clave>.json); solo Alquimia lleva transmutaciones.
+// Producto con id negativo = "servicio" (encantamiento sin objeto: producto = -hechizo); su nombre en inglés es el comentario de la línea.
 // El bloque `vendedor` es opcional (si no está, queda vacío).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -23,7 +24,7 @@ function generar(entrada, salida, transmutaciones) {
   const valor = (s) => (s === 'false' ? false : s === 'true' ? true : Number(s));
   const recetas = [];
   for (const l of bloque('recetas', true).split('\n')) {
-    const m = l.match(/^\[(\d+)\]=\{(\d+),(\d+),(\d+),\{([\d,]*)\},([^,]+),([^,]+),([^,]+),([^,]+),([^,]+),([^,}]+)\},?\s*(?:--\s*(.*))?$/);
+    const m = l.match(/^\[(\d+)\]=\{(\d+),(-?\d+),(\d+),\{([\d,]*)\},([^,]+),([^,]+),([^,]+),([^,]+),([^,]+),([^,}]+)\},?\s*(?:--\s*(.*))?$/);
     if (!m) continue;
     const n = m[5].split(',').filter(Boolean).map(Number);
     const mats = [];
@@ -48,10 +49,12 @@ function generar(entrada, salida, transmutaciones) {
 
 const args = process.argv.slice(2);
 if (args.length === 0) {
-  generar(resolve(aqui, 'datos/Alquimia.lua'), resolve(aqui, '../src/recetas/alquimia.json'), true);
-  generar(resolve(aqui, 'datos/Peleteria.lua'), resolve(aqui, '../src/recetas/peleteria.json'), false);
-  generar(resolve(aqui, 'datos/Cocina.lua'), resolve(aqui, '../src/recetas/cocina.json'), false);
-  generar(resolve(aqui, 'datos/PrimerosAuxilios.lua'), resolve(aqui, '../src/recetas/primeros_auxilios.json'), false);
+  const todas = [
+    ['Alquimia', 'alquimia'], ['Peleteria', 'peleteria'], ['Cocina', 'cocina'], ['PrimerosAuxilios', 'primeros_auxilios'],
+    ['Herreria', 'herreria'], ['Sastreria', 'sastreria'], ['Ingenieria', 'ingenieria'], ['Encantamiento', 'encantamiento'],
+    ['Mineria', 'mineria'], ['Herboristeria', 'herboristeria'], ['Desuello', 'desuello'], ['Pesca', 'pesca'],
+  ];
+  for (const [lua, clave] of todas) generar(resolve(aqui, `datos/${lua}.lua`), resolve(aqui, `../src/recetas/${clave}.json`), clave === 'alquimia');
 } else {
   const pos = args.filter((a) => !a.startsWith('--'));
   if (pos.length < 2) throw new Error('Uso: recetas_profesion.mjs <Seccion.lua> <salida.json> [--transmutaciones]');

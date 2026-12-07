@@ -1,0 +1,88 @@
+{
+ "recetas": [
+  {
+   "hechizo": 1229517,
+   "skill": 20,
+   "producto": 279979,
+   "cantidad": 1,
+   "mats": [
+    [
+     2318,
+     3
+    ],
+    [
+     4470,
+     2
+    ]
+   ],
+   "amarillo": 20,
+   "gris": 20,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Camp Chair",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1262985,
+   "skill": 140,
+   "producto": 279969,
+   "cantidad": 1,
+   "mats": [
+    [
+     2319,
+     3
+    ],
+    [
+     5784,
+     2
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 140,
+   "objetoReceta": 273098,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Field Guide",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1262982,
+   "skill": 300,
+   "producto": 279938,
+   "cantidad": 1,
+   "mats": [
+    [
+     4470,
+     2
+    ],
+    [
+     4234,
+     4
+    ],
+    [
+     3575,
+     1
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 300,
+   "objetoReceta": 273109,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Trapper's Workbench",
+   "transmutacion": false
+  }
+ ],
+ "vendedor": {
+  "2321": 100,
+  "4470": 38
+ }
+}
