@@ -44,7 +44,8 @@ export function candidatasSubida(
     }
     let netoU = 0;
     let cap = 0;
-    for (const V of CASA_IDS) {
+    // Servicios (encantamientos): sin objeto no hay subasta ni vendedor, recuperan 0.
+    for (const V of r.producto < 0 ? [] : CASA_IDS) {
       const prod = m.porCasa.get(V)?.get(r.producto);
       if (!prod) continue;
       const cv = capacidadVentaDia(prod);

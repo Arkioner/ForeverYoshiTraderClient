@@ -37,13 +37,50 @@ export interface Rango {
 const LINEAS = (raw as { lineas: Record<string, Rango[]> }).lineas;
 export const FUENTE_RANGOS = (raw as { fuente: string }).fuente;
 
-/** El rango que viene después del tope actual (el de menor `max` por encima de `maximo`), sin mirar habilidad ni nivel. */
+/** Topes de habilidad de los tres rangos (Oficial, Experto, Artesano). */
+const TOPES = [150, 225, 300];
+const topeSiguiente = (maximo: number): number | null => TOPES.find((t) => t > maximo) ?? null;
+
+/**
+ * El rango que viene justo después del tope actual (150, 225 o 300), sin mirar habilidad ni nivel.
+ * Si ese siguiente rango no se aprende de instructor (no está en la lista) devuelve null, nunca salta al siguiente:
+ * `rangoSinInstructor` dice cuál es.
+ */
 export function proximoRango(linea: number, maximo: number | null | undefined): Rango | null {
   const lista = LINEAS[String(linea)];
   if (!lista || typeof maximo !== 'number') return null;
-  let mejor: Rango | null = null;
-  for (const r of lista) if (r.max > maximo && (!mejor || r.max < mejor.max)) mejor = r;
-  return mejor;
+  const tope = topeSiguiente(maximo);
+  return tope === null ? null : (lista.find((r) => r.max === tope) ?? null);
+}
+
+/** Un rango que no se aprende de un instructor normal: libro de vendedor o NPC dentro de una mazmorra. */
+export interface RangoSinInstructor {
+  max: number;
+  rango: string;
+  rangoEn: string;
+  /** habilidad necesaria para poder aprenderlo */
+  habilidad: number;
+  /** libro (en inglés, tal cual en el juego) que se compra a un vendedor */
+  libro?: string;
+  /** NPC que lo enseña y dónde (en dentro de una mazmorra) */
+  npc?: string;
+  sitio?: string;
+}
+
+/**
+ * Rangos que faltan en `rangos.json` por no enseñarlos un instructor, por línea de habilidad. Cocina y primeros auxilios
+ * (Experto por libro, Artesano por misión) no tienen aviso y no están aquí.
+ */
+const SIN_INSTRUCTOR: Record<number, RangoSinInstructor[]> = {
+  356: [{ max: 225, rango: 'Experto', rangoEn: 'Expert', habilidad: 150, libro: 'Expert Fishing - The Bass and You' }],
+  333: [{ max: 300, rango: 'Artesano', rangoEn: 'Artisan', habilidad: 225, npc: 'Annora', sitio: 'Uldaman' }],
+};
+
+/** El siguiente rango (el que toca tras `maximo`) cuando no se aprende de instructor; null si sí o si no hay. */
+export function rangoSinInstructor(linea: number, maximo: number | null | undefined): RangoSinInstructor | null {
+  if (typeof maximo !== 'number') return null;
+  const tope = topeSiguiente(maximo);
+  return SIN_INSTRUCTOR[linea]?.find((r) => r.max === tope) ?? null;
 }
 
 export type EstadoRango = 'puede' | 'falta_nivel';

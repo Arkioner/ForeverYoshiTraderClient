@@ -1,0 +1,7159 @@
+{
+ "recetas": [
+  {
+   "hechizo": 12719,
+   "skill": 0,
+   "producto": 10579,
+   "cantidad": 100,
+   "mats": [
+    [
+     3030,
+     100
+    ],
+    [
+     10505,
+     2
+    ],
+    [
+     3860,
+     2
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 250,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Explosive Arrow",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12720,
+   "skill": 0,
+   "producto": 10580,
+   "cantidad": 1,
+   "mats": [
+    [
+     10561,
+     1
+    ],
+    [
+     10505,
+     2
+    ],
+    [
+     10558,
+     1
+    ],
+    [
+     3860,
+     2
+    ]
+   ],
+   "amarillo": 235,
+   "gris": 255,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Goblin \\\"Boom\\\" Box",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12722,
+   "skill": 0,
+   "producto": 10585,
+   "cantidad": 1,
+   "mats": [
+    [
+     10561,
+     1
+    ],
+    [
+     3860,
+     2
+    ],
+    [
+     4389,
+     1
+    ],
+    [
+     10560,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Goblin Radio",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12900,
+   "skill": 0,
+   "producto": 10719,
+   "cantidad": 1,
+   "mats": [
+    [
+     10559,
+     1
+    ],
+    [
+     10560,
+     1
+    ],
+    [
+     3860,
+     4
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 245,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mobile Alarm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12904,
+   "skill": 0,
+   "producto": 10723,
+   "cantidad": 1,
+   "mats": [
+    [
+     10561,
+     1
+    ],
+    [
+     3860,
+     2
+    ],
+    [
+     4389,
+     1
+    ],
+    [
+     10560,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gnomish Ham Radio",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3918,
+   "skill": 1,
+   "producto": 4357,
+   "cantidad": 1,
+   "mats": [
+    [
+     2835,
+     1
+    ]
+   ],
+   "amarillo": 20,
+   "gris": 40,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rough Blasting Powder",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3919,
+   "skill": 1,
+   "producto": 4358,
+   "cantidad": 2,
+   "mats": [
+    [
+     4357,
+     1
+    ],
+    [
+     2589,
+     1
+    ]
+   ],
+   "amarillo": 30,
+   "gris": 60,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rough Dynamite",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3920,
+   "skill": 1,
+   "producto": 8067,
+   "cantidad": 200,
+   "mats": [
+    [
+     4357,
+     1
+    ],
+    [
+     2840,
+     1
+    ]
+   ],
+   "amarillo": 30,
+   "gris": 60,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Crafted Light Shot",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1230656,
+   "skill": 20,
+   "producto": 279950,
+   "cantidad": 1,
+   "mats": [
+    [
+     4359,
+     1
+    ],
+    [
+     4361,
+     1
+    ]
+   ],
+   "amarillo": 20,
+   "gris": 20,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Reagent Bot",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266893,
+   "skill": 25,
+   "producto": 260784,
+   "cantidad": 1,
+   "mats": [
+    [
+     2570,
+     1
+    ],
+    [
+     249409,
+     1
+    ]
+   ],
+   "amarillo": 25,
+   "gris": 30,
+   "objetoReceta": 264201,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "SAF-T Tabs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266905,
+   "skill": 25,
+   "producto": 260792,
+   "cantidad": 1,
+   "mats": [
+    [
+     4357,
+     2
+    ],
+    [
+     2589,
+     1
+    ]
+   ],
+   "amarillo": 25,
+   "gris": 35,
+   "objetoReceta": 264202,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "SAF-T Dynamite",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3922,
+   "skill": 30,
+   "producto": 4359,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     1
+    ]
+   ],
+   "amarillo": 45,
+   "gris": 60,
+   "objetoReceta": false,
+   "costeInstructor": 115,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Handful of Copper Bolts",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3923,
+   "skill": 30,
+   "producto": 4360,
+   "cantidad": 2,
+   "mats": [
+    [
+     2840,
+     1
+    ],
+    [
+     4359,
+     1
+    ],
+    [
+     4357,
+     2
+    ],
+    [
+     2589,
+     1
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 90,
+   "objetoReceta": false,
+   "costeInstructor": 130,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rough Copper Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3924,
+   "skill": 50,
+   "producto": 4361,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     2
+    ],
+    [
+     2880,
+     1
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 110,
+   "objetoReceta": false,
+   "costeInstructor": 150,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Copper Tube",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3925,
+   "skill": 50,
+   "producto": 4362,
+   "cantidad": 1,
+   "mats": [
+    [
+     4361,
+     1
+    ],
+    [
+     4359,
+     1
+    ],
+    [
+     4399,
+     1
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 110,
+   "objetoReceta": false,
+   "costeInstructor": 150,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rough Boomstick",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7430,
+   "skill": 50,
+   "producto": 6219,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     6
+    ]
+   ],
+   "amarillo": 70,
+   "gris": 90,
+   "objetoReceta": false,
+   "costeInstructor": 150,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Arclight Spanner",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266906,
+   "skill": 55,
+   "producto": 260793,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     1
+    ],
+    [
+     4359,
+     1
+    ],
+    [
+     4357,
+     2
+    ],
+    [
+     2570,
+     1
+    ],
+    [
+     260784,
+     2
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 65,
+   "objetoReceta": 264203,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "SAF-T Copper Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3977,
+   "skill": 60,
+   "producto": 4405,
+   "cantidad": 1,
+   "mats": [
+    [
+     4361,
+     1
+    ],
+    [
+     774,
+     1
+    ],
+    [
+     4359,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 120,
+   "objetoReceta": false,
+   "costeInstructor": 200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Crude Scope",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3926,
+   "skill": 65,
+   "producto": 4363,
+   "cantidad": 1,
+   "mats": [
+    [
+     4359,
+     2
+    ],
+    [
+     2840,
+     1
+    ],
+    [
+     2589,
+     2
+    ]
+   ],
+   "amarillo": 95,
+   "gris": 125,
+   "objetoReceta": false,
+   "costeInstructor": 225,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Copper Modulator",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1302161,
+   "skill": 65,
+   "producto": 277132,
+   "cantidad": 1,
+   "mats": [
+    [
+     255007,
+     4
+    ],
+    [
+     4363,
+     2
+    ],
+    [
+     4405,
+     1
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 80,
+   "objetoReceta": 277470,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Harvester Override Signalcaster",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3928,
+   "skill": 75,
+   "producto": 4401,
+   "cantidad": 1,
+   "mats": [
+    [
+     4363,
+     1
+    ],
+    [
+     4359,
+     1
+    ],
+    [
+     2840,
+     1
+    ],
+    [
+     774,
+     2
+    ]
+   ],
+   "amarillo": 105,
+   "gris": 135,
+   "objetoReceta": 4408,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mechanical Squirrel",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3929,
+   "skill": 75,
+   "producto": 4364,
+   "cantidad": 1,
+   "mats": [
+    [
+     2836,
+     1
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 95,
+   "objetoReceta": false,
+   "costeInstructor": 250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Coarse Blasting Powder",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3930,
+   "skill": 75,
+   "producto": 8068,
+   "cantidad": 200,
+   "mats": [
+    [
+     4364,
+     1
+    ],
+    [
+     2840,
+     1
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 95,
+   "objetoReceta": false,
+   "costeInstructor": 250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Crafted Heavy Shot",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3931,
+   "skill": 75,
+   "producto": 4365,
+   "cantidad": 2,
+   "mats": [
+    [
+     4364,
+     3
+    ],
+    [
+     2589,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 105,
+   "objetoReceta": false,
+   "costeInstructor": 250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Coarse Dynamite",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3932,
+   "skill": 85,
+   "producto": 4366,
+   "cantidad": 1,
+   "mats": [
+    [
+     4363,
+     1
+    ],
+    [
+     4359,
+     2
+    ],
+    [
+     2841,
+     1
+    ],
+    [
+     2592,
+     1
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 145,
+   "objetoReceta": false,
+   "costeInstructor": 300,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Target Dummy",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1317958,
+   "skill": 85,
+   "producto": 285275,
+   "cantidad": 1,
+   "mats": [
+    [
+     4360,
+     20
+    ],
+    [
+     2318,
+     6
+    ],
+    [
+     4359,
+     4
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 95,
+   "objetoReceta": 285285,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Satchel of Copper Bombs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3973,
+   "skill": 90,
+   "producto": 4404,
+   "cantidad": 5,
+   "mats": [
+    [
+     2842,
+     1
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 140,
+   "objetoReceta": false,
+   "costeInstructor": 300,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Silver Contact",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3933,
+   "skill": 100,
+   "producto": 4367,
+   "cantidad": 1,
+   "mats": [
+    [
+     4364,
+     2
+    ],
+    [
+     4363,
+     1
+    ],
+    [
+     2318,
+     1
+    ],
+    [
+     159,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 160,
+   "objetoReceta": 4409,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Small Seaforium Charge",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3934,
+   "skill": 100,
+   "producto": 4368,
+   "cantidad": 1,
+   "mats": [
+    [
+     2318,
+     6
+    ],
+    [
+     818,
+     2
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 160,
+   "objetoReceta": false,
+   "costeInstructor": 400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Flying Tiger Goggles",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8334,
+   "skill": 100,
+   "producto": 6712,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     1
+    ],
+    [
+     4359,
+     2
+    ],
+    [
+     2880,
+     1
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 130,
+   "objetoReceta": false,
+   "costeInstructor": 300,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Practice Lock",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8339,
+   "skill": 100,
+   "producto": 6714,
+   "cantidad": 2,
+   "mats": [
+    [
+     4364,
+     3
+    ],
+    [
+     2589,
+     1
+    ],
+    [
+     260794,
+     1
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 130,
+   "objetoReceta": 6716,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "EZ-Thro Dynamite",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266907,
+   "skill": 100,
+   "producto": 260794,
+   "cantidad": 1,
+   "mats": [
+    [
+     2592,
+     1
+    ],
+    [
+     249410,
+     1
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 105,
+   "objetoReceta": 264204,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "EZ-Thro Wrap",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3936,
+   "skill": 105,
+   "producto": 4369,
+   "cantidad": 1,
+   "mats": [
+    [
+     4361,
+     2
+    ],
+    [
+     4359,
+     4
+    ],
+    [
+     4399,
+     1
+    ],
+    [
+     2319,
+     2
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 155,
+   "objetoReceta": false,
+   "costeInstructor": 420,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Deadly Blunderbuss",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3937,
+   "skill": 105,
+   "producto": 4370,
+   "cantidad": 3,
+   "mats": [
+    [
+     2840,
+     3
+    ],
+    [
+     4364,
+     4
+    ],
+    [
+     4404,
+     1
+    ]
+   ],
+   "amarillo": 105,
+   "gris": 155,
+   "objetoReceta": false,
+   "costeInstructor": 450,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Large Copper Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3938,
+   "skill": 105,
+   "producto": 4371,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     2
+    ],
+    [
+     2880,
+     1
+    ]
+   ],
+   "amarillo": 105,
+   "gris": 155,
+   "objetoReceta": false,
+   "costeInstructor": 450,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bronze Tube",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3978,
+   "skill": 110,
+   "producto": 4406,
+   "cantidad": 1,
+   "mats": [
+    [
+     4371,
+     1
+    ],
+    [
+     1206,
+     1
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 160,
+   "objetoReceta": false,
+   "costeInstructor": 475,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Standard Scope",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3939,
+   "skill": 120,
+   "producto": 4372,
+   "cantidad": 1,
+   "mats": [
+    [
+     4371,
+     2
+    ],
+    [
+     4359,
+     2
+    ],
+    [
+     4400,
+     1
+    ],
+    [
+     1206,
+     3
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 170,
+   "objetoReceta": 13309,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Lovingly Crafted Boomstick",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3940,
+   "skill": 120,
+   "producto": 4373,
+   "cantidad": 1,
+   "mats": [
+    [
+     2319,
+     4
+    ],
+    [
+     1210,
+     2
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 170,
+   "objetoReceta": 4410,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Shadow Goggles",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3941,
+   "skill": 120,
+   "producto": 4374,
+   "cantidad": 2,
+   "mats": [
+    [
+     4364,
+     4
+    ],
+    [
+     2841,
+     2
+    ],
+    [
+     4404,
+     1
+    ],
+    [
+     2592,
+     1
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 170,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Small Bronze Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249634,
+   "skill": 120,
+   "producto": 249432,
+   "cantidad": 1,
+   "mats": [
+    [
+     249425,
+     2
+    ],
+    [
+     2996,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 155,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Sandpaper",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3942,
+   "skill": 125,
+   "producto": 4375,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     2
+    ],
+    [
+     2592,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 175,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Whirring Bronze Gizmo",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3944,
+   "skill": 125,
+   "producto": 4376,
+   "cantidad": 1,
+   "mats": [
+    [
+     4375,
+     1
+    ],
+    [
+     4402,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 175,
+   "objetoReceta": 4411,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Flame Deflector",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3945,
+   "skill": 125,
+   "producto": 4377,
+   "cantidad": 1,
+   "mats": [
+    [
+     2838,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 145,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Blasting Powder",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3946,
+   "skill": 125,
+   "producto": 4378,
+   "cantidad": 3,
+   "mats": [
+    [
+     4377,
+     2
+    ],
+    [
+     2592,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 145,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Dynamite",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3947,
+   "skill": 125,
+   "producto": 8069,
+   "cantidad": 200,
+   "mats": [
+    [
+     4377,
+     1
+    ],
+    [
+     2841,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 145,
+   "objetoReceta": false,
+   "costeInstructor": 300,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Crafted Solid Shot",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9269,
+   "skill": 125,
+   "producto": 7506,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     6
+    ],
+    [
+     4375,
+     1
+    ],
+    [
+     814,
+     2
+    ],
+    [
+     818,
+     1
+    ],
+    [
+     774,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 175,
+   "objetoReceta": 7560,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Gnomish Universal Remote",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26416,
+   "skill": 125,
+   "producto": 21558,
+   "cantidad": 5,
+   "mats": [
+    [
+     4364,
+     1
+    ],
+    [
+     2319,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 150,
+   "objetoReceta": 21724,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Small Blue Rocket",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26417,
+   "skill": 125,
+   "producto": 21559,
+   "cantidad": 5,
+   "mats": [
+    [
+     4364,
+     1
+    ],
+    [
+     2319,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 150,
+   "objetoReceta": 21725,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Small Green Rocket",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26418,
+   "skill": 125,
+   "producto": 21557,
+   "cantidad": 5,
+   "mats": [
+    [
+     4364,
+     1
+    ],
+    [
+     2319,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 150,
+   "objetoReceta": 21726,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Small Red Rocket",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1293088,
+   "skill": 125,
+   "producto": 274048,
+   "cantidad": 1,
+   "mats": [
+    [
+     249409,
+     1
+    ],
+    [
+     249391,
+     1
+    ],
+    [
+     3575,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 145,
+   "objetoReceta": 274049,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "9-60 Battery Pack",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1319154,
+   "skill": 125,
+   "producto": 21560,
+   "cantidad": 5,
+   "mats": [
+    [
+     4364,
+     1
+    ],
+    [
+     2319,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 150,
+   "objetoReceta": 286076,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Small Purple Rocket",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1319155,
+   "skill": 125,
+   "producto": 21561,
+   "cantidad": 5,
+   "mats": [
+    [
+     4364,
+     1
+    ],
+    [
+     2319,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 150,
+   "objetoReceta": 286077,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Small White Rocket",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1319156,
+   "skill": 125,
+   "producto": 21562,
+   "cantidad": 5,
+   "mats": [
+    [
+     4364,
+     1
+    ],
+    [
+     2319,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 150,
+   "objetoReceta": 286078,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Small Yellow Rocket",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3949,
+   "skill": 130,
+   "producto": 4379,
+   "cantidad": 1,
+   "mats": [
+    [
+     4371,
+     2
+    ],
+    [
+     4375,
+     2
+    ],
+    [
+     4400,
+     1
+    ],
+    [
+     2842,
+     3
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 180,
+   "objetoReceta": false,
+   "costeInstructor": 550,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Silver-plated Shotgun",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8895,
+   "skill": 130,
+   "producto": 7189,
+   "cantidad": 1,
+   "mats": [
+    [
+     10026,
+     1
+    ],
+    [
+     10559,
+     2
+    ],
+    [
+     4234,
+     4
+    ],
+    [
+     9061,
+     2
+    ],
+    [
+     10560,
+     1
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 265,
+   "objetoReceta": 7192,
+   "costeInstructor": 2200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Goblin Rocket Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266908,
+   "skill": 130,
+   "producto": 260795,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     3
+    ],
+    [
+     4364,
+     4
+    ],
+    [
+     4404,
+     1
+    ],
+    [
+     260794,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 180,
+   "objetoReceta": 264205,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "EZ-Thro Copper Bomb XL",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6458,
+   "skill": 135,
+   "producto": 5507,
+   "cantidad": 1,
+   "mats": [
+    [
+     4371,
+     2
+    ],
+    [
+     4375,
+     2
+    ],
+    [
+     4363,
+     1
+    ],
+    [
+     1206,
+     1
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 185,
+   "objetoReceta": false,
+   "costeInstructor": 400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ornate Spyglass",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 424641,
+   "skill": 135,
+   "producto": 210147,
+   "cantidad": 1,
+   "mats": [
+    [
+     4382,
+     1
+    ],
+    [
+     4375,
+     2
+    ],
+    [
+     4234,
+     1
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 145,
+   "objetoReceta": 210178,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Shredder Autosalvage Unit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3950,
+   "skill": 140,
+   "producto": 4380,
+   "cantidad": 3,
+   "mats": [
+    [
+     4377,
+     2
+    ],
+    [
+     2841,
+     3
+    ],
+    [
+     4404,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 190,
+   "objetoReceta": false,
+   "costeInstructor": 600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Big Bronze Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3952,
+   "skill": 140,
+   "producto": 4381,
+   "cantidad": 1,
+   "mats": [
+    [
+     4371,
+     1
+    ],
+    [
+     4375,
+     2
+    ],
+    [
+     2319,
+     2
+    ],
+    [
+     1206,
+     1
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 190,
+   "objetoReceta": 14639,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Minor Recombobulator",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1263034,
+   "skill": 140,
+   "producto": 279949,
+   "cantidad": 1,
+   "mats": [
+    [
+     4375,
+     2
+    ],
+    [
+     4371,
+     1
+    ],
+    [
+     4234,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 140,
+   "objetoReceta": 273092,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Repair Bot",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1286796,
+   "skill": 140,
+   "producto": 269902,
+   "cantidad": 1,
+   "mats": [
+    [
+     4387,
+     3
+    ],
+    [
+     4382,
+     2
+    ],
+    [
+     4389,
+     1
+    ],
+    [
+     10558,
+     1
+    ],
+    [
+     4234,
+     4
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 160,
+   "objetoReceta": 269903,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Hoof-Shaped Foot Pedal",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3953,
+   "skill": 145,
+   "producto": 4382,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     2
+    ],
+    [
+     2319,
+     1
+    ],
+    [
+     2592,
+     1
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 195,
+   "objetoReceta": false,
+   "costeInstructor": 600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bronze Framework",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3954,
+   "skill": 145,
+   "producto": 4383,
+   "cantidad": 1,
+   "mats": [
+    [
+     4371,
+     3
+    ],
+    [
+     4375,
+     3
+    ],
+    [
+     4400,
+     1
+    ],
+    [
+     1705,
+     2
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 195,
+   "objetoReceta": 4412,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Moonsight Rifle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266909,
+   "skill": 145,
+   "producto": 260796,
+   "cantidad": 1,
+   "mats": [
+    [
+     4234,
+     1
+    ],
+    [
+     249430,
+     1
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 150,
+   "objetoReceta": 264206,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "No Slip SAF-T Padding",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266910,
+   "skill": 145,
+   "producto": 260797,
+   "cantidad": 1,
+   "mats": [
+    [
+     4364,
+     4
+    ],
+    [
+     2841,
+     2
+    ],
+    [
+     4404,
+     1
+    ],
+    [
+     2592,
+     1
+    ],
+    [
+     260796,
+     1
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 195,
+   "objetoReceta": 264207,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "SAF-T Bronze Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3955,
+   "skill": 150,
+   "producto": 4384,
+   "cantidad": 1,
+   "mats": [
+    [
+     4382,
+     1
+    ],
+    [
+     4375,
+     1
+    ],
+    [
+     4377,
+     2
+    ],
+    [
+     2592,
+     2
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 200,
+   "objetoReceta": false,
+   "costeInstructor": 750,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Explosive Sheep",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3956,
+   "skill": 150,
+   "producto": 4385,
+   "cantidad": 1,
+   "mats": [
+    [
+     2319,
+     4
+    ],
+    [
+     1206,
+     2
+    ],
+    [
+     4368,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 200,
+   "objetoReceta": false,
+   "costeInstructor": 750,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Tinted Goggles",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9271,
+   "skill": 150,
+   "producto": 6533,
+   "cantidad": 3,
+   "mats": [
+    [
+     2841,
+     2
+    ],
+    [
+     6530,
+     1
+    ],
+    [
+     4364,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 170,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Aquadynamic Fish Attractor",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12584,
+   "skill": 150,
+   "producto": 10558,
+   "cantidad": 3,
+   "mats": [
+    [
+     3577,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 190,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gold Power Core",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23066,
+   "skill": 150,
+   "producto": 9318,
+   "cantidad": 3,
+   "mats": [
+    [
+     4377,
+     1
+    ],
+    [
+     4234,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 175,
+   "objetoReceta": 18647,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Red Firework",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23067,
+   "skill": 150,
+   "producto": 9312,
+   "cantidad": 3,
+   "mats": [
+    [
+     4377,
+     1
+    ],
+    [
+     4234,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 175,
+   "objetoReceta": 18649,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Blue Firework",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23068,
+   "skill": 150,
+   "producto": 9313,
+   "cantidad": 3,
+   "mats": [
+    [
+     4377,
+     1
+    ],
+    [
+     4234,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 175,
+   "objetoReceta": 18648,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Green Firework",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266911,
+   "skill": 150,
+   "producto": 260798,
+   "cantidad": 1,
+   "mats": [
+    [
+     4377,
+     2
+    ],
+    [
+     2592,
+     1
+    ],
+    [
+     260796,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 170,
+   "objetoReceta": 264208,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "SAF-T Jumbo Dynamite",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3957,
+   "skill": 155,
+   "producto": 4386,
+   "cantidad": 1,
+   "mats": [
+    [
+     4375,
+     1
+    ],
+    [
+     3829,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 195,
+   "objetoReceta": 13308,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Ice Deflector",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3958,
+   "skill": 160,
+   "producto": 4387,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     2
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 180,
+   "objetoReceta": false,
+   "costeInstructor": 800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Iron Strut",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3959,
+   "skill": 160,
+   "producto": 4388,
+   "cantidad": 1,
+   "mats": [
+    [
+     4375,
+     3
+    ],
+    [
+     4306,
+     2
+    ],
+    [
+     1529,
+     1
+    ],
+    [
+     4371,
+     1
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 200,
+   "objetoReceta": 4413,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Discombobulator Ray",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3960,
+   "skill": 165,
+   "producto": 4403,
+   "cantidad": 1,
+   "mats": [
+    [
+     4371,
+     4
+    ],
+    [
+     4387,
+     1
+    ],
+    [
+     4377,
+     4
+    ],
+    [
+     2319,
+     4
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 205,
+   "objetoReceta": 4414,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Portable Bronze Mortar",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9273,
+   "skill": 165,
+   "producto": 7148,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     6
+    ],
+    [
+     4375,
+     2
+    ],
+    [
+     814,
+     2
+    ],
+    [
+     4306,
+     2
+    ],
+    [
+     1210,
+     2
+    ],
+    [
+     7191,
+     1
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 200,
+   "objetoReceta": 7561,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Goblin Jumper Cables",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1317959,
+   "skill": 165,
+   "producto": 285276,
+   "cantidad": 1,
+   "mats": [
+    [
+     4380,
+     20
+    ],
+    [
+     2319,
+     6
+    ],
+    [
+     4375,
+     1
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 175,
+   "objetoReceta": 285286,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Satchel of Bronze Bombs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3961,
+   "skill": 170,
+   "producto": 4389,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     1
+    ],
+    [
+     10558,
+     1
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 210,
+   "objetoReceta": false,
+   "costeInstructor": 900,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gyrochronatom",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3962,
+   "skill": 175,
+   "producto": 4390,
+   "cantidad": 3,
+   "mats": [
+    [
+     3575,
+     1
+    ],
+    [
+     4377,
+     1
+    ],
+    [
+     4306,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 215,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Iron Grenade",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3963,
+   "skill": 175,
+   "producto": 4391,
+   "cantidad": 1,
+   "mats": [
+    [
+     4387,
+     2
+    ],
+    [
+     4382,
+     1
+    ],
+    [
+     4389,
+     2
+    ],
+    [
+     4234,
+     4
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 215,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Compact Harvest Reaper Kit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12585,
+   "skill": 175,
+   "producto": 10505,
+   "cantidad": 1,
+   "mats": [
+    [
+     7912,
+     2
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 195,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Solid Blasting Powder",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12586,
+   "skill": 175,
+   "producto": 10507,
+   "cantidad": 2,
+   "mats": [
+    [
+     10505,
+     1
+    ],
+    [
+     4306,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 195,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Solid Dynamite",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12587,
+   "skill": 175,
+   "producto": 10499,
+   "cantidad": 1,
+   "mats": [
+    [
+     4234,
+     6
+    ],
+    [
+     3864,
+     2
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 215,
+   "objetoReceta": 10601,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bright-Eye Goggles",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12590,
+   "skill": 175,
+   "producto": 10498,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     4
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 215,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gyromatic Micro-Adjustor",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26420,
+   "skill": 175,
+   "producto": 21589,
+   "cantidad": 5,
+   "mats": [
+    [
+     4377,
+     1
+    ],
+    [
+     4234,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 200,
+   "objetoReceta": 21727,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Large Blue Rocket",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26421,
+   "skill": 175,
+   "producto": 21590,
+   "cantidad": 5,
+   "mats": [
+    [
+     4377,
+     1
+    ],
+    [
+     4234,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 200,
+   "objetoReceta": 21728,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Large Green Rocket",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26422,
+   "skill": 175,
+   "producto": 21592,
+   "cantidad": 5,
+   "mats": [
+    [
+     4377,
+     1
+    ],
+    [
+     4234,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 200,
+   "objetoReceta": 21729,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Large Red Rocket",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266912,
+   "skill": 175,
+   "producto": 260799,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     2
+    ],
+    [
+     249432,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 180,
+   "objetoReceta": 264209,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "SAF-T Bell",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266913,
+   "skill": 175,
+   "producto": 260800,
+   "cantidad": 1,
+   "mats": [
+    [
+     4382,
+     1
+    ],
+    [
+     4375,
+     1
+    ],
+    [
+     4377,
+     2
+    ],
+    [
+     2592,
+     2
+    ],
+    [
+     260799,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 225,
+   "objetoReceta": 264210,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Shafety Sheep",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1308178,
+   "skill": 175,
+   "producto": 280306,
+   "cantidad": 1,
+   "mats": [
+    [
+     4382,
+     2
+    ],
+    [
+     4375,
+     1
+    ],
+    [
+     4305,
+     2
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 185,
+   "objetoReceta": 280321,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Whimsical Waistwrap",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1308179,
+   "skill": 175,
+   "producto": 280307,
+   "cantidad": 1,
+   "mats": [
+    [
+     4375,
+     2
+    ],
+    [
+     4382,
+     1
+    ],
+    [
+     2319,
+     4
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 185,
+   "objetoReceta": 280322,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Gizmo Girdle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1308180,
+   "skill": 175,
+   "producto": 280308,
+   "cantidad": 1,
+   "mats": [
+    [
+     4371,
+     2
+    ],
+    [
+     4363,
+     1
+    ],
+    [
+     2319,
+     4
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 185,
+   "objetoReceta": 280323,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Clanking Cord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1308182,
+   "skill": 175,
+   "producto": 280309,
+   "cantidad": 1,
+   "mats": [
+    [
+     4363,
+     2
+    ],
+    [
+     4371,
+     1
+    ],
+    [
+     3575,
+     1
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 185,
+   "objetoReceta": 280324,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Serrated Strap",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1319157,
+   "skill": 175,
+   "producto": 21591,
+   "cantidad": 5,
+   "mats": [
+    [
+     4377,
+     1
+    ],
+    [
+     4234,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 200,
+   "objetoReceta": 286079,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Large Purple Rocket",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1319158,
+   "skill": 175,
+   "producto": 21593,
+   "cantidad": 5,
+   "mats": [
+    [
+     4377,
+     1
+    ],
+    [
+     4234,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 200,
+   "objetoReceta": 286080,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Large White Rocket",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1319159,
+   "skill": 175,
+   "producto": 21595,
+   "cantidad": 5,
+   "mats": [
+    [
+     4377,
+     1
+    ],
+    [
+     4234,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 200,
+   "objetoReceta": 286081,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Large Yellow Rocket",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3979,
+   "skill": 180,
+   "producto": 4407,
+   "cantidad": 1,
+   "mats": [
+    [
+     4371,
+     1
+    ],
+    [
+     1529,
+     1
+    ],
+    [
+     3864,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 220,
+   "objetoReceta": 13310,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Accurate Scope",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3965,
+   "skill": 185,
+   "producto": 4392,
+   "cantidad": 1,
+   "mats": [
+    [
+     4387,
+     1
+    ],
+    [
+     4382,
+     1
+    ],
+    [
+     4389,
+     1
+    ],
+    [
+     4234,
+     4
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 225,
+   "objetoReceta": false,
+   "costeInstructor": 1200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Advanced Target Dummy",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3966,
+   "skill": 185,
+   "producto": 4393,
+   "cantidad": 1,
+   "mats": [
+    [
+     4234,
+     6
+    ],
+    [
+     3864,
+     2
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 225,
+   "objetoReceta": 4415,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Craftsman's Monocle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8243,
+   "skill": 185,
+   "producto": 4852,
+   "cantidad": 1,
+   "mats": [
+    [
+     4611,
+     1
+    ],
+    [
+     4377,
+     1
+    ],
+    [
+     4306,
+     1
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 225,
+   "objetoReceta": 6672,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Flash Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3967,
+   "skill": 190,
+   "producto": 4394,
+   "cantidad": 2,
+   "mats": [
+    [
+     3575,
+     3
+    ],
+    [
+     4377,
+     3
+    ],
+    [
+     4404,
+     1
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 230,
+   "objetoReceta": false,
+   "costeInstructor": 1400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Big Iron Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 21940,
+   "skill": 190,
+   "producto": 17716,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     8
+    ],
+    [
+     4389,
+     4
+    ],
+    [
+     17202,
+     4
+    ],
+    [
+     3829,
+     1
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 230,
+   "objetoReceta": 17720,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Snowmaster 9000",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266914,
+   "skill": 190,
+   "producto": 260801,
+   "cantidad": 1,
+   "mats": [
+    [
+     4404,
+     1
+    ],
+    [
+     249428,
+     1
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 195,
+   "objetoReceta": 264211,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "EZ-Thro Fireproof Fuse",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266915,
+   "skill": 190,
+   "producto": 260802,
+   "cantidad": 1,
+   "mats": [
+    [
+     4371,
+     4
+    ],
+    [
+     4387,
+     1
+    ],
+    [
+     4377,
+     4
+    ],
+    [
+     2319,
+     4
+    ],
+    [
+     260801,
+     1
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 230,
+   "objetoReceta": 264212,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "EZ-Thro Bronze Mortar",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1286792,
+   "skill": 190,
+   "producto": 269900,
+   "cantidad": 1,
+   "mats": [
+    [
+     4387,
+     6
+    ],
+    [
+     4389,
+     2
+    ],
+    [
+     10558,
+     4
+    ],
+    [
+     4234,
+     30
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 205,
+   "objetoReceta": 269901,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Centaur Banner Deployment Device",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3968,
+   "skill": 195,
+   "producto": 4395,
+   "cantidad": 1,
+   "mats": [
+    [
+     4377,
+     3
+    ],
+    [
+     3575,
+     2
+    ],
+    [
+     4389,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 235,
+   "objetoReceta": 4416,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Goblin Land Mine",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12589,
+   "skill": 195,
+   "producto": 10559,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     3
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 235,
+   "objetoReceta": false,
+   "costeInstructor": 1300,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mithril Tube",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3969,
+   "skill": 200,
+   "producto": 4396,
+   "cantidad": 1,
+   "mats": [
+    [
+     4382,
+     1
+    ],
+    [
+     4387,
+     4
+    ],
+    [
+     4389,
+     4
+    ],
+    [
+     3864,
+     2
+    ],
+    [
+     7191,
+     1
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 240,
+   "objetoReceta": 13311,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mechanical Dragonling",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3971,
+   "skill": 200,
+   "producto": 4397,
+   "cantidad": 1,
+   "mats": [
+    [
+     4389,
+     4
+    ],
+    [
+     1529,
+     2
+    ],
+    [
+     1705,
+     2
+    ],
+    [
+     3864,
+     2
+    ],
+    [
+     7191,
+     1
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 240,
+   "objetoReceta": 7742,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Gnomish Cloaking Device",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3972,
+   "skill": 200,
+   "producto": 4398,
+   "cantidad": 1,
+   "mats": [
+    [
+     10505,
+     2
+    ],
+    [
+     4234,
+     2
+    ],
+    [
+     159,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 240,
+   "objetoReceta": 4417,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Large Seaforium Charge",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12591,
+   "skill": 200,
+   "producto": 10560,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     1
+    ],
+    [
+     4338,
+     1
+    ],
+    [
+     10505,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 240,
+   "objetoReceta": false,
+   "costeInstructor": 1500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Unstable Trigger",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15255,
+   "skill": 200,
+   "producto": 11590,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     1
+    ],
+    [
+     4338,
+     1
+    ],
+    [
+     10505,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 240,
+   "objetoReceta": false,
+   "costeInstructor": 1500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mechanical Repair Kit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23069,
+   "skill": 200,
+   "producto": 18588,
+   "cantidad": 1,
+   "mats": [
+    [
+     10505,
+     1
+    ],
+    [
+     4306,
+     1
+    ],
+    [
+     260801,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 220,
+   "objetoReceta": 18650,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "EZ-Thro Dynamite II",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266916,
+   "skill": 200,
+   "producto": 260803,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     1
+    ],
+    [
+     4377,
+     1
+    ],
+    [
+     4306,
+     1
+    ],
+    [
+     260801,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 240,
+   "objetoReceta": 264213,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "EZ-Thro Grenade",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1308183,
+   "skill": 200,
+   "producto": 280310,
+   "cantidad": 1,
+   "mats": [
+    [
+     5507,
+     1
+    ],
+    [
+     4389,
+     1
+    ],
+    [
+     4339,
+     4
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 210,
+   "objetoReceta": 280325,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Floppy Goggles",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1308184,
+   "skill": 200,
+   "producto": 280311,
+   "cantidad": 1,
+   "mats": [
+    [
+     5507,
+     1
+    ],
+    [
+     4389,
+     1
+    ],
+    [
+     4234,
+     8
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 210,
+   "objetoReceta": 280326,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bent Goggles",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1308185,
+   "skill": 200,
+   "producto": 280312,
+   "cantidad": 1,
+   "mats": [
+    [
+     5507,
+     1
+    ],
+    [
+     4389,
+     1
+    ],
+    [
+     4234,
+     8
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 210,
+   "objetoReceta": 280327,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Stuckbutton Goggles",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1308186,
+   "skill": 200,
+   "producto": 280313,
+   "cantidad": 1,
+   "mats": [
+    [
+     5507,
+     1
+    ],
+    [
+     4389,
+     1
+    ],
+    [
+     3860,
+     2
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 210,
+   "objetoReceta": 280328,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Dented Goggles",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12594,
+   "skill": 205,
+   "producto": 10500,
+   "cantidad": 1,
+   "mats": [
+    [
+     4385,
+     1
+    ],
+    [
+     3864,
+     2
+    ],
+    [
+     7068,
+     2
+    ],
+    [
+     4234,
+     4
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 245,
+   "objetoReceta": false,
+   "costeInstructor": 1600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Fire Goggles",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12595,
+   "skill": 205,
+   "producto": 10508,
+   "cantidad": 1,
+   "mats": [
+    [
+     10559,
+     1
+    ],
+    [
+     10560,
+     1
+    ],
+    [
+     4400,
+     1
+    ],
+    [
+     3860,
+     4
+    ],
+    [
+     7068,
+     2
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 245,
+   "objetoReceta": false,
+   "costeInstructor": 1600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mithril Blunderbuss",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12715,
+   "skill": 205,
+   "producto": 10644,
+   "cantidad": 1,
+   "mats": [
+    [
+     10648,
+     1
+    ],
+    [
+     10647,
+     1
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 205,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Goblin Rocket Fuel Recipe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12716,
+   "skill": 205,
+   "producto": 10577,
+   "cantidad": 1,
+   "mats": [
+    [
+     10559,
+     2
+    ],
+    [
+     3860,
+     4
+    ],
+    [
+     10505,
+     5
+    ],
+    [
+     10558,
+     1
+    ],
+    [
+     7068,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 245,
+   "objetoReceta": false,
+   "costeInstructor": 1500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Goblin Mortar",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12717,
+   "skill": 205,
+   "producto": 10542,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     8
+    ],
+    [
+     3864,
+     1
+    ],
+    [
+     7067,
+     4
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 245,
+   "objetoReceta": 221336,
+   "costeInstructor": 1500,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Goblin Mining Helmet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12718,
+   "skill": 205,
+   "producto": 10543,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     8
+    ],
+    [
+     3864,
+     1
+    ],
+    [
+     7068,
+     4
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 245,
+   "objetoReceta": false,
+   "costeInstructor": 1500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Goblin Construction Helmet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12760,
+   "skill": 205,
+   "producto": 10646,
+   "cantidad": 1,
+   "mats": [
+    [
+     4338,
+     1
+    ],
+    [
+     10505,
+     3
+    ],
+    [
+     10560,
+     1
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 245,
+   "objetoReceta": false,
+   "costeInstructor": 1500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Goblin Sapper Charge",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12895,
+   "skill": 205,
+   "producto": 10713,
+   "cantidad": 1,
+   "mats": [
+    [
+     10648,
+     1
+    ],
+    [
+     10647,
+     1
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 205,
+   "objetoReceta": false,
+   "costeInstructor": 1350,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Inlaid Mithril Cylinder Plans",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12899,
+   "skill": 205,
+   "producto": 10716,
+   "cantidad": 1,
+   "mats": [
+    [
+     10559,
+     1
+    ],
+    [
+     10560,
+     1
+    ],
+    [
+     3860,
+     4
+    ],
+    [
+     8151,
+     4
+    ],
+    [
+     1529,
+     2
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 245,
+   "objetoReceta": false,
+   "costeInstructor": 1500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gnomish Shrink Ray",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13240,
+   "skill": 205,
+   "producto": 10577,
+   "cantidad": 1,
+   "mats": [
+    [
+     10577,
+     1
+    ],
+    [
+     3860,
+     1
+    ],
+    [
+     10505,
+     3
+    ]
+   ],
+   "amarillo": 0,
+   "gris": 0,
+   "objetoReceta": false,
+   "costeInstructor": 1500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "The Mortar: Reloaded",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15628,
+   "skill": 205,
+   "producto": 11825,
+   "cantidad": 1,
+   "mats": [
+    [
+     4394,
+     1
+    ],
+    [
+     7077,
+     1
+    ],
+    [
+     7191,
+     1
+    ],
+    [
+     3860,
+     6
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 210,
+   "objetoReceta": 11828,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pet Bombling",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15633,
+   "skill": 205,
+   "producto": 11826,
+   "cantidad": 1,
+   "mats": [
+    [
+     7075,
+     1
+    ],
+    [
+     4389,
+     2
+    ],
+    [
+     7191,
+     1
+    ],
+    [
+     3860,
+     2
+    ],
+    [
+     6037,
+     1
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 205,
+   "objetoReceta": 11827,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Lil' Smoky",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12596,
+   "skill": 210,
+   "producto": 10512,
+   "cantidad": 200,
+   "mats": [
+    [
+     3860,
+     1
+    ],
+    [
+     10505,
+     1
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 250,
+   "objetoReceta": false,
+   "costeInstructor": 1700,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Hi-Impact Mithril Slugs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12597,
+   "skill": 210,
+   "producto": 10546,
+   "cantidad": 1,
+   "mats": [
+    [
+     10559,
+     1
+    ],
+    [
+     7909,
+     2
+    ],
+    [
+     4304,
+     2
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 250,
+   "objetoReceta": 10602,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Deadly Scope",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12897,
+   "skill": 210,
+   "producto": 10545,
+   "cantidad": 1,
+   "mats": [
+    [
+     10500,
+     1
+    ],
+    [
+     10559,
+     1
+    ],
+    [
+     10558,
+     2
+    ],
+    [
+     8151,
+     2
+    ],
+    [
+     4234,
+     2
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 250,
+   "objetoReceta": false,
+   "costeInstructor": 1500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gnomish Goggles",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12902,
+   "skill": 210,
+   "producto": 10720,
+   "cantidad": 1,
+   "mats": [
+    [
+     10559,
+     1
+    ],
+    [
+     10285,
+     2
+    ],
+    [
+     4337,
+     4
+    ],
+    [
+     10505,
+     2
+    ],
+    [
+     3860,
+     4
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 250,
+   "objetoReceta": false,
+   "costeInstructor": 1800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gnomish Net-o-Matic Projector",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12599,
+   "skill": 215,
+   "producto": 10561,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     3
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": false,
+   "costeInstructor": 1800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mithril Casing",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12603,
+   "skill": 215,
+   "producto": 10514,
+   "cantidad": 3,
+   "mats": [
+    [
+     10561,
+     1
+    ],
+    [
+     10560,
+     1
+    ],
+    [
+     10505,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": false,
+   "costeInstructor": 1800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mithril Frag Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12903,
+   "skill": 215,
+   "producto": 10721,
+   "cantidad": 1,
+   "mats": [
+    [
+     7387,
+     1
+    ],
+    [
+     3860,
+     4
+    ],
+    [
+     6037,
+     2
+    ],
+    [
+     10560,
+     1
+    ],
+    [
+     7909,
+     2
+    ]
+   ],
+   "amarillo": 235,
+   "gris": 255,
+   "objetoReceta": false,
+   "costeInstructor": 2000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gnomish Harm Prevention Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266917,
+   "skill": 215,
+   "producto": 260804,
+   "cantidad": 1,
+   "mats": [
+    [
+     10561,
+     1
+    ],
+    [
+     4234,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 220,
+   "objetoReceta": 264214,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "SAF-T Casing",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266918,
+   "skill": 215,
+   "producto": 260805,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     3
+    ],
+    [
+     4377,
+     3
+    ],
+    [
+     4404,
+     1
+    ],
+    [
+     260804,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 245,
+   "objetoReceta": 264215,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "SAF-T Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12607,
+   "skill": 220,
+   "producto": 10501,
+   "cantidad": 1,
+   "mats": [
+    [
+     4304,
+     4
+    ],
+    [
+     7909,
+     2
+    ],
+    [
+     10592,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 260,
+   "objetoReceta": 10603,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Catseye Ultra Goggles",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12614,
+   "skill": 220,
+   "producto": 10510,
+   "cantidad": 1,
+   "mats": [
+    [
+     10559,
+     2
+    ],
+    [
+     10560,
+     1
+    ],
+    [
+     4400,
+     1
+    ],
+    [
+     3860,
+     6
+    ],
+    [
+     3864,
+     2
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 260,
+   "objetoReceta": 10604,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mithril Heavy-bore Rifle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12615,
+   "skill": 225,
+   "producto": 10502,
+   "cantidad": 1,
+   "mats": [
+    [
+     4304,
+     4
+    ],
+    [
+     7910,
+     2
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 265,
+   "objetoReceta": 10605,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Spellpower Goggles Xtreme",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12616,
+   "skill": 225,
+   "producto": 10518,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     4
+    ],
+    [
+     10285,
+     2
+    ],
+    [
+     10560,
+     1
+    ],
+    [
+     10505,
+     4
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 265,
+   "objetoReceta": 10606,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Parachute Cloak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12905,
+   "skill": 225,
+   "producto": 10724,
+   "cantidad": 1,
+   "mats": [
+    [
+     10026,
+     1
+    ],
+    [
+     10559,
+     2
+    ],
+    [
+     4234,
+     4
+    ],
+    [
+     10505,
+     8
+    ],
+    [
+     4389,
+     4
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 265,
+   "objetoReceta": false,
+   "costeInstructor": 2200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gnomish Rocket Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26423,
+   "skill": 225,
+   "producto": 21571,
+   "cantidad": 5,
+   "mats": [
+    [
+     10505,
+     1
+    ],
+    [
+     4304,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 250,
+   "objetoReceta": 21730,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Blue Rocket Cluster",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26424,
+   "skill": 225,
+   "producto": 21574,
+   "cantidad": 5,
+   "mats": [
+    [
+     10505,
+     1
+    ],
+    [
+     4304,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 250,
+   "objetoReceta": 21731,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Green Rocket Cluster",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26425,
+   "skill": 225,
+   "producto": 21576,
+   "cantidad": 5,
+   "mats": [
+    [
+     10505,
+     1
+    ],
+    [
+     4304,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 250,
+   "objetoReceta": 21732,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Red Rocket Cluster",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26442,
+   "skill": 225,
+   "producto": 21569,
+   "cantidad": 1,
+   "mats": [
+    [
+     9060,
+     2
+    ],
+    [
+     9061,
+     2
+    ],
+    [
+     10560,
+     2
+    ],
+    [
+     10561,
+     1
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 265,
+   "objetoReceta": 21738,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Firework Launcher",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266919,
+   "skill": 225,
+   "producto": 260806,
+   "cantidad": 1,
+   "mats": [
+    [
+     4397,
+     1
+    ],
+    [
+     260804,
+     1
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 265,
+   "objetoReceta": 264216,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Emergency Field Cloak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266920,
+   "skill": 225,
+   "producto": 260807,
+   "cantidad": 1,
+   "mats": [
+    [
+     4234,
+     10
+    ],
+    [
+     10559,
+     10
+    ],
+    [
+     11175,
+     2
+    ],
+    [
+     10558,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 235,
+   "objetoReceta": 264217,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Compact Critter Carrier",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1319160,
+   "skill": 225,
+   "producto": 21575,
+   "cantidad": 5,
+   "mats": [
+    [
+     10505,
+     1
+    ],
+    [
+     4304,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 250,
+   "objetoReceta": 286082,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Purple Rocket Cluster",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1319161,
+   "skill": 225,
+   "producto": 21577,
+   "cantidad": 5,
+   "mats": [
+    [
+     10505,
+     1
+    ],
+    [
+     4304,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 250,
+   "objetoReceta": 286083,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "White Rocket Cluster",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1319162,
+   "skill": 225,
+   "producto": 21578,
+   "cantidad": 5,
+   "mats": [
+    [
+     10505,
+     1
+    ],
+    [
+     4304,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 250,
+   "objetoReceta": 286084,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Yellow Rocket Cluster",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12617,
+   "skill": 230,
+   "producto": 10506,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     8
+    ],
+    [
+     10561,
+     1
+    ],
+    [
+     6037,
+     1
+    ],
+    [
+     818,
+     4
+    ],
+    [
+     774,
+     4
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 270,
+   "objetoReceta": 10607,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Deepdive Helmet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12618,
+   "skill": 230,
+   "producto": 10503,
+   "cantidad": 1,
+   "mats": [
+    [
+     4304,
+     6
+    ],
+    [
+     7910,
+     2
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 270,
+   "objetoReceta": false,
+   "costeInstructor": 2200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rose Colored Goggles",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12755,
+   "skill": 230,
+   "producto": 10587,
+   "cantidad": 1,
+   "mats": [
+    [
+     10561,
+     2
+    ],
+    [
+     10505,
+     4
+    ],
+    [
+     6037,
+     6
+    ],
+    [
+     10560,
+     1
+    ],
+    [
+     4407,
+     2
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 270,
+   "objetoReceta": false,
+   "costeInstructor": 2400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Goblin Bomb Dispenser",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12906,
+   "skill": 230,
+   "producto": 10725,
+   "cantidad": 1,
+   "mats": [
+    [
+     10561,
+     1
+    ],
+    [
+     6037,
+     6
+    ],
+    [
+     3860,
+     6
+    ],
+    [
+     9060,
+     2
+    ],
+    [
+     10558,
+     1
+    ],
+    [
+     1529,
+     2
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 270,
+   "objetoReceta": false,
+   "costeInstructor": 2400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gnomish Battle Chicken",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1317960,
+   "skill": 230,
+   "producto": 285277,
+   "cantidad": 1,
+   "mats": [
+    [
+     4394,
+     20
+    ],
+    [
+     4304,
+     6
+    ],
+    [
+     4389,
+     1
+    ]
+   ],
+   "amarillo": 235,
+   "gris": 240,
+   "objetoReceta": 285287,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Satchel of Iron Bombs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12619,
+   "skill": 235,
+   "producto": 10562,
+   "cantidad": 4,
+   "mats": [
+    [
+     10561,
+     2
+    ],
+    [
+     10560,
+     1
+    ],
+    [
+     10505,
+     2
+    ]
+   ],
+   "amarillo": 235,
+   "gris": 275,
+   "objetoReceta": false,
+   "costeInstructor": 2400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Hi-Explosive Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12754,
+   "skill": 235,
+   "producto": 10586,
+   "cantidad": 2,
+   "mats": [
+    [
+     10561,
+     1
+    ],
+    [
+     9061,
+     1
+    ],
+    [
+     10507,
+     6
+    ],
+    [
+     10560,
+     1
+    ]
+   ],
+   "amarillo": 235,
+   "gris": 275,
+   "objetoReceta": 221341,
+   "costeInstructor": 2600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "The Big One",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12907,
+   "skill": 235,
+   "producto": 10726,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     10
+    ],
+    [
+     6037,
+     4
+    ],
+    [
+     10558,
+     1
+    ],
+    [
+     7910,
+     2
+    ],
+    [
+     4338,
+     4
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 275,
+   "objetoReceta": false,
+   "costeInstructor": 2600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gnomish Mind Control Cap",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12620,
+   "skill": 240,
+   "producto": 10548,
+   "cantidad": 1,
+   "mats": [
+    [
+     10559,
+     1
+    ],
+    [
+     7910,
+     1
+    ],
+    [
+     6037,
+     2
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 280,
+   "objetoReceta": 10608,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Sniper Scope",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12759,
+   "skill": 240,
+   "producto": 10645,
+   "cantidad": 1,
+   "mats": [
+    [
+     10559,
+     2
+    ],
+    [
+     10560,
+     1
+    ],
+    [
+     12808,
+     1
+    ],
+    [
+     7972,
+     4
+    ],
+    [
+     9060,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 280,
+   "objetoReceta": false,
+   "costeInstructor": 2800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gnomish Death Ray",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12908,
+   "skill": 240,
+   "producto": 10727,
+   "cantidad": 1,
+   "mats": [
+    [
+     10559,
+     2
+    ],
+    [
+     9061,
+     4
+    ],
+    [
+     3860,
+     6
+    ],
+    [
+     6037,
+     6
+    ],
+    [
+     10560,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 280,
+   "objetoReceta": false,
+   "costeInstructor": 2800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Goblin Dragon Gun",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266921,
+   "skill": 240,
+   "producto": 260808,
+   "cantidad": 1,
+   "mats": [
+    [
+     6037,
+     1
+    ],
+    [
+     249431,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 245,
+   "objetoReceta": 264218,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "EZ-Thro Tru-Trigger",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266922,
+   "skill": 240,
+   "producto": 260809,
+   "cantidad": 1,
+   "mats": [
+    [
+     10561,
+     1
+    ],
+    [
+     10560,
+     1
+    ],
+    [
+     10505,
+     1
+    ],
+    [
+     260808,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 280,
+   "objetoReceta": 264219,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Tru-Trigger Frag Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12621,
+   "skill": 245,
+   "producto": 10513,
+   "cantidad": 200,
+   "mats": [
+    [
+     3860,
+     2
+    ],
+    [
+     10505,
+     2
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 285,
+   "objetoReceta": false,
+   "costeInstructor": 2800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mithril Gyro-Shot",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12622,
+   "skill": 245,
+   "producto": 10504,
+   "cantidad": 1,
+   "mats": [
+    [
+     4304,
+     8
+    ],
+    [
+     1529,
+     3
+    ],
+    [
+     7909,
+     3
+    ],
+    [
+     10286,
+     2
+    ],
+    [
+     8153,
+     2
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 285,
+   "objetoReceta": false,
+   "costeInstructor": 2800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Lens",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12758,
+   "skill": 245,
+   "producto": 10588,
+   "cantidad": 1,
+   "mats": [
+    [
+     10543,
+     1
+    ],
+    [
+     9061,
+     4
+    ],
+    [
+     3860,
+     4
+    ],
+    [
+     10560,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 285,
+   "objetoReceta": false,
+   "costeInstructor": 3000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Goblin Rocket Helmet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12624,
+   "skill": 250,
+   "producto": 10576,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     14
+    ],
+    [
+     7077,
+     4
+    ],
+    [
+     6037,
+     4
+    ],
+    [
+     9060,
+     2
+    ],
+    [
+     9061,
+     2
+    ],
+    [
+     7910,
+     2
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 290,
+   "objetoReceta": 10609,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mithril Mechanical Dragonling",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19567,
+   "skill": 250,
+   "producto": 15846,
+   "cantidad": 1,
+   "mats": [
+    [
+     10561,
+     1
+    ],
+    [
+     12359,
+     6
+    ],
+    [
+     10558,
+     1
+    ],
+    [
+     10560,
+     4
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 290,
+   "objetoReceta": false,
+   "costeInstructor": 4000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Salt Shaker",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19788,
+   "skill": 250,
+   "producto": 15992,
+   "cantidad": 1,
+   "mats": [
+    [
+     12365,
+     2
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": 4000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dense Blasting Powder",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23070,
+   "skill": 250,
+   "producto": 18641,
+   "cantidad": 2,
+   "mats": [
+    [
+     15992,
+     2
+    ],
+    [
+     14047,
+     3
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 270,
+   "objetoReceta": false,
+   "costeInstructor": 5000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dense Dynamite",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23507,
+   "skill": 250,
+   "producto": 19026,
+   "cantidad": 4,
+   "mats": [
+    [
+     15992,
+     2
+    ],
+    [
+     14047,
+     2
+    ],
+    [
+     8150,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 270,
+   "objetoReceta": 19027,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Snake Burst Firework",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266923,
+   "skill": 250,
+   "producto": 260810,
+   "cantidad": 1,
+   "mats": [
+    [
+     10518,
+     1
+    ],
+    [
+     260804,
+     1
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 290,
+   "objetoReceta": 264220,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "SAF-T Disposable Parachute",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266924,
+   "skill": 250,
+   "producto": 260811,
+   "cantidad": 1,
+   "mats": [
+    [
+     10561,
+     1
+    ],
+    [
+     10558,
+     1
+    ],
+    [
+     15994,
+     2
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 255,
+   "objetoReceta": 264221,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Gnomish Army Knife",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19790,
+   "skill": 260,
+   "producto": 15993,
+   "cantidad": 3,
+   "mats": [
+    [
+     15994,
+     1
+    ],
+    [
+     12359,
+     3
+    ],
+    [
+     15992,
+     3
+    ],
+    [
+     14047,
+     3
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 300,
+   "objetoReceta": 16041,
+   "costeInstructor": 9000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Thorium Grenade",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19791,
+   "skill": 260,
+   "producto": 15994,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     3
+    ],
+    [
+     14047,
+     1
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 300,
+   "objetoReceta": 16042,
+   "costeInstructor": 4500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Thorium Widget",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19792,
+   "skill": 260,
+   "producto": 15995,
+   "cantidad": 1,
+   "mats": [
+    [
+     10559,
+     2
+    ],
+    [
+     10561,
+     2
+    ],
+    [
+     15994,
+     2
+    ],
+    [
+     12359,
+     4
+    ],
+    [
+     10546,
+     1
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 300,
+   "objetoReceta": 16043,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Thorium Rifle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23071,
+   "skill": 260,
+   "producto": 18631,
+   "cantidad": 1,
+   "mats": [
+    [
+     6037,
+     2
+    ],
+    [
+     7067,
+     2
+    ],
+    [
+     7069,
+     1
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 280,
+   "objetoReceta": 18651,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Truesilver Transformer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23077,
+   "skill": 260,
+   "producto": 18634,
+   "cantidad": 1,
+   "mats": [
+    [
+     15994,
+     6
+    ],
+    [
+     18631,
+     2
+    ],
+    [
+     12361,
+     2
+    ],
+    [
+     7078,
+     4
+    ],
+    [
+     3829,
+     2
+    ],
+    [
+     13467,
+     4
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 300,
+   "objetoReceta": 18652,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gyrofreeze Ice Reflector",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23129,
+   "skill": 260,
+   "producto": 18660,
+   "cantidad": 1,
+   "mats": [
+    [
+     10561,
+     1
+    ],
+    [
+     15994,
+     2
+    ],
+    [
+     10558,
+     1
+    ],
+    [
+     10560,
+     1
+    ],
+    [
+     3864,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 270,
+   "objetoReceta": 18661,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "World Enlarger",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1317270,
+   "skill": 260,
+   "producto": 284869,
+   "cantidad": 3,
+   "mats": [
+    [
+     18631,
+     1
+    ],
+    [
+     12655,
+     2
+    ],
+    [
+     15992,
+     3
+    ],
+    [
+     14047,
+     2
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 300,
+   "objetoReceta": 284870,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Unsanctified Grenade",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19793,
+   "skill": 265,
+   "producto": 15996,
+   "cantidad": 1,
+   "mats": [
+    [
+     12803,
+     1
+    ],
+    [
+     15994,
+     4
+    ],
+    [
+     10558,
+     1
+    ],
+    [
+     8170,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 305,
+   "objetoReceta": 16044,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Lifelike Mechanical Toad",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23078,
+   "skill": 265,
+   "producto": 18587,
+   "cantidad": 1,
+   "mats": [
+    [
+     15994,
+     2
+    ],
+    [
+     18631,
+     2
+    ],
+    [
+     7191,
+     2
+    ],
+    [
+     14227,
+     2
+    ],
+    [
+     7910,
+     2
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 305,
+   "objetoReceta": 18653,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Goblin Jumper Cables XL",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23096,
+   "skill": 265,
+   "producto": 18645,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     4
+    ],
+    [
+     15994,
+     2
+    ],
+    [
+     8170,
+     4
+    ],
+    [
+     7910,
+     1
+    ],
+    [
+     7191,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 285,
+   "objetoReceta": 18654,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Alarm-O-Bot",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19794,
+   "skill": 270,
+   "producto": 15999,
+   "cantidad": 1,
+   "mats": [
+    [
+     10502,
+     1
+    ],
+    [
+     7910,
+     4
+    ],
+    [
+     12810,
+     2
+    ],
+    [
+     14047,
+     8
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 310,
+   "objetoReceta": 16045,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Spellpower Goggles Xtreme Plus",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19795,
+   "skill": 275,
+   "producto": 16000,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     6
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 315,
+   "objetoReceta": 16047,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Thorium Tube",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19796,
+   "skill": 275,
+   "producto": 16004,
+   "cantidad": 1,
+   "mats": [
+    [
+     16000,
+     2
+    ],
+    [
+     11371,
+     6
+    ],
+    [
+     10546,
+     2
+    ],
+    [
+     12361,
+     2
+    ],
+    [
+     12799,
+     2
+    ],
+    [
+     8170,
+     4
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 315,
+   "objetoReceta": 16048,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dark Iron Rifle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19814,
+   "skill": 275,
+   "producto": 16023,
+   "cantidad": 1,
+   "mats": [
+    [
+     10561,
+     1
+    ],
+    [
+     16000,
+     1
+    ],
+    [
+     15994,
+     2
+    ],
+    [
+     6037,
+     1
+    ],
+    [
+     8170,
+     2
+    ],
+    [
+     14047,
+     4
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 315,
+   "objetoReceta": 16046,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Masterwork Target Dummy",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23079,
+   "skill": 275,
+   "producto": 18637,
+   "cantidad": 1,
+   "mats": [
+    [
+     16000,
+     2
+    ],
+    [
+     18631,
+     1
+    ],
+    [
+     14047,
+     2
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 295,
+   "objetoReceta": 18655,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Major Recombobulator",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23080,
+   "skill": 275,
+   "producto": 18594,
+   "cantidad": 1,
+   "mats": [
+    [
+     15994,
+     2
+    ],
+    [
+     15992,
+     3
+    ],
+    [
+     8170,
+     2
+    ],
+    [
+     159,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 295,
+   "objetoReceta": 18656,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Powerful Seaforium Charge",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26426,
+   "skill": 275,
+   "producto": 21714,
+   "cantidad": 5,
+   "mats": [
+    [
+     15992,
+     1
+    ],
+    [
+     8170,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 285,
+   "objetoReceta": 21733,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Large Blue Rocket Cluster",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26427,
+   "skill": 275,
+   "producto": 21716,
+   "cantidad": 5,
+   "mats": [
+    [
+     15992,
+     1
+    ],
+    [
+     8170,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 285,
+   "objetoReceta": 21734,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Large Green Rocket Cluster",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26428,
+   "skill": 275,
+   "producto": 21718,
+   "cantidad": 5,
+   "mats": [
+    [
+     15992,
+     1
+    ],
+    [
+     8170,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 285,
+   "objetoReceta": 21735,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Large Red Rocket Cluster",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26443,
+   "skill": 275,
+   "producto": 21570,
+   "cantidad": 1,
+   "mats": [
+    [
+     9060,
+     3
+    ],
+    [
+     9061,
+     3
+    ],
+    [
+     18631,
+     1
+    ],
+    [
+     10561,
+     1
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 315,
+   "objetoReceta": 21737,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Firework Cluster Launcher",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 28327,
+   "skill": 275,
+   "producto": 22728,
+   "cantidad": 1,
+   "mats": [
+    [
+     15994,
+     2
+    ],
+    [
+     10561,
+     1
+    ],
+    [
+     10558,
+     1
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 315,
+   "objetoReceta": 22729,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Steam Tonk Controller",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266925,
+   "skill": 275,
+   "producto": 260812,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     5
+    ],
+    [
+     16203,
+     5
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 280,
+   "objetoReceta": 264222,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Loot-A-Rang",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266926,
+   "skill": 275,
+   "producto": 260813,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     1
+    ],
+    [
+     249726,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 280,
+   "objetoReceta": 264223,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "SAF-T Tube",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266927,
+   "skill": 275,
+   "producto": 260814,
+   "cantidad": 1,
+   "mats": [
+    [
+     15992,
+     2
+    ],
+    [
+     14047,
+     3
+    ],
+    [
+     260813,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 295,
+   "objetoReceta": 264224,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "SAF-T Clever Dynamite",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1319163,
+   "skill": 275,
+   "producto": 21717,
+   "cantidad": 5,
+   "mats": [
+    [
+     15992,
+     1
+    ],
+    [
+     8170,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 285,
+   "objetoReceta": 286085,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Large Purple Rocket Cluster",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1319164,
+   "skill": 275,
+   "producto": 21719,
+   "cantidad": 5,
+   "mats": [
+    [
+     15992,
+     1
+    ],
+    [
+     8170,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 285,
+   "objetoReceta": 286086,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Large White Rocket Cluster",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1319165,
+   "skill": 275,
+   "producto": 21720,
+   "cantidad": 5,
+   "mats": [
+    [
+     15992,
+     1
+    ],
+    [
+     8170,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 285,
+   "objetoReceta": 286087,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Large Yellow Rocket Cluster",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19799,
+   "skill": 285,
+   "producto": 16005,
+   "cantidad": 3,
+   "mats": [
+    [
+     15994,
+     2
+    ],
+    [
+     11371,
+     1
+    ],
+    [
+     15992,
+     3
+    ],
+    [
+     14047,
+     3
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 325,
+   "objetoReceta": 16049,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dark Iron Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19800,
+   "skill": 285,
+   "producto": 15997,
+   "cantidad": 200,
+   "mats": [
+    [
+     12359,
+     2
+    ],
+    [
+     15992,
+     1
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 325,
+   "objetoReceta": 16051,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Thorium Shells",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19815,
+   "skill": 285,
+   "producto": 16006,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     1
+    ],
+    [
+     14227,
+     1
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 325,
+   "objetoReceta": 16050,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Delicate Arcanite Converter",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23486,
+   "skill": 285,
+   "producto": 18984,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     10
+    ],
+    [
+     18631,
+     1
+    ],
+    [
+     7077,
+     4
+    ],
+    [
+     7910,
+     2
+    ],
+    [
+     10586,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 305,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dimensional Ripper - Everlook",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23489,
+   "skill": 285,
+   "producto": 18986,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     12
+    ],
+    [
+     18631,
+     2
+    ],
+    [
+     7075,
+     4
+    ],
+    [
+     7079,
+     2
+    ],
+    [
+     7909,
+     4
+    ],
+    [
+     9060,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 305,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ultrasafe Transporter - Gadgetzan",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266928,
+   "skill": 285,
+   "producto": 260815,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     2
+    ],
+    [
+     249429,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 290,
+   "objetoReceta": 264225,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "EZ-Thro Shell",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266929,
+   "skill": 285,
+   "producto": 260816,
+   "cantidad": 1,
+   "mats": [
+    [
+     15994,
+     1
+    ],
+    [
+     12359,
+     3
+    ],
+    [
+     15992,
+     3
+    ],
+    [
+     14047,
+     3
+    ],
+    [
+     260815,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 305,
+   "objetoReceta": 264226,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "EZ-Thro Thorium Grenade",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1317961,
+   "skill": 285,
+   "producto": 285278,
+   "cantidad": 1,
+   "mats": [
+    [
+     16005,
+     20
+    ],
+    [
+     8170,
+     6
+    ],
+    [
+     10560,
+     1
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 295,
+   "objetoReceta": 285288,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Satchel of Dark Iron Bombs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19819,
+   "skill": 290,
+   "producto": 16009,
+   "cantidad": 1,
+   "mats": [
+    [
+     16006,
+     2
+    ],
+    [
+     10558,
+     1
+    ],
+    [
+     15994,
+     1
+    ],
+    [
+     12799,
+     1
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 330,
+   "objetoReceta": 16052,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Voice Amplification Modulator",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19825,
+   "skill": 290,
+   "producto": 16008,
+   "cantidad": 1,
+   "mats": [
+    [
+     10500,
+     1
+    ],
+    [
+     12364,
+     2
+    ],
+    [
+     12810,
+     4
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 330,
+   "objetoReceta": 16053,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Master Engineer's Goggles",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23081,
+   "skill": 290,
+   "producto": 18638,
+   "cantidad": 1,
+   "mats": [
+    [
+     11371,
+     4
+    ],
+    [
+     18631,
+     3
+    ],
+    [
+     7080,
+     6
+    ],
+    [
+     7910,
+     4
+    ],
+    [
+     12800,
+     2
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 330,
+   "objetoReceta": 18657,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Hyper-Radiant Flame Reflector",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19830,
+   "skill": 300,
+   "producto": 16022,
+   "cantidad": 1,
+   "mats": [
+    [
+     10576,
+     1
+    ],
+    [
+     16006,
+     8
+    ],
+    [
+     12655,
+     10
+    ],
+    [
+     15994,
+     6
+    ],
+    [
+     10558,
+     4
+    ],
+    [
+     12810,
+     6
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 16054,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Arcanite Dragonling",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19831,
+   "skill": 300,
+   "producto": 16040,
+   "cantidad": 3,
+   "mats": [
+    [
+     16006,
+     1
+    ],
+    [
+     12359,
+     3
+    ],
+    [
+     14047,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 16055,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Arcane Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19833,
+   "skill": 300,
+   "producto": 16007,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     10
+    ],
+    [
+     16000,
+     2
+    ],
+    [
+     7078,
+     2
+    ],
+    [
+     7076,
+     2
+    ],
+    [
+     12800,
+     2
+    ],
+    [
+     12810,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 16056,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Flawless Arcanite Rifle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22704,
+   "skill": 300,
+   "producto": 18232,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     12
+    ],
+    [
+     8170,
+     4
+    ],
+    [
+     7191,
+     1
+    ],
+    [
+     7067,
+     2
+    ],
+    [
+     7068,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 18235,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Field Repair Bot 74A",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22793,
+   "skill": 300,
+   "producto": 18283,
+   "cantidad": 1,
+   "mats": [
+    [
+     17011,
+     2
+    ],
+    [
+     7076,
+     2
+    ],
+    [
+     16006,
+     4
+    ],
+    [
+     11371,
+     6
+    ],
+    [
+     16000,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 18290,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Biznicks 247x128 Accurascope",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22795,
+   "skill": 300,
+   "producto": 18282,
+   "cantidad": 1,
+   "mats": [
+    [
+     17010,
+     4
+    ],
+    [
+     17011,
+     2
+    ],
+    [
+     12360,
+     6
+    ],
+    [
+     16006,
+     2
+    ],
+    [
+     16000,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 18292,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Core Marksman Rifle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22797,
+   "skill": 300,
+   "producto": 18168,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     6
+    ],
+    [
+     16006,
+     2
+    ],
+    [
+     7082,
+     8
+    ],
+    [
+     12803,
+     12
+    ],
+    [
+     7076,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 18291,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Force Reactive Disk",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23082,
+   "skill": 300,
+   "producto": 18639,
+   "cantidad": 1,
+   "mats": [
+    [
+     11371,
+     8
+    ],
+    [
+     18631,
+     4
+    ],
+    [
+     12803,
+     6
+    ],
+    [
+     12808,
+     4
+    ],
+    [
+     12800,
+     2
+    ],
+    [
+     12799,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 18658,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ultra-Flash Shadow Reflector",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24356,
+   "skill": 300,
+   "producto": 19999,
+   "cantidad": 1,
+   "mats": [
+    [
+     19726,
+     4
+    ],
+    [
+     19774,
+     5
+    ],
+    [
+     16006,
+     2
+    ],
+    [
+     12804,
+     8
+    ],
+    [
+     12810,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 20000,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bloodvine Goggles",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24357,
+   "skill": 300,
+   "producto": 19998,
+   "cantidad": 1,
+   "mats": [
+    [
+     19726,
+     5
+    ],
+    [
+     19774,
+     5
+    ],
+    [
+     16006,
+     1
+    ],
+    [
+     12804,
+     8
+    ],
+    [
+     12810,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 20001,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bloodvine Lens",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1263083,
+   "skill": 300,
+   "producto": 279989,
+   "cantidad": 1,
+   "mats": [
+    [
+     273129,
+     1
+    ],
+    [
+     15994,
+     2
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 300,
+   "objetoReceta": 273117,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Anarchist's Workbench",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266930,
+   "skill": 300,
+   "producto": 260817,
+   "cantidad": 1,
+   "mats": [
+    [
+     15994,
+     2
+    ],
+    [
+     11371,
+     1
+    ],
+    [
+     15992,
+     3
+    ],
+    [
+     14047,
+     3
+    ],
+    [
+     260815,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 264227,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "EZ-Thro Dark Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266931,
+   "skill": 300,
+   "producto": 260818,
+   "cantidad": 1,
+   "mats": [
+    [
+     16006,
+     1
+    ],
+    [
+     12359,
+     3
+    ],
+    [
+     14047,
+     1
+    ],
+    [
+     260815,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 264228,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "EZ-Thro Mana Bomb",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266932,
+   "skill": 300,
+   "producto": 260819,
+   "cantidad": 1,
+   "mats": [
+    [
+     18986,
+     1
+    ],
+    [
+     260815,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 264229,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "EZ-Thro Field Transporter: Gadgetzan",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266933,
+   "skill": 300,
+   "producto": 260820,
+   "cantidad": 1,
+   "mats": [
+    [
+     18984,
+     1
+    ],
+    [
+     260813,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 264230,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "SAF-T Emergency Ripper: Everlook",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266934,
+   "skill": 300,
+   "producto": 260821,
+   "cantidad": 1,
+   "mats": [
+    [
+     260823,
+     1
+    ],
+    [
+     260815,
+     1
+    ],
+    [
+     260813,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 264231,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "EZ and SAF Field Transporter: Mt. Hyjal",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266935,
+   "skill": 300,
+   "producto": 260822,
+   "cantidad": 1,
+   "mats": [
+    [
+     249410,
+     2
+    ],
+    [
+     249426,
+     1
+    ],
+    [
+     249431,
+     1
+    ],
+    [
+     12359,
+     3
+    ],
+    [
+     3860,
+     1
+    ],
+    [
+     248822,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 264232,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Ultrasafe Rechargeable Battery",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266936,
+   "skill": 300,
+   "producto": 260823,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     10
+    ],
+    [
+     18631,
+     1
+    ],
+    [
+     7075,
+     4
+    ],
+    [
+     7082,
+     4
+    ],
+    [
+     251290,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 264233,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Dimensional Transporter - Mt. Hyjal",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266937,
+   "skill": 300,
+   "producto": 260824,
+   "cantidad": 1,
+   "mats": [
+    [
+     16204,
+     10
+    ],
+    [
+     14344,
+     2
+    ],
+    [
+     249726,
+     2
+    ],
+    [
+     251290,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 264234,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Gnomish Poultryizer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266938,
+   "skill": 300,
+   "producto": 260825,
+   "cantidad": 1,
+   "mats": [
+    [
+     249431,
+     2
+    ],
+    [
+     249726,
+     2
+    ],
+    [
+     249429,
+     8
+    ],
+    [
+     12359,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 264235,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Ultralight Goblin Glider",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266939,
+   "skill": 300,
+   "producto": 260826,
+   "cantidad": 1,
+   "mats": [
+    [
+     7076,
+     2
+    ],
+    [
+     7078,
+     2
+    ],
+    [
+     7082,
+     2
+    ],
+    [
+     7080,
+     2
+    ],
+    [
+     248822,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 264236,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Gnomish Weather Machine",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266940,
+   "skill": 300,
+   "producto": 260827,
+   "cantidad": 1,
+   "mats": [
+    [
+     7082,
+     6
+    ],
+    [
+     16204,
+     6
+    ],
+    [
+     248820,
+     2
+    ],
+    [
+     251290,
+     2
+    ],
+    [
+     248823,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 264237,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Stealthman 52",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266941,
+   "skill": 300,
+   "producto": 260828,
+   "cantidad": 1,
+   "mats": [
+    [
+     238787,
+     1
+    ],
+    [
+     260813,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 264238,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "SAF-T Nitro Boosts",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266942,
+   "skill": 300,
+   "producto": 260829,
+   "cantidad": 1,
+   "mats": [
+    [
+     238788,
+     1
+    ],
+    [
+     260815,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 264239,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "EZ-Thro Magnetic Displacer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1266943,
+   "skill": 300,
+   "producto": 260830,
+   "cantidad": 1,
+   "mats": [
+    [
+     238786,
+     1
+    ],
+    [
+     260813,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 264240,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "SAF-T Teleport",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1293849,
+   "skill": 300,
+   "producto": 274387,
+   "cantidad": 200,
+   "mats": [
+    [
+     251291,
+     8
+    ],
+    [
+     17056,
+     5
+    ],
+    [
+     7069,
+     1
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 320,
+   "objetoReceta": 274389,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Swiftfeather Arrow",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1293850,
+   "skill": 300,
+   "producto": 274388,
+   "cantidad": 200,
+   "mats": [
+    [
+     251291,
+     8
+    ],
+    [
+     12365,
+     8
+    ],
+    [
+     7067,
+     1
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 320,
+   "objetoReceta": 274390,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Swiftstrike Shot",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306546,
+   "skill": 300,
+   "producto": 279272,
+   "cantidad": 1,
+   "mats": [
+    [
+     251290,
+     1
+    ],
+    [
+     251291,
+     12
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279321,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "SAF-T Ultra Precision Scope",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306547,
+   "skill": 300,
+   "producto": 279273,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     4
+    ],
+    [
+     251290,
+     2
+    ],
+    [
+     251291,
+     10
+    ],
+    [
+     12800,
+     1
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279322,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Hyper Deluxe Sniper Rifle Mk XVII",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26011,
+   "skill": 320,
+   "producto": 21277,
+   "cantidad": 1,
+   "mats": [
+    [
+     15407,
+     1
+    ],
+    [
+     15994,
+     4
+    ],
+    [
+     7079,
+     2
+    ],
+    [
+     18631,
+     2
+    ],
+    [
+     10558,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Tranquil Mechanical Yeti",
+   "transmutacion": false
+  }
+ ],
+ "vendedor": {
+  "159": 25,
+  "2880": 100,
+  "3030": 300,
+  "4399": 200,
+  "4400": 2000,
+  "6530": 100,
+  "10647": 2000,
+  "10648": 500,
+  "17202": 10
+ }
+}

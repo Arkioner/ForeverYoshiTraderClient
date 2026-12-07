@@ -1,0 +1,88 @@
+{
+ "recetas": [
+  {
+   "hechizo": 1229705,
+   "skill": 20,
+   "producto": 279962,
+   "cantidad": 1,
+   "mats": [
+    [
+     2447,
+     1
+    ],
+    [
+     765,
+     1
+    ]
+   ],
+   "amarillo": 20,
+   "gris": 20,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Incense Candle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1262980,
+   "skill": 140,
+   "producto": 279964,
+   "cantidad": 1,
+   "mats": [
+    [
+     4470,
+     2
+    ],
+    [
+     8836,
+     1
+    ],
+    [
+     8831,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 140,
+   "objetoReceta": 273106,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Greenhouse",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1263070,
+   "skill": 300,
+   "producto": 279947,
+   "cantidad": 1,
+   "mats": [
+    [
+     13465,
+     4
+    ],
+    [
+     8925,
+     1
+    ],
+    [
+     14047,
+     2
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 300,
+   "objetoReceta": 273120,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Seed Hybridizer",
+   "transmutacion": false
+  }
+ ],
+ "vendedor": {
+  "4470": 38,
+  "8925": 2500
+ }
+}

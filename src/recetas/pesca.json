@@ -1,0 +1,89 @@
+{
+ "recetas": [
+  {
+   "hechizo": 1229745,
+   "skill": 20,
+   "producto": 279967,
+   "cantidad": 1,
+   "mats": [
+    [
+     6291,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 20,
+   "gris": 20,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Fish Bowl",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1262990,
+   "skill": 140,
+   "producto": 279965,
+   "cantidad": 1,
+   "mats": [
+    [
+     4470,
+     2
+    ],
+    [
+     8925,
+     1
+    ],
+    [
+     8365,
+     2
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 140,
+   "objetoReceta": 273141,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Fishing Rack",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1262998,
+   "skill": 300,
+   "producto": 279966,
+   "cantidad": 1,
+   "mats": [
+    [
+     4470,
+     5
+    ],
+    [
+     14048,
+     2
+    ],
+    [
+     273295,
+     1
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 300,
+   "objetoReceta": 273119,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Fishing Hut",
+   "transmutacion": false
+  }
+ ],
+ "vendedor": {
+  "3371": 20,
+  "4470": 38,
+  "8925": 2500
+ }
+}

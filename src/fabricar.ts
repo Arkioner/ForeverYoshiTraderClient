@@ -7,6 +7,16 @@ import { CASAS, CASA_IDS, type CasaId, type Objeto, type Resumen } from './tipos
 import rawRecetas from './recetas/alquimia.json';
 import rawPeleteria from './recetas/peleteria.json';
 import rawCocina from './recetas/cocina.json';
+import rawPrimerosAuxilios from './recetas/primeros_auxilios.json';
+import rawHerreria from './recetas/herreria.json';
+import rawSastreria from './recetas/sastreria.json';
+import rawIngenieria from './recetas/ingenieria.json';
+import rawEncantamiento from './recetas/encantamiento.json';
+import rawMineria from './recetas/mineria.json';
+import rawHerboristeria from './recetas/herboristeria.json';
+import rawDesuello from './recetas/desuello.json';
+import rawPesca from './recetas/pesca.json';
+import { esServicio } from './servicios';
 import { tr } from './i18n';
 
 export const FRACCION_VENTAS = 0.25; // parte de las ventas diarias que intentamos llevarnos
@@ -37,18 +47,52 @@ export interface DatosRecetas {
 export const RECETAS_ALQUIMIA = rawRecetas as unknown as DatosRecetas;
 export const RECETAS_PELETERIA = rawPeleteria as unknown as DatosRecetas;
 export const RECETAS_COCINA = rawCocina as unknown as DatosRecetas;
+export const RECETAS_PRIMEROS_AUXILIOS = rawPrimerosAuxilios as unknown as DatosRecetas;
 
-export type Profesion = 'alquimia' | 'peleteria' | 'cocina';
-export const PROFESIONES: Profesion[] = ['alquimia', 'peleteria', 'cocina'];
+export type Profesion =
+  | 'alquimia' | 'peleteria' | 'cocina' | 'primeros_auxilios' | 'herreria' | 'sastreria' | 'ingenieria' | 'encantamiento'
+  | 'mineria' | 'herboristeria' | 'desuello' | 'pesca';
+export const PROFESIONES: Profesion[] = [
+  'alquimia', 'peleteria', 'cocina', 'primeros_auxilios', 'herreria', 'sastreria', 'ingenieria', 'encantamiento',
+  'mineria', 'herboristeria', 'desuello', 'pesca',
+];
 /** Líneas de habilidad del juego (tabla `habilidad`). */
-export const LINEA_PROFESION: Record<Profesion, number> = { alquimia: 171, peleteria: 165, cocina: 185 };
-export const RECETAS_PROFESION: Record<Profesion, DatosRecetas> = { alquimia: RECETAS_ALQUIMIA, peleteria: RECETAS_PELETERIA, cocina: RECETAS_COCINA };
-const HECHIZOS_PELETERIA = new Set(RECETAS_PELETERIA.recetas.map((r) => r.hechizo));
-const HECHIZOS_COCINA = new Set(RECETAS_COCINA.recetas.map((r) => r.hechizo));
-export const profesionDe = (r: Pick<Receta, 'hechizo'>): Profesion => (HECHIZOS_PELETERIA.has(r.hechizo) ? 'peleteria' : HECHIZOS_COCINA.has(r.hechizo) ? 'cocina' : 'alquimia');
-export const nombreProfesion = (p: Profesion) => (p === 'alquimia' ? tr('Alquimia') : p === 'cocina' ? tr('Cocina') : tr('Peletería'));
-/** Profesiones cuyo producto es equipo (pocas ventas al día): alquimia y cocina son consumibles apilables. */
-const ES_EQUIPO: Record<Profesion, boolean> = { alquimia: false, peleteria: true, cocina: false };
+export const LINEA_PROFESION: Record<Profesion, number> = {
+  alquimia: 171, peleteria: 165, cocina: 185, primeros_auxilios: 129, herreria: 164, sastreria: 197, ingenieria: 202, encantamiento: 333,
+  mineria: 186, herboristeria: 182, desuello: 393, pesca: 356,
+};
+export const RECETAS_PROFESION: Record<Profesion, DatosRecetas> = {
+  alquimia: RECETAS_ALQUIMIA, peleteria: RECETAS_PELETERIA, cocina: RECETAS_COCINA, primeros_auxilios: RECETAS_PRIMEROS_AUXILIOS,
+  herreria: rawHerreria as unknown as DatosRecetas, sastreria: rawSastreria as unknown as DatosRecetas,
+  ingenieria: rawIngenieria as unknown as DatosRecetas, encantamiento: rawEncantamiento as unknown as DatosRecetas,
+  mineria: rawMineria as unknown as DatosRecetas, herboristeria: rawHerboristeria as unknown as DatosRecetas,
+  desuello: rawDesuello as unknown as DatosRecetas, pesca: rawPesca as unknown as DatosRecetas,
+};
+/** hechizo -> profesión, de todas las recetas */
+const PROFESION_DE_HECHIZO = new Map<number, Profesion>();
+for (const p of PROFESIONES) for (const r of RECETAS_PROFESION[p].recetas) if (!PROFESION_DE_HECHIZO.has(r.hechizo)) PROFESION_DE_HECHIZO.set(r.hechizo, p);
+export const profesionDe = (r: Pick<Receta, 'hechizo'>): Profesion => PROFESION_DE_HECHIZO.get(r.hechizo) ?? 'alquimia';
+export const nombreProfesion = (p: Profesion): string => {
+  switch (p) {
+    case 'alquimia': return tr('Alquimia');
+    case 'peleteria': return tr('Peletería');
+    case 'cocina': return tr('Cocina');
+    case 'primeros_auxilios': return tr('Primeros auxilios');
+    case 'herreria': return tr('Herrería');
+    case 'sastreria': return tr('Sastrería');
+    case 'ingenieria': return tr('Ingeniería');
+    case 'encantamiento': return tr('Encantamiento');
+    case 'mineria': return tr('Minería');
+    case 'herboristeria': return tr('Herboristería');
+    case 'desuello': return tr('Desuello');
+    case 'pesca': return tr('Pesca');
+  }
+};
+/** Profesiones cuyo producto es equipo (pocas ventas al día): alquimia, cocina, primeros auxilios y minería son consumibles apilables. */
+const ES_EQUIPO: Record<Profesion, boolean> = {
+  alquimia: false, peleteria: true, cocina: false, primeros_auxilios: false, herreria: true, sastreria: true, ingenieria: true,
+  encantamiento: true, mineria: false, herboristeria: true, desuello: true, pesca: true,
+};
 
 /** Lo mínimo que necesita el cálculo de los datos cargados (así se puede probar con datos falsos). */
 export interface Mercado {
@@ -109,7 +153,8 @@ export interface OpcionVenta {
 export interface ResultadoReceta {
   receta: Receta;
   opciones: OpcionVenta[];
-  motivo: 'sin-datos' | 'sin-ventas' | null;
+  /** `servicio`: el producto no es un objeto (encantamiento): no se vende, solo tiene coste de materiales */
+  motivo: 'sin-datos' | 'sin-ventas' | 'servicio' | null;
   /** materiales sin precio en ningún sitio */
   faltan: number[];
 }
@@ -133,13 +178,14 @@ export function costeMaterial(id: number, n: number, venta: CasaId | null, m: Me
 
 /**
  * `capMin1`: con pocas ventas al día (equipo, 1 a 3) se permite fabricar al menos 1 al día (capacidadVentaDia); sin
- * esto, el 25 % de menos de 4 ventas diarias da 0 unidades. Alquimia y cocina (consumibles) lo dejan desactivado.
+ * esto, el 25 % de menos de 4 ventas diarias da 0 unidades. Alquimia, cocina y primeros auxilios (consumibles) lo dejan desactivado.
  */
 export function calcularReceta(receta: Receta, m: Mercado, ahora: number, vendedor: Record<string, number> = RECETAS_ALQUIMIA.vendedor, capMin1 = false): ResultadoReceta {
   const faltan = receta.mats
     .filter(([id]) => costeMaterial(id, 1, 113, m, vendedor) === null)
     .map(([id]) => id);
   if (faltan.length) return { receta, opciones: [], motivo: 'sin-datos', faltan };
+  if (esServicio(receta.producto)) return { receta, opciones: [], motivo: 'servicio', faltan: [] };
   const opciones: OpcionVenta[] = [];
   for (const V of CASA_IDS) {
     const producto = m.porCasa.get(V)?.get(receta.producto);
@@ -490,7 +536,8 @@ export function construirOrdenes(filas: FilaPlan[], nombre: (id: number) => stri
 
 /** Precio de vendedor por id: el de las recetas más lo que el addon vio en un vendedor. */
 export function vendedorConfirmado(items: Iterable<{ item: number; precio: number }>): Record<string, number> {
-  const vendedor: Record<string, number> = { ...RECETAS_ALQUIMIA.vendedor, ...RECETAS_PELETERIA.vendedor, ...RECETAS_COCINA.vendedor };
+  const vendedor: Record<string, number> = {};
+  for (const p of PROFESIONES) Object.assign(vendedor, RECETAS_PROFESION[p].vendedor);
   for (const v of items) vendedor[String(v.item)] = v.precio;
   return vendedor;
 }

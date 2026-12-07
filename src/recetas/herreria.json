@@ -1,0 +1,13323 @@
+{
+ "recetas": [
+  {
+   "hechizo": 2671,
+   "skill": 0,
+   "producto": 2867,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     4
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 145,
+   "objetoReceta": 5577,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rough Bronze Bracers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8366,
+   "skill": 0,
+   "producto": 6730,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     12
+    ],
+    [
+     774,
+     2
+    ],
+    [
+     3470,
+     2
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 120,
+   "objetoReceta": 6734,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ironforge Chain",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8368,
+   "skill": 0,
+   "producto": 6733,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     8
+    ],
+    [
+     1210,
+     3
+    ],
+    [
+     3478,
+     4
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 170,
+   "objetoReceta": 6736,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ironforge Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9942,
+   "skill": 0,
+   "producto": 7925,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     8
+    ],
+    [
+     4234,
+     6
+    ],
+    [
+     4338,
+     4
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 235,
+   "objetoReceta": 7977,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mithril Plate Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16960,
+   "skill": 0,
+   "producto": 12764,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     16
+    ],
+    [
+     12644,
+     2
+    ],
+    [
+     8170,
+     4
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 285,
+   "objetoReceta": 12816,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Thorium Greatsword",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16965,
+   "skill": 0,
+   "producto": 12769,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     30
+    ],
+    [
+     12803,
+     6
+    ],
+    [
+     8153,
+     6
+    ],
+    [
+     12799,
+     6
+    ],
+    [
+     12644,
+     2
+    ],
+    [
+     8170,
+     8
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 295,
+   "objetoReceta": 12817,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bleakwood Hew",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16967,
+   "skill": 0,
+   "producto": 12772,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     30
+    ],
+    [
+     3577,
+     4
+    ],
+    [
+     6037,
+     2
+    ],
+    [
+     12361,
+     2
+    ],
+    [
+     8170,
+     4
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 295,
+   "objetoReceta": 12818,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Inlaid Thorium Hammer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16980,
+   "skill": 0,
+   "producto": 12779,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     30
+    ],
+    [
+     12799,
+     2
+    ],
+    [
+     12644,
+     2
+    ],
+    [
+     8170,
+     4
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 310,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rune Edge",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16986,
+   "skill": 0,
+   "producto": 12795,
+   "cantidad": 1,
+   "mats": [
+    [
+     12655,
+     10
+    ],
+    [
+     12360,
+     10
+    ],
+    [
+     12662,
+     8
+    ],
+    [
+     7910,
+     10
+    ],
+    [
+     12644,
+     2
+    ]
+   ],
+   "amarillo": 325,
+   "gris": 350,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Blood Talon",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16987,
+   "skill": 0,
+   "producto": 12802,
+   "cantidad": 1,
+   "mats": [
+    [
+     12655,
+     20
+    ],
+    [
+     12804,
+     20
+    ],
+    [
+     12364,
+     2
+    ],
+    [
+     12800,
+     2
+    ],
+    [
+     12644,
+     2
+    ]
+   ],
+   "amarillo": 325,
+   "gris": 350,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Darkspear",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2660,
+   "skill": 1,
+   "producto": 2862,
+   "cantidad": 1,
+   "mats": [
+    [
+     2835,
+     1
+    ]
+   ],
+   "amarillo": 15,
+   "gris": 55,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rough Sharpening Stone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2663,
+   "skill": 1,
+   "producto": 2853,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     2
+    ]
+   ],
+   "amarillo": 20,
+   "gris": 60,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Copper Bracers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3115,
+   "skill": 1,
+   "producto": 3239,
+   "cantidad": 1,
+   "mats": [
+    [
+     2835,
+     1
+    ]
+   ],
+   "amarillo": 15,
+   "gris": 55,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rough Weightstone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12260,
+   "skill": 1,
+   "producto": 10421,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     4
+    ]
+   ],
+   "amarillo": 15,
+   "gris": 55,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rough Copper Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1245287,
+   "skill": 1,
+   "producto": 6217,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     1
+    ]
+   ],
+   "amarillo": 10,
+   "gris": 15,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Copper Rod",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2662,
+   "skill": 15,
+   "producto": 2852,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     4
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 90,
+   "objetoReceta": false,
+   "costeInstructor": 50,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Copper Chain Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2737,
+   "skill": 15,
+   "producto": 2844,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     6
+    ],
+    [
+     2880,
+     1
+    ],
+    [
+     2589,
+     2
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 95,
+   "objetoReceta": false,
+   "costeInstructor": 50,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Copper Mace",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2738,
+   "skill": 20,
+   "producto": 2845,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     6
+    ],
+    [
+     2880,
+     1
+    ],
+    [
+     2589,
+     2
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 100,
+   "objetoReceta": false,
+   "costeInstructor": 50,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Copper Axe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3319,
+   "skill": 20,
+   "producto": 3469,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     8
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 100,
+   "objetoReceta": false,
+   "costeInstructor": 50,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Copper Chain Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1230171,
+   "skill": 20,
+   "producto": 279944,
+   "cantidad": 1,
+   "mats": [
+    [
+     2835,
+     1
+    ],
+    [
+     2840,
+     1
+    ]
+   ],
+   "amarillo": 20,
+   "gris": 20,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Sharpening Wheel",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2739,
+   "skill": 25,
+   "producto": 2847,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     6
+    ],
+    [
+     2880,
+     1
+    ],
+    [
+     2589,
+     2
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 105,
+   "objetoReceta": false,
+   "costeInstructor": 50,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Copper Shortsword",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3320,
+   "skill": 25,
+   "producto": 3470,
+   "cantidad": 1,
+   "mats": [
+    [
+     2835,
+     2
+    ]
+   ],
+   "amarillo": 45,
+   "gris": 85,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rough Grinding Stone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8880,
+   "skill": 25,
+   "producto": 7166,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     6
+    ],
+    [
+     2880,
+     1
+    ],
+    [
+     3470,
+     1
+    ],
+    [
+     2318,
+     1
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 105,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Copper Dagger",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9983,
+   "skill": 25,
+   "producto": 7955,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     10
+    ],
+    [
+     2880,
+     2
+    ],
+    [
+     3470,
+     1
+    ],
+    [
+     2318,
+     1
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 105,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Copper Claymore",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2661,
+   "skill": 30,
+   "producto": 2851,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     6
+    ]
+   ],
+   "amarillo": 70,
+   "gris": 110,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Copper Chain Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3293,
+   "skill": 30,
+   "producto": 3488,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     12
+    ],
+    [
+     2880,
+     2
+    ],
+    [
+     774,
+     2
+    ],
+    [
+     3470,
+     2
+    ],
+    [
+     2318,
+     2
+    ]
+   ],
+   "amarillo": 70,
+   "gris": 110,
+   "objetoReceta": false,
+   "costeInstructor": 250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Copper Battle Axe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3321,
+   "skill": 30,
+   "producto": 3471,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     8
+    ],
+    [
+     774,
+     1
+    ],
+    [
+     3470,
+     2
+    ]
+   ],
+   "amarillo": 70,
+   "gris": 110,
+   "objetoReceta": 3609,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Copper Chain Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3323,
+   "skill": 35,
+   "producto": 3472,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     8
+    ],
+    [
+     3470,
+     2
+    ]
+   ],
+   "amarillo": 75,
+   "gris": 115,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runed Copper Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3324,
+   "skill": 35,
+   "producto": 3473,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     8
+    ],
+    [
+     2320,
+     3
+    ],
+    [
+     3470,
+     3
+    ]
+   ],
+   "amarillo": 75,
+   "gris": 115,
+   "objetoReceta": false,
+   "costeInstructor": 200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runed Copper Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3325,
+   "skill": 35,
+   "producto": 3474,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     8
+    ],
+    [
+     818,
+     1
+    ],
+    [
+     774,
+     1
+    ]
+   ],
+   "amarillo": 75,
+   "gris": 115,
+   "objetoReceta": 3610,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gemmed Copper Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252229,
+   "skill": 35,
+   "producto": 250620,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     2
+    ],
+    [
+     818,
+     2
+    ],
+    [
+     774,
+     2
+    ],
+    [
+     2318,
+     4
+    ]
+   ],
+   "amarillo": 40,
+   "gris": 40,
+   "objetoReceta": 251332,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Gemmed Copper Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252230,
+   "skill": 35,
+   "producto": 250621,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     2
+    ],
+    [
+     10940,
+     4
+    ],
+    [
+     2318,
+     2
+    ]
+   ],
+   "amarillo": 40,
+   "gris": 40,
+   "objetoReceta": 251333,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Strange Copper Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252231,
+   "skill": 35,
+   "producto": 250482,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     2
+    ],
+    [
+     10938,
+     4
+    ],
+    [
+     2318,
+     2
+    ]
+   ],
+   "amarillo": 40,
+   "gris": 40,
+   "objetoReceta": 251334,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Glowing Copper Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2665,
+   "skill": 40,
+   "producto": 2863,
+   "cantidad": 1,
+   "mats": [
+    [
+     2836,
+     1
+    ]
+   ],
+   "amarillo": 40,
+   "gris": 55,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Coarse Sharpening Stone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3116,
+   "skill": 40,
+   "producto": 3240,
+   "cantidad": 1,
+   "mats": [
+    [
+     2836,
+     1
+    ]
+   ],
+   "amarillo": 40,
+   "gris": 55,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Coarse Weightstone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7408,
+   "skill": 40,
+   "producto": 6214,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     12
+    ],
+    [
+     2880,
+     2
+    ],
+    [
+     2318,
+     2
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 120,
+   "objetoReceta": false,
+   "costeInstructor": 300,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Copper Maul",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2666,
+   "skill": 45,
+   "producto": 2857,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     10
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 125,
+   "objetoReceta": false,
+   "costeInstructor": 200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runed Copper Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3294,
+   "skill": 45,
+   "producto": 3489,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     10
+    ],
+    [
+     2880,
+     2
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     3470,
+     2
+    ],
+    [
+     2318,
+     2
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 125,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Thick War Axe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252262,
+   "skill": 45,
+   "producto": 250513,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     12
+    ],
+    [
+     3470,
+     4
+    ],
+    [
+     249427,
+     2
+    ],
+    [
+     5498,
+     2
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 125,
+   "objetoReceta": 251365,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Veteran's Chain Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252263,
+   "skill": 45,
+   "producto": 250514,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     12
+    ],
+    [
+     3470,
+     4
+    ],
+    [
+     249427,
+     2
+    ],
+    [
+     1210,
+     2
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 125,
+   "objetoReceta": 251366,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Guard's Chain Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252264,
+   "skill": 45,
+   "producto": 250515,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     12
+    ],
+    [
+     3470,
+     4
+    ],
+    [
+     249427,
+     2
+    ],
+    [
+     818,
+     2
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 125,
+   "objetoReceta": 251367,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Protector's Chain Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252265,
+   "skill": 45,
+   "producto": 250516,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     12
+    ],
+    [
+     3470,
+     4
+    ],
+    [
+     249427,
+     2
+    ],
+    [
+     10940,
+     2
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 125,
+   "objetoReceta": 251368,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Acolyte's Chain Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252266,
+   "skill": 45,
+   "producto": 250517,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     12
+    ],
+    [
+     3470,
+     4
+    ],
+    [
+     249427,
+     2
+    ],
+    [
+     10938,
+     2
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 125,
+   "objetoReceta": 251369,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Crusader's Chain Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3326,
+   "skill": 50,
+   "producto": 3478,
+   "cantidad": 1,
+   "mats": [
+    [
+     2836,
+     2
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 90,
+   "objetoReceta": false,
+   "costeInstructor": 250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Coarse Grinding Stone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301422,
+   "skill": 50,
+   "producto": 276993,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     5
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 60,
+   "objetoReceta": 276929,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Skyforged Wristguards",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301424,
+   "skill": 50,
+   "producto": 276995,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     6
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 60,
+   "objetoReceta": 276931,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Skyforged Chain",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301446,
+   "skill": 50,
+   "producto": 277017,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     5
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 60,
+   "objetoReceta": 276953,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Skyforged Wristguards",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301448,
+   "skill": 50,
+   "producto": 277019,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     6
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 60,
+   "objetoReceta": 276955,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Skyforged Chain",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1302598,
+   "skill": 50,
+   "producto": 277672,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     9
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 70,
+   "objetoReceta": 277673,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Rough Copper Chain Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2667,
+   "skill": 55,
+   "producto": 2864,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     12
+    ],
+    [
+     1210,
+     1
+    ],
+    [
+     3470,
+     2
+    ]
+   ],
+   "amarillo": 95,
+   "gris": 135,
+   "objetoReceta": 2881,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runed Copper Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301423,
+   "skill": 55,
+   "producto": 276994,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     7
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 65,
+   "objetoReceta": 276930,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Skyforged Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301426,
+   "skill": 55,
+   "producto": 276997,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     7
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 65,
+   "objetoReceta": 276933,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Skyforged Greaves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301447,
+   "skill": 55,
+   "producto": 277018,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     7
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 65,
+   "objetoReceta": 276954,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Skyforged Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301450,
+   "skill": 55,
+   "producto": 277021,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     7
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 65,
+   "objetoReceta": 276957,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Skyforged Greaves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301421,
+   "skill": 60,
+   "producto": 276992,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     8
+    ],
+    [
+     2880,
+     1
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 70,
+   "objetoReceta": 276928,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Skyforged Chainmail",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301425,
+   "skill": 60,
+   "producto": 276996,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     8
+    ],
+    [
+     2880,
+     1
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 70,
+   "objetoReceta": 276932,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Skyforged Legguards",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301445,
+   "skill": 60,
+   "producto": 277016,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     8
+    ],
+    [
+     2880,
+     1
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 70,
+   "objetoReceta": 276952,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Skyforged Chainmail",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301449,
+   "skill": 60,
+   "producto": 277020,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     8
+    ],
+    [
+     2880,
+     1
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 70,
+   "objetoReceta": 276956,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Skyforged Legguards",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2664,
+   "skill": 65,
+   "producto": 2854,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     10
+    ],
+    [
+     3470,
+     3
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 115,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runed Copper Bracers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3292,
+   "skill": 70,
+   "producto": 3487,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     14
+    ],
+    [
+     2880,
+     2
+    ],
+    [
+     818,
+     2
+    ],
+    [
+     2319,
+     2
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 150,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Copper Broadsword",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7817,
+   "skill": 70,
+   "producto": 6350,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     6
+    ],
+    [
+     3470,
+     6
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 130,
+   "objetoReceta": false,
+   "costeInstructor": 200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rough Bronze Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7818,
+   "skill": 75,
+   "producto": 6338,
+   "cantidad": 1,
+   "mats": [
+    [
+     2842,
+     1
+    ],
+    [
+     3470,
+     2
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 85,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Silver Rod",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19666,
+   "skill": 75,
+   "producto": 15869,
+   "cantidad": 2,
+   "mats": [
+    [
+     2842,
+     1
+    ],
+    [
+     3470,
+     1
+    ]
+   ],
+   "amarillo": 75,
+   "gris": 95,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Silver Skeleton Key",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2668,
+   "skill": 80,
+   "producto": 2865,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     6
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 150,
+   "objetoReceta": false,
+   "costeInstructor": 300,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rough Bronze Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2670,
+   "skill": 80,
+   "producto": 2866,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     7
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 150,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rough Bronze Cuirass",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3491,
+   "skill": 80,
+   "producto": 3848,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     6
+    ],
+    [
+     2880,
+     4
+    ],
+    [
+     3470,
+     2
+    ],
+    [
+     818,
+     1
+    ],
+    [
+     2319,
+     1
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 140,
+   "objetoReceta": false,
+   "costeInstructor": 600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Big Bronze Knife",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252237,
+   "skill": 80,
+   "producto": 250488,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     4
+    ],
+    [
+     3470,
+     2
+    ],
+    [
+     5498,
+     2
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 85,
+   "objetoReceta": 251340,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Veteran's Chain Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252238,
+   "skill": 80,
+   "producto": 250489,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     4
+    ],
+    [
+     3470,
+     2
+    ],
+    [
+     1210,
+     2
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 85,
+   "objetoReceta": 251341,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Guard's Chain Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252239,
+   "skill": 80,
+   "producto": 250490,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     4
+    ],
+    [
+     3470,
+     2
+    ],
+    [
+     818,
+     2
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 85,
+   "objetoReceta": 251342,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Protector's Chain Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252240,
+   "skill": 80,
+   "producto": 250491,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     4
+    ],
+    [
+     3470,
+     2
+    ],
+    [
+     10940,
+     2
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 85,
+   "objetoReceta": 251343,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Acolyte's Chain Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252241,
+   "skill": 80,
+   "producto": 250492,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     4
+    ],
+    [
+     3470,
+     2
+    ],
+    [
+     10938,
+     2
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 85,
+   "objetoReceta": 251344,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Crusader's Chain Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252257,
+   "skill": 80,
+   "producto": 250508,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     10
+    ],
+    [
+     3470,
+     4
+    ],
+    [
+     249410,
+     2
+    ],
+    [
+     5498,
+     3
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 140,
+   "objetoReceta": 251360,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Veteran's Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252258,
+   "skill": 80,
+   "producto": 250509,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     10
+    ],
+    [
+     3470,
+     4
+    ],
+    [
+     249410,
+     2
+    ],
+    [
+     1210,
+     3
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 140,
+   "objetoReceta": 251361,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Guard's Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252259,
+   "skill": 80,
+   "producto": 250510,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     10
+    ],
+    [
+     3470,
+     4
+    ],
+    [
+     249410,
+     2
+    ],
+    [
+     818,
+     3
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 140,
+   "objetoReceta": 251362,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Protector's Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252260,
+   "skill": 80,
+   "producto": 250511,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     10
+    ],
+    [
+     3470,
+     4
+    ],
+    [
+     249410,
+     2
+    ],
+    [
+     10940,
+     3
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 140,
+   "objetoReceta": 251363,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Acolyte's Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252261,
+   "skill": 80,
+   "producto": 250512,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     10
+    ],
+    [
+     3470,
+     4
+    ],
+    [
+     249410,
+     2
+    ],
+    [
+     10938,
+     3
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 140,
+   "objetoReceta": 251364,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Crusader's Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252351,
+   "skill": 80,
+   "producto": 250602,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     6
+    ],
+    [
+     2880,
+     4
+    ],
+    [
+     3470,
+     2
+    ],
+    [
+     1210,
+     2
+    ],
+    [
+     2319,
+     1
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 140,
+   "objetoReceta": 251454,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Brass Knuckles",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2740,
+   "skill": 85,
+   "producto": 2848,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     6
+    ],
+    [
+     2880,
+     4
+    ],
+    [
+     2319,
+     1
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 145,
+   "objetoReceta": false,
+   "costeInstructor": 200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bronze Mace",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3328,
+   "skill": 85,
+   "producto": 3480,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     5
+    ],
+    [
+     1210,
+     1
+    ],
+    [
+     3478,
+     1
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 145,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rough Bronze Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6517,
+   "skill": 85,
+   "producto": 5540,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     6
+    ],
+    [
+     3466,
+     1
+    ],
+    [
+     5498,
+     2
+    ],
+    [
+     3478,
+     2
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 145,
+   "objetoReceta": false,
+   "costeInstructor": 800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Pearl-handled Dagger",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252252,
+   "skill": 85,
+   "producto": 250503,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     12
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     249427,
+     4
+    ],
+    [
+     5498,
+     5
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 145,
+   "objetoReceta": 251355,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Veteran's Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252253,
+   "skill": 85,
+   "producto": 250504,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     12
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     249427,
+     4
+    ],
+    [
+     1210,
+     5
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 145,
+   "objetoReceta": 251356,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Guard's Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252254,
+   "skill": 85,
+   "producto": 250505,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     12
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     249427,
+     4
+    ],
+    [
+     818,
+     5
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 145,
+   "objetoReceta": 251357,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Protector's Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252255,
+   "skill": 85,
+   "producto": 250506,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     12
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     249427,
+     4
+    ],
+    [
+     10940,
+     5
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 145,
+   "objetoReceta": 251358,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Acolyte's Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252256,
+   "skill": 85,
+   "producto": 250507,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     12
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     249427,
+     4
+    ],
+    [
+     10938,
+     5
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 145,
+   "objetoReceta": 251359,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Crusader's Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2741,
+   "skill": 90,
+   "producto": 2849,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     7
+    ],
+    [
+     2880,
+     4
+    ],
+    [
+     2319,
+     1
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 150,
+   "objetoReceta": false,
+   "costeInstructor": 200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bronze Axe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2672,
+   "skill": 95,
+   "producto": 2868,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     5
+    ],
+    [
+     3478,
+     2
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 155,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Patterned Bronze Bracers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2742,
+   "skill": 95,
+   "producto": 2850,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     5
+    ],
+    [
+     2880,
+     4
+    ],
+    [
+     2319,
+     2
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 155,
+   "objetoReceta": false,
+   "costeInstructor": 200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bronze Shortsword",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252242,
+   "skill": 95,
+   "producto": 250493,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     6
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     5498,
+     4
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 100,
+   "objetoReceta": 251345,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Veteran's Chain Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252243,
+   "skill": 95,
+   "producto": 250494,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     6
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     1210,
+     4
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 100,
+   "objetoReceta": 251346,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Guard's Chain Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252244,
+   "skill": 95,
+   "producto": 250495,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     6
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     818,
+     4
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 100,
+   "objetoReceta": 251347,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Protector's Chain Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252245,
+   "skill": 95,
+   "producto": 250496,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     6
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     10940,
+     4
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 100,
+   "objetoReceta": 251348,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Acolyte's Chain Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252246,
+   "skill": 95,
+   "producto": 250497,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     6
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     10938,
+     4
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 100,
+   "objetoReceta": 251349,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Crusader's Chain Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252277,
+   "skill": 95,
+   "producto": 250528,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     15
+    ],
+    [
+     3478,
+     6
+    ],
+    [
+     2842,
+     4
+    ],
+    [
+     249427,
+     4
+    ],
+    [
+     5498,
+     6
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 155,
+   "objetoReceta": 251380,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Veteran's Silvered Chain Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252278,
+   "skill": 95,
+   "producto": 250529,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     15
+    ],
+    [
+     3478,
+     6
+    ],
+    [
+     2842,
+     4
+    ],
+    [
+     249427,
+     4
+    ],
+    [
+     1210,
+     6
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 155,
+   "objetoReceta": 251381,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Guard's Silvered Chain Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252279,
+   "skill": 95,
+   "producto": 250530,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     15
+    ],
+    [
+     3478,
+     6
+    ],
+    [
+     2842,
+     4
+    ],
+    [
+     249427,
+     4
+    ],
+    [
+     818,
+     6
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 155,
+   "objetoReceta": 251382,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Protector's Silvered Chain Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252280,
+   "skill": 95,
+   "producto": 250531,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     15
+    ],
+    [
+     3478,
+     6
+    ],
+    [
+     2842,
+     4
+    ],
+    [
+     249427,
+     4
+    ],
+    [
+     10940,
+     6
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 155,
+   "objetoReceta": 251383,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Acolyte's Silvered Chain Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252281,
+   "skill": 95,
+   "producto": 250532,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     15
+    ],
+    [
+     3478,
+     6
+    ],
+    [
+     2842,
+     4
+    ],
+    [
+     249427,
+     4
+    ],
+    [
+     10938,
+     6
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 155,
+   "objetoReceta": 251384,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Crusader's Silvered Chain Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252352,
+   "skill": 95,
+   "producto": 250603,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     8
+    ],
+    [
+     2880,
+     4
+    ],
+    [
+     2319,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 155,
+   "objetoReceta": 251455,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bronze Dory",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2674,
+   "skill": 100,
+   "producto": 2871,
+   "cantidad": 1,
+   "mats": [
+    [
+     2838,
+     1
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 115,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Sharpening Stone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3117,
+   "skill": 100,
+   "producto": 3241,
+   "cantidad": 1,
+   "mats": [
+    [
+     2838,
+     1
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 115,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Weightstone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3295,
+   "skill": 100,
+   "producto": 3490,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     4
+    ],
+    [
+     3466,
+     1
+    ],
+    [
+     2459,
+     1
+    ],
+    [
+     1210,
+     2
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     2319,
+     2
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 160,
+   "objetoReceta": 2883,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Deadly Bronze Poniard",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3330,
+   "skill": 100,
+   "producto": 3481,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     8
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     3478,
+     2
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 160,
+   "objetoReceta": 2882,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Silvered Bronze Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3337,
+   "skill": 100,
+   "producto": 3486,
+   "cantidad": 1,
+   "mats": [
+    [
+     2838,
+     3
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 125,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Grinding Stone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8367,
+   "skill": 100,
+   "producto": 6731,
+   "cantidad": 1,
+   "mats": [
+    [
+     2840,
+     16
+    ],
+    [
+     818,
+     2
+    ],
+    [
+     3470,
+     3
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 155,
+   "objetoReceta": 6735,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ironforge Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9985,
+   "skill": 100,
+   "producto": 7956,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     8
+    ],
+    [
+     3466,
+     1
+    ],
+    [
+     2319,
+     1
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 185,
+   "objetoReceta": false,
+   "costeInstructor": 250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bronze Warhammer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252232,
+   "skill": 100,
+   "producto": 250483,
+   "cantidad": 1,
+   "mats": [
+    [
+     2842,
+     6
+    ],
+    [
+     2840,
+     2
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     2319,
+     2
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 160,
+   "objetoReceta": 251335,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sterling Silver Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2673,
+   "skill": 105,
+   "producto": 2869,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     10
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     1705,
+     1
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 165,
+   "objetoReceta": 5578,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Silvered Bronze Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3296,
+   "skill": 105,
+   "producto": 3491,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     8
+    ],
+    [
+     3466,
+     1
+    ],
+    [
+     1206,
+     1
+    ],
+    [
+     1210,
+     1
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     2319,
+     2
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 165,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Bronze Mace",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3331,
+   "skill": 105,
+   "producto": 3482,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     6
+    ],
+    [
+     2842,
+     1
+    ],
+    [
+     3478,
+     2
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 165,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Silvered Bronze Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9986,
+   "skill": 105,
+   "producto": 7957,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     12
+    ],
+    [
+     3466,
+     2
+    ],
+    [
+     2319,
+     2
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 165,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bronze Greatsword",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252233,
+   "skill": 105,
+   "producto": 250484,
+   "cantidad": 1,
+   "mats": [
+    [
+     2842,
+     10
+    ],
+    [
+     2840,
+     3
+    ],
+    [
+     3478,
+     3
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 165,
+   "objetoReceta": 251336,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sterling Silver Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252234,
+   "skill": 105,
+   "producto": 250485,
+   "cantidad": 1,
+   "mats": [
+    [
+     2842,
+     6
+    ],
+    [
+     2840,
+     2
+    ],
+    [
+     3478,
+     2
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 165,
+   "objetoReceta": 251337,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sterling Silver Gauntlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3333,
+   "skill": 110,
+   "producto": 3483,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     8
+    ],
+    [
+     2842,
+     1
+    ],
+    [
+     3478,
+     2
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 170,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Silvered Bronze Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9987,
+   "skill": 110,
+   "producto": 7958,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     14
+    ],
+    [
+     3466,
+     1
+    ],
+    [
+     2319,
+     2
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 170,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bronze Battle Axe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252235,
+   "skill": 110,
+   "producto": 250486,
+   "cantidad": 1,
+   "mats": [
+    [
+     2842,
+     6
+    ],
+    [
+     2840,
+     2
+    ],
+    [
+     3478,
+     2
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 170,
+   "objetoReceta": 251338,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sterling Silver Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252267,
+   "skill": 110,
+   "producto": 250518,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     20
+    ],
+    [
+     3478,
+     6
+    ],
+    [
+     2842,
+     5
+    ],
+    [
+     249427,
+     6
+    ],
+    [
+     5498,
+     8
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 170,
+   "objetoReceta": 251370,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Veteran's Silvered Chain Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252268,
+   "skill": 110,
+   "producto": 250519,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     20
+    ],
+    [
+     3478,
+     6
+    ],
+    [
+     2842,
+     5
+    ],
+    [
+     249427,
+     6
+    ],
+    [
+     1210,
+     8
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 170,
+   "objetoReceta": 251371,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Guard's Silvered Chain Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252269,
+   "skill": 110,
+   "producto": 250520,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     20
+    ],
+    [
+     3478,
+     6
+    ],
+    [
+     2842,
+     5
+    ],
+    [
+     249427,
+     6
+    ],
+    [
+     818,
+     8
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 170,
+   "objetoReceta": 251372,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Protector's Silvered Chain Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252270,
+   "skill": 110,
+   "producto": 250521,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     20
+    ],
+    [
+     3478,
+     6
+    ],
+    [
+     2842,
+     5
+    ],
+    [
+     249427,
+     6
+    ],
+    [
+     10940,
+     8
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 170,
+   "objetoReceta": 251373,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Acolyte's Silvered Chain Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252271,
+   "skill": 110,
+   "producto": 250522,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     20
+    ],
+    [
+     3478,
+     6
+    ],
+    [
+     2842,
+     5
+    ],
+    [
+     249427,
+     6
+    ],
+    [
+     10938,
+     8
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 170,
+   "objetoReceta": 251374,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Crusader's Silvered Chain Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1317962,
+   "skill": 110,
+   "producto": 285279,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     18
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     818,
+     1
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 120,
+   "objetoReceta": 285289,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cracked Blacksmith Hammer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6518,
+   "skill": 115,
+   "producto": 5541,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     10
+    ],
+    [
+     3466,
+     1
+    ],
+    [
+     5500,
+     1
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     2319,
+     2
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 175,
+   "objetoReceta": 5543,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Iridescent Hammer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2675,
+   "skill": 120,
+   "producto": 2870,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     20
+    ],
+    [
+     1206,
+     2
+    ],
+    [
+     1705,
+     2
+    ],
+    [
+     5500,
+     2
+    ],
+    [
+     2842,
+     4
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 180,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Shining Silver Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3297,
+   "skill": 120,
+   "producto": 3492,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     6
+    ],
+    [
+     3466,
+     2
+    ],
+    [
+     3391,
+     1
+    ],
+    [
+     1705,
+     2
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     2319,
+     2
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 180,
+   "objetoReceta": 3608,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mighty Iron Hammer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3334,
+   "skill": 120,
+   "producto": 3484,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     4
+    ],
+    [
+     1705,
+     2
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     2605,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 180,
+   "objetoReceta": 3611,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Iron Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3336,
+   "skill": 125,
+   "producto": 3485,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     4
+    ],
+    [
+     5498,
+     2
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     2605,
+     1
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 185,
+   "objetoReceta": 3612,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Iron Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7221,
+   "skill": 125,
+   "producto": 6042,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     6
+    ],
+    [
+     3478,
+     4
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 185,
+   "objetoReceta": 6044,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Iron Shield Spike",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8768,
+   "skill": 125,
+   "producto": 7071,
+   "cantidad": 2,
+   "mats": [
+    [
+     3575,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 130,
+   "objetoReceta": false,
+   "costeInstructor": 250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Iron Buckle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 14379,
+   "skill": 125,
+   "producto": 11128,
+   "cantidad": 1,
+   "mats": [
+    [
+     3577,
+     1
+    ],
+    [
+     3478,
+     2
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 135,
+   "objetoReceta": false,
+   "costeInstructor": 250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Golden Rod",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19667,
+   "skill": 125,
+   "producto": 15870,
+   "cantidad": 2,
+   "mats": [
+    [
+     3577,
+     1
+    ],
+    [
+     3486,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 145,
+   "objetoReceta": false,
+   "costeInstructor": 250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Golden Skeleton Key",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252236,
+   "skill": 125,
+   "producto": 250487,
+   "cantidad": 1,
+   "mats": [
+    [
+     2842,
+     12
+    ],
+    [
+     2840,
+     4
+    ],
+    [
+     3478,
+     3
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 185,
+   "objetoReceta": 251339,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sterling Silver Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252247,
+   "skill": 125,
+   "producto": 250498,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     8
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     5498,
+     6
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 130,
+   "objetoReceta": 251350,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Veteran's Chain Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252248,
+   "skill": 125,
+   "producto": 250499,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     8
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     1210,
+     6
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 130,
+   "objetoReceta": 251351,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Guard's Chain Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252249,
+   "skill": 125,
+   "producto": 250500,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     8
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     818,
+     6
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 130,
+   "objetoReceta": 251352,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Protector's Chain Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252250,
+   "skill": 125,
+   "producto": 250501,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     8
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     10940,
+     6
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 130,
+   "objetoReceta": 251353,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Acolyte's Chain Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252251,
+   "skill": 125,
+   "producto": 250502,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     8
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     10938,
+     6
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 130,
+   "objetoReceta": 251354,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Crusader's Chain Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252272,
+   "skill": 125,
+   "producto": 250523,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     20
+    ],
+    [
+     3478,
+     8
+    ],
+    [
+     2842,
+     6
+    ],
+    [
+     249427,
+     6
+    ],
+    [
+     5498,
+     8
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 185,
+   "objetoReceta": 251375,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Veteran's Silvered Chain Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252273,
+   "skill": 125,
+   "producto": 250524,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     20
+    ],
+    [
+     3478,
+     8
+    ],
+    [
+     2842,
+     6
+    ],
+    [
+     249427,
+     6
+    ],
+    [
+     1210,
+     8
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 185,
+   "objetoReceta": 251376,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Guard's Silvered Chain Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252274,
+   "skill": 125,
+   "producto": 250525,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     20
+    ],
+    [
+     3478,
+     8
+    ],
+    [
+     2842,
+     6
+    ],
+    [
+     249427,
+     6
+    ],
+    [
+     818,
+     8
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 185,
+   "objetoReceta": 251377,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Protector's Silvered Chain Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252275,
+   "skill": 125,
+   "producto": 250526,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     20
+    ],
+    [
+     3478,
+     8
+    ],
+    [
+     2842,
+     6
+    ],
+    [
+     249427,
+     6
+    ],
+    [
+     10940,
+     8
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 185,
+   "objetoReceta": 251378,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Acolyte's Silvered Chain Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252276,
+   "skill": 125,
+   "producto": 250527,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     20
+    ],
+    [
+     3478,
+     8
+    ],
+    [
+     2842,
+     6
+    ],
+    [
+     249427,
+     6
+    ],
+    [
+     10938,
+     8
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 185,
+   "objetoReceta": 251379,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Crusader's Silvered Chain Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3494,
+   "skill": 130,
+   "producto": 3851,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     8
+    ],
+    [
+     3466,
+     2
+    ],
+    [
+     3486,
+     1
+    ],
+    [
+     2842,
+     4
+    ],
+    [
+     4234,
+     2
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 180,
+   "objetoReceta": 10858,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Solid Iron Maul",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3506,
+   "skill": 130,
+   "producto": 3842,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     8
+    ],
+    [
+     3486,
+     1
+    ],
+    [
+     2605,
+     1
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 180,
+   "objetoReceta": false,
+   "costeInstructor": 5000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Iron Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12259,
+   "skill": 130,
+   "producto": 10423,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     12
+    ],
+    [
+     2842,
+     4
+    ],
+    [
+     3478,
+     2
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 180,
+   "objetoReceta": 10424,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Silvered Bronze Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252353,
+   "skill": 130,
+   "producto": 250604,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     6
+    ],
+    [
+     3466,
+     2
+    ],
+    [
+     3486,
+     1
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     4234,
+     2
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 180,
+   "objetoReceta": 251456,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Iron Fists",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3492,
+   "skill": 135,
+   "producto": 3849,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     6
+    ],
+    [
+     3466,
+     2
+    ],
+    [
+     3486,
+     1
+    ],
+    [
+     1705,
+     2
+    ],
+    [
+     4234,
+     3
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 185,
+   "objetoReceta": 12162,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Hardened Iron Shortsword",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3504,
+   "skill": 135,
+   "producto": 3840,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     7
+    ],
+    [
+     3486,
+     1
+    ],
+    [
+     2605,
+     1
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 185,
+   "objetoReceta": 3870,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Iron Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9811,
+   "skill": 135,
+   "producto": 7913,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     8
+    ],
+    [
+     5635,
+     4
+    ],
+    [
+     1210,
+     2
+    ],
+    [
+     3486,
+     2
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 185,
+   "objetoReceta": 7978,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Barbaric Iron Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9813,
+   "skill": 135,
+   "producto": 7914,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     20
+    ],
+    [
+     3486,
+     4
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 185,
+   "objetoReceta": 7979,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Barbaric Iron Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3501,
+   "skill": 140,
+   "producto": 3835,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     6
+    ],
+    [
+     2605,
+     1
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 190,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Iron Bracers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7222,
+   "skill": 140,
+   "producto": 6043,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     4
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     1705,
+     1
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 190,
+   "objetoReceta": 6045,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Iron Counterweight",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1263041,
+   "skill": 140,
+   "producto": 279988,
+   "cantidad": 1,
+   "mats": [
+    [
+     2841,
+     5
+    ],
+    [
+     3478,
+     2
+    ],
+    [
+     2319,
+     2
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 140,
+   "objetoReceta": 273086,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Anvil",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3495,
+   "skill": 145,
+   "producto": 3852,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     10
+    ],
+    [
+     3577,
+     4
+    ],
+    [
+     1705,
+     2
+    ],
+    [
+     3466,
+     2
+    ],
+    [
+     4234,
+     2
+    ],
+    [
+     3486,
+     2
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 195,
+   "objetoReceta": 3867,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Golden Iron Destroyer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3502,
+   "skill": 145,
+   "producto": 3836,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     12
+    ],
+    [
+     3864,
+     1
+    ],
+    [
+     2605,
+     1
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 195,
+   "objetoReceta": false,
+   "costeInstructor": 1250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Iron Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3507,
+   "skill": 145,
+   "producto": 3843,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     10
+    ],
+    [
+     3577,
+     2
+    ],
+    [
+     3486,
+     1
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 195,
+   "objetoReceta": 3872,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Golden Scale Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252282,
+   "skill": 145,
+   "producto": 250533,
+   "cantidad": 1,
+   "mats": [
+    [
+     3577,
+     12
+    ],
+    [
+     3859,
+     3
+    ],
+    [
+     3486,
+     2
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 195,
+   "objetoReceta": 251385,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Hard Gold Cuirass",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3493,
+   "skill": 150,
+   "producto": 3850,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     8
+    ],
+    [
+     3466,
+     2
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     1529,
+     2
+    ],
+    [
+     4234,
+     3
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 200,
+   "objetoReceta": 3866,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Jade Serpentblade",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3505,
+   "skill": 150,
+   "producto": 3841,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     6
+    ],
+    [
+     3577,
+     2
+    ],
+    [
+     3486,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 200,
+   "objetoReceta": 3871,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Golden Scale Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9814,
+   "skill": 150,
+   "producto": 7915,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     10
+    ],
+    [
+     5637,
+     2
+    ],
+    [
+     5635,
+     2
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 200,
+   "objetoReceta": 7980,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Barbaric Iron Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252283,
+   "skill": 150,
+   "producto": 250534,
+   "cantidad": 1,
+   "mats": [
+    [
+     3577,
+     6
+    ],
+    [
+     3859,
+     2
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     4234,
+     2
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 200,
+   "objetoReceta": 251386,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Hard Gold Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252305,
+   "skill": 150,
+   "producto": 250556,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     6
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     1529,
+     2
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 155,
+   "objetoReceta": 251408,
+   "costeInstructor": 4250,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Officer's Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252306,
+   "skill": 150,
+   "producto": 250557,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     6
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     8831,
+     2
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 155,
+   "objetoReceta": 251409,
+   "costeInstructor": 4250,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sentinel's Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252307,
+   "skill": 150,
+   "producto": 250558,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     6
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     7971,
+     2
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 155,
+   "objetoReceta": 251410,
+   "costeInstructor": 4250,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Warder's Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252308,
+   "skill": 150,
+   "producto": 250559,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     6
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     13926,
+     2
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 155,
+   "objetoReceta": 251411,
+   "costeInstructor": 4250,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Prefect's Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252309,
+   "skill": 150,
+   "producto": 250560,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     6
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     7079,
+     2
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 155,
+   "objetoReceta": 251412,
+   "costeInstructor": 4250,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justicar's Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3496,
+   "skill": 155,
+   "producto": 3853,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     8
+    ],
+    [
+     3466,
+     2
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     1705,
+     3
+    ],
+    [
+     4234,
+     3
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 205,
+   "objetoReceta": 12163,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Moonsteel Broadsword",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3508,
+   "skill": 155,
+   "producto": 3844,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     20
+    ],
+    [
+     3486,
+     4
+    ],
+    [
+     1529,
+     2
+    ],
+    [
+     1206,
+     2
+    ],
+    [
+     4255,
+     1
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 205,
+   "objetoReceta": false,
+   "costeInstructor": 7500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Iron Hauberk",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9818,
+   "skill": 155,
+   "producto": 7916,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     12
+    ],
+    [
+     5637,
+     4
+    ],
+    [
+     818,
+     4
+    ],
+    [
+     3486,
+     2
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 205,
+   "objetoReceta": 7981,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Barbaric Iron Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15972,
+   "skill": 155,
+   "producto": 12259,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     10
+    ],
+    [
+     3466,
+     2
+    ],
+    [
+     1206,
+     1
+    ],
+    [
+     7067,
+     1
+    ],
+    [
+     4234,
+     1
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 205,
+   "objetoReceta": false,
+   "costeInstructor": 7500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Glinting Steel Dagger",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3498,
+   "skill": 160,
+   "producto": 3855,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     14
+    ],
+    [
+     3466,
+     2
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     3577,
+     4
+    ],
+    [
+     4234,
+     2
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 210,
+   "objetoReceta": 12164,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Massive Iron Axe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3513,
+   "skill": 160,
+   "producto": 3846,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     8
+    ],
+    [
+     3864,
+     1
+    ],
+    [
+     1705,
+     1
+    ],
+    [
+     3486,
+     2
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 210,
+   "objetoReceta": 3874,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Polished Steel Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7223,
+   "skill": 160,
+   "producto": 6040,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     5
+    ],
+    [
+     3486,
+     2
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 210,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Golden Scale Bracers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9820,
+   "skill": 160,
+   "producto": 7917,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     14
+    ],
+    [
+     3486,
+     3
+    ],
+    [
+     5637,
+     2
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 210,
+   "objetoReceta": 7982,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Barbaric Iron Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252284,
+   "skill": 160,
+   "producto": 250535,
+   "cantidad": 1,
+   "mats": [
+    [
+     3577,
+     6
+    ],
+    [
+     3859,
+     1
+    ],
+    [
+     3486,
+     2
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 210,
+   "objetoReceta": 251387,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Hard Gold Bracers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252354,
+   "skill": 160,
+   "producto": 250605,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     10
+    ],
+    [
+     3466,
+     2
+    ],
+    [
+     7069,
+     1
+    ],
+    [
+     3486,
+     4
+    ],
+    [
+     4234,
+     1
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 210,
+   "objetoReceta": 251457,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Steel Spear",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3503,
+   "skill": 165,
+   "producto": 3837,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     8
+    ],
+    [
+     3577,
+     2
+    ],
+    [
+     3486,
+     2
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 215,
+   "objetoReceta": 6047,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Golden Scale Coif",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7224,
+   "skill": 165,
+   "producto": 6041,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     8
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     4234,
+     4
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 215,
+   "objetoReceta": 6046,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Steel Weapon Chain",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15973,
+   "skill": 165,
+   "producto": 12260,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     10
+    ],
+    [
+     3577,
+     4
+    ],
+    [
+     7068,
+     2
+    ],
+    [
+     4234,
+     2
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 215,
+   "objetoReceta": 12261,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Searing Golden Blade",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 21913,
+   "skill": 165,
+   "producto": 17704,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     10
+    ],
+    [
+     3829,
+     1
+    ],
+    [
+     7070,
+     2
+    ],
+    [
+     7069,
+     2
+    ],
+    [
+     4234,
+     2
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 215,
+   "objetoReceta": 17706,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Edge of Winter",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252285,
+   "skill": 165,
+   "producto": 250536,
+   "cantidad": 1,
+   "mats": [
+    [
+     3577,
+     10
+    ],
+    [
+     3859,
+     2
+    ],
+    [
+     3486,
+     2
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 215,
+   "objetoReceta": 251388,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Hard Gold Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252355,
+   "skill": 165,
+   "producto": 250606,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     14
+    ],
+    [
+     3466,
+     2
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     3864,
+     4
+    ],
+    [
+     4234,
+     2
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 215,
+   "objetoReceta": 251458,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Iron Morningstar",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3511,
+   "skill": 170,
+   "producto": 3845,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     12
+    ],
+    [
+     3577,
+     2
+    ],
+    [
+     3486,
+     4
+    ],
+    [
+     1529,
+     2
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 220,
+   "objetoReceta": 3873,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Golden Scale Cuirass",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252286,
+   "skill": 170,
+   "producto": 250537,
+   "cantidad": 1,
+   "mats": [
+    [
+     3577,
+     10
+    ],
+    [
+     3859,
+     2
+    ],
+    [
+     3486,
+     2
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 220,
+   "objetoReceta": 251389,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Hard Gold Coif",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3497,
+   "skill": 175,
+   "producto": 3854,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     8
+    ],
+    [
+     3466,
+     2
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     1529,
+     2
+    ],
+    [
+     3829,
+     1
+    ],
+    [
+     4234,
+     4
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 225,
+   "objetoReceta": 3868,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Frost Tiger Blade",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3500,
+   "skill": 175,
+   "producto": 3856,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     10
+    ],
+    [
+     3466,
+     2
+    ],
+    [
+     3486,
+     3
+    ],
+    [
+     3864,
+     2
+    ],
+    [
+     3824,
+     1
+    ],
+    [
+     4234,
+     3
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 225,
+   "objetoReceta": 3869,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Shadow Crescent Axe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3515,
+   "skill": 175,
+   "producto": 3847,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     10
+    ],
+    [
+     3577,
+     4
+    ],
+    [
+     3486,
+     4
+    ],
+    [
+     3864,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 225,
+   "objetoReceta": 3875,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Golden Scale Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9916,
+   "skill": 175,
+   "producto": 7963,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     16
+    ],
+    [
+     3486,
+     3
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 225,
+   "objetoReceta": false,
+   "costeInstructor": 2500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Steel Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9918,
+   "skill": 175,
+   "producto": 7964,
+   "cantidad": 1,
+   "mats": [
+    [
+     7912,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 185,
+   "objetoReceta": false,
+   "costeInstructor": 2500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Solid Sharpening Stone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9920,
+   "skill": 175,
+   "producto": 7966,
+   "cantidad": 1,
+   "mats": [
+    [
+     7912,
+     4
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 185,
+   "objetoReceta": false,
+   "costeInstructor": 2500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Solid Grinding Stone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9921,
+   "skill": 175,
+   "producto": 7965,
+   "cantidad": 1,
+   "mats": [
+    [
+     7912,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 185,
+   "objetoReceta": false,
+   "costeInstructor": 2500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Solid Weightstone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 14380,
+   "skill": 175,
+   "producto": 11144,
+   "cantidad": 1,
+   "mats": [
+    [
+     6037,
+     1
+    ],
+    [
+     3486,
+     1
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 185,
+   "objetoReceta": false,
+   "costeInstructor": 2500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Truesilver Rod",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19668,
+   "skill": 175,
+   "producto": 15871,
+   "cantidad": 2,
+   "mats": [
+    [
+     6037,
+     1
+    ],
+    [
+     7966,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 195,
+   "objetoReceta": false,
+   "costeInstructor": 2500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Truesilver Skeleton Key",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252287,
+   "skill": 175,
+   "producto": 250538,
+   "cantidad": 1,
+   "mats": [
+    [
+     3577,
+     8
+    ],
+    [
+     3859,
+     2
+    ],
+    [
+     3486,
+     2
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 225,
+   "objetoReceta": 251390,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Hard Gold Gauntlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252288,
+   "skill": 175,
+   "producto": 250539,
+   "cantidad": 1,
+   "mats": [
+    [
+     3577,
+     8
+    ],
+    [
+     3859,
+     2
+    ],
+    [
+     3486,
+     2
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 225,
+   "objetoReceta": 251391,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Hard Gold Pauldrons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252315,
+   "skill": 175,
+   "producto": 250566,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     10
+    ],
+    [
+     3486,
+     4
+    ],
+    [
+     249432,
+     4
+    ],
+    [
+     249410,
+     2
+    ],
+    [
+     1529,
+     4
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 225,
+   "objetoReceta": 251418,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Officer's Gauntlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252316,
+   "skill": 175,
+   "producto": 250567,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     10
+    ],
+    [
+     3486,
+     4
+    ],
+    [
+     249432,
+     4
+    ],
+    [
+     249410,
+     2
+    ],
+    [
+     8831,
+     4
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 225,
+   "objetoReceta": 251419,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sentinel's Gauntlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252317,
+   "skill": 175,
+   "producto": 250568,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     10
+    ],
+    [
+     3486,
+     4
+    ],
+    [
+     249432,
+     4
+    ],
+    [
+     249410,
+     2
+    ],
+    [
+     7971,
+     4
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 225,
+   "objetoReceta": 251420,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Warder's Gauntlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252318,
+   "skill": 175,
+   "producto": 250569,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     10
+    ],
+    [
+     3486,
+     4
+    ],
+    [
+     249432,
+     4
+    ],
+    [
+     249410,
+     2
+    ],
+    [
+     13926,
+     4
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 225,
+   "objetoReceta": 251421,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Prefect's Gauntlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252319,
+   "skill": 175,
+   "producto": 250570,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     10
+    ],
+    [
+     3486,
+     4
+    ],
+    [
+     249432,
+     4
+    ],
+    [
+     249410,
+     2
+    ],
+    [
+     7079,
+     4
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 225,
+   "objetoReceta": 251422,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justicar's Gauntlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301526,
+   "skill": 175,
+   "producto": 277040,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     18
+    ],
+    [
+     3486,
+     5
+    ],
+    [
+     5498,
+     1
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 190,
+   "objetoReceta": 276976,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Skyforged Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301527,
+   "skill": 175,
+   "producto": 277041,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     14
+    ],
+    [
+     3486,
+     3
+    ],
+    [
+     5498,
+     1
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 190,
+   "objetoReceta": 276977,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Skyforged Pauldrons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301534,
+   "skill": 175,
+   "producto": 277048,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     18
+    ],
+    [
+     3486,
+     5
+    ],
+    [
+     7909,
+     1
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 190,
+   "objetoReceta": 276984,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Skyforged Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301535,
+   "skill": 175,
+   "producto": 277049,
+   "cantidad": 1,
+   "mats": [
+    [
+     3575,
+     14
+    ],
+    [
+     3486,
+     3
+    ],
+    [
+     7909,
+     1
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 190,
+   "objetoReceta": 276985,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Skyforged Pauldrons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9926,
+   "skill": 180,
+   "producto": 7918,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     8
+    ],
+    [
+     4234,
+     6
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 220,
+   "objetoReceta": false,
+   "costeInstructor": 5000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Mithril Shoulder",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9928,
+   "skill": 180,
+   "producto": 7919,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     6
+    ],
+    [
+     4338,
+     4
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 220,
+   "objetoReceta": false,
+   "costeInstructor": 5000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Mithril Gauntlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 11643,
+   "skill": 180,
+   "producto": 9366,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     10
+    ],
+    [
+     3577,
+     4
+    ],
+    [
+     3486,
+     4
+    ],
+    [
+     3864,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 220,
+   "objetoReceta": 9367,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Golden Scale Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252356,
+   "skill": 180,
+   "producto": 250607,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     8
+    ],
+    [
+     3466,
+     2
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     1705,
+     4
+    ],
+    [
+     4234,
+     2
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 220,
+   "objetoReceta": 251459,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mithril Shortsword",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9931,
+   "skill": 185,
+   "producto": 7920,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     12
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 225,
+   "objetoReceta": false,
+   "costeInstructor": 5000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mithril Plate Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9933,
+   "skill": 185,
+   "producto": 7921,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     10
+    ],
+    [
+     1705,
+     2
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 225,
+   "objetoReceta": 7975,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Mithril Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9993,
+   "skill": 185,
+   "producto": 7941,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     12
+    ],
+    [
+     3864,
+     2
+    ],
+    [
+     7966,
+     1
+    ],
+    [
+     4234,
+     4
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 235,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Mithril Axe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9935,
+   "skill": 190,
+   "producto": 7922,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     14
+    ],
+    [
+     7966,
+     1
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 230,
+   "objetoReceta": false,
+   "costeInstructor": 5000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Steel Plate Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9939,
+   "skill": 190,
+   "producto": 7967,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     4
+    ],
+    [
+     6037,
+     2
+    ],
+    [
+     7966,
+     4
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 230,
+   "objetoReceta": 7976,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mithril Shield Spike",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252357,
+   "skill": 190,
+   "producto": 250608,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     12
+    ],
+    [
+     3864,
+     2
+    ],
+    [
+     7966,
+     1
+    ],
+    [
+     4234,
+     4
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 230,
+   "objetoReceta": 251460,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mithril Warhammer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9945,
+   "skill": 195,
+   "producto": 7926,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     12
+    ],
+    [
+     6037,
+     1
+    ],
+    [
+     7966,
+     1
+    ],
+    [
+     7909,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 235,
+   "objetoReceta": 7983,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Ornate Mithril Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9950,
+   "skill": 195,
+   "producto": 7927,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     10
+    ],
+    [
+     4338,
+     6
+    ],
+    [
+     6037,
+     1
+    ],
+    [
+     7966,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 235,
+   "objetoReceta": 7984,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Ornate Mithril Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9995,
+   "skill": 195,
+   "producto": 7942,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     16
+    ],
+    [
+     7909,
+     2
+    ],
+    [
+     7966,
+     1
+    ],
+    [
+     4304,
+     4
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 245,
+   "objetoReceta": 7992,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Blue Glittering Axe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252289,
+   "skill": 195,
+   "producto": 250540,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     8
+    ],
+    [
+     6037,
+     9
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     7971,
+     2
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 235,
+   "objetoReceta": 251392,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shining Mithril Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252290,
+   "skill": 195,
+   "producto": 250541,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     6
+    ],
+    [
+     6037,
+     3
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     4304,
+     2
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 235,
+   "objetoReceta": 251393,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shining Mithril Pauldrons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252358,
+   "skill": 195,
+   "producto": 250609,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     8
+    ],
+    [
+     1529,
+     1
+    ],
+    [
+     7966,
+     1
+    ],
+    [
+     4234,
+     2
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 235,
+   "objetoReceta": 251461,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mithril Claws",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252359,
+   "skill": 195,
+   "producto": 250610,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     16
+    ],
+    [
+     3577,
+     6
+    ],
+    [
+     7966,
+     2
+    ],
+    [
+     4234,
+     4
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 235,
+   "objetoReceta": 251462,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mithril Claymore",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1317963,
+   "skill": 195,
+   "producto": 285280,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     10
+    ],
+    [
+     3577,
+     2
+    ],
+    [
+     7910,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 205,
+   "objetoReceta": 285290,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mithril Blacksmith Hammer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9952,
+   "skill": 200,
+   "producto": 7928,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     12
+    ],
+    [
+     6037,
+     1
+    ],
+    [
+     4304,
+     6
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 240,
+   "objetoReceta": 7985,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Ornate Mithril Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9954,
+   "skill": 200,
+   "producto": 7938,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     10
+    ],
+    [
+     6037,
+     8
+    ],
+    [
+     7909,
+     3
+    ],
+    [
+     3864,
+     3
+    ],
+    [
+     5966,
+     1
+    ],
+    [
+     7966,
+     2
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 240,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Truesilver Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9997,
+   "skill": 200,
+   "producto": 7943,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     14
+    ],
+    [
+     6037,
+     4
+    ],
+    [
+     7966,
+     1
+    ],
+    [
+     4304,
+     2
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 250,
+   "objetoReceta": 8029,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Wicked Mithril Blade",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 11454,
+   "skill": 200,
+   "producto": 9060,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     5
+    ],
+    [
+     3577,
+     1
+    ],
+    [
+     6037,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 225,
+   "objetoReceta": 10713,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Inlaid Mithril Cylinder",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252291,
+   "skill": 200,
+   "producto": 250542,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     4
+    ],
+    [
+     6037,
+     3
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     4304,
+     4
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 240,
+   "objetoReceta": 251394,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shining Mithril Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252295,
+   "skill": 200,
+   "producto": 250546,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     4
+    ],
+    [
+     3486,
+     4
+    ],
+    [
+     1529,
+     4
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 205,
+   "objetoReceta": 251398,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Officer's Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252296,
+   "skill": 200,
+   "producto": 250547,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     4
+    ],
+    [
+     3486,
+     4
+    ],
+    [
+     8831,
+     4
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 205,
+   "objetoReceta": 251399,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sentinel's Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252297,
+   "skill": 200,
+   "producto": 250548,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     4
+    ],
+    [
+     3486,
+     4
+    ],
+    [
+     7971,
+     4
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 205,
+   "objetoReceta": 251400,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Warder's Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252298,
+   "skill": 200,
+   "producto": 250549,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     4
+    ],
+    [
+     3486,
+     4
+    ],
+    [
+     13926,
+     4
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 205,
+   "objetoReceta": 251401,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Prefect's Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252299,
+   "skill": 200,
+   "producto": 250550,
+   "cantidad": 1,
+   "mats": [
+    [
+     3859,
+     4
+    ],
+    [
+     3486,
+     4
+    ],
+    [
+     7079,
+     4
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 205,
+   "objetoReceta": 251402,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justicar's Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9959,
+   "skill": 205,
+   "producto": 7930,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     16
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 245,
+   "objetoReceta": false,
+   "costeInstructor": 15000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Mithril Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9961,
+   "skill": 205,
+   "producto": 7931,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     10
+    ],
+    [
+     4338,
+     6
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 245,
+   "objetoReceta": false,
+   "costeInstructor": 15000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mithril Coif",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 10001,
+   "skill": 205,
+   "producto": 7945,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     16
+    ],
+    [
+     7971,
+     1
+    ],
+    [
+     1210,
+     4
+    ],
+    [
+     7966,
+     1
+    ],
+    [
+     4304,
+     2
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 255,
+   "objetoReceta": false,
+   "costeInstructor": 15000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Big Black Mace",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9964,
+   "skill": 210,
+   "producto": 7969,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     4
+    ],
+    [
+     7966,
+     3
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 250,
+   "objetoReceta": 7989,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mithril Spurs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9966,
+   "skill": 210,
+   "producto": 7932,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     14
+    ],
+    [
+     4304,
+     4
+    ],
+    [
+     3864,
+     4
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 250,
+   "objetoReceta": 7991,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mithril Plate Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9968,
+   "skill": 210,
+   "producto": 7933,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     14
+    ],
+    [
+     4304,
+     4
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 250,
+   "objetoReceta": false,
+   "costeInstructor": 20000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Mithril Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 10003,
+   "skill": 210,
+   "producto": 7954,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     24
+    ],
+    [
+     7075,
+     4
+    ],
+    [
+     6037,
+     6
+    ],
+    [
+     3864,
+     5
+    ],
+    [
+     1529,
+     5
+    ],
+    [
+     7966,
+     4
+    ],
+    [
+     4304,
+     4
+    ]
+   ],
+   "amarillo": 235,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": 15000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "The Shatterer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252325,
+   "skill": 210,
+   "producto": 250576,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     20
+    ],
+    [
+     7966,
+     2
+    ],
+    [
+     249432,
+     6
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     1529,
+     8
+    ],
+    [
+     11139,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 250,
+   "objetoReceta": 251428,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Officer's Pauldrons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252326,
+   "skill": 210,
+   "producto": 250577,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     20
+    ],
+    [
+     7966,
+     2
+    ],
+    [
+     249432,
+     6
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     8831,
+     8
+    ],
+    [
+     11139,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 250,
+   "objetoReceta": 251429,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sentinel's Pauldrons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252327,
+   "skill": 210,
+   "producto": 250578,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     20
+    ],
+    [
+     7966,
+     2
+    ],
+    [
+     249432,
+     6
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     7971,
+     8
+    ],
+    [
+     11139,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 250,
+   "objetoReceta": 251430,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Warder's Pauldrons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252328,
+   "skill": 210,
+   "producto": 250579,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     20
+    ],
+    [
+     7966,
+     2
+    ],
+    [
+     249432,
+     6
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     13926,
+     8
+    ],
+    [
+     11139,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 250,
+   "objetoReceta": 251431,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Prefect's Pauldrons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252329,
+   "skill": 210,
+   "producto": 250580,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     20
+    ],
+    [
+     7966,
+     2
+    ],
+    [
+     249432,
+     6
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     7079,
+     8
+    ],
+    [
+     11139,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 250,
+   "objetoReceta": 251432,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justicar's Pauldrons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252360,
+   "skill": 210,
+   "producto": 250611,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     16
+    ],
+    [
+     1210,
+     6
+    ],
+    [
+     3577,
+     2
+    ],
+    [
+     7966,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 250,
+   "objetoReceta": 251463,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mithril Stiletto",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9937,
+   "skill": 215,
+   "producto": 7924,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     8
+    ],
+    [
+     3864,
+     2
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 230,
+   "objetoReceta": 7995,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mithril Plate Bracers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 10005,
+   "skill": 215,
+   "producto": 7944,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     14
+    ],
+    [
+     7909,
+     1
+    ],
+    [
+     1705,
+     2
+    ],
+    [
+     1206,
+     2
+    ],
+    [
+     7966,
+     1
+    ],
+    [
+     4338,
+     2
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 265,
+   "objetoReceta": 7993,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dazzling Mithril Rapier",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252292,
+   "skill": 215,
+   "producto": 250543,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     8
+    ],
+    [
+     6037,
+     9
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     7075,
+     1
+    ]
+   ],
+   "amarillo": 235,
+   "gris": 255,
+   "objetoReceta": 251395,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shining Mithril Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252361,
+   "skill": 215,
+   "producto": 250612,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     20
+    ],
+    [
+     7082,
+     6
+    ],
+    [
+     7966,
+     4
+    ],
+    [
+     4234,
+     4
+    ]
+   ],
+   "amarillo": 235,
+   "gris": 255,
+   "objetoReceta": 251464,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Charged Mithril Battleaxe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9970,
+   "skill": 220,
+   "producto": 7934,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     14
+    ],
+    [
+     7909,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 250,
+   "objetoReceta": 7990,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Mithril Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9974,
+   "skill": 220,
+   "producto": 7939,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     12
+    ],
+    [
+     6037,
+     24
+    ],
+    [
+     7910,
+     4
+    ],
+    [
+     7971,
+     4
+    ],
+    [
+     7966,
+     2
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Truesilver Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 10007,
+   "skill": 220,
+   "producto": 7961,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     28
+    ],
+    [
+     7081,
+     6
+    ],
+    [
+     6037,
+     8
+    ],
+    [
+     3823,
+     2
+    ],
+    [
+     7909,
+     6
+    ],
+    [
+     7966,
+     4
+    ],
+    [
+     4304,
+     2
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 270,
+   "objetoReceta": false,
+   "costeInstructor": 15000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Phantom Blade",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 10009,
+   "skill": 220,
+   "producto": 7946,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     18
+    ],
+    [
+     7075,
+     2
+    ],
+    [
+     7966,
+     1
+    ],
+    [
+     4304,
+     4
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 270,
+   "objetoReceta": 8028,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runed Mithril Hammer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252293,
+   "skill": 220,
+   "producto": 250544,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     6
+    ],
+    [
+     6037,
+     9
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     7075,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 260,
+   "objetoReceta": 251396,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shining Mithril Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252294,
+   "skill": 220,
+   "producto": 250545,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     5
+    ],
+    [
+     6037,
+     6
+    ],
+    [
+     3486,
+     2
+    ],
+    [
+     7909,
+     2
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 260,
+   "objetoReceta": 251397,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shining Mithril Gauntlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 10011,
+   "skill": 225,
+   "producto": 7959,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     28
+    ],
+    [
+     7972,
+     10
+    ],
+    [
+     6037,
+     10
+    ],
+    [
+     7966,
+     6
+    ],
+    [
+     4304,
+     6
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 275,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Blight",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16639,
+   "skill": 225,
+   "producto": 12644,
+   "cantidad": 1,
+   "mats": [
+    [
+     12365,
+     4
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 235,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dense Grinding Stone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16640,
+   "skill": 225,
+   "producto": 12643,
+   "cantidad": 1,
+   "mats": [
+    [
+     12365,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 235,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dense Weightstone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16641,
+   "skill": 225,
+   "producto": 12404,
+   "cantidad": 1,
+   "mats": [
+    [
+     12365,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 235,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dense Sharpening Stone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16642,
+   "skill": 225,
+   "producto": 12405,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     16
+    ],
+    [
+     12361,
+     1
+    ],
+    [
+     11188,
+     4
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 265,
+   "objetoReceta": 12682,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Thorium Armor",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16643,
+   "skill": 225,
+   "producto": 12406,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     12
+    ],
+    [
+     11186,
+     4
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 265,
+   "objetoReceta": 12683,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Thorium Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252330,
+   "skill": 225,
+   "producto": 250581,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     16
+    ],
+    [
+     7966,
+     2
+    ],
+    [
+     249432,
+     6
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     1529,
+     6
+    ],
+    [
+     11139,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 275,
+   "objetoReceta": 251433,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Officer's Wristguards",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252331,
+   "skill": 225,
+   "producto": 250582,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     16
+    ],
+    [
+     7966,
+     2
+    ],
+    [
+     249432,
+     6
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     8831,
+     6
+    ],
+    [
+     11139,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 275,
+   "objetoReceta": 251434,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sentinel's Wristguards",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252332,
+   "skill": 225,
+   "producto": 250583,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     16
+    ],
+    [
+     7966,
+     2
+    ],
+    [
+     249432,
+     6
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     7971,
+     6
+    ],
+    [
+     11139,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 275,
+   "objetoReceta": 251435,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Warder's Wristguards",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252333,
+   "skill": 225,
+   "producto": 250584,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     16
+    ],
+    [
+     7966,
+     2
+    ],
+    [
+     249432,
+     6
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     13926,
+     6
+    ],
+    [
+     11139,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 275,
+   "objetoReceta": 251436,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Prefect's Wristguards",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252334,
+   "skill": 225,
+   "producto": 250585,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     16
+    ],
+    [
+     7966,
+     2
+    ],
+    [
+     249432,
+     6
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     7079,
+     6
+    ],
+    [
+     11139,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 275,
+   "objetoReceta": 251437,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justicar's Wristguards",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9957,
+   "skill": 230,
+   "producto": 7929,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     12
+    ],
+    [
+     7067,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 245,
+   "objetoReceta": 7994,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Orcish War Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 10013,
+   "skill": 230,
+   "producto": 7947,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     12
+    ],
+    [
+     6037,
+     6
+    ],
+    [
+     7910,
+     2
+    ],
+    [
+     7966,
+     1
+    ],
+    [
+     4304,
+     2
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 280,
+   "objetoReceta": 8030,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Ebon Shiv",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16644,
+   "skill": 230,
+   "producto": 12408,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     12
+    ],
+    [
+     11184,
+     4
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 270,
+   "objetoReceta": 12684,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Thorium Bracers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 10015,
+   "skill": 235,
+   "producto": 7960,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     30
+    ],
+    [
+     6037,
+     16
+    ],
+    [
+     7910,
+     6
+    ],
+    [
+     7081,
+     4
+    ],
+    [
+     7966,
+     8
+    ],
+    [
+     4304,
+     6
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 285,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Truesilver Champion",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16645,
+   "skill": 235,
+   "producto": 12416,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     10
+    ],
+    [
+     7077,
+     2
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 275,
+   "objetoReceta": 12685,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Radiant Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9972,
+   "skill": 240,
+   "producto": 7935,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     16
+    ],
+    [
+     6037,
+     6
+    ],
+    [
+     7077,
+     1
+    ],
+    [
+     7966,
+     1
+    ]
+   ],
+   "amarillo": 235,
+   "gris": 255,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ornate Mithril Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15292,
+   "skill": 240,
+   "producto": 11608,
+   "cantidad": 1,
+   "mats": [
+    [
+     11371,
+     18
+    ],
+    [
+     7077,
+     4
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 280,
+   "objetoReceta": 11610,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dark Iron Pulverizer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16647,
+   "skill": 240,
+   "producto": 12424,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     22
+    ],
+    [
+     8170,
+     6
+    ],
+    [
+     7909,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 280,
+   "objetoReceta": 12688,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Imperial Plate Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252310,
+   "skill": 240,
+   "producto": 250561,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     7966,
+     3
+    ],
+    [
+     249432,
+     4
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     1529,
+     6
+    ],
+    [
+     249427,
+     4
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 280,
+   "objetoReceta": 251413,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Officer's Sabatons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252311,
+   "skill": 240,
+   "producto": 250562,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     7966,
+     3
+    ],
+    [
+     249432,
+     4
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     8831,
+     6
+    ],
+    [
+     249427,
+     4
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 280,
+   "objetoReceta": 251414,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sentinel's Sabatons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252312,
+   "skill": 240,
+   "producto": 250563,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     7966,
+     3
+    ],
+    [
+     249432,
+     4
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     7971,
+     6
+    ],
+    [
+     249427,
+     4
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 280,
+   "objetoReceta": 251415,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Warder's Sabatons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252313,
+   "skill": 240,
+   "producto": 250564,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     7966,
+     3
+    ],
+    [
+     249432,
+     4
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     13926,
+     6
+    ],
+    [
+     249427,
+     4
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 280,
+   "objetoReceta": 251416,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Prefect's Sabatons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252314,
+   "skill": 240,
+   "producto": 250565,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     7966,
+     3
+    ],
+    [
+     249432,
+     4
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     7079,
+     6
+    ],
+    [
+     249427,
+     4
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 280,
+   "objetoReceta": 251417,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justicar's Sabatons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252335,
+   "skill": 240,
+   "producto": 250586,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     12361,
+     1
+    ],
+    [
+     8170,
+     6
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 280,
+   "objetoReceta": 251438,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Blessed Plate Pauldrons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252336,
+   "skill": 240,
+   "producto": 250587,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     24
+    ],
+    [
+     12361,
+     1
+    ],
+    [
+     8170,
+     6
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 280,
+   "objetoReceta": 251439,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Blessed Plate Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9979,
+   "skill": 245,
+   "producto": 7936,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     14
+    ],
+    [
+     6037,
+     2
+    ],
+    [
+     4304,
+     4
+    ],
+    [
+     7966,
+     1
+    ],
+    [
+     7909,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ornate Mithril Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 9980,
+   "skill": 245,
+   "producto": 7937,
+   "cantidad": 1,
+   "mats": [
+    [
+     3860,
+     16
+    ],
+    [
+     6037,
+     2
+    ],
+    [
+     7971,
+     1
+    ],
+    [
+     7966,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ornate Mithril Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15293,
+   "skill": 245,
+   "producto": 11606,
+   "cantidad": 1,
+   "mats": [
+    [
+     11371,
+     10
+    ],
+    [
+     7077,
+     2
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 285,
+   "objetoReceta": 11614,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Dark Iron Mail",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16648,
+   "skill": 245,
+   "producto": 12415,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     18
+    ],
+    [
+     7077,
+     2
+    ],
+    [
+     7910,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 285,
+   "objetoReceta": 12689,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Radiant Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16649,
+   "skill": 245,
+   "producto": 12425,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     7910,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 285,
+   "objetoReceta": 12690,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Imperial Plate Bracers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252337,
+   "skill": 245,
+   "producto": 250588,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     12361,
+     2
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 285,
+   "objetoReceta": 251440,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Blessed Plate Gauntlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15294,
+   "skill": 250,
+   "producto": 11607,
+   "cantidad": 1,
+   "mats": [
+    [
+     11371,
+     26
+    ],
+    [
+     7077,
+     4
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 290,
+   "objetoReceta": 11611,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dark Iron Sunderer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16651,
+   "skill": 250,
+   "producto": 12645,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     4
+    ],
+    [
+     12644,
+     4
+    ],
+    [
+     7076,
+     2
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 290,
+   "objetoReceta": 12692,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Thorium Shield Spike",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16969,
+   "skill": 250,
+   "producto": 12773,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     12799,
+     2
+    ],
+    [
+     12644,
+     2
+    ],
+    [
+     8170,
+     4
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 300,
+   "objetoReceta": 12819,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Ornate Thorium Handaxe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16970,
+   "skill": 250,
+   "producto": 12774,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     30
+    ],
+    [
+     12655,
+     4
+    ],
+    [
+     7910,
+     4
+    ],
+    [
+     12361,
+     4
+    ],
+    [
+     12644,
+     2
+    ],
+    [
+     8170,
+     4
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 300,
+   "objetoReceta": 12821,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dawn's Edge",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19669,
+   "skill": 250,
+   "producto": 15872,
+   "cantidad": 2,
+   "mats": [
+    [
+     12360,
+     1
+    ],
+    [
+     12644,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Arcanite Skeleton Key",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20201,
+   "skill": 250,
+   "producto": 16206,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     3
+    ],
+    [
+     12644,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Arcanite Rod",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252300,
+   "skill": 250,
+   "producto": 250551,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     8
+    ],
+    [
+     7966,
+     4
+    ],
+    [
+     1529,
+     4
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 255,
+   "objetoReceta": 251403,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Officer's Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252301,
+   "skill": 250,
+   "producto": 250552,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     8
+    ],
+    [
+     7966,
+     4
+    ],
+    [
+     8831,
+     4
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 255,
+   "objetoReceta": 251404,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sentinel's Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252302,
+   "skill": 250,
+   "producto": 250553,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     8
+    ],
+    [
+     7966,
+     4
+    ],
+    [
+     7971,
+     4
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 255,
+   "objetoReceta": 251405,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Warder's Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252303,
+   "skill": 250,
+   "producto": 250554,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     8
+    ],
+    [
+     7966,
+     4
+    ],
+    [
+     13926,
+     4
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 255,
+   "objetoReceta": 251406,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Prefect's Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252304,
+   "skill": 250,
+   "producto": 250555,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     8
+    ],
+    [
+     7966,
+     4
+    ],
+    [
+     7079,
+     4
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 255,
+   "objetoReceta": 251407,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justicar's Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252320,
+   "skill": 250,
+   "producto": 250571,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     24
+    ],
+    [
+     7966,
+     4
+    ],
+    [
+     249432,
+     6
+    ],
+    [
+     249410,
+     6
+    ],
+    [
+     1529,
+     10
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 290,
+   "objetoReceta": 251423,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Officer's Waistguard",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252321,
+   "skill": 250,
+   "producto": 250572,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     24
+    ],
+    [
+     7966,
+     4
+    ],
+    [
+     249432,
+     6
+    ],
+    [
+     249410,
+     6
+    ],
+    [
+     8831,
+     10
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 290,
+   "objetoReceta": 251424,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sentinel's Waistguard",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252322,
+   "skill": 250,
+   "producto": 250573,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     24
+    ],
+    [
+     7966,
+     4
+    ],
+    [
+     249432,
+     6
+    ],
+    [
+     249410,
+     6
+    ],
+    [
+     7971,
+     10
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 290,
+   "objetoReceta": 251425,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Warder's Waistguard",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252323,
+   "skill": 250,
+   "producto": 250574,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     24
+    ],
+    [
+     7966,
+     4
+    ],
+    [
+     249432,
+     6
+    ],
+    [
+     249410,
+     6
+    ],
+    [
+     13926,
+     10
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 290,
+   "objetoReceta": 251426,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Prefect's Waistguard",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252324,
+   "skill": 250,
+   "producto": 250575,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     24
+    ],
+    [
+     7966,
+     4
+    ],
+    [
+     249432,
+     6
+    ],
+    [
+     249410,
+     6
+    ],
+    [
+     7079,
+     10
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 290,
+   "objetoReceta": 251427,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justicar's Waistguard",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252362,
+   "skill": 250,
+   "producto": 250613,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     30
+    ],
+    [
+     251291,
+     4
+    ],
+    [
+     7076,
+     4
+    ],
+    [
+     249726,
+     10
+    ],
+    [
+     12644,
+     2
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 290,
+   "objetoReceta": 251465,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Thorium Greatmace",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252363,
+   "skill": 250,
+   "producto": 250614,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     251291,
+     8
+    ],
+    [
+     7082,
+     4
+    ],
+    [
+     249726,
+     10
+    ],
+    [
+     12644,
+     1
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 290,
+   "objetoReceta": 251466,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Thorium Cestus",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16652,
+   "skill": 255,
+   "producto": 12409,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     8170,
+     8
+    ],
+    [
+     11185,
+     4
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 295,
+   "objetoReceta": 12693,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Thorium Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16653,
+   "skill": 255,
+   "producto": 12410,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     24
+    ],
+    [
+     7910,
+     1
+    ],
+    [
+     11188,
+     4
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 295,
+   "objetoReceta": 12694,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Thorium Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16971,
+   "skill": 255,
+   "producto": 12775,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     40
+    ],
+    [
+     12644,
+     6
+    ],
+    [
+     8170,
+     6
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 305,
+   "objetoReceta": 12823,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Huge Thorium Battleaxe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16973,
+   "skill": 255,
+   "producto": 12776,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     12655,
+     6
+    ],
+    [
+     12364,
+     2
+    ],
+    [
+     12804,
+     4
+    ],
+    [
+     8170,
+     4
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 305,
+   "objetoReceta": 12824,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchanted Battlehammer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16978,
+   "skill": 255,
+   "producto": 12777,
+   "cantidad": 1,
+   "mats": [
+    [
+     12655,
+     10
+    ],
+    [
+     7078,
+     4
+    ],
+    [
+     7077,
+     4
+    ],
+    [
+     12800,
+     2
+    ],
+    [
+     12644,
+     2
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 305,
+   "objetoReceta": 12825,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Blazing Rapier",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252338,
+   "skill": 255,
+   "producto": 250589,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     24
+    ],
+    [
+     7910,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 295,
+   "objetoReceta": 251441,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Imperial Plate Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252339,
+   "skill": 255,
+   "producto": 250590,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     16
+    ],
+    [
+     12361,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 295,
+   "objetoReceta": 251442,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Blessed Plate Bracers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15296,
+   "skill": 260,
+   "producto": 11604,
+   "cantidad": 1,
+   "mats": [
+    [
+     11371,
+     20
+    ],
+    [
+     7077,
+     8
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 300,
+   "objetoReceta": 11612,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dark Iron Plate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16654,
+   "skill": 260,
+   "producto": 12418,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     18
+    ],
+    [
+     7077,
+     4
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 300,
+   "objetoReceta": 12695,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Radiant Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16667,
+   "skill": 260,
+   "producto": 12628,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     40
+    ],
+    [
+     12662,
+     10
+    ],
+    [
+     12361,
+     4
+    ],
+    [
+     7910,
+     4
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 300,
+   "objetoReceta": 12696,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Demon Forged Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16983,
+   "skill": 260,
+   "producto": 12781,
+   "cantidad": 1,
+   "mats": [
+    [
+     12655,
+     6
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     12804,
+     4
+    ],
+    [
+     12799,
+     2
+    ],
+    [
+     12361,
+     2
+    ],
+    [
+     12364,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 310,
+   "objetoReceta": 12827,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Serenity",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252364,
+   "skill": 260,
+   "producto": 250615,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     251291,
+     6
+    ],
+    [
+     249726,
+     10
+    ],
+    [
+     12803,
+     4
+    ],
+    [
+     8170,
+     4
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 305,
+   "objetoReceta": 251467,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Thorium Poleaxe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16646,
+   "skill": 265,
+   "producto": 12428,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     24
+    ],
+    [
+     8170,
+     6
+    ],
+    [
+     3864,
+     2
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 280,
+   "objetoReceta": 12687,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Imperial Plate Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16655,
+   "skill": 265,
+   "producto": 12631,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     12655,
+     6
+    ],
+    [
+     7078,
+     2
+    ],
+    [
+     7910,
+     4
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 305,
+   "objetoReceta": 12699,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Fiery Plate Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16656,
+   "skill": 265,
+   "producto": 12419,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     14
+    ],
+    [
+     7077,
+     4
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 305,
+   "objetoReceta": 12697,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Radiant Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16660,
+   "skill": 265,
+   "producto": 12625,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     12360,
+     4
+    ],
+    [
+     12364,
+     2
+    ],
+    [
+     7080,
+     2
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 305,
+   "objetoReceta": 12698,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dawnbringer Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16984,
+   "skill": 265,
+   "producto": 12792,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     30
+    ],
+    [
+     7077,
+     4
+    ],
+    [
+     7910,
+     4
+    ],
+    [
+     8170,
+     4
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 315,
+   "objetoReceta": 12828,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Volcanic Hammer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16985,
+   "skill": 265,
+   "producto": 12782,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     40
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     12662,
+     16
+    ],
+    [
+     12808,
+     8
+    ],
+    [
+     12361,
+     2
+    ],
+    [
+     12644,
+     2
+    ],
+    [
+     8170,
+     4
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 315,
+   "objetoReceta": 12830,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Corruption",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23632,
+   "skill": 265,
+   "producto": 19051,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     8
+    ],
+    [
+     6037,
+     6
+    ],
+    [
+     12811,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 305,
+   "objetoReceta": 19203,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Girdle of the Dawn",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16657,
+   "skill": 270,
+   "producto": 12426,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     34
+    ],
+    [
+     7910,
+     1
+    ],
+    [
+     7909,
+     1
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 310,
+   "objetoReceta": 12700,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Imperial Plate Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16658,
+   "skill": 270,
+   "producto": 12427,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     34
+    ],
+    [
+     7910,
+     2
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 310,
+   "objetoReceta": 12701,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Imperial Plate Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16659,
+   "skill": 270,
+   "producto": 12417,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     18
+    ],
+    [
+     7077,
+     4
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 310,
+   "objetoReceta": 12702,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Radiant Circlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20872,
+   "skill": 270,
+   "producto": 16989,
+   "cantidad": 1,
+   "mats": [
+    [
+     11371,
+     6
+    ],
+    [
+     17010,
+     3
+    ],
+    [
+     17011,
+     3
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 310,
+   "objetoReceta": 17049,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Fiery Chain Girdle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20874,
+   "skill": 270,
+   "producto": 17014,
+   "cantidad": 1,
+   "mats": [
+    [
+     11371,
+     4
+    ],
+    [
+     17010,
+     2
+    ],
+    [
+     17011,
+     2
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 310,
+   "objetoReceta": 17051,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Dark Iron Bracers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252340,
+   "skill": 270,
+   "producto": 250591,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     40
+    ],
+    [
+     12361,
+     2
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 310,
+   "objetoReceta": 251443,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Blessed Plate Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252341,
+   "skill": 270,
+   "producto": 250592,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     18
+    ],
+    [
+     12361,
+     1
+    ],
+    [
+     7071,
+     1
+    ],
+    [
+     8170,
+     6
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 310,
+   "objetoReceta": 251444,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Blessed Plate Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252365,
+   "skill": 270,
+   "producto": 250616,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     30
+    ],
+    [
+     7082,
+     4
+    ],
+    [
+     249726,
+     10
+    ],
+    [
+     8170,
+     4
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 310,
+   "objetoReceta": 251468,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bold Dirk",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1317964,
+   "skill": 270,
+   "producto": 285281,
+   "cantidad": 1,
+   "mats": [
+    [
+     11371,
+     4
+    ],
+    [
+     12360,
+     1
+    ],
+    [
+     12361,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 280,
+   "objetoReceta": 285291,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Arcanite Blacksmith Hammer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16662,
+   "skill": 275,
+   "producto": 12414,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     26
+    ],
+    [
+     11186,
+     4
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 315,
+   "objetoReceta": 12704,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Thorium Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16663,
+   "skill": 275,
+   "producto": 12422,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     40
+    ],
+    [
+     7910,
+     2
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 315,
+   "objetoReceta": 12705,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Imperial Plate Chest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16664,
+   "skill": 275,
+   "producto": 12610,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     3577,
+     6
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 315,
+   "objetoReceta": 12706,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Runic Plate Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16665,
+   "skill": 275,
+   "producto": 12611,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     2842,
+     10
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 315,
+   "objetoReceta": 12707,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Runic Plate Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252342,
+   "skill": 275,
+   "producto": 250593,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     30
+    ],
+    [
+     12361,
+     2
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 315,
+   "objetoReceta": 251445,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Blessed Plate Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15295,
+   "skill": 280,
+   "producto": 11605,
+   "cantidad": 1,
+   "mats": [
+    [
+     11371,
+     6
+    ],
+    [
+     7077,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 295,
+   "objetoReceta": 11615,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Dark Iron Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16725,
+   "skill": 280,
+   "producto": 12420,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     7077,
+     4
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 320,
+   "objetoReceta": 12713,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Radiant Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16726,
+   "skill": 280,
+   "producto": 12612,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     30
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     6037,
+     2
+    ],
+    [
+     12364,
+     1
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 320,
+   "objetoReceta": 12714,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Runic Plate Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16730,
+   "skill": 280,
+   "producto": 12429,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     44
+    ],
+    [
+     7910,
+     2
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 320,
+   "objetoReceta": 12715,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Imperial Plate Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252343,
+   "skill": 280,
+   "producto": 250594,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     36
+    ],
+    [
+     12361,
+     2
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 320,
+   "objetoReceta": 251446,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Blessed Plate Chest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16731,
+   "skill": 285,
+   "producto": 12613,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     40
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     7910,
+     1
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 325,
+   "objetoReceta": 12718,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Runic Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16732,
+   "skill": 285,
+   "producto": 12614,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     40
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     7910,
+     1
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 325,
+   "objetoReceta": 12719,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Runic Plate Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1297138,
+   "skill": 285,
+   "producto": 275622,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     7
+    ],
+    [
+     12655,
+     5
+    ],
+    [
+     7078,
+     3
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 295,
+   "objetoReceta": 275598,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Goregasher Grips",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1297141,
+   "skill": 285,
+   "producto": 275625,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     7
+    ],
+    [
+     12655,
+     5
+    ],
+    [
+     7076,
+     3
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 295,
+   "objetoReceta": 275601,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Clutchlord's Grips",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16724,
+   "skill": 290,
+   "producto": 12633,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     12655,
+     4
+    ],
+    [
+     6037,
+     6
+    ],
+    [
+     3577,
+     6
+    ],
+    [
+     12800,
+     2
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 330,
+   "objetoReceta": 12711,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Whitesoul Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1297139,
+   "skill": 290,
+   "producto": 275623,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     11
+    ],
+    [
+     12655,
+     5
+    ],
+    [
+     7078,
+     3
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 300,
+   "objetoReceta": 275599,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Goregasher Support",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1297142,
+   "skill": 290,
+   "producto": 275626,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     11
+    ],
+    [
+     12655,
+     5
+    ],
+    [
+     7076,
+     3
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 300,
+   "objetoReceta": 275602,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Clutchlord's Support",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1297140,
+   "skill": 295,
+   "producto": 275624,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     9
+    ],
+    [
+     12655,
+     5
+    ],
+    [
+     7078,
+     3
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 300,
+   "objetoReceta": 275600,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Goregasher Stompers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1297143,
+   "skill": 295,
+   "producto": 275627,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     9
+    ],
+    [
+     12655,
+     5
+    ],
+    [
+     7076,
+     3
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 300,
+   "objetoReceta": 275603,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Clutchlord's Stompers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16729,
+   "skill": 300,
+   "producto": 12640,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     80
+    ],
+    [
+     12360,
+     12
+    ],
+    [
+     8146,
+     40
+    ],
+    [
+     12361,
+     10
+    ],
+    [
+     12800,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 12717,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Lionheart Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16741,
+   "skill": 300,
+   "producto": 12639,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     15
+    ],
+    [
+     12655,
+     20
+    ],
+    [
+     7076,
+     10
+    ],
+    [
+     12361,
+     4
+    ],
+    [
+     12799,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 12720,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Stronghold Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16742,
+   "skill": 300,
+   "producto": 12620,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     6
+    ],
+    [
+     12655,
+     16
+    ],
+    [
+     7076,
+     6
+    ],
+    [
+     12799,
+     2
+    ],
+    [
+     12800,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 12725,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchanted Thorium Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16744,
+   "skill": 300,
+   "producto": 12619,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     10
+    ],
+    [
+     12655,
+     20
+    ],
+    [
+     7080,
+     6
+    ],
+    [
+     12361,
+     2
+    ],
+    [
+     12364,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 12726,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchanted Thorium Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16745,
+   "skill": 300,
+   "producto": 12618,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     8
+    ],
+    [
+     12655,
+     24
+    ],
+    [
+     7076,
+     4
+    ],
+    [
+     7080,
+     4
+    ],
+    [
+     12364,
+     2
+    ],
+    [
+     12800,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 12727,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchanted Thorium Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16988,
+   "skill": 300,
+   "producto": 12796,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     50
+    ],
+    [
+     12360,
+     15
+    ],
+    [
+     12809,
+     4
+    ],
+    [
+     12810,
+     6
+    ],
+    [
+     7076,
+     10
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 12833,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Hammer of the Titans",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16990,
+   "skill": 300,
+   "producto": 12790,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     15
+    ],
+    [
+     12800,
+     8
+    ],
+    [
+     12811,
+     1
+    ],
+    [
+     12799,
+     4
+    ],
+    [
+     12810,
+     8
+    ],
+    [
+     12644,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 12834,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Arcanite Champion",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16991,
+   "skill": 300,
+   "producto": 12798,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     40
+    ],
+    [
+     12360,
+     12
+    ],
+    [
+     12808,
+     10
+    ],
+    [
+     12364,
+     8
+    ],
+    [
+     12644,
+     2
+    ],
+    [
+     12810,
+     4
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 315,
+   "objetoReceta": 12835,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Annihilator",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16992,
+   "skill": 300,
+   "producto": 12797,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     18
+    ],
+    [
+     12361,
+     8
+    ],
+    [
+     12800,
+     8
+    ],
+    [
+     7080,
+     4
+    ],
+    [
+     12644,
+     2
+    ],
+    [
+     12810,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 12836,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Frostguard",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16993,
+   "skill": 300,
+   "producto": 12794,
+   "cantidad": 1,
+   "mats": [
+    [
+     12655,
+     20
+    ],
+    [
+     12364,
+     8
+    ],
+    [
+     12799,
+     8
+    ],
+    [
+     7076,
+     6
+    ],
+    [
+     12810,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 12837,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Masterwork Stormhammer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16994,
+   "skill": 300,
+   "producto": 12784,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     20
+    ],
+    [
+     12810,
+     6
+    ],
+    [
+     12644,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 12838,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Arcanite Reaper",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 16995,
+   "skill": 300,
+   "producto": 12783,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     10
+    ],
+    [
+     12655,
+     10
+    ],
+    [
+     12810,
+     2
+    ],
+    [
+     7910,
+     6
+    ],
+    [
+     12800,
+     6
+    ],
+    [
+     12799,
+     6
+    ],
+    [
+     12644,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 12839,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heartseeker",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20873,
+   "skill": 300,
+   "producto": 16988,
+   "cantidad": 1,
+   "mats": [
+    [
+     11371,
+     16
+    ],
+    [
+     17010,
+     4
+    ],
+    [
+     17011,
+     5
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 17053,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Fiery Chain Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20876,
+   "skill": 300,
+   "producto": 17013,
+   "cantidad": 1,
+   "mats": [
+    [
+     11371,
+     16
+    ],
+    [
+     17010,
+     4
+    ],
+    [
+     17011,
+     6
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 17052,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Dark Iron Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20890,
+   "skill": 300,
+   "producto": 17015,
+   "cantidad": 1,
+   "mats": [
+    [
+     11371,
+     16
+    ],
+    [
+     17010,
+     12
+    ],
+    [
+     11382,
+     2
+    ],
+    [
+     12810,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 17059,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Dark Iron Reaver",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20897,
+   "skill": 300,
+   "producto": 17016,
+   "cantidad": 1,
+   "mats": [
+    [
+     11371,
+     18
+    ],
+    [
+     17011,
+     12
+    ],
+    [
+     11382,
+     2
+    ],
+    [
+     12810,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 17060,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Dark Iron Destroyer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 21161,
+   "skill": 300,
+   "producto": 17193,
+   "cantidad": 1,
+   "mats": [
+    [
+     17203,
+     8
+    ],
+    [
+     11371,
+     20
+    ],
+    [
+     12360,
+     50
+    ],
+    [
+     7078,
+     25
+    ],
+    [
+     11382,
+     10
+    ],
+    [
+     17011,
+     10
+    ],
+    [
+     17010,
+     10
+    ]
+   ],
+   "amarillo": 325,
+   "gris": 350,
+   "objetoReceta": 18592,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Sulfuron Hammer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22757,
+   "skill": 300,
+   "producto": 18262,
+   "cantidad": 1,
+   "mats": [
+    [
+     7067,
+     2
+    ],
+    [
+     12365,
+     3
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 295,
+   "objetoReceta": 18264,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Elemental Sharpening Stone",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23633,
+   "skill": 300,
+   "producto": 19057,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     2
+    ],
+    [
+     6037,
+     10
+    ],
+    [
+     12811,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 19205,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Gloves of the Dawn",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23636,
+   "skill": 300,
+   "producto": 19148,
+   "cantidad": 1,
+   "mats": [
+    [
+     17011,
+     4
+    ],
+    [
+     17010,
+     2
+    ],
+    [
+     11371,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 19206,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Dark Iron Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23637,
+   "skill": 300,
+   "producto": 19164,
+   "cantidad": 1,
+   "mats": [
+    [
+     17011,
+     3
+    ],
+    [
+     17010,
+     5
+    ],
+    [
+     17012,
+     4
+    ],
+    [
+     11371,
+     4
+    ],
+    [
+     11382,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 19207,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Dark Iron Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23638,
+   "skill": 300,
+   "producto": 19166,
+   "cantidad": 1,
+   "mats": [
+    [
+     17011,
+     3
+    ],
+    [
+     17010,
+     6
+    ],
+    [
+     12360,
+     12
+    ],
+    [
+     11382,
+     1
+    ],
+    [
+     11371,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 19208,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Black Amnesty",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23639,
+   "skill": 300,
+   "producto": 19167,
+   "cantidad": 1,
+   "mats": [
+    [
+     17011,
+     5
+    ],
+    [
+     17010,
+     2
+    ],
+    [
+     12360,
+     16
+    ],
+    [
+     11371,
+     6
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 19209,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Blackfury",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23650,
+   "skill": 300,
+   "producto": 19170,
+   "cantidad": 1,
+   "mats": [
+    [
+     17011,
+     4
+    ],
+    [
+     17010,
+     7
+    ],
+    [
+     12360,
+     12
+    ],
+    [
+     11371,
+     8
+    ],
+    [
+     12800,
+     4
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 315,
+   "objetoReceta": 19210,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Ebon Hand",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23652,
+   "skill": 300,
+   "producto": 19168,
+   "cantidad": 1,
+   "mats": [
+    [
+     17011,
+     6
+    ],
+    [
+     17010,
+     6
+    ],
+    [
+     12360,
+     10
+    ],
+    [
+     11371,
+     6
+    ],
+    [
+     12809,
+     12
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 315,
+   "objetoReceta": 19211,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Blackguard",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23653,
+   "skill": 300,
+   "producto": 19169,
+   "cantidad": 1,
+   "mats": [
+    [
+     17011,
+     8
+    ],
+    [
+     17010,
+     5
+    ],
+    [
+     12360,
+     10
+    ],
+    [
+     11371,
+     12
+    ],
+    [
+     12364,
+     4
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 315,
+   "objetoReceta": 19212,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Nightfall",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24136,
+   "skill": 300,
+   "producto": 19690,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     19774,
+     10
+    ],
+    [
+     19726,
+     2
+    ],
+    [
+     7910,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 19776,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bloodsoul Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24137,
+   "skill": 300,
+   "producto": 19691,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     16
+    ],
+    [
+     19774,
+     8
+    ],
+    [
+     19726,
+     2
+    ],
+    [
+     7910,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 19777,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bloodsoul Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24138,
+   "skill": 300,
+   "producto": 19692,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     12
+    ],
+    [
+     19774,
+     6
+    ],
+    [
+     19726,
+     2
+    ],
+    [
+     12810,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 19778,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bloodsoul Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24139,
+   "skill": 300,
+   "producto": 19693,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     19774,
+     14
+    ],
+    [
+     12799,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 19779,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Darksoul Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24140,
+   "skill": 300,
+   "producto": 19694,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     18
+    ],
+    [
+     19774,
+     12
+    ],
+    [
+     12799,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 19780,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Darksoul Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24141,
+   "skill": 300,
+   "producto": 19695,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     16
+    ],
+    [
+     19774,
+     10
+    ],
+    [
+     12799,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 19781,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Darksoul Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24399,
+   "skill": 300,
+   "producto": 20039,
+   "cantidad": 1,
+   "mats": [
+    [
+     17011,
+     3
+    ],
+    [
+     17010,
+     3
+    ],
+    [
+     17012,
+     4
+    ],
+    [
+     11371,
+     6
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 20040,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Dark Iron Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24912,
+   "skill": 300,
+   "producto": 20549,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     12
+    ],
+    [
+     20520,
+     6
+    ],
+    [
+     6037,
+     6
+    ],
+    [
+     12810,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 20553,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Darkrune Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24913,
+   "skill": 300,
+   "producto": 20551,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     16
+    ],
+    [
+     20520,
+     8
+    ],
+    [
+     6037,
+     8
+    ],
+    [
+     11754,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 20555,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Darkrune Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24914,
+   "skill": 300,
+   "producto": 20550,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     20
+    ],
+    [
+     20520,
+     10
+    ],
+    [
+     6037,
+     10
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 20554,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Darkrune Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 27585,
+   "skill": 300,
+   "producto": 22197,
+   "cantidad": 1,
+   "mats": [
+    [
+     22202,
+     14
+    ],
+    [
+     12655,
+     4
+    ],
+    [
+     7076,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Obsidian Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 27586,
+   "skill": 300,
+   "producto": 22198,
+   "cantidad": 1,
+   "mats": [
+    [
+     22203,
+     8
+    ],
+    [
+     22202,
+     24
+    ],
+    [
+     12655,
+     8
+    ],
+    [
+     7076,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 22219,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Jagged Obsidian Shield",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 27587,
+   "skill": 300,
+   "producto": 22196,
+   "cantidad": 1,
+   "mats": [
+    [
+     22203,
+     18
+    ],
+    [
+     22202,
+     40
+    ],
+    [
+     12655,
+     12
+    ],
+    [
+     7076,
+     10
+    ],
+    [
+     12364,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 22222,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Thick Obsidian Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 27588,
+   "skill": 300,
+   "producto": 22195,
+   "cantidad": 1,
+   "mats": [
+    [
+     22202,
+     14
+    ],
+    [
+     12810,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Light Obsidian Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 27589,
+   "skill": 300,
+   "producto": 22194,
+   "cantidad": 1,
+   "mats": [
+    [
+     22203,
+     8
+    ],
+    [
+     22202,
+     24
+    ],
+    [
+     12810,
+     8
+    ],
+    [
+     13512,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 22220,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Black Grasp of the Destroyer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 27590,
+   "skill": 300,
+   "producto": 22191,
+   "cantidad": 1,
+   "mats": [
+    [
+     22203,
+     15
+    ],
+    [
+     22202,
+     36
+    ],
+    [
+     12810,
+     12
+    ],
+    [
+     12809,
+     10
+    ],
+    [
+     12800,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 22221,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Obsidian Mail Tunic",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 27829,
+   "skill": 300,
+   "producto": 22385,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     12
+    ],
+    [
+     12655,
+     20
+    ],
+    [
+     7076,
+     10
+    ],
+    [
+     13510,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 22388,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Titanic Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 27830,
+   "skill": 300,
+   "producto": 22384,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     15
+    ],
+    [
+     11371,
+     10
+    ],
+    [
+     12808,
+     20
+    ],
+    [
+     20520,
+     20
+    ],
+    [
+     15417,
+     10
+    ],
+    [
+     12753,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 22390,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Persuader",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 27832,
+   "skill": 300,
+   "producto": 22383,
+   "cantidad": 1,
+   "mats": [
+    [
+     12360,
+     12
+    ],
+    [
+     20725,
+     2
+    ],
+    [
+     13512,
+     2
+    ],
+    [
+     12810,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 22389,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Sageblade",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 28242,
+   "skill": 300,
+   "producto": 22669,
+   "cantidad": 1,
+   "mats": [
+    [
+     22682,
+     7
+    ],
+    [
+     12359,
+     16
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     7080,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 22703,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Icebane Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 28243,
+   "skill": 300,
+   "producto": 22670,
+   "cantidad": 1,
+   "mats": [
+    [
+     22682,
+     5
+    ],
+    [
+     12359,
+     12
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     7080,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 22704,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Icebane Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 28244,
+   "skill": 300,
+   "producto": 22671,
+   "cantidad": 1,
+   "mats": [
+    [
+     22682,
+     4
+    ],
+    [
+     12359,
+     12
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     7080,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 22705,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Icebane Bracers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 28461,
+   "skill": 300,
+   "producto": 22762,
+   "cantidad": 1,
+   "mats": [
+    [
+     12655,
+     12
+    ],
+    [
+     19726,
+     2
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     12803,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ironvine Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 28462,
+   "skill": 300,
+   "producto": 22763,
+   "cantidad": 1,
+   "mats": [
+    [
+     12655,
+     8
+    ],
+    [
+     19726,
+     1
+    ],
+    [
+     12803,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ironvine Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 28463,
+   "skill": 300,
+   "producto": 22764,
+   "cantidad": 1,
+   "mats": [
+    [
+     12655,
+     6
+    ],
+    [
+     12803,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ironvine Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252344,
+   "skill": 300,
+   "producto": 250595,
+   "cantidad": 1,
+   "mats": [
+    [
+     251290,
+     8
+    ],
+    [
+     251291,
+     24
+    ],
+    [
+     7082,
+     4
+    ],
+    [
+     7078,
+     4
+    ],
+    [
+     249726,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 251447,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enriched Thorium Breastplate",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252345,
+   "skill": 300,
+   "producto": 250596,
+   "cantidad": 1,
+   "mats": [
+    [
+     251290,
+     10
+    ],
+    [
+     251291,
+     20
+    ],
+    [
+     7082,
+     6
+    ],
+    [
+     249726,
+     3
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 251448,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enriched Thorium Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252346,
+   "skill": 300,
+   "producto": 250597,
+   "cantidad": 1,
+   "mats": [
+    [
+     251290,
+     6
+    ],
+    [
+     251291,
+     16
+    ],
+    [
+     7078,
+     6
+    ],
+    [
+     249726,
+     3
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 251449,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enriched Thorium Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252347,
+   "skill": 300,
+   "producto": 250598,
+   "cantidad": 1,
+   "mats": [
+    [
+     251290,
+     12
+    ],
+    [
+     251291,
+     20
+    ],
+    [
+     7082,
+     10
+    ],
+    [
+     13512,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 251450,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Champion's Legplates",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252348,
+   "skill": 300,
+   "producto": 250599,
+   "cantidad": 1,
+   "mats": [
+    [
+     251290,
+     12
+    ],
+    [
+     12359,
+     80
+    ],
+    [
+     7910,
+     10
+    ],
+    [
+     12800,
+     4
+    ],
+    [
+     7971,
+     20
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 251451,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Stalwart Helm",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252349,
+   "skill": 300,
+   "producto": 250600,
+   "cantidad": 1,
+   "mats": [
+    [
+     251290,
+     12
+    ],
+    [
+     251291,
+     20
+    ],
+    [
+     7078,
+     10
+    ],
+    [
+     13511,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 251452,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Martyr's Legplates",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252350,
+   "skill": 300,
+   "producto": 250601,
+   "cantidad": 1,
+   "mats": [
+    [
+     251290,
+     12
+    ],
+    [
+     12359,
+     80
+    ],
+    [
+     12361,
+     10
+    ],
+    [
+     12800,
+     4
+    ],
+    [
+     12662,
+     20
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 251453,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Breastplate of Salvation",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252366,
+   "skill": 300,
+   "producto": 250617,
+   "cantidad": 1,
+   "mats": [
+    [
+     251290,
+     20
+    ],
+    [
+     249726,
+     10
+    ],
+    [
+     12644,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 251469,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Stormcarver",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252367,
+   "skill": 300,
+   "producto": 250618,
+   "cantidad": 1,
+   "mats": [
+    [
+     251290,
+     10
+    ],
+    [
+     251291,
+     10
+    ],
+    [
+     249726,
+     10
+    ],
+    [
+     7910,
+     4
+    ],
+    [
+     12361,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 251470,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bagh Nakh",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1252368,
+   "skill": 300,
+   "producto": 250619,
+   "cantidad": 1,
+   "mats": [
+    [
+     251290,
+     15
+    ],
+    [
+     251291,
+     8
+    ],
+    [
+     249726,
+     10
+    ],
+    [
+     248820,
+     4
+    ],
+    [
+     248822,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 340,
+   "objetoReceta": 251471,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Legionite Glaive",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1263073,
+   "skill": 300,
+   "producto": 279955,
+   "cantidad": 1,
+   "mats": [
+    [
+     273127,
+     1
+    ],
+    [
+     12359,
+     5
+    ],
+    [
+     8170,
+     2
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 300,
+   "objetoReceta": 273113,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Master Forge",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292945,
+   "skill": 300,
+   "producto": 273908,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     5
+    ],
+    [
+     12360,
+     4
+    ],
+    [
+     251291,
+     18
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273976,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justice Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292946,
+   "skill": 300,
+   "producto": 273909,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     251291,
+     12
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273977,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justice Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292947,
+   "skill": 300,
+   "producto": 273910,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     251291,
+     12
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273978,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justice Spaulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292948,
+   "skill": 300,
+   "producto": 273911,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     251291,
+     12
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273979,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justice Greaves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292949,
+   "skill": 300,
+   "producto": 273912,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     5
+    ],
+    [
+     12360,
+     4
+    ],
+    [
+     251291,
+     18
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273980,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justice Legplates",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292950,
+   "skill": 300,
+   "producto": 273913,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     251291,
+     12
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273981,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justice Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292951,
+   "skill": 300,
+   "producto": 273914,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     251291,
+     12
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273982,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justice Epaulets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292952,
+   "skill": 300,
+   "producto": 273915,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     251291,
+     12
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273983,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justice Treads",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292953,
+   "skill": 300,
+   "producto": 273916,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     5
+    ],
+    [
+     12360,
+     4
+    ],
+    [
+     251291,
+     18
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273984,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justice Legguards",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292954,
+   "skill": 300,
+   "producto": 273917,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     251291,
+     12
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273985,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justice Handguards",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292955,
+   "skill": 300,
+   "producto": 273918,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     251291,
+     12
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273986,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justice Pauldrons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292956,
+   "skill": 300,
+   "producto": 273919,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     251291,
+     12
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273987,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Justice Sabatons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292981,
+   "skill": 300,
+   "producto": 273944,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     5
+    ],
+    [
+     12360,
+     4
+    ],
+    [
+     251291,
+     18
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274012,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Legplates of Glory",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292982,
+   "skill": 300,
+   "producto": 273945,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     251291,
+     12
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274013,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Gauntlets of Glory",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292983,
+   "skill": 300,
+   "producto": 273946,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     251291,
+     12
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274014,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shoulders of Glory",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292984,
+   "skill": 300,
+   "producto": 273947,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     251291,
+     12
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274015,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Greaves of Glory",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292985,
+   "skill": 300,
+   "producto": 273948,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     5
+    ],
+    [
+     12360,
+     4
+    ],
+    [
+     251291,
+     18
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274016,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Legguards of Glory",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292986,
+   "skill": 300,
+   "producto": 273949,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     251291,
+     12
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274017,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Handguards of Glory",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292987,
+   "skill": 300,
+   "producto": 273950,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     251291,
+     12
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274018,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pauldrons of Glory",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292988,
+   "skill": 300,
+   "producto": 273951,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     12360,
+     2
+    ],
+    [
+     251291,
+     12
+    ],
+    [
+     18567,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274019,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sabatons of Glory",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306533,
+   "skill": 300,
+   "producto": 279259,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     2
+    ],
+    [
+     251290,
+     1
+    ],
+    [
+     251291,
+     14
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279308,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Ironwood Blade",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306534,
+   "skill": 300,
+   "producto": 279260,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     4
+    ],
+    [
+     251290,
+     1
+    ],
+    [
+     251291,
+     20
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279309,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Forest Defender's Axe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306535,
+   "skill": 300,
+   "producto": 279261,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     2
+    ],
+    [
+     251290,
+     1
+    ],
+    [
+     251291,
+     16
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279310,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Greenhammer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306536,
+   "skill": 300,
+   "producto": 279262,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     2
+    ],
+    [
+     251290,
+     1
+    ],
+    [
+     251291,
+     10
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279311,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Evergreen Shield",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306537,
+   "skill": 300,
+   "producto": 279263,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     2
+    ],
+    [
+     251290,
+     1
+    ],
+    [
+     251291,
+     12
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279312,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Depleted Thorium Sabatons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306538,
+   "skill": 300,
+   "producto": 279264,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     2
+    ],
+    [
+     251290,
+     1
+    ],
+    [
+     251291,
+     14
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279313,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Heavy Thorium Gauntlets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306539,
+   "skill": 300,
+   "producto": 279265,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     251290,
+     1
+    ],
+    [
+     251291,
+     18
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279314,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azerothium Legplates",
+   "transmutacion": false
+  }
+ ],
+ "vendedor": {
+  "2320": 10,
+  "2605": 100,
+  "2880": 100,
+  "3466": 2000,
+  "18567": 150000
+ }
+}

@@ -1,0 +1,6037 @@
+{
+ "recetas": [
+  {
+   "hechizo": 7418,
+   "skill": 1,
+   "producto": -7418,
+   "cantidad": 1,
+   "mats": [
+    [
+     247786,
+     1
+    ]
+   ],
+   "amarillo": 20,
+   "gris": 25,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Inferior Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7421,
+   "skill": 1,
+   "producto": 6218,
+   "cantidad": 1,
+   "mats": [
+    [
+     6217,
+     1
+    ],
+    [
+     247786,
+     1
+    ]
+   ],
+   "amarillo": 5,
+   "gris": 10,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runed Copper Rod",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1245320,
+   "skill": 1,
+   "producto": 247786,
+   "cantidad": 3,
+   "mats": [
+    [
+     10940,
+     1
+    ]
+   ],
+   "amarillo": 10,
+   "gris": 15,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dust to Motes",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1245321,
+   "skill": 1,
+   "producto": 247789,
+   "cantidad": 1,
+   "mats": [
+    [
+     4470,
+     1
+    ],
+    [
+     247786,
+     1
+    ]
+   ],
+   "amarillo": 10,
+   "gris": 15,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Novice's Practice Wand",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25124,
+   "skill": 5,
+   "producto": 20744,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     1
+    ],
+    [
+     17034,
+     1
+    ],
+    [
+     3371,
+     1
+    ]
+   ],
+   "amarillo": 30,
+   "gris": 65,
+   "objetoReceta": 20758,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Minor Wizard Oil",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 14293,
+   "skill": 10,
+   "producto": 11287,
+   "cantidad": 1,
+   "mats": [
+    [
+     4470,
+     1
+    ],
+    [
+     10938,
+     1
+    ]
+   ],
+   "amarillo": 75,
+   "gris": 115,
+   "objetoReceta": false,
+   "costeInstructor": 50,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Lesser Magic Wand",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7420,
+   "skill": 15,
+   "producto": -7420,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     1
+    ]
+   ],
+   "amarillo": 70,
+   "gris": 110,
+   "objetoReceta": false,
+   "costeInstructor": 50,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Inferior Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7443,
+   "skill": 20,
+   "producto": -7443,
+   "cantidad": 1,
+   "mats": [
+    [
+     10938,
+     1
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 120,
+   "objetoReceta": 6342,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Minor Intellect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1230643,
+   "skill": 20,
+   "producto": 279976,
+   "cantidad": 1,
+   "mats": [
+    [
+     4470,
+     1
+    ],
+    [
+     10940,
+     1
+    ]
+   ],
+   "amarillo": 20,
+   "gris": 20,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchanted Lute",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7426,
+   "skill": 40,
+   "producto": -7426,
+   "cantidad": 1,
+   "mats": [
+    [
+     10938,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 130,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Minor Absorption",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7454,
+   "skill": 45,
+   "producto": -7454,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     1
+    ],
+    [
+     10938,
+     1
+    ]
+   ],
+   "amarillo": 95,
+   "gris": 135,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Cloak - Minor Resistance",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7457,
+   "skill": 50,
+   "producto": -7457,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     2
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 140,
+   "objetoReceta": false,
+   "costeInstructor": 250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Minor Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7748,
+   "skill": 60,
+   "producto": -7748,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     1
+    ],
+    [
+     10938,
+     1
+    ]
+   ],
+   "amarillo": 105,
+   "gris": 145,
+   "objetoReceta": false,
+   "costeInstructor": 250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Lesser Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7766,
+   "skill": 60,
+   "producto": -7766,
+   "cantidad": 1,
+   "mats": [
+    [
+     10938,
+     1
+    ]
+   ],
+   "amarillo": 105,
+   "gris": 145,
+   "objetoReceta": 6344,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Minor Spirit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7771,
+   "skill": 70,
+   "producto": -7771,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     2
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 150,
+   "objetoReceta": 6345,
+   "costeInstructor": 200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Cloak - Minor Protection",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 14807,
+   "skill": 70,
+   "producto": 11288,
+   "cantidad": 1,
+   "mats": [
+    [
+     4470,
+     1
+    ],
+    [
+     10938,
+     2
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 150,
+   "objetoReceta": false,
+   "costeInstructor": 200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Greater Magic Wand",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248458,
+   "skill": 70,
+   "producto": -1248458,
+   "cantidad": 1,
+   "mats": [
+    [
+     10938,
+     1
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 150,
+   "objetoReceta": 249474,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Bracer - Minor Intellect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7428,
+   "skill": 80,
+   "producto": -7428,
+   "cantidad": 1,
+   "mats": [
+    [
+     10938,
+     1
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 120,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Minor Deflect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7776,
+   "skill": 80,
+   "producto": -7776,
+   "cantidad": 1,
+   "mats": [
+    [
+     10938,
+     2
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 155,
+   "objetoReceta": 6346,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Lesser Intellect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7779,
+   "skill": 80,
+   "producto": -7779,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     1
+    ],
+    [
+     10938,
+     2
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 155,
+   "objetoReceta": false,
+   "costeInstructor": 400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Minor Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7782,
+   "skill": 80,
+   "producto": -7782,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     3
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 155,
+   "objetoReceta": 6347,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Minor Strength",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7786,
+   "skill": 90,
+   "producto": -7786,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     2
+    ],
+    [
+     10939,
+     1
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 160,
+   "objetoReceta": 6348,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Weapon - Minor Beastslayer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7788,
+   "skill": 90,
+   "producto": -7788,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     1
+    ],
+    [
+     10938,
+     1
+    ],
+    [
+     10978,
+     1
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 160,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Weapon - Minor Striking",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248459,
+   "skill": 90,
+   "producto": -1248459,
+   "cantidad": 1,
+   "mats": [
+    [
+     10938,
+     2
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 160,
+   "objetoReceta": 249475,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Bracer - Minor Healing Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7745,
+   "skill": 100,
+   "producto": -7745,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     1
+    ],
+    [
+     10978,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 170,
+   "objetoReceta": false,
+   "costeInstructor": 500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant 2H Weapon - Minor Impact",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7793,
+   "skill": 100,
+   "producto": -7793,
+   "cantidad": 1,
+   "mats": [
+    [
+     10938,
+     4
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 170,
+   "objetoReceta": 6349,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant 2H Weapon - Lesser Intellect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7795,
+   "skill": 100,
+   "producto": 6339,
+   "cantidad": 1,
+   "mats": [
+    [
+     6338,
+     1
+    ],
+    [
+     10940,
+     3
+    ],
+    [
+     10938,
+     4
+    ],
+    [
+     1210,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 170,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runed Silver Rod",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13378,
+   "skill": 105,
+   "producto": -13378,
+   "cantidad": 1,
+   "mats": [
+    [
+     10998,
+     1
+    ],
+    [
+     10940,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 170,
+   "objetoReceta": false,
+   "costeInstructor": 600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Shield - Minor Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13380,
+   "skill": 110,
+   "producto": -13380,
+   "cantidad": 1,
+   "mats": [
+    [
+     10998,
+     1
+    ],
+    [
+     10940,
+     3
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 175,
+   "objetoReceta": 11038,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant 2H Weapon - Lesser Spirit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13419,
+   "skill": 110,
+   "producto": -13419,
+   "cantidad": 1,
+   "mats": [
+    [
+     10998,
+     1
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 175,
+   "objetoReceta": 11039,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Cloak - Minor Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13421,
+   "skill": 115,
+   "producto": -13421,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     3
+    ],
+    [
+     10978,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 180,
+   "objetoReceta": false,
+   "costeInstructor": 800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Cloak - Lesser Protection",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13464,
+   "skill": 115,
+   "producto": -13464,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     1
+    ],
+    [
+     10978,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 180,
+   "objetoReceta": 11081,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Shield - Lesser Protection",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7857,
+   "skill": 120,
+   "producto": -7857,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     2
+    ],
+    [
+     10998,
+     1
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 185,
+   "objetoReceta": false,
+   "costeInstructor": 1000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7859,
+   "skill": 120,
+   "producto": -7859,
+   "cantidad": 1,
+   "mats": [
+    [
+     10998,
+     1
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 185,
+   "objetoReceta": 6375,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Lesser Spirit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7861,
+   "skill": 125,
+   "producto": -7861,
+   "cantidad": 1,
+   "mats": [
+    [
+     6371,
+     1
+    ],
+    [
+     10998,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 190,
+   "objetoReceta": false,
+   "costeInstructor": 1250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Cloak - Lesser Fire Resistance",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7863,
+   "skill": 125,
+   "producto": -7863,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     4
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 190,
+   "objetoReceta": 6376,
+   "costeInstructor": 1400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Boots - Minor Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7867,
+   "skill": 125,
+   "producto": -7867,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     3
+    ],
+    [
+     10998,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 190,
+   "objetoReceta": 6377,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Boots - Minor Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13485,
+   "skill": 130,
+   "producto": -13485,
+   "cantidad": 1,
+   "mats": [
+    [
+     10998,
+     1
+    ],
+    [
+     10940,
+     2
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 195,
+   "objetoReceta": false,
+   "costeInstructor": 1500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Shield - Lesser Spirit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13501,
+   "skill": 130,
+   "producto": -13501,
+   "cantidad": 1,
+   "mats": [
+    [
+     11083,
+     1
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 195,
+   "objetoReceta": false,
+   "costeInstructor": 1500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Lesser Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248752,
+   "skill": 130,
+   "producto": 249396,
+   "cantidad": 1,
+   "mats": [
+    [
+     10978,
+     1
+    ],
+    [
+     10939,
+     2
+    ],
+    [
+     10940,
+     5
+    ],
+    [
+     4605,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 180,
+   "objetoReceta": 249476,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mystic Mushroom",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248754,
+   "skill": 130,
+   "producto": 249397,
+   "cantidad": 1,
+   "mats": [
+    [
+     11084,
+     1
+    ],
+    [
+     10939,
+     1
+    ],
+    [
+     10940,
+     2
+    ],
+    [
+     3013,
+     5
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 180,
+   "objetoReceta": 249477,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Tenets of the Silver Hand",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248755,
+   "skill": 130,
+   "producto": 249398,
+   "cantidad": 1,
+   "mats": [
+    [
+     11084,
+     1
+    ],
+    [
+     10939,
+     2
+    ],
+    [
+     10940,
+     3
+    ],
+    [
+     4470,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 180,
+   "objetoReceta": 249478,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Polished Driftwood Icon",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13522,
+   "skill": 135,
+   "producto": -13522,
+   "cantidad": 1,
+   "mats": [
+    [
+     10998,
+     1
+    ],
+    [
+     6048,
+     1
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 200,
+   "objetoReceta": 11098,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Cloak - Lesser Shadow Resistance",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13503,
+   "skill": 140,
+   "producto": -13503,
+   "cantidad": 1,
+   "mats": [
+    [
+     11083,
+     1
+    ],
+    [
+     11084,
+     1
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 205,
+   "objetoReceta": false,
+   "costeInstructor": 2000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Weapon - Lesser Striking",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13536,
+   "skill": 140,
+   "producto": -13536,
+   "cantidad": 1,
+   "mats": [
+    [
+     11083,
+     1
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 205,
+   "objetoReceta": 11101,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Lesser Strength",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13538,
+   "skill": 140,
+   "producto": -13538,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     1
+    ],
+    [
+     10998,
+     1
+    ],
+    [
+     11084,
+     1
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 205,
+   "objetoReceta": false,
+   "costeInstructor": 2500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Lesser Absorption",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248460,
+   "skill": 140,
+   "producto": -1248460,
+   "cantidad": 1,
+   "mats": [
+    [
+     11134,
+     1
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 205,
+   "objetoReceta": 249486,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Bracer - Lesser Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248703,
+   "skill": 140,
+   "producto": 249392,
+   "cantidad": 1,
+   "mats": [
+    [
+     11084,
+     4
+    ],
+    [
+     10978,
+     2
+    ],
+    [
+     11291,
+     4
+    ],
+    [
+     11082,
+     1
+    ],
+    [
+     10940,
+     5
+    ],
+    [
+     249391,
+     3
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 180,
+   "objetoReceta": 249482,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Glimmering Staff",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248739,
+   "skill": 140,
+   "producto": 249393,
+   "cantidad": 1,
+   "mats": [
+    [
+     11084,
+     2
+    ],
+    [
+     10978,
+     1
+    ],
+    [
+     11291,
+     4
+    ],
+    [
+     11082,
+     1
+    ],
+    [
+     11083,
+     6
+    ],
+    [
+     1210,
+     2
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 180,
+   "objetoReceta": 249483,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Soulstaff",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248745,
+   "skill": 140,
+   "producto": 249394,
+   "cantidad": 1,
+   "mats": [
+    [
+     10978,
+     2
+    ],
+    [
+     11082,
+     2
+    ],
+    [
+     10940,
+     5
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 180,
+   "objetoReceta": 249484,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Orb of Mystic Insight",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248748,
+   "skill": 140,
+   "producto": 249395,
+   "cantidad": 1,
+   "mats": [
+    [
+     10978,
+     2
+    ],
+    [
+     11082,
+     2
+    ],
+    [
+     11083,
+     2
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 180,
+   "objetoReceta": 249485,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Orb of Souls",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248757,
+   "skill": 140,
+   "producto": -1248757,
+   "cantidad": 1,
+   "mats": [
+    [
+     10940,
+     10
+    ],
+    [
+     11084,
+     4
+    ],
+    [
+     11082,
+     4
+    ],
+    [
+     249391,
+     4
+    ],
+    [
+     249399,
+     4
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 180,
+   "objetoReceta": 249479,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Weapon - Insight",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248760,
+   "skill": 140,
+   "producto": -1248760,
+   "cantidad": 1,
+   "mats": [
+    [
+     11083,
+     6
+    ],
+    [
+     11084,
+     4
+    ],
+    [
+     11082,
+     6
+    ],
+    [
+     249391,
+     4
+    ],
+    [
+     2775,
+     4
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 180,
+   "objetoReceta": 249480,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Weapon - Recovery",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248805,
+   "skill": 140,
+   "producto": -1248805,
+   "cantidad": 1,
+   "mats": [
+    [
+     11083,
+     8
+    ],
+    [
+     11084,
+     6
+    ],
+    [
+     11082,
+     2
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     249410,
+     4
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 180,
+   "objetoReceta": 249481,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Weapon - Revelation",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1263056,
+   "skill": 140,
+   "producto": 279985,
+   "cantidad": 1,
+   "mats": [
+    [
+     11137,
+     2
+    ],
+    [
+     11174,
+     1
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 140,
+   "objetoReceta": 273103,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Arcane Salvager",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13529,
+   "skill": 145,
+   "producto": -13529,
+   "cantidad": 1,
+   "mats": [
+    [
+     11083,
+     1
+    ],
+    [
+     11084,
+     1
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 210,
+   "objetoReceta": false,
+   "costeInstructor": 2400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant 2H Weapon - Lesser Impact",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13607,
+   "skill": 145,
+   "producto": -13607,
+   "cantidad": 1,
+   "mats": [
+    [
+     11082,
+     1
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 210,
+   "objetoReceta": false,
+   "costeInstructor": 2400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Intellect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13612,
+   "skill": 145,
+   "producto": -13612,
+   "cantidad": 1,
+   "mats": [
+    [
+     11083,
+     1
+    ],
+    [
+     2772,
+     1
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 210,
+   "objetoReceta": 11150,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Gloves - Mining",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13617,
+   "skill": 145,
+   "producto": -13617,
+   "cantidad": 1,
+   "mats": [
+    [
+     11083,
+     1
+    ],
+    [
+     3356,
+     1
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 210,
+   "objetoReceta": 11151,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Gloves - Herbalism",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13620,
+   "skill": 145,
+   "producto": -13620,
+   "cantidad": 1,
+   "mats": [
+    [
+     11083,
+     1
+    ],
+    [
+     6370,
+     1
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 210,
+   "objetoReceta": 11152,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Gloves - Fishing",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13622,
+   "skill": 150,
+   "producto": -13622,
+   "cantidad": 1,
+   "mats": [
+    [
+     11082,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 215,
+   "objetoReceta": false,
+   "costeInstructor": 2500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Lesser Intellect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13626,
+   "skill": 150,
+   "producto": -13626,
+   "cantidad": 1,
+   "mats": [
+    [
+     10998,
+     1
+    ],
+    [
+     11083,
+     1
+    ],
+    [
+     11084,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 215,
+   "objetoReceta": false,
+   "costeInstructor": 2500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Minor Stats",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13628,
+   "skill": 150,
+   "producto": 11130,
+   "cantidad": 1,
+   "mats": [
+    [
+     11128,
+     1
+    ],
+    [
+     5500,
+     1
+    ],
+    [
+     11082,
+     1
+    ],
+    [
+     11083,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 215,
+   "objetoReceta": false,
+   "costeInstructor": 2500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runed Golden Rod",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25125,
+   "skill": 150,
+   "producto": 20745,
+   "cantidad": 1,
+   "mats": [
+    [
+     11083,
+     1
+    ],
+    [
+     17034,
+     2
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 180,
+   "objetoReceta": 20752,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Minor Mana Oil",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13631,
+   "skill": 155,
+   "producto": -13631,
+   "cantidad": 1,
+   "mats": [
+    [
+     11134,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 215,
+   "objetoReceta": false,
+   "costeInstructor": 2600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Shield - Lesser Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13635,
+   "skill": 155,
+   "producto": -13635,
+   "cantidad": 1,
+   "mats": [
+    [
+     11138,
+     1
+    ],
+    [
+     11083,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 215,
+   "objetoReceta": false,
+   "costeInstructor": 2600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Cloak - Defense",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 14809,
+   "skill": 155,
+   "producto": 11289,
+   "cantidad": 1,
+   "mats": [
+    [
+     11291,
+     1
+    ],
+    [
+     11134,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 215,
+   "objetoReceta": false,
+   "costeInstructor": 2600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Lesser Mystic Wand",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13637,
+   "skill": 160,
+   "producto": -13637,
+   "cantidad": 1,
+   "mats": [
+    [
+     11083,
+     1
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 220,
+   "objetoReceta": false,
+   "costeInstructor": 2800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Boots - Lesser Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13640,
+   "skill": 160,
+   "producto": -13640,
+   "cantidad": 1,
+   "mats": [
+    [
+     11083,
+     2
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 220,
+   "objetoReceta": false,
+   "costeInstructor": 2700,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Greater Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13642,
+   "skill": 165,
+   "producto": -13642,
+   "cantidad": 1,
+   "mats": [
+    [
+     11134,
+     1
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 225,
+   "objetoReceta": false,
+   "costeInstructor": 2800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Spirit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13644,
+   "skill": 170,
+   "producto": -13644,
+   "cantidad": 1,
+   "mats": [
+    [
+     11083,
+     2
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 230,
+   "objetoReceta": false,
+   "costeInstructor": 2800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Boots - Lesser Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13646,
+   "skill": 170,
+   "producto": -13646,
+   "cantidad": 1,
+   "mats": [
+    [
+     11134,
+     1
+    ],
+    [
+     11083,
+     1
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 230,
+   "objetoReceta": 11163,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Bracer - Lesser Deflection",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13648,
+   "skill": 170,
+   "producto": -13648,
+   "cantidad": 1,
+   "mats": [
+    [
+     11083,
+     3
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 230,
+   "objetoReceta": false,
+   "costeInstructor": 2800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13653,
+   "skill": 175,
+   "producto": -13653,
+   "cantidad": 1,
+   "mats": [
+    [
+     5637,
+     1
+    ],
+    [
+     11138,
+     1
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 235,
+   "objetoReceta": 11164,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Weapon - Lesser Beastslayer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13655,
+   "skill": 175,
+   "producto": -13655,
+   "cantidad": 1,
+   "mats": [
+    [
+     7067,
+     1
+    ],
+    [
+     11138,
+     1
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 235,
+   "objetoReceta": 11165,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Weapon - Lesser Elemental Slayer",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13657,
+   "skill": 175,
+   "producto": -13657,
+   "cantidad": 1,
+   "mats": [
+    [
+     11134,
+     1
+    ],
+    [
+     7068,
+     1
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 235,
+   "objetoReceta": false,
+   "costeInstructor": 3000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Cloak - Fire Resistance",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 14810,
+   "skill": 175,
+   "producto": 217287,
+   "cantidad": 1,
+   "mats": [
+    [
+     11291,
+     1
+    ],
+    [
+     11134,
+     1
+    ],
+    [
+     11137,
+     1
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 235,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Greater Mystic Wand",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13659,
+   "skill": 180,
+   "producto": -13659,
+   "cantidad": 1,
+   "mats": [
+    [
+     11134,
+     1
+    ],
+    [
+     11137,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 240,
+   "objetoReceta": false,
+   "costeInstructor": 3200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Shield - Spirit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13661,
+   "skill": 180,
+   "producto": -13661,
+   "cantidad": 1,
+   "mats": [
+    [
+     11137,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 240,
+   "objetoReceta": false,
+   "costeInstructor": 3600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Strength",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13663,
+   "skill": 185,
+   "producto": -13663,
+   "cantidad": 1,
+   "mats": [
+    [
+     11134,
+     1
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 245,
+   "objetoReceta": false,
+   "costeInstructor": 3800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Greater Intellect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248461,
+   "skill": 185,
+   "producto": 249144,
+   "cantidad": 1,
+   "mats": [
+    [
+     11174,
+     1
+    ],
+    [
+     11176,
+     1
+    ],
+    [
+     11291,
+     1
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 245,
+   "objetoReceta": 249487,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Twisted Nether Wand",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13687,
+   "skill": 190,
+   "producto": -13687,
+   "cantidad": 1,
+   "mats": [
+    [
+     11134,
+     2
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 250,
+   "objetoReceta": 11167,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Boots - Lesser Spirit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 21931,
+   "skill": 190,
+   "producto": -21931,
+   "cantidad": 1,
+   "mats": [
+    [
+     11135,
+     1
+    ],
+    [
+     11137,
+     1
+    ],
+    [
+     11139,
+     1
+    ],
+    [
+     3819,
+     1
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 250,
+   "objetoReceta": 17725,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Weapon - Winter's Might",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248497,
+   "skill": 190,
+   "producto": -1248497,
+   "cantidad": 1,
+   "mats": [
+    [
+     11137,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 249488,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Bracer - Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13689,
+   "skill": 195,
+   "producto": -13689,
+   "cantidad": 1,
+   "mats": [
+    [
+     11135,
+     1
+    ],
+    [
+     11137,
+     1
+    ],
+    [
+     11139,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": 11168,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Shield - Lesser Block",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13693,
+   "skill": 195,
+   "producto": -13693,
+   "cantidad": 1,
+   "mats": [
+    [
+     11135,
+     1
+    ],
+    [
+     11139,
+     1
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 255,
+   "objetoReceta": false,
+   "costeInstructor": 4000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Weapon - Striking",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13695,
+   "skill": 200,
+   "producto": -13695,
+   "cantidad": 1,
+   "mats": [
+    [
+     11137,
+     2
+    ],
+    [
+     11139,
+     1
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": 4000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant 2H Weapon - Impact",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13698,
+   "skill": 200,
+   "producto": -13698,
+   "cantidad": 1,
+   "mats": [
+    [
+     11137,
+     1
+    ],
+    [
+     7392,
+     1
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 260,
+   "objetoReceta": 11166,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Gloves - Skinning",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13700,
+   "skill": 200,
+   "producto": -13700,
+   "cantidad": 1,
+   "mats": [
+    [
+     11135,
+     1
+    ],
+    [
+     11137,
+     1
+    ],
+    [
+     11139,
+     1
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": 4000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Lesser Stats",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13702,
+   "skill": 200,
+   "producto": 11145,
+   "cantidad": 1,
+   "mats": [
+    [
+     11144,
+     1
+    ],
+    [
+     7971,
+     1
+    ],
+    [
+     11135,
+     1
+    ],
+    [
+     11137,
+     1
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": 4000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runed Truesilver Rod",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25126,
+   "skill": 200,
+   "producto": 20746,
+   "cantidad": 1,
+   "mats": [
+    [
+     11137,
+     1
+    ],
+    [
+     17035,
+     2
+    ],
+    [
+     3372,
+     1
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 230,
+   "objetoReceta": 20753,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Lesser Wizard Oil",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13746,
+   "skill": 205,
+   "producto": -13746,
+   "cantidad": 1,
+   "mats": [
+    [
+     11137,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": false,
+   "costeInstructor": 4200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Cloak - Greater Defense",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13794,
+   "skill": 205,
+   "producto": -13794,
+   "cantidad": 1,
+   "mats": [
+    [
+     11174,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": false,
+   "costeInstructor": 4200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Cloak - Resistance",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248498,
+   "skill": 205,
+   "producto": -1248498,
+   "cantidad": 1,
+   "mats": [
+    [
+     11134,
+     2
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 249489,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Bracer - Lesser Healing Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13815,
+   "skill": 210,
+   "producto": -13815,
+   "cantidad": 1,
+   "mats": [
+    [
+     11137,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 270,
+   "objetoReceta": false,
+   "costeInstructor": 4400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Gloves - Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13817,
+   "skill": 210,
+   "producto": -13817,
+   "cantidad": 1,
+   "mats": [
+    [
+     11137,
+     2
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 270,
+   "objetoReceta": 11202,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Shield - Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13822,
+   "skill": 210,
+   "producto": -13822,
+   "cantidad": 1,
+   "mats": [
+    [
+     11174,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 270,
+   "objetoReceta": false,
+   "costeInstructor": 4400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Intellect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248510,
+   "skill": 210,
+   "producto": -1248510,
+   "cantidad": 1,
+   "mats": [
+    [
+     11137,
+     2
+    ],
+    [
+     11139,
+     1
+    ],
+    [
+     11174,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 270,
+   "objetoReceta": 249511,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant 2H Weapon - Lesser Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248974,
+   "skill": 210,
+   "producto": 249441,
+   "cantidad": 1,
+   "mats": [
+    [
+     11178,
+     2
+    ],
+    [
+     11175,
+     4
+    ],
+    [
+     11176,
+     6
+    ],
+    [
+     249430,
+     2
+    ],
+    [
+     249409,
+     1
+    ],
+    [
+     11291,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 249493,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Talons of Wrath",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249006,
+   "skill": 210,
+   "producto": 249442,
+   "cantidad": 1,
+   "mats": [
+    [
+     11178,
+     3
+    ],
+    [
+     11175,
+     3
+    ],
+    [
+     11176,
+     4
+    ],
+    [
+     249430,
+     2
+    ],
+    [
+     249409,
+     1
+    ],
+    [
+     2289,
+     4
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 249494,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Libram of Invocation",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249015,
+   "skill": 210,
+   "producto": 249443,
+   "cantidad": 1,
+   "mats": [
+    [
+     11178,
+     4
+    ],
+    [
+     11175,
+     2
+    ],
+    [
+     11176,
+     2
+    ],
+    [
+     249432,
+     4
+    ],
+    [
+     249410,
+     2
+    ],
+    [
+     11291,
+     2
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 249495,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Totem of Ancestral Protection",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249019,
+   "skill": 210,
+   "producto": -1249019,
+   "cantidad": 1,
+   "mats": [
+    [
+     11175,
+     4
+    ],
+    [
+     11178,
+     4
+    ],
+    [
+     11176,
+     10
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     249425,
+     4
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 249496,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Necklace - Strength",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249057,
+   "skill": 210,
+   "producto": -1249057,
+   "cantidad": 1,
+   "mats": [
+    [
+     11175,
+     5
+    ],
+    [
+     11178,
+     3
+    ],
+    [
+     11176,
+     8
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     249430,
+     4
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 249502,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Necklace - Spell Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249058,
+   "skill": 210,
+   "producto": -1249058,
+   "cantidad": 1,
+   "mats": [
+    [
+     11175,
+     3
+    ],
+    [
+     11178,
+     5
+    ],
+    [
+     11176,
+     4
+    ],
+    [
+     249391,
+     4
+    ],
+    [
+     249424,
+     4
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 249503,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Necklace - Healing Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249059,
+   "skill": 210,
+   "producto": -1249059,
+   "cantidad": 1,
+   "mats": [
+    [
+     11175,
+     2
+    ],
+    [
+     11178,
+     8
+    ],
+    [
+     11176,
+     6
+    ],
+    [
+     249410,
+     4
+    ],
+    [
+     249430,
+     4
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 249504,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Necklace - Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249060,
+   "skill": 210,
+   "producto": -1249060,
+   "cantidad": 1,
+   "mats": [
+    [
+     11175,
+     8
+    ],
+    [
+     11178,
+     2
+    ],
+    [
+     11176,
+     2
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     249430,
+     4
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 249505,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Necklace - Deflection",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13836,
+   "skill": 215,
+   "producto": -13836,
+   "cantidad": 1,
+   "mats": [
+    [
+     11137,
+     2
+    ]
+   ],
+   "amarillo": 235,
+   "gris": 275,
+   "objetoReceta": false,
+   "costeInstructor": 4600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Boots - Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13841,
+   "skill": 215,
+   "producto": -13841,
+   "cantidad": 1,
+   "mats": [
+    [
+     11137,
+     2
+    ],
+    [
+     6037,
+     1
+    ]
+   ],
+   "amarillo": 235,
+   "gris": 275,
+   "objetoReceta": 11203,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Gloves - Advanced Mining",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248509,
+   "skill": 215,
+   "producto": 249234,
+   "cantidad": 1,
+   "mats": [
+    [
+     11174,
+     2
+    ],
+    [
+     11137,
+     1
+    ],
+    [
+     11291,
+     1
+    ]
+   ],
+   "amarillo": 235,
+   "gris": 275,
+   "objetoReceta": 249512,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Dreambough Wand",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13846,
+   "skill": 220,
+   "producto": -13846,
+   "cantidad": 1,
+   "mats": [
+    [
+     11174,
+     1
+    ],
+    [
+     11137,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 280,
+   "objetoReceta": 11204,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Greater Spirit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13858,
+   "skill": 220,
+   "producto": -13858,
+   "cantidad": 1,
+   "mats": [
+    [
+     11137,
+     3
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 280,
+   "objetoReceta": false,
+   "costeInstructor": 4800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Superior Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248511,
+   "skill": 220,
+   "producto": -1248511,
+   "cantidad": 1,
+   "mats": [
+    [
+     11137,
+     1
+    ],
+    [
+     11139,
+     1
+    ],
+    [
+     11174,
+     2
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 280,
+   "objetoReceta": 249513,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant 2H Weapon - Lesser Strength",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249061,
+   "skill": 220,
+   "producto": 249453,
+   "cantidad": 1,
+   "mats": [
+    [
+     11178,
+     6
+    ],
+    [
+     11177,
+     2
+    ],
+    [
+     11291,
+     4
+    ],
+    [
+     11175,
+     4
+    ],
+    [
+     11176,
+     6
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     249430,
+     4
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 249506,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Radiant Staff",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249064,
+   "skill": 220,
+   "producto": 249454,
+   "cantidad": 1,
+   "mats": [
+    [
+     11178,
+     4
+    ],
+    [
+     11177,
+     4
+    ],
+    [
+     11291,
+     4
+    ],
+    [
+     11175,
+     6
+    ],
+    [
+     11176,
+     8
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     249430,
+     4
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 249507,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Dreamstaff",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249069,
+   "skill": 220,
+   "producto": 249455,
+   "cantidad": 1,
+   "mats": [
+    [
+     11178,
+     3
+    ],
+    [
+     11177,
+     1
+    ],
+    [
+     11291,
+     2
+    ],
+    [
+     11175,
+     2
+    ],
+    [
+     11176,
+     3
+    ],
+    [
+     249409,
+     1
+    ],
+    [
+     249430,
+     2
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 249508,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Truesilver Conduit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249070,
+   "skill": 220,
+   "producto": 249456,
+   "cantidad": 1,
+   "mats": [
+    [
+     6037,
+     4
+    ],
+    [
+     11175,
+     12
+    ],
+    [
+     11135,
+     12
+    ],
+    [
+     249409,
+     1
+    ],
+    [
+     249430,
+     2
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 249509,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Twisting Essence Jar",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249071,
+   "skill": 220,
+   "producto": -1249071,
+   "cantidad": 1,
+   "mats": [
+    [
+     11176,
+     10
+    ],
+    [
+     11175,
+     4
+    ],
+    [
+     11178,
+     2
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 265,
+   "objetoReceta": 249510,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Chest - Absorption",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13868,
+   "skill": 225,
+   "producto": -13868,
+   "cantidad": 1,
+   "mats": [
+    [
+     11137,
+     2
+    ],
+    [
+     8838,
+     1
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 285,
+   "objetoReceta": 11205,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Gloves - Advanced Herbalism",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13882,
+   "skill": 225,
+   "producto": -13882,
+   "cantidad": 1,
+   "mats": [
+    [
+     11174,
+     1
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 285,
+   "objetoReceta": 11206,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Cloak - Lesser Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13887,
+   "skill": 225,
+   "producto": -13887,
+   "cantidad": 1,
+   "mats": [
+    [
+     11174,
+     1
+    ],
+    [
+     11137,
+     2
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 285,
+   "objetoReceta": false,
+   "costeInstructor": 5000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Gloves - Strength",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13890,
+   "skill": 225,
+   "producto": -13890,
+   "cantidad": 1,
+   "mats": [
+    [
+     11177,
+     1
+    ],
+    [
+     7909,
+     1
+    ],
+    [
+     11174,
+     1
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 285,
+   "objetoReceta": false,
+   "costeInstructor": 5000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Boots - Minor Speed",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13905,
+   "skill": 230,
+   "producto": -13905,
+   "cantidad": 1,
+   "mats": [
+    [
+     11174,
+     2
+    ],
+    [
+     11176,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 290,
+   "objetoReceta": false,
+   "costeInstructor": 5400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Shield - Greater Spirit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13915,
+   "skill": 230,
+   "producto": -13915,
+   "cantidad": 1,
+   "mats": [
+    [
+     11177,
+     1
+    ],
+    [
+     11176,
+     1
+    ],
+    [
+     9224,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 290,
+   "objetoReceta": 11208,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Weapon - Demonslaying",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13917,
+   "skill": 230,
+   "producto": -13917,
+   "cantidad": 1,
+   "mats": [
+    [
+     11175,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 290,
+   "objetoReceta": false,
+   "costeInstructor": 5400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Superior Intellect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13931,
+   "skill": 235,
+   "producto": -13931,
+   "cantidad": 1,
+   "mats": [
+    [
+     11174,
+     2
+    ],
+    [
+     11176,
+     1
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 295,
+   "objetoReceta": 11223,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Deflection",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13933,
+   "skill": 235,
+   "producto": -13933,
+   "cantidad": 1,
+   "mats": [
+    [
+     11178,
+     1
+    ],
+    [
+     3829,
+     1
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 295,
+   "objetoReceta": 11224,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Shield - Frost Resistance",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13935,
+   "skill": 235,
+   "producto": -13935,
+   "cantidad": 1,
+   "mats": [
+    [
+     11175,
+     1
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 295,
+   "objetoReceta": false,
+   "costeInstructor": 5800,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Boots - Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13937,
+   "skill": 240,
+   "producto": -13937,
+   "cantidad": 1,
+   "mats": [
+    [
+     11178,
+     1
+    ],
+    [
+     11176,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 300,
+   "objetoReceta": false,
+   "costeInstructor": 6200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant 2H Weapon - Greater Impact",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13939,
+   "skill": 240,
+   "producto": -13939,
+   "cantidad": 1,
+   "mats": [
+    [
+     11176,
+     1
+    ],
+    [
+     11174,
+     2
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 300,
+   "objetoReceta": false,
+   "costeInstructor": 6200,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Greater Strength",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248500,
+   "skill": 240,
+   "producto": -1248500,
+   "cantidad": 1,
+   "mats": [
+    [
+     11176,
+     3
+    ],
+    [
+     11174,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 300,
+   "objetoReceta": 249514,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Bracer - Greater Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13941,
+   "skill": 245,
+   "producto": -13941,
+   "cantidad": 1,
+   "mats": [
+    [
+     11178,
+     1
+    ],
+    [
+     11176,
+     1
+    ],
+    [
+     11175,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 305,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Stats",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13943,
+   "skill": 245,
+   "producto": -13943,
+   "cantidad": 1,
+   "mats": [
+    [
+     11178,
+     1
+    ],
+    [
+     11175,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 305,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Weapon - Greater Striking",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13945,
+   "skill": 245,
+   "producto": -13945,
+   "cantidad": 1,
+   "mats": [
+    [
+     11176,
+     3
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 305,
+   "objetoReceta": 11225,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Greater Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248505,
+   "skill": 245,
+   "producto": 249232,
+   "cantidad": 1,
+   "mats": [
+    [
+     16202,
+     1
+    ],
+    [
+     11176,
+     1
+    ],
+    [
+     11291,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 305,
+   "objetoReceta": 249515,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Lesser Eternal Wand",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13947,
+   "skill": 250,
+   "producto": -13947,
+   "cantidad": 1,
+   "mats": [
+    [
+     11178,
+     1
+    ],
+    [
+     11176,
+     2
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 310,
+   "objetoReceta": 11226,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Gloves - Riding Skill",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13948,
+   "skill": 250,
+   "producto": -13948,
+   "cantidad": 1,
+   "mats": [
+    [
+     11178,
+     1
+    ],
+    [
+     8153,
+     1
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 310,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Gloves - Minor Haste",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 17180,
+   "skill": 250,
+   "producto": 12655,
+   "cantidad": 1,
+   "mats": [
+    [
+     12359,
+     1
+    ],
+    [
+     11176,
+     3
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchanted Thorium",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 17181,
+   "skill": 250,
+   "producto": 12810,
+   "cantidad": 1,
+   "mats": [
+    [
+     8170,
+     1
+    ],
+    [
+     16202,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 260,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchanted Leather",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25127,
+   "skill": 250,
+   "producto": 20747,
+   "cantidad": 1,
+   "mats": [
+    [
+     11176,
+     1
+    ],
+    [
+     8831,
+     1
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 280,
+   "objetoReceta": 20754,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Lesser Mana Oil",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248528,
+   "skill": 250,
+   "producto": -1248528,
+   "cantidad": 1,
+   "mats": [
+    [
+     11176,
+     2
+    ],
+    [
+     15407,
+     1
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 310,
+   "objetoReceta": 249516,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Gloves - Advanced Skinning",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20008,
+   "skill": 255,
+   "producto": -20008,
+   "cantidad": 1,
+   "mats": [
+    [
+     16202,
+     2
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 315,
+   "objetoReceta": 16214,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Greater Intellect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20020,
+   "skill": 260,
+   "producto": -20020,
+   "cantidad": 1,
+   "mats": [
+    [
+     11176,
+     6
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 320,
+   "objetoReceta": 16215,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Boots - Greater Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 13898,
+   "skill": 265,
+   "producto": -13898,
+   "cantidad": 1,
+   "mats": [
+    [
+     11177,
+     2
+    ],
+    [
+     7078,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 325,
+   "objetoReceta": 11207,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Weapon - Fiery Weapon",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 15596,
+   "skill": 265,
+   "producto": 11811,
+   "cantidad": 1,
+   "mats": [
+    [
+     11382,
+     1
+    ],
+    [
+     7078,
+     1
+    ],
+    [
+     14343,
+     3
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 325,
+   "objetoReceta": 11813,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Smoking Heart of the Mountain",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20014,
+   "skill": 265,
+   "producto": -20014,
+   "cantidad": 1,
+   "mats": [
+    [
+     16202,
+     1
+    ],
+    [
+     7077,
+     1
+    ],
+    [
+     7075,
+     1
+    ],
+    [
+     7079,
+     1
+    ],
+    [
+     7081,
+     1
+    ],
+    [
+     7972,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 325,
+   "objetoReceta": 16216,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Cloak - Greater Resistance",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20017,
+   "skill": 265,
+   "producto": -20017,
+   "cantidad": 1,
+   "mats": [
+    [
+     11176,
+     6
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 325,
+   "objetoReceta": 16217,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Shield - Greater Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249107,
+   "skill": 265,
+   "producto": 249469,
+   "cantidad": 1,
+   "mats": [
+    [
+     11382,
+     1
+    ],
+    [
+     12808,
+     1
+    ],
+    [
+     14343,
+     3
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 325,
+   "objetoReceta": 249519,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Frozen Heart of the Mountain",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249112,
+   "skill": 265,
+   "producto": 249470,
+   "cantidad": 1,
+   "mats": [
+    [
+     11382,
+     1
+    ],
+    [
+     7076,
+     1
+    ],
+    [
+     14343,
+     3
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 325,
+   "objetoReceta": 249520,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Molten Heart of the Mountain",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249114,
+   "skill": 265,
+   "producto": 249473,
+   "cantidad": 1,
+   "mats": [
+    [
+     11382,
+     1
+    ],
+    [
+     7080,
+     1
+    ],
+    [
+     14343,
+     3
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 325,
+   "objetoReceta": 249521,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Dormant Heart of the Mountain",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20009,
+   "skill": 270,
+   "producto": -20009,
+   "cantidad": 1,
+   "mats": [
+    [
+     16202,
+     2
+    ],
+    [
+     11176,
+     7
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 330,
+   "objetoReceta": 16218,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Superior Spirit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20012,
+   "skill": 270,
+   "producto": -20012,
+   "cantidad": 1,
+   "mats": [
+    [
+     16202,
+     2
+    ],
+    [
+     16204,
+     2
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 330,
+   "objetoReceta": 16219,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Gloves - Greater Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20024,
+   "skill": 275,
+   "producto": -20024,
+   "cantidad": 1,
+   "mats": [
+    [
+     16203,
+     2
+    ],
+    [
+     16202,
+     1
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 335,
+   "objetoReceta": 16220,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Boots - Spirit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20026,
+   "skill": 275,
+   "producto": -20026,
+   "cantidad": 1,
+   "mats": [
+    [
+     16204,
+     6
+    ],
+    [
+     14343,
+     1
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 335,
+   "objetoReceta": 16221,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Major Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25128,
+   "skill": 275,
+   "producto": 20750,
+   "cantidad": 1,
+   "mats": [
+    [
+     16204,
+     3
+    ],
+    [
+     4625,
+     2
+    ],
+    [
+     8925,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 305,
+   "objetoReceta": 20755,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Wizard Oil",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248515,
+   "skill": 275,
+   "producto": 249237,
+   "cantidad": 1,
+   "mats": [
+    [
+     16203,
+     2
+    ],
+    [
+     16204,
+     1
+    ],
+    [
+     11291,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 305,
+   "objetoReceta": 249522,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Greater Eternal Wand",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248650,
+   "skill": 275,
+   "producto": 249385,
+   "cantidad": 1,
+   "mats": [
+    [
+     16203,
+     1
+    ],
+    [
+     16204,
+     3
+    ],
+    [
+     14344,
+     2
+    ],
+    [
+     11291,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 249537,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Brilliant Wand",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20016,
+   "skill": 280,
+   "producto": -20016,
+   "cantidad": 1,
+   "mats": [
+    [
+     16203,
+     2
+    ],
+    [
+     16204,
+     4
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 340,
+   "objetoReceta": 16222,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Shield - Superior Spirit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1328948,
+   "skill": 280,
+   "producto": -1328948,
+   "cantidad": 1,
+   "mats": [
+    [
+     11178,
+     2
+    ],
+    [
+     11176,
+     8
+    ],
+    [
+     11175,
+     2
+    ],
+    [
+     12361,
+     1
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 300,
+   "objetoReceta": 289560,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Boots - Speed",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20015,
+   "skill": 285,
+   "producto": -20015,
+   "cantidad": 1,
+   "mats": [
+    [
+     16204,
+     8
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 345,
+   "objetoReceta": 16224,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Cloak - Superior Defense",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20029,
+   "skill": 285,
+   "producto": -20029,
+   "cantidad": 1,
+   "mats": [
+    [
+     14343,
+     4
+    ],
+    [
+     7080,
+     1
+    ],
+    [
+     7082,
+     1
+    ],
+    [
+     13467,
+     1
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 345,
+   "objetoReceta": 16223,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Weapon - Icy Chill",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20028,
+   "skill": 290,
+   "producto": -20028,
+   "cantidad": 1,
+   "mats": [
+    [
+     16203,
+     3
+    ],
+    [
+     14343,
+     1
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 350,
+   "objetoReceta": 16242,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Major Intellect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20051,
+   "skill": 290,
+   "producto": 16207,
+   "cantidad": 1,
+   "mats": [
+    [
+     16206,
+     1
+    ],
+    [
+     13926,
+     1
+    ],
+    [
+     16204,
+     10
+    ],
+    [
+     16203,
+     4
+    ],
+    [
+     14343,
+     4
+    ],
+    [
+     14344,
+     2
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 350,
+   "objetoReceta": 16243,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Runed Arcanite Rod",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23799,
+   "skill": 290,
+   "producto": -23799,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     6
+    ],
+    [
+     16203,
+     6
+    ],
+    [
+     16204,
+     4
+    ],
+    [
+     7076,
+     2
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 350,
+   "objetoReceta": 19444,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Weapon - Strength",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23800,
+   "skill": 290,
+   "producto": -23800,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     6
+    ],
+    [
+     16203,
+     6
+    ],
+    [
+     16204,
+     4
+    ],
+    [
+     7082,
+     2
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 350,
+   "objetoReceta": 19445,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Weapon - Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23801,
+   "skill": 290,
+   "producto": -23801,
+   "cantidad": 1,
+   "mats": [
+    [
+     16204,
+     16
+    ],
+    [
+     16203,
+     4
+    ],
+    [
+     7080,
+     2
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 350,
+   "objetoReceta": 19446,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Bracer - Mana Regeneration",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 27837,
+   "skill": 290,
+   "producto": -27837,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     10
+    ],
+    [
+     16203,
+     6
+    ],
+    [
+     16204,
+     14
+    ],
+    [
+     7082,
+     4
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 350,
+   "objetoReceta": 22392,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant 2H Weapon - Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248668,
+   "skill": 290,
+   "producto": -1248668,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     8
+    ],
+    [
+     16203,
+     10
+    ],
+    [
+     16204,
+     8
+    ],
+    [
+     12363,
+     4
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 300,
+   "objetoReceta": 249523,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant 2H Weapon - Strength",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20010,
+   "skill": 295,
+   "producto": -20010,
+   "cantidad": 1,
+   "mats": [
+    [
+     16204,
+     6
+    ],
+    [
+     16203,
+     6
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 355,
+   "objetoReceta": 16246,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Superior Strength",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20013,
+   "skill": 295,
+   "producto": -20013,
+   "cantidad": 1,
+   "mats": [
+    [
+     16203,
+     4
+    ],
+    [
+     16204,
+     4
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 355,
+   "objetoReceta": 16244,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Gloves - Greater Strength",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20023,
+   "skill": 295,
+   "producto": -20023,
+   "cantidad": 1,
+   "mats": [
+    [
+     16203,
+     8
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 355,
+   "objetoReceta": 16245,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Boots - Greater Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20030,
+   "skill": 295,
+   "producto": -20030,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     4
+    ],
+    [
+     16204,
+     10
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 355,
+   "objetoReceta": 16247,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant 2H Weapon - Superior Impact",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20033,
+   "skill": 295,
+   "producto": -20033,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     4
+    ],
+    [
+     12808,
+     4
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 355,
+   "objetoReceta": 16248,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Weapon - Unholy Weapon",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248599,
+   "skill": 295,
+   "producto": -1248599,
+   "cantidad": 1,
+   "mats": [
+    [
+     16204,
+     3
+    ],
+    [
+     16203,
+     3
+    ],
+    [
+     14344,
+     1
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 355,
+   "objetoReceta": 249524,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Bracer - Superior Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1294054,
+   "skill": 295,
+   "producto": -1294054,
+   "cantidad": 1,
+   "mats": [
+    [
+     248822,
+     1
+    ],
+    [
+     14343,
+     2
+    ],
+    [
+     16204,
+     12
+    ],
+    [
+     16202,
+     4
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 300,
+   "objetoReceta": 274424,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Gloves - Lotus Claw",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20011,
+   "skill": 300,
+   "producto": -20011,
+   "cantidad": 1,
+   "mats": [
+    [
+     16204,
+     15
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 16251,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Bracer - Superior Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20025,
+   "skill": 300,
+   "producto": -20025,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     4
+    ],
+    [
+     16204,
+     15
+    ],
+    [
+     16203,
+     10
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 16253,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Chest - Greater Stats",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20031,
+   "skill": 300,
+   "producto": -20031,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     2
+    ],
+    [
+     16203,
+     10
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 16250,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Weapon - Superior Striking",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20032,
+   "skill": 300,
+   "producto": -20032,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     6
+    ],
+    [
+     12808,
+     6
+    ],
+    [
+     12803,
+     6
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 16254,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Weapon - Lifestealing",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20034,
+   "skill": 300,
+   "producto": -20034,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     4
+    ],
+    [
+     12811,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 16252,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant Weapon - Crusader",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20035,
+   "skill": 300,
+   "producto": -20035,
+   "cantidad": 1,
+   "mats": [
+    [
+     16203,
+     12
+    ],
+    [
+     14344,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 16255,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant 2H Weapon - Major Spirit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20036,
+   "skill": 300,
+   "producto": -20036,
+   "cantidad": 1,
+   "mats": [
+    [
+     16203,
+     12
+    ],
+    [
+     14344,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 16249,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchant 2H Weapon - Major Intellect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22749,
+   "skill": 300,
+   "producto": -22749,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     4
+    ],
+    [
+     16203,
+     12
+    ],
+    [
+     7078,
+     4
+    ],
+    [
+     7080,
+     4
+    ],
+    [
+     7082,
+     4
+    ],
+    [
+     13926,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 18259,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Weapon - Spell Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22750,
+   "skill": 300,
+   "producto": -22750,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     4
+    ],
+    [
+     16203,
+     8
+    ],
+    [
+     12803,
+     6
+    ],
+    [
+     7080,
+     6
+    ],
+    [
+     12811,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 18260,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Weapon - Healing Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23802,
+   "skill": 300,
+   "producto": -23802,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     2
+    ],
+    [
+     16204,
+     20
+    ],
+    [
+     16203,
+     4
+    ],
+    [
+     12803,
+     6
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 19447,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Bracer - Healing Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23803,
+   "skill": 300,
+   "producto": -23803,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     10
+    ],
+    [
+     16203,
+     8
+    ],
+    [
+     16204,
+     15
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 19448,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Weapon - Mighty Spirit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23804,
+   "skill": 300,
+   "producto": -23804,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     15
+    ],
+    [
+     16203,
+     12
+    ],
+    [
+     16204,
+     20
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 19449,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Weapon - Mighty Intellect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25072,
+   "skill": 300,
+   "producto": -25072,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     4
+    ],
+    [
+     14344,
+     6
+    ],
+    [
+     18512,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 20726,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Gloves - Threat",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25073,
+   "skill": 300,
+   "producto": -25073,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     3
+    ],
+    [
+     14344,
+     10
+    ],
+    [
+     12808,
+     6
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 20727,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Gloves - Shadow Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25074,
+   "skill": 300,
+   "producto": -25074,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     3
+    ],
+    [
+     14344,
+     10
+    ],
+    [
+     7080,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 20728,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Gloves - Frost Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25078,
+   "skill": 300,
+   "producto": -25078,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     2
+    ],
+    [
+     14344,
+     10
+    ],
+    [
+     7078,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 20729,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Gloves - Fire Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25079,
+   "skill": 300,
+   "producto": -25079,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     3
+    ],
+    [
+     14344,
+     8
+    ],
+    [
+     12811,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 20730,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Gloves - Healing Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25080,
+   "skill": 300,
+   "producto": -25080,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     3
+    ],
+    [
+     14344,
+     8
+    ],
+    [
+     7082,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 20731,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Gloves - Superior Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25081,
+   "skill": 300,
+   "producto": -25081,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     3
+    ],
+    [
+     14344,
+     8
+    ],
+    [
+     7078,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 20732,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Cloak - Greater Fire Resistance",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25082,
+   "skill": 300,
+   "producto": -25082,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     2
+    ],
+    [
+     14344,
+     8
+    ],
+    [
+     12803,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 20733,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Cloak - Greater Nature Resistance",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25083,
+   "skill": 300,
+   "producto": -25083,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     3
+    ],
+    [
+     14344,
+     8
+    ],
+    [
+     13468,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 20734,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Cloak - Stealth",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25084,
+   "skill": 300,
+   "producto": -25084,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     4
+    ],
+    [
+     14344,
+     6
+    ],
+    [
+     11754,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 20735,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Cloak - Subtlety",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25086,
+   "skill": 300,
+   "producto": -25086,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     3
+    ],
+    [
+     14344,
+     8
+    ],
+    [
+     12809,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 20736,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Cloak - Dodge",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25129,
+   "skill": 300,
+   "producto": 20749,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     2
+    ],
+    [
+     4625,
+     3
+    ],
+    [
+     18256,
+     1
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 330,
+   "objetoReceta": 20756,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Brilliant Wizard Oil",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 25130,
+   "skill": 300,
+   "producto": 20748,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     2
+    ],
+    [
+     8831,
+     3
+    ],
+    [
+     18256,
+     1
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 330,
+   "objetoReceta": 20757,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Brilliant Mana Oil",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1213622,
+   "skill": 300,
+   "producto": -1213622,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     2
+    ],
+    [
+     14344,
+     5
+    ],
+    [
+     13180,
+     5
+    ],
+    [
+     12735,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 249536,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Gloves - Holy Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1213626,
+   "skill": 300,
+   "producto": -1213626,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     2
+    ],
+    [
+     14344,
+     5
+    ],
+    [
+     12753,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 249534,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Gloves - Arcane Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1219577,
+   "skill": 300,
+   "producto": -1219577,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     2
+    ],
+    [
+     16204,
+     18
+    ],
+    [
+     7082,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 274391,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Off-Hand - Superior Intellect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1219578,
+   "skill": 300,
+   "producto": -1219578,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     2
+    ],
+    [
+     16204,
+     18
+    ],
+    [
+     7080,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 274392,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Off-Hand - Excellent Spirit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1219579,
+   "skill": 300,
+   "producto": -1219579,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     6
+    ],
+    [
+     16204,
+     18
+    ],
+    [
+     7082,
+     1
+    ],
+    [
+     7080,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 274393,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Off-Hand - Wisdom",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1219580,
+   "skill": 300,
+   "producto": -1219580,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     3
+    ],
+    [
+     16204,
+     24
+    ],
+    [
+     12938,
+     1
+    ],
+    [
+     8831,
+     6
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 274394,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant 2H Weapon - Spellblasting",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1219581,
+   "skill": 300,
+   "producto": -1219581,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     6
+    ],
+    [
+     16204,
+     18
+    ],
+    [
+     7076,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 274395,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Shield - Excellent Stamina",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1219587,
+   "skill": 300,
+   "producto": -1219587,
+   "cantidad": 1,
+   "mats": [
+    [
+     16203,
+     3
+    ],
+    [
+     16204,
+     9
+    ],
+    [
+     7078,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 274399,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Cloak - Agility",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1220623,
+   "skill": 300,
+   "producto": -1220623,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     5
+    ],
+    [
+     16204,
+     15
+    ],
+    [
+     12938,
+     1
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 274400,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Shield - Critical Strike",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1220624,
+   "skill": 300,
+   "producto": -1220624,
+   "cantidad": 1,
+   "mats": [
+    [
+     16203,
+     3
+    ],
+    [
+     16204,
+     9
+    ],
+    [
+     12808,
+     12
+    ],
+    [
+     8831,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 274401,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Bracer - Greater Spellpower",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248607,
+   "skill": 300,
+   "producto": -1248607,
+   "cantidad": 1,
+   "mats": [
+    [
+     248819,
+     4
+    ],
+    [
+     16203,
+     6
+    ],
+    [
+     7076,
+     4
+    ],
+    [
+     12808,
+     4
+    ],
+    [
+     20725,
+     4
+    ],
+    [
+     248820,
+     2
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 249525,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant 2H Weapon - Mighty Spell Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248636,
+   "skill": 300,
+   "producto": -1248636,
+   "cantidad": 1,
+   "mats": [
+    [
+     248819,
+     4
+    ],
+    [
+     16203,
+     6
+    ],
+    [
+     249726,
+     4
+    ],
+    [
+     249274,
+     4
+    ],
+    [
+     20725,
+     4
+    ],
+    [
+     248820,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 249526,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant 2H Weapon - Mighty Healing Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248640,
+   "skill": 300,
+   "producto": -1248640,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     4
+    ],
+    [
+     16203,
+     8
+    ],
+    [
+     7076,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 274398,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Gloves - Superior Strength",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248645,
+   "skill": 300,
+   "producto": -1248645,
+   "cantidad": 1,
+   "mats": [
+    [
+     20725,
+     2
+    ],
+    [
+     14344,
+     5
+    ],
+    [
+     248822,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 249535,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Gloves - Natural Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248661,
+   "skill": 300,
+   "producto": -1248661,
+   "cantidad": 1,
+   "mats": [
+    [
+     16203,
+     10
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 249538,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Bracer - Superior Intellect",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1248665,
+   "skill": 300,
+   "producto": -1248665,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     3
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 249539,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchant Bracer - Superior Deflection",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249128,
+   "skill": 300,
+   "producto": 220606,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     2
+    ],
+    [
+     16203,
+     4
+    ],
+    [
+     16204,
+     6
+    ],
+    [
+     249431,
+     8
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     11291,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 249529,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Idol of the Dream",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249152,
+   "skill": 300,
+   "producto": 228175,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     4
+    ],
+    [
+     16203,
+     3
+    ],
+    [
+     16204,
+     4
+    ],
+    [
+     249431,
+     8
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     10308,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 249530,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Libram of Holy Alacrity",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1249154,
+   "skill": 300,
+   "producto": 228176,
+   "cantidad": 1,
+   "mats": [
+    [
+     14344,
+     1
+    ],
+    [
+     16203,
+     8
+    ],
+    [
+     16204,
+     10
+    ],
+    [
+     249431,
+     8
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     11291,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 360,
+   "objetoReceta": 249532,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Totem of Thunder",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1263082,
+   "skill": 300,
+   "producto": 279987,
+   "cantidad": 1,
+   "mats": [
+    [
+     273128,
+     1
+    ],
+    [
+     14344,
+     2
+    ],
+    [
+     16203,
+     4
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 300,
+   "objetoReceta": 273116,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Arcane Forge",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306520,
+   "skill": 300,
+   "producto": 279246,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     2
+    ],
+    [
+     20725,
+     1
+    ],
+    [
+     14344,
+     6
+    ],
+    [
+     16202,
+     5
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279295,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Torch of Light",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306521,
+   "skill": 300,
+   "producto": 279247,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     1
+    ],
+    [
+     20725,
+     1
+    ],
+    [
+     16203,
+     2
+    ],
+    [
+     16204,
+     12
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279296,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Steadfast Libram",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306522,
+   "skill": 300,
+   "producto": 279248,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     1
+    ],
+    [
+     20725,
+     1
+    ],
+    [
+     16203,
+     2
+    ],
+    [
+     16204,
+     12
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279297,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Libram of Infusion",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306523,
+   "skill": 300,
+   "producto": 279249,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     1
+    ],
+    [
+     20725,
+     1
+    ],
+    [
+     16203,
+     2
+    ],
+    [
+     16204,
+     12
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279298,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Totem of Urgency",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306524,
+   "skill": 300,
+   "producto": 279250,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     1
+    ],
+    [
+     20725,
+     1
+    ],
+    [
+     16203,
+     2
+    ],
+    [
+     16204,
+     12
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279299,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Idol of Swiftness",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306525,
+   "skill": 300,
+   "producto": 279251,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     1
+    ],
+    [
+     20725,
+     1
+    ],
+    [
+     16203,
+     2
+    ],
+    [
+     16204,
+     12
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279300,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Idol of the Ursine Twins",
+   "transmutacion": false
+  }
+ ],
+ "vendedor": {
+  "3371": 20,
+  "3372": 200,
+  "4470": 38,
+  "4605": 125,
+  "6217": 124,
+  "8925": 2500,
+  "11291": 4500,
+  "17034": 200,
+  "17035": 400,
+  "18256": 30000,
+  "247786": 10
+ }
+}

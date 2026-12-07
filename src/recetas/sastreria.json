@@ -1,0 +1,13010 @@
+{
+ "recetas": [
+  {
+   "hechizo": 7636,
+   "skill": 0,
+   "producto": 6243,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     3
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     2605,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 125,
+   "objetoReceta": 6273,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Woolen Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8778,
+   "skill": 0,
+   "producto": 7027,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     3
+    ],
+    [
+     2319,
+     2
+    ],
+    [
+     6048,
+     1
+    ],
+    [
+     2321,
+     2
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 165,
+   "objetoReceta": 7093,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Boots of Darkness",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2387,
+   "skill": 1,
+   "producto": 2570,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     1
+    ],
+    [
+     2320,
+     1
+    ]
+   ],
+   "amarillo": 35,
+   "gris": 60,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Linen Cloak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2393,
+   "skill": 1,
+   "producto": 2576,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     1
+    ],
+    [
+     2320,
+     1
+    ],
+    [
+     2324,
+     1
+    ]
+   ],
+   "amarillo": 35,
+   "gris": 60,
+   "objetoReceta": false,
+   "costeInstructor": 22,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "White Linen Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2963,
+   "skill": 1,
+   "producto": 2996,
+   "cantidad": 1,
+   "mats": [
+    [
+     2589,
+     2
+    ]
+   ],
+   "amarillo": 25,
+   "gris": 50,
+   "objetoReceta": false,
+   "costeInstructor": 0,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bolt of Linen Cloth",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3755,
+   "skill": 5,
+   "producto": 4238,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     3
+    ],
+    [
+     2320,
+     3
+    ]
+   ],
+   "amarillo": 30,
+   "gris": 65,
+   "objetoReceta": false,
+   "costeInstructor": 90,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Linen Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257013,
+   "skill": 5,
+   "producto": 253664,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     6
+    ],
+    [
+     2320,
+     6
+    ]
+   ],
+   "amarillo": 30,
+   "gris": 65,
+   "objetoReceta": 253665,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Linen Reagent Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2385,
+   "skill": 10,
+   "producto": 2568,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     1
+    ],
+    [
+     2320,
+     1
+    ]
+   ],
+   "amarillo": 45,
+   "gris": 70,
+   "objetoReceta": false,
+   "costeInstructor": 45,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Brown Linen Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8776,
+   "skill": 15,
+   "producto": 7026,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     1
+    ],
+    [
+     2320,
+     1
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 85,
+   "objetoReceta": false,
+   "costeInstructor": 45,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Linen Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12045,
+   "skill": 20,
+   "producto": 10046,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     2
+    ],
+    [
+     2318,
+     1
+    ],
+    [
+     2320,
+     1
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 85,
+   "objetoReceta": false,
+   "costeInstructor": 45,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Simple Linen Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1229504,
+   "skill": 20,
+   "producto": 279972,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     1
+    ],
+    [
+     2320,
+     1
+    ]
+   ],
+   "amarillo": 20,
+   "gris": 20,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Faction Banner",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1263425,
+   "skill": 20,
+   "producto": 279973,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     1
+    ],
+    [
+     2320,
+     1
+    ]
+   ],
+   "amarillo": 20,
+   "gris": 20,
+   "objetoReceta": false,
+   "costeInstructor": 100,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Faction Banner",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2389,
+   "skill": 25,
+   "producto": 2572,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     3
+    ],
+    [
+     2320,
+     2
+    ],
+    [
+     2604,
+     2
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 85,
+   "objetoReceta": 2598,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Red Linen Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2392,
+   "skill": 25,
+   "producto": 2575,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     2
+    ],
+    [
+     2320,
+     1
+    ],
+    [
+     2604,
+     1
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 85,
+   "objetoReceta": false,
+   "costeInstructor": 45,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Red Linen Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2394,
+   "skill": 25,
+   "producto": 2577,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     2
+    ],
+    [
+     2320,
+     1
+    ],
+    [
+     6260,
+     1
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 85,
+   "objetoReceta": false,
+   "costeInstructor": 45,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Blue Linen Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3840,
+   "skill": 25,
+   "producto": 4307,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     2
+    ],
+    [
+     2320,
+     1
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 85,
+   "objetoReceta": false,
+   "costeInstructor": 90,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Linen Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3914,
+   "skill": 25,
+   "producto": 4343,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     2
+    ],
+    [
+     2320,
+     1
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 85,
+   "objetoReceta": false,
+   "costeInstructor": 45,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Brown Linen Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7623,
+   "skill": 25,
+   "producto": 6238,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     3
+    ],
+    [
+     2320,
+     1
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 85,
+   "objetoReceta": false,
+   "costeInstructor": 45,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Brown Linen Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7624,
+   "skill": 25,
+   "producto": 6241,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     3
+    ],
+    [
+     2320,
+     1
+    ],
+    [
+     2324,
+     1
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 85,
+   "objetoReceta": false,
+   "costeInstructor": 45,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "White Linen Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8465,
+   "skill": 25,
+   "producto": 6786,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     2
+    ],
+    [
+     2320,
+     1
+    ],
+    [
+     6260,
+     1
+    ],
+    [
+     2324,
+     1
+    ]
+   ],
+   "amarillo": 50,
+   "gris": 85,
+   "objetoReceta": false,
+   "costeInstructor": 45,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Simple Dress",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2397,
+   "skill": 35,
+   "producto": 2580,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     2
+    ],
+    [
+     2320,
+     3
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 95,
+   "objetoReceta": false,
+   "costeInstructor": 180,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Reinforced Linen Cape",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3841,
+   "skill": 35,
+   "producto": 4308,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     3
+    ],
+    [
+     2320,
+     2
+    ],
+    [
+     2605,
+     1
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 95,
+   "objetoReceta": false,
+   "costeInstructor": 180,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Linen Bracers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3915,
+   "skill": 35,
+   "producto": 4344,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     1
+    ],
+    [
+     2320,
+     1
+    ]
+   ],
+   "amarillo": 35,
+   "gris": 60,
+   "objetoReceta": false,
+   "costeInstructor": 25,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Brown Linen Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7629,
+   "skill": 35,
+   "producto": 6239,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     3
+    ],
+    [
+     2320,
+     1
+    ],
+    [
+     2604,
+     1
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 95,
+   "objetoReceta": 6271,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Red Linen Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7630,
+   "skill": 35,
+   "producto": 6240,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     3
+    ],
+    [
+     2320,
+     1
+    ],
+    [
+     6260,
+     1
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 95,
+   "objetoReceta": 6270,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Blue Linen Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2386,
+   "skill": 40,
+   "producto": 2569,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     3
+    ],
+    [
+     2320,
+     1
+    ],
+    [
+     2318,
+     1
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 100,
+   "objetoReceta": false,
+   "costeInstructor": 180,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Linen Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2395,
+   "skill": 40,
+   "producto": 2578,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     4
+    ],
+    [
+     2318,
+     1
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 100,
+   "objetoReceta": false,
+   "costeInstructor": 270,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Barbaric Linen Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2396,
+   "skill": 40,
+   "producto": 2579,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     3
+    ],
+    [
+     2321,
+     1
+    ],
+    [
+     2605,
+     1
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 100,
+   "objetoReceta": false,
+   "costeInstructor": 180,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Linen Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12044,
+   "skill": 40,
+   "producto": 10045,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     1
+    ],
+    [
+     2320,
+     1
+    ]
+   ],
+   "amarillo": 40,
+   "gris": 60,
+   "objetoReceta": false,
+   "costeInstructor": 30,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Simple Linen Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3842,
+   "skill": 45,
+   "producto": 4309,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     4
+    ],
+    [
+     2321,
+     2
+    ]
+   ],
+   "amarillo": 70,
+   "gris": 105,
+   "objetoReceta": false,
+   "costeInstructor": 270,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Handstitched Linen Britches",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7633,
+   "skill": 45,
+   "producto": 6242,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     4
+    ],
+    [
+     2320,
+     2
+    ],
+    [
+     6260,
+     2
+    ]
+   ],
+   "amarillo": 70,
+   "gris": 105,
+   "objetoReceta": 6272,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Blue Linen Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3757,
+   "skill": 50,
+   "producto": 4240,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     3
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 75,
+   "gris": 110,
+   "objetoReceta": false,
+   "costeInstructor": 180,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Woolen Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6686,
+   "skill": 50,
+   "producto": 5762,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     4
+    ],
+    [
+     2321,
+     1
+    ],
+    [
+     2604,
+     1
+    ]
+   ],
+   "amarillo": 75,
+   "gris": 110,
+   "objetoReceta": 5771,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Red Linen Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12046,
+   "skill": 50,
+   "producto": 10047,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     4
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 75,
+   "gris": 110,
+   "objetoReceta": false,
+   "costeInstructor": 270,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Simple Kilt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257368,
+   "skill": 50,
+   "producto": 253885,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     8
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     2455,
+     2
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 55,
+   "objetoReceta": 253886,
+   "costeInstructor": 526,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Novice Arcanist's Sash",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257369,
+   "skill": 50,
+   "producto": 253887,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     12
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     118,
+     2
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 55,
+   "objetoReceta": 253888,
+   "costeInstructor": 526,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Novice Ardent's Sash",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301440,
+   "skill": 50,
+   "producto": 277011,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     3
+    ],
+    [
+     2320,
+     3
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 60,
+   "objetoReceta": 276947,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Stormsewn Cuffs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301442,
+   "skill": 50,
+   "producto": 277013,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     3
+    ],
+    [
+     2320,
+     3
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 60,
+   "objetoReceta": 276949,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Stormsewn Cord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301464,
+   "skill": 50,
+   "producto": 277035,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     3
+    ],
+    [
+     2320,
+     3
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 60,
+   "objetoReceta": 276971,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Stormsewn Cuffs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301466,
+   "skill": 50,
+   "producto": 277037,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     3
+    ],
+    [
+     2320,
+     3
+    ]
+   ],
+   "amarillo": 55,
+   "gris": 60,
+   "objetoReceta": 276973,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Stormsewn Cord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2402,
+   "skill": 55,
+   "producto": 2584,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     1
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 115,
+   "objetoReceta": false,
+   "costeInstructor": 225,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Woolen Cape",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2964,
+   "skill": 55,
+   "producto": 2997,
+   "cantidad": 1,
+   "mats": [
+    [
+     2592,
+     3
+    ]
+   ],
+   "amarillo": 70,
+   "gris": 85,
+   "objetoReceta": false,
+   "costeInstructor": 90,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bolt of Woolen Cloth",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3845,
+   "skill": 55,
+   "producto": 4312,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     5
+    ],
+    [
+     2318,
+     2
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 115,
+   "objetoReceta": false,
+   "costeInstructor": 270,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Soft-soled Linen Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301441,
+   "skill": 55,
+   "producto": 277012,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     4
+    ],
+    [
+     2320,
+     4
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 65,
+   "objetoReceta": 276948,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Stormsewn Handwraps",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301444,
+   "skill": 55,
+   "producto": 277015,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     4
+    ],
+    [
+     2320,
+     3
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 65,
+   "objetoReceta": 276951,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Stormsewn Shoes",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301465,
+   "skill": 55,
+   "producto": 277036,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     4
+    ],
+    [
+     2320,
+     4
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 65,
+   "objetoReceta": 276972,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Stormsewn Handwraps",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301469,
+   "skill": 55,
+   "producto": 277039,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     4
+    ],
+    [
+     2320,
+     3
+    ]
+   ],
+   "amarillo": 60,
+   "gris": 65,
+   "objetoReceta": 276975,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Stormsewn Shoes",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2399,
+   "skill": 60,
+   "producto": 2582,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     2
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     2605,
+     1
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 120,
+   "objetoReceta": false,
+   "costeInstructor": 270,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Woolen Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3843,
+   "skill": 60,
+   "producto": 4310,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     3
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 120,
+   "objetoReceta": false,
+   "costeInstructor": 360,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Woolen Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257370,
+   "skill": 60,
+   "producto": 253889,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     8
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     249427,
+     1
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 120,
+   "objetoReceta": 253890,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pristine Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257371,
+   "skill": 60,
+   "producto": 253891,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     8
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     3182,
+     1
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 120,
+   "objetoReceta": 253892,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Silky Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257372,
+   "skill": 60,
+   "producto": 253893,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     8
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     6371,
+     1
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 120,
+   "objetoReceta": 253894,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Flame Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257373,
+   "skill": 60,
+   "producto": 253895,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     8
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     1210,
+     1
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 120,
+   "objetoReceta": 253896,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shadow Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257374,
+   "skill": 60,
+   "producto": 253897,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     8
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     5498,
+     1
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 120,
+   "objetoReceta": 253898,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pearly Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257375,
+   "skill": 60,
+   "producto": 253899,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     8
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     249391,
+     1
+    ]
+   ],
+   "amarillo": 85,
+   "gris": 120,
+   "objetoReceta": 253900,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shining Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301439,
+   "skill": 60,
+   "producto": 277010,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     5
+    ],
+    [
+     2320,
+     2
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 70,
+   "objetoReceta": 276946,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Stormsewn Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301443,
+   "skill": 60,
+   "producto": 277014,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     5
+    ],
+    [
+     2320,
+     2
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 70,
+   "objetoReceta": 276950,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Stormsewn Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301463,
+   "skill": 60,
+   "producto": 277034,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     5
+    ],
+    [
+     2320,
+     2
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 70,
+   "objetoReceta": 276970,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Stormsewn Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301468,
+   "skill": 60,
+   "producto": 277038,
+   "cantidad": 1,
+   "mats": [
+    [
+     2996,
+     5
+    ],
+    [
+     2320,
+     2
+    ]
+   ],
+   "amarillo": 65,
+   "gris": 70,
+   "objetoReceta": 276974,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Stormsewn Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2401,
+   "skill": 70,
+   "producto": 2583,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     4
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     2318,
+     2
+    ]
+   ],
+   "amarillo": 95,
+   "gris": 130,
+   "objetoReceta": false,
+   "costeInstructor": 270,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Woolen Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6521,
+   "skill": 70,
+   "producto": 5542,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     3
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     5498,
+     1
+    ]
+   ],
+   "amarillo": 95,
+   "gris": 130,
+   "objetoReceta": false,
+   "costeInstructor": 360,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Pearl-clasped Cloak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12047,
+   "skill": 70,
+   "producto": 10048,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     5
+    ],
+    [
+     2604,
+     3
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 95,
+   "gris": 130,
+   "objetoReceta": 10316,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Colorful Kilt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257017,
+   "skill": 70,
+   "producto": 253667,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     3
+    ],
+    [
+     2321,
+     1
+    ],
+    [
+     249409,
+     1
+    ]
+   ],
+   "amarillo": 75,
+   "gris": 110,
+   "objetoReceta": 253668,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Woolen Reagent Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3758,
+   "skill": 75,
+   "producto": 4241,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     5
+    ],
+    [
+     2605,
+     1
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 135,
+   "objetoReceta": 4292,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Woolen Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3847,
+   "skill": 75,
+   "producto": 4313,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     4
+    ],
+    [
+     2318,
+     2
+    ],
+    [
+     2321,
+     1
+    ],
+    [
+     2604,
+     2
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 115,
+   "objetoReceta": 4345,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Red Woolen Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7639,
+   "skill": 75,
+   "producto": 6263,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     4
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     6260,
+     2
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 135,
+   "objetoReceta": 6274,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Blue Overalls",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257376,
+   "skill": 75,
+   "producto": 253901,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     249427,
+     2
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 80,
+   "objetoReceta": 253902,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Pristine Gown",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257377,
+   "skill": 75,
+   "producto": 253903,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     3182,
+     2
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 80,
+   "objetoReceta": 253904,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Silky Gown",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257378,
+   "skill": 75,
+   "producto": 253905,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     6371,
+     2
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 80,
+   "objetoReceta": 253906,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Flame Gown",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257379,
+   "skill": 75,
+   "producto": 253907,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     1210,
+     2
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 80,
+   "objetoReceta": 253908,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Shadow Gown",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257380,
+   "skill": 75,
+   "producto": 253909,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     5498,
+     2
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 80,
+   "objetoReceta": 253910,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Pearly Gown",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257381,
+   "skill": 75,
+   "producto": 253911,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     249391,
+     2
+    ]
+   ],
+   "amarillo": 80,
+   "gris": 80,
+   "objetoReceta": 253912,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Shining Gown",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257382,
+   "skill": 75,
+   "producto": 253913,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     6
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     249427,
+     2
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 135,
+   "objetoReceta": 253914,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pristine Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257383,
+   "skill": 75,
+   "producto": 253915,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     6
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     3182,
+     2
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 135,
+   "objetoReceta": 253916,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Silky Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257384,
+   "skill": 75,
+   "producto": 253917,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     6
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     6371,
+     2
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 135,
+   "objetoReceta": 253918,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Flame Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257385,
+   "skill": 75,
+   "producto": 253919,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     6
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     1210,
+     2
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 135,
+   "objetoReceta": 253920,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shadow Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257386,
+   "skill": 75,
+   "producto": 253921,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     6
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     5498,
+     2
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 135,
+   "objetoReceta": 253922,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pearly Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257387,
+   "skill": 75,
+   "producto": 253923,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     6
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     249391,
+     2
+    ]
+   ],
+   "amarillo": 100,
+   "gris": 135,
+   "objetoReceta": 253924,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shining Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2403,
+   "skill": 80,
+   "producto": 2585,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     4
+    ],
+    [
+     2321,
+     3
+    ],
+    [
+     4340,
+     1
+    ]
+   ],
+   "amarillo": 105,
+   "gris": 140,
+   "objetoReceta": 2601,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gray Woolen Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 2406,
+   "skill": 80,
+   "producto": 2587,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     2
+    ],
+    [
+     2321,
+     1
+    ],
+    [
+     4340,
+     1
+    ]
+   ],
+   "amarillo": 90,
+   "gris": 110,
+   "objetoReceta": false,
+   "costeInstructor": 180,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gray Woolen Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3844,
+   "skill": 80,
+   "producto": 4311,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     3
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     5498,
+     2
+    ]
+   ],
+   "amarillo": 105,
+   "gris": 140,
+   "objetoReceta": 4346,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Woolen Cloak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3848,
+   "skill": 85,
+   "producto": 4314,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     3
+    ],
+    [
+     2321,
+     2
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 145,
+   "objetoReceta": false,
+   "costeInstructor": 450,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Double-stitched Woolen Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3850,
+   "skill": 85,
+   "producto": 4316,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     5
+    ],
+    [
+     2321,
+     4
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 145,
+   "objetoReceta": false,
+   "costeInstructor": 450,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Heavy Woolen Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3866,
+   "skill": 85,
+   "producto": 4330,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     3
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 145,
+   "objetoReceta": false,
+   "costeInstructor": 225,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Stylish Red Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8467,
+   "skill": 85,
+   "producto": 6787,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     3
+    ],
+    [
+     2324,
+     4
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 145,
+   "objetoReceta": false,
+   "costeInstructor": 225,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "White Woolen Dress",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257388,
+   "skill": 85,
+   "producto": 253925,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     249427,
+     3
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 145,
+   "objetoReceta": 253926,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pristine Sash",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257389,
+   "skill": 85,
+   "producto": 253927,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     3182,
+     3
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 145,
+   "objetoReceta": 253928,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Silky Sash",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257390,
+   "skill": 85,
+   "producto": 253929,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     6371,
+     3
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 145,
+   "objetoReceta": 253930,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Flame Sash",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257391,
+   "skill": 85,
+   "producto": 253931,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     1210,
+     3
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 145,
+   "objetoReceta": 253932,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shadow Sash",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257392,
+   "skill": 85,
+   "producto": 253933,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     5498,
+     3
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 145,
+   "objetoReceta": 253934,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pearly Sash",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257393,
+   "skill": 85,
+   "producto": 253935,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     249391,
+     3
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 145,
+   "objetoReceta": 253936,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shining Sash",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6688,
+   "skill": 90,
+   "producto": 5763,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     5
+    ],
+    [
+     2604,
+     1
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 150,
+   "objetoReceta": 5772,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Red Woolen Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7643,
+   "skill": 90,
+   "producto": 6264,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     5
+    ],
+    [
+     2321,
+     3
+    ],
+    [
+     2604,
+     3
+    ]
+   ],
+   "amarillo": 115,
+   "gris": 150,
+   "objetoReceta": 6275,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Greater Adept's Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3849,
+   "skill": 95,
+   "producto": 4315,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     6
+    ],
+    [
+     2319,
+     2
+    ],
+    [
+     2321,
+     2
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 155,
+   "objetoReceta": 4347,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Reinforced Woolen Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7892,
+   "skill": 95,
+   "producto": 6384,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     4
+    ],
+    [
+     6260,
+     2
+    ],
+    [
+     4340,
+     1
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 155,
+   "objetoReceta": 6390,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Stylish Blue Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 7893,
+   "skill": 95,
+   "producto": 6385,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     4
+    ],
+    [
+     2605,
+     2
+    ],
+    [
+     4340,
+     1
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 155,
+   "objetoReceta": 6391,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Stylish Green Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3839,
+   "skill": 100,
+   "producto": 4305,
+   "cantidad": 1,
+   "mats": [
+    [
+     4306,
+     4
+    ]
+   ],
+   "amarillo": 110,
+   "gris": 120,
+   "objetoReceta": false,
+   "costeInstructor": 450,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bolt of Silk Cloth",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3851,
+   "skill": 100,
+   "producto": 4317,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     6
+    ],
+    [
+     5500,
+     1
+    ],
+    [
+     2321,
+     3
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 160,
+   "objetoReceta": 4349,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Phoenix Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3855,
+   "skill": 100,
+   "producto": 4320,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     2
+    ],
+    [
+     2319,
+     4
+    ],
+    [
+     3182,
+     4
+    ],
+    [
+     5500,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 160,
+   "objetoReceta": false,
+   "costeInstructor": 675,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Spidersilk Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3868,
+   "skill": 100,
+   "producto": 4331,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     4
+    ],
+    [
+     5500,
+     1
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     2324,
+     2
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 160,
+   "objetoReceta": 4348,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Phoenix Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257394,
+   "skill": 100,
+   "producto": 253937,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     249427,
+     4
+    ]
+   ],
+   "amarillo": 105,
+   "gris": 105,
+   "objetoReceta": 253938,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Pristine Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257395,
+   "skill": 100,
+   "producto": 253939,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     3182,
+     4
+    ]
+   ],
+   "amarillo": 105,
+   "gris": 105,
+   "objetoReceta": 253940,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Silky Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257396,
+   "skill": 100,
+   "producto": 253941,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     6371,
+     4
+    ]
+   ],
+   "amarillo": 105,
+   "gris": 105,
+   "objetoReceta": 253942,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Flame Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257397,
+   "skill": 100,
+   "producto": 253943,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     1210,
+     4
+    ]
+   ],
+   "amarillo": 105,
+   "gris": 105,
+   "objetoReceta": 253944,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Shadow Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257398,
+   "skill": 100,
+   "producto": 253945,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     5498,
+     4
+    ]
+   ],
+   "amarillo": 105,
+   "gris": 105,
+   "objetoReceta": 253946,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Pearly Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257399,
+   "skill": 100,
+   "producto": 253947,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     249391,
+     4
+    ]
+   ],
+   "amarillo": 105,
+   "gris": 105,
+   "objetoReceta": 253948,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Shining Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257400,
+   "skill": 100,
+   "producto": 253949,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     10
+    ],
+    [
+     4291,
+     2
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     249427,
+     4
+    ],
+    [
+     2842,
+     1
+    ],
+    [
+     11082,
+     2
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 160,
+   "objetoReceta": 253950,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pristine Circlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257401,
+   "skill": 100,
+   "producto": 253951,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     10
+    ],
+    [
+     4291,
+     2
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     3182,
+     4
+    ],
+    [
+     2842,
+     1
+    ],
+    [
+     11082,
+     2
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 160,
+   "objetoReceta": 253952,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Silky Circlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257402,
+   "skill": 100,
+   "producto": 253953,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     10
+    ],
+    [
+     4291,
+     2
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     6371,
+     4
+    ],
+    [
+     2842,
+     1
+    ],
+    [
+     11082,
+     2
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 160,
+   "objetoReceta": 253954,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Flame Circlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257403,
+   "skill": 100,
+   "producto": 253955,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     10
+    ],
+    [
+     4291,
+     2
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     1210,
+     4
+    ],
+    [
+     2842,
+     1
+    ],
+    [
+     11082,
+     2
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 160,
+   "objetoReceta": 253956,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shadow Circlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257404,
+   "skill": 100,
+   "producto": 253957,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     10
+    ],
+    [
+     4291,
+     2
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     5498,
+     4
+    ],
+    [
+     2842,
+     1
+    ],
+    [
+     11082,
+     2
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 160,
+   "objetoReceta": 253958,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pearly Circlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257405,
+   "skill": 100,
+   "producto": 253959,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     10
+    ],
+    [
+     4291,
+     2
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     249391,
+     4
+    ],
+    [
+     2842,
+     1
+    ],
+    [
+     11082,
+     2
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 160,
+   "objetoReceta": 253960,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shining Circlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3852,
+   "skill": 105,
+   "producto": 4318,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     4
+    ],
+    [
+     2321,
+     3
+    ],
+    [
+     3383,
+     1
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 155,
+   "objetoReceta": false,
+   "costeInstructor": 675,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gloves of Meditation",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3869,
+   "skill": 110,
+   "producto": 4332,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     1
+    ],
+    [
+     4341,
+     1
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 120,
+   "gris": 130,
+   "objetoReceta": 14627,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bright Yellow Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6690,
+   "skill": 110,
+   "producto": 5766,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     2
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     3182,
+     2
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 160,
+   "objetoReceta": false,
+   "costeInstructor": 900,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Lesser Wizard's Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257406,
+   "skill": 110,
+   "producto": 253961,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     12
+    ],
+    [
+     4291,
+     2
+    ],
+    [
+     249409,
+     6
+    ],
+    [
+     249427,
+     6
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     11082,
+     2
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 160,
+   "objetoReceta": 253962,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pristine Gown",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257407,
+   "skill": 110,
+   "producto": 253963,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     12
+    ],
+    [
+     4291,
+     2
+    ],
+    [
+     249409,
+     6
+    ],
+    [
+     3182,
+     6
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     11082,
+     2
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 160,
+   "objetoReceta": 253964,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Silky Gown",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257408,
+   "skill": 110,
+   "producto": 253965,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     12
+    ],
+    [
+     4291,
+     2
+    ],
+    [
+     249409,
+     6
+    ],
+    [
+     6371,
+     6
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     11082,
+     2
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 160,
+   "objetoReceta": 253966,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Flame Gown",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257409,
+   "skill": 110,
+   "producto": 253967,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     12
+    ],
+    [
+     4291,
+     2
+    ],
+    [
+     249409,
+     6
+    ],
+    [
+     1210,
+     6
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     11082,
+     2
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 160,
+   "objetoReceta": 253968,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shadow Gown",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257410,
+   "skill": 110,
+   "producto": 253969,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     12
+    ],
+    [
+     4291,
+     2
+    ],
+    [
+     249409,
+     6
+    ],
+    [
+     5498,
+     6
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     11082,
+     2
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 160,
+   "objetoReceta": 253970,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pearly Gown",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257411,
+   "skill": 110,
+   "producto": 253971,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     12
+    ],
+    [
+     4291,
+     2
+    ],
+    [
+     249409,
+     6
+    ],
+    [
+     249391,
+     6
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     11082,
+     2
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 160,
+   "objetoReceta": 253972,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shining Gown",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3856,
+   "skill": 115,
+   "producto": 4321,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     3
+    ],
+    [
+     3182,
+     1
+    ],
+    [
+     2321,
+     2
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 160,
+   "objetoReceta": 4350,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Spider Silk Slippers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8758,
+   "skill": 115,
+   "producto": 7046,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     6260,
+     2
+    ],
+    [
+     2321,
+     3
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 165,
+   "objetoReceta": false,
+   "costeInstructor": 540,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Azure Silk Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3854,
+   "skill": 120,
+   "producto": 4319,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     3
+    ],
+    [
+     4234,
+     2
+    ],
+    [
+     6260,
+     2
+    ],
+    [
+     2321,
+     2
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 170,
+   "objetoReceta": 7114,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Silk Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3870,
+   "skill": 120,
+   "producto": 4333,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     2
+    ],
+    [
+     4340,
+     2
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 140,
+   "objetoReceta": 6401,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Dark Silk Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8760,
+   "skill": 120,
+   "producto": 7048,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     2
+    ],
+    [
+     6260,
+     2
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 140,
+   "objetoReceta": false,
+   "costeInstructor": 540,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Azure Silk Hood",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8780,
+   "skill": 120,
+   "producto": 7047,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     3
+    ],
+    [
+     4234,
+     2
+    ],
+    [
+     6048,
+     2
+    ],
+    [
+     2321,
+     2
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 170,
+   "objetoReceta": 7092,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Hands of Darkness",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3813,
+   "skill": 125,
+   "producto": 4245,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     3
+    ],
+    [
+     4234,
+     2
+    ],
+    [
+     2321,
+     3
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 175,
+   "objetoReceta": false,
+   "costeInstructor": 720,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Small Silk Pack",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3859,
+   "skill": 125,
+   "producto": 4324,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     5
+    ],
+    [
+     6260,
+     4
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 175,
+   "objetoReceta": false,
+   "costeInstructor": 675,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Azure Silk Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6692,
+   "skill": 125,
+   "producto": 5770,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     3182,
+     2
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 175,
+   "objetoReceta": 5773,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Robes of Arcana",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8483,
+   "skill": 125,
+   "producto": 6795,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     3
+    ],
+    [
+     2324,
+     2
+    ],
+    [
+     4291,
+     1
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 145,
+   "objetoReceta": false,
+   "costeInstructor": 450,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "White Swashbuckler's Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8762,
+   "skill": 125,
+   "producto": 7050,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     3
+    ],
+    [
+     2321,
+     2
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 145,
+   "objetoReceta": false,
+   "costeInstructor": 675,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Silk Headband",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8782,
+   "skill": 125,
+   "producto": 7049,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     3
+    ],
+    [
+     4234,
+     2
+    ],
+    [
+     929,
+     4
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 175,
+   "objetoReceta": 7091,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Truefaith Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 428424,
+   "skill": 125,
+   "producto": 210781,
+   "cantidad": 1,
+   "mats": [
+    [
+     2997,
+     6
+    ],
+    [
+     814,
+     2
+    ],
+    [
+     2321,
+     2
+    ]
+   ],
+   "amarillo": 125,
+   "gris": 150,
+   "objetoReceta": 211247,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Phoenix Bindings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257412,
+   "skill": 125,
+   "producto": 253973,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     3
+    ],
+    [
+     4234,
+     2
+    ],
+    [
+     2321,
+     3
+    ],
+    [
+     249409,
+     3
+    ]
+   ],
+   "amarillo": 135,
+   "gris": 140,
+   "objetoReceta": 253974,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Silk Reagent Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257413,
+   "skill": 125,
+   "producto": 253975,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     249427,
+     6
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 130,
+   "objetoReceta": 253976,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Pristine Circlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257414,
+   "skill": 125,
+   "producto": 253977,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     3182,
+     6
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 130,
+   "objetoReceta": 253978,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Silky Circlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257415,
+   "skill": 125,
+   "producto": 253979,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     6371,
+     6
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 130,
+   "objetoReceta": 253980,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Flame Circlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257416,
+   "skill": 125,
+   "producto": 253981,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     1210,
+     6
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 130,
+   "objetoReceta": 253982,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Shadow Circlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257417,
+   "skill": 125,
+   "producto": 253983,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     5498,
+     6
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 130,
+   "objetoReceta": 253984,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Pearly Circlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257418,
+   "skill": 125,
+   "producto": 253985,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     249391,
+     6
+    ]
+   ],
+   "amarillo": 130,
+   "gris": 130,
+   "objetoReceta": 253986,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Filigreed Shining Circlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257419,
+   "skill": 125,
+   "producto": 253987,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     14
+    ],
+    [
+     2321,
+     3
+    ],
+    [
+     249409,
+     8
+    ],
+    [
+     249427,
+     8
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     11082,
+     3
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 175,
+   "objetoReceta": 253988,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pristine Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257420,
+   "skill": 125,
+   "producto": 253989,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     14
+    ],
+    [
+     2321,
+     3
+    ],
+    [
+     249409,
+     8
+    ],
+    [
+     3182,
+     8
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     11082,
+     3
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 175,
+   "objetoReceta": 253990,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Silky Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257421,
+   "skill": 125,
+   "producto": 253991,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     14
+    ],
+    [
+     2321,
+     3
+    ],
+    [
+     249409,
+     8
+    ],
+    [
+     6371,
+     8
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     11082,
+     3
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 175,
+   "objetoReceta": 253992,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Flame Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257422,
+   "skill": 125,
+   "producto": 253993,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     14
+    ],
+    [
+     2321,
+     3
+    ],
+    [
+     249409,
+     8
+    ],
+    [
+     1210,
+     8
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     11082,
+     3
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 175,
+   "objetoReceta": 253994,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shadow Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257423,
+   "skill": 125,
+   "producto": 253995,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     14
+    ],
+    [
+     2321,
+     3
+    ],
+    [
+     249409,
+     8
+    ],
+    [
+     5498,
+     8
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     11082,
+     3
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 175,
+   "objetoReceta": 253996,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pearly Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257424,
+   "skill": 125,
+   "producto": 253997,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     14
+    ],
+    [
+     2321,
+     3
+    ],
+    [
+     249409,
+     8
+    ],
+    [
+     249391,
+     8
+    ],
+    [
+     2842,
+     2
+    ],
+    [
+     11082,
+     3
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 175,
+   "objetoReceta": 253998,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Shining Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3857,
+   "skill": 130,
+   "producto": 4322,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     3
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     4337,
+     2
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 180,
+   "objetoReceta": 14630,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Enchanter's Cowl",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8784,
+   "skill": 130,
+   "producto": 7065,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     5
+    ],
+    [
+     2605,
+     2
+    ],
+    [
+     4291,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 180,
+   "objetoReceta": 7090,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Silk Armor",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3858,
+   "skill": 135,
+   "producto": 4323,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     4291,
+     1
+    ],
+    [
+     3824,
+     1
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 185,
+   "objetoReceta": 4351,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Shadow Hood",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3871,
+   "skill": 135,
+   "producto": 4334,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     3
+    ],
+    [
+     2324,
+     2
+    ],
+    [
+     2321,
+     1
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 155,
+   "objetoReceta": false,
+   "costeInstructor": 450,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Formal White Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8764,
+   "skill": 135,
+   "producto": 7051,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     3
+    ],
+    [
+     7067,
+     1
+    ],
+    [
+     2321,
+     2
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 185,
+   "objetoReceta": false,
+   "costeInstructor": 810,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthen Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3860,
+   "skill": 140,
+   "producto": 4325,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     4291,
+     1
+    ],
+    [
+     4337,
+     2
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 190,
+   "objetoReceta": 4352,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Boots of the Enchanter",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3865,
+   "skill": 140,
+   "producto": 4339,
+   "cantidad": 1,
+   "mats": [
+    [
+     4338,
+     5
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 150,
+   "objetoReceta": false,
+   "costeInstructor": 900,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bolt of Mageweave",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6693,
+   "skill": 140,
+   "producto": 5764,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     5
+    ],
+    [
+     4234,
+     3
+    ],
+    [
+     2321,
+     3
+    ],
+    [
+     2605,
+     1
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 190,
+   "objetoReceta": 5774,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Silk Pack",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8489,
+   "skill": 140,
+   "producto": 6796,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     3
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     4291,
+     1
+    ]
+   ],
+   "amarillo": 150,
+   "gris": 160,
+   "objetoReceta": false,
+   "costeInstructor": 675,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Red Swashbuckler's Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8766,
+   "skill": 140,
+   "producto": 7052,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     7070,
+     1
+    ],
+    [
+     6260,
+     2
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     7071,
+     1
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 190,
+   "objetoReceta": false,
+   "costeInstructor": 900,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Azure Silk Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8772,
+   "skill": 140,
+   "producto": 7055,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     7071,
+     1
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     4291,
+     1
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 190,
+   "objetoReceta": false,
+   "costeInstructor": 900,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Crimson Silk Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8786,
+   "skill": 140,
+   "producto": 7053,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     3
+    ],
+    [
+     6260,
+     2
+    ],
+    [
+     2321,
+     2
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 190,
+   "objetoReceta": 7089,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Silk Cloak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12089,
+   "skill": 140,
+   "producto": 10035,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     4
+    ],
+    [
+     8343,
+     3
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 215,
+   "objetoReceta": 10323,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Tuxedo Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12091,
+   "skill": 140,
+   "producto": 10040,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     5
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     2324,
+     1
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 155,
+   "objetoReceta": 10325,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "White Wedding Dress",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12093,
+   "skill": 140,
+   "producto": 10036,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     5
+    ],
+    [
+     8343,
+     3
+    ]
+   ],
+   "amarillo": 155,
+   "gris": 185,
+   "objetoReceta": 10326,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Tuxedo Jacket",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257425,
+   "skill": 140,
+   "producto": 253999,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     7067,
+     1
+    ],
+    [
+     2321,
+     2
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 190,
+   "objetoReceta": 254000,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthen Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257426,
+   "skill": 140,
+   "producto": 254001,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     2
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     3577,
+     2
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 145,
+   "objetoReceta": 254002,
+   "costeInstructor": 1450,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gilded Slippers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257427,
+   "skill": 140,
+   "producto": 254003,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     2
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     7079,
+     2
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 145,
+   "objetoReceta": 254004,
+   "costeInstructor": 1450,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Frothing Slippers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257428,
+   "skill": 140,
+   "producto": 254005,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     2
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     7077,
+     2
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 145,
+   "objetoReceta": 254006,
+   "costeInstructor": 1450,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Fiery Slippers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257429,
+   "skill": 140,
+   "producto": 254007,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     2
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     7971,
+     2
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 145,
+   "objetoReceta": 254008,
+   "costeInstructor": 1450,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Black Slippers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257430,
+   "skill": 140,
+   "producto": 254009,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     2
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     13926,
+     2
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 145,
+   "objetoReceta": 254010,
+   "costeInstructor": 1450,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Golden Slippers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257431,
+   "skill": 140,
+   "producto": 254011,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     2
+    ],
+    [
+     249409,
+     2
+    ],
+    [
+     11178,
+     2
+    ]
+   ],
+   "amarillo": 145,
+   "gris": 145,
+   "objetoReceta": 254012,
+   "costeInstructor": 1450,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Radiant Slippers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1263032,
+   "skill": 140,
+   "producto": 279943,
+   "cantidad": 1,
+   "mats": [
+    [
+     4470,
+     2
+    ],
+    [
+     4305,
+     5
+    ],
+    [
+     2321,
+     3
+    ]
+   ],
+   "amarillo": 140,
+   "gris": 140,
+   "objetoReceta": 273099,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Spinning Wheel",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3863,
+   "skill": 145,
+   "producto": 4328,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     4337,
+     2
+    ],
+    [
+     7071,
+     1
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 195,
+   "objetoReceta": 4353,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Spider Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8774,
+   "skill": 145,
+   "producto": 7057,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     5
+    ],
+    [
+     4291,
+     2
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 195,
+   "objetoReceta": false,
+   "costeInstructor": 900,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Silken Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8789,
+   "skill": 145,
+   "producto": 7056,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     5
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     6371,
+     2
+    ],
+    [
+     4291,
+     1
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 195,
+   "objetoReceta": 7087,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Crimson Silk Cloak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257432,
+   "skill": 145,
+   "producto": 254013,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     7067,
+     1
+    ],
+    [
+     2321,
+     2
+    ],
+    [
+     4234,
+     2
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 195,
+   "objetoReceta": 254014,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthen Silk Slippers",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3861,
+   "skill": 150,
+   "producto": 4326,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     3827,
+     1
+    ],
+    [
+     4291,
+     1
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 200,
+   "objetoReceta": false,
+   "costeInstructor": 900,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Long Silken Cloak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3872,
+   "skill": 150,
+   "producto": 4335,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     4342,
+     1
+    ],
+    [
+     4291,
+     1
+    ]
+   ],
+   "amarillo": 160,
+   "gris": 170,
+   "objetoReceta": 4354,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Rich Purple Silk Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 6695,
+   "skill": 150,
+   "producto": 5765,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     6
+    ],
+    [
+     2325,
+     1
+    ],
+    [
+     2321,
+     4
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 200,
+   "objetoReceta": 5775,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Black Silk Pack",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8791,
+   "skill": 150,
+   "producto": 7058,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     2321,
+     2
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 190,
+   "objetoReceta": false,
+   "costeInstructor": 2250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Crimson Silk Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 435841,
+   "skill": 150,
+   "producto": 215366,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     3
+    ],
+    [
+     1210,
+     1
+    ],
+    [
+     2321,
+     1
+    ],
+    [
+     4340,
+     1
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 200,
+   "objetoReceta": 215369,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Invoker's Cord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 435848,
+   "skill": 150,
+   "producto": 215365,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     4340,
+     4
+    ],
+    [
+     2321,
+     1
+    ],
+    [
+     6260,
+     4
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 200,
+   "objetoReceta": 215370,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Invoker's Mantle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257433,
+   "skill": 150,
+   "producto": 254015,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     7067,
+     2
+    ],
+    [
+     2321,
+     2
+    ]
+   ],
+   "amarillo": 170,
+   "gris": 200,
+   "objetoReceta": 254016,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthen Silk Hood",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8770,
+   "skill": 155,
+   "producto": 7054,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     2
+    ],
+    [
+     7067,
+     2
+    ],
+    [
+     7070,
+     2
+    ],
+    [
+     7068,
+     2
+    ],
+    [
+     7069,
+     2
+    ],
+    [
+     4291,
+     2
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 205,
+   "objetoReceta": false,
+   "costeInstructor": 900,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Robe of Power",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8793,
+   "skill": 155,
+   "producto": 7059,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     5
+    ],
+    [
+     6371,
+     2
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     4291,
+     2
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 205,
+   "objetoReceta": 7084,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Crimson Silk Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8795,
+   "skill": 155,
+   "producto": 7060,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     6
+    ],
+    [
+     7072,
+     2
+    ],
+    [
+     6260,
+     2
+    ],
+    [
+     4291,
+     2
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 205,
+   "objetoReceta": 7085,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Azure Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 21945,
+   "skill": 155,
+   "producto": 17723,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     5
+    ],
+    [
+     2605,
+     4
+    ],
+    [
+     4291,
+     1
+    ]
+   ],
+   "amarillo": 165,
+   "gris": 175,
+   "objetoReceta": 17724,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Green Holiday Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8797,
+   "skill": 160,
+   "producto": 7061,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     5
+    ],
+    [
+     7067,
+     4
+    ],
+    [
+     4234,
+     4
+    ],
+    [
+     7071,
+     1
+    ],
+    [
+     4291,
+     2
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 210,
+   "objetoReceta": 7086,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthen Silk Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8799,
+   "skill": 160,
+   "producto": 7062,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     4291,
+     2
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 200,
+   "objetoReceta": false,
+   "costeInstructor": 2700,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Crimson Silk Pantaloons",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257434,
+   "skill": 160,
+   "producto": 254017,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     5
+    ],
+    [
+     7067,
+     2
+    ],
+    [
+     4291,
+     2
+    ]
+   ],
+   "amarillo": 180,
+   "gris": 210,
+   "objetoReceta": 254018,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthen Silk Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3862,
+   "skill": 165,
+   "producto": 4327,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     3
+    ],
+    [
+     4291,
+     2
+    ],
+    [
+     3829,
+     1
+    ],
+    [
+     4337,
+     2
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 215,
+   "objetoReceta": 4355,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Icy Cloak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3864,
+   "skill": 165,
+   "producto": 4329,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     4
+    ],
+    [
+     4234,
+     4
+    ],
+    [
+     3864,
+     1
+    ],
+    [
+     7071,
+     1
+    ],
+    [
+     4291,
+     1
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 215,
+   "objetoReceta": 4356,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Star Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 3873,
+   "skill": 165,
+   "producto": 4336,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     5
+    ],
+    [
+     2325,
+     1
+    ],
+    [
+     4291,
+     1
+    ]
+   ],
+   "amarillo": 175,
+   "gris": 185,
+   "objetoReceta": 10728,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Black Swashbuckler's Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257435,
+   "skill": 165,
+   "producto": 254019,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     4
+    ],
+    [
+     7067,
+     1
+    ],
+    [
+     4291,
+     1
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 215,
+   "objetoReceta": 254020,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthen Silk Cuffs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257436,
+   "skill": 165,
+   "producto": 254021,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     12
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     2
+    ],
+    [
+     249409,
+     1
+    ],
+    [
+     3577,
+     4
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 215,
+   "objetoReceta": 254022,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gilded Handwraps",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257437,
+   "skill": 165,
+   "producto": 254023,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     12
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     2
+    ],
+    [
+     249409,
+     1
+    ],
+    [
+     7079,
+     4
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 215,
+   "objetoReceta": 254024,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Frothing Handwraps",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257438,
+   "skill": 165,
+   "producto": 254025,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     12
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     2
+    ],
+    [
+     249409,
+     1
+    ],
+    [
+     7077,
+     4
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 215,
+   "objetoReceta": 254026,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Fiery Handwraps",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257439,
+   "skill": 165,
+   "producto": 254027,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     12
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     2
+    ],
+    [
+     249409,
+     1
+    ],
+    [
+     7971,
+     4
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 215,
+   "objetoReceta": 254028,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Black Handwraps",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257440,
+   "skill": 165,
+   "producto": 254029,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     12
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     2
+    ],
+    [
+     249409,
+     1
+    ],
+    [
+     13926,
+     4
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 215,
+   "objetoReceta": 254030,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Golden Handwraps",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257441,
+   "skill": 165,
+   "producto": 254031,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     12
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     2
+    ],
+    [
+     249409,
+     1
+    ],
+    [
+     11178,
+     4
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 215,
+   "objetoReceta": 254032,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Radiant Handwraps",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8802,
+   "skill": 170,
+   "producto": 7063,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     8
+    ],
+    [
+     7068,
+     4
+    ],
+    [
+     3827,
+     2
+    ],
+    [
+     2604,
+     4
+    ],
+    [
+     4291,
+     1
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 215,
+   "objetoReceta": 7088,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Crimson Silk Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12048,
+   "skill": 170,
+   "producto": 9998,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     2
+    ],
+    [
+     4291,
+     3
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 215,
+   "objetoReceta": false,
+   "costeInstructor": 3600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Black Mageweave Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12049,
+   "skill": 170,
+   "producto": 9999,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     2
+    ],
+    [
+     4291,
+     3
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 215,
+   "objetoReceta": false,
+   "costeInstructor": 3600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Black Mageweave Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257442,
+   "skill": 170,
+   "producto": 254033,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     6
+    ],
+    [
+     7067,
+     2
+    ],
+    [
+     4291,
+     3
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 215,
+   "objetoReceta": 254034,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthen Silk Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 8804,
+   "skill": 175,
+   "producto": 7064,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     6
+    ],
+    [
+     7068,
+     2
+    ],
+    [
+     6371,
+     2
+    ],
+    [
+     4304,
+     2
+    ],
+    [
+     2604,
+     4
+    ],
+    [
+     4291,
+     2
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 220,
+   "objetoReceta": false,
+   "costeInstructor": 4500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Crimson Silk Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12050,
+   "skill": 175,
+   "producto": 10001,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     3
+    ],
+    [
+     8343,
+     1
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 220,
+   "objetoReceta": false,
+   "costeInstructor": 3600,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Black Mageweave Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12052,
+   "skill": 175,
+   "producto": 10002,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     3
+    ],
+    [
+     10285,
+     2
+    ],
+    [
+     8343,
+     1
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 220,
+   "objetoReceta": false,
+   "costeInstructor": 4500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Shadoweave Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301532,
+   "skill": 175,
+   "producto": 277046,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     7
+    ],
+    [
+     11134,
+     2
+    ],
+    [
+     8343,
+     1
+    ],
+    [
+     2324,
+     8
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 190,
+   "objetoReceta": 276982,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Stormsewn Cowl",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301533,
+   "skill": 175,
+   "producto": 277047,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     5
+    ],
+    [
+     11134,
+     1
+    ],
+    [
+     8343,
+     1
+    ],
+    [
+     2324,
+     6
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 190,
+   "objetoReceta": 276983,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloudy Stormsewn Epaulets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301540,
+   "skill": 175,
+   "producto": 277054,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     7
+    ],
+    [
+     11134,
+     2
+    ],
+    [
+     8343,
+     1
+    ],
+    [
+     6260,
+     4
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 190,
+   "objetoReceta": 276990,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Stormsewn Cowl",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1301541,
+   "skill": 175,
+   "producto": 277055,
+   "cantidad": 1,
+   "mats": [
+    [
+     4305,
+     5
+    ],
+    [
+     11134,
+     1
+    ],
+    [
+     8343,
+     1
+    ],
+    [
+     6260,
+     3
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 190,
+   "objetoReceta": 276991,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Azure Stormsewn Epaulets",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12053,
+   "skill": 180,
+   "producto": 10003,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     2
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 225,
+   "objetoReceta": false,
+   "costeInstructor": 4500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Black Mageweave Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12055,
+   "skill": 180,
+   "producto": 10004,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     3
+    ],
+    [
+     10285,
+     2
+    ],
+    [
+     8343,
+     1
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 225,
+   "objetoReceta": false,
+   "costeInstructor": 4950,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Shadoweave Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12056,
+   "skill": 180,
+   "producto": 10007,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     3
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     8343,
+     1
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 225,
+   "objetoReceta": 10300,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Red Mageweave Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12059,
+   "skill": 180,
+   "producto": 10008,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     1
+    ],
+    [
+     2324,
+     1
+    ],
+    [
+     8343,
+     1
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 195,
+   "objetoReceta": 10301,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "White Bandit Mask",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12060,
+   "skill": 180,
+   "producto": 10009,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     3
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     8343,
+     1
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 225,
+   "objetoReceta": 10302,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Red Mageweave Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12061,
+   "skill": 180,
+   "producto": 10056,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     1
+    ],
+    [
+     6261,
+     1
+    ],
+    [
+     8343,
+     1
+    ]
+   ],
+   "amarillo": 185,
+   "gris": 195,
+   "objetoReceta": false,
+   "costeInstructor": 2250,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Orange Mageweave Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12062,
+   "skill": 185,
+   "producto": 10010,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     4
+    ],
+    [
+     7079,
+     2
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 230,
+   "objetoReceta": 254681,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Stormcloth Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12063,
+   "skill": 185,
+   "producto": 10011,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     3
+    ],
+    [
+     7079,
+     2
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 230,
+   "objetoReceta": 254682,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Stormcloth Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12064,
+   "skill": 185,
+   "producto": 10052,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     2
+    ],
+    [
+     6261,
+     2
+    ],
+    [
+     8343,
+     1
+    ]
+   ],
+   "amarillo": 190,
+   "gris": 200,
+   "objetoReceta": 10311,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Orange Martial Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12065,
+   "skill": 190,
+   "producto": 10050,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     4
+    ],
+    [
+     4291,
+     2
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 235,
+   "objetoReceta": false,
+   "costeInstructor": 4500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mageweave Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12066,
+   "skill": 190,
+   "producto": 10018,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     3
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 235,
+   "objetoReceta": 10312,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Red Mageweave Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12067,
+   "skill": 190,
+   "producto": 10019,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     4
+    ],
+    [
+     8153,
+     4
+    ],
+    [
+     10286,
+     2
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 235,
+   "objetoReceta": false,
+   "costeInstructor": 4500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dreamweave Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12068,
+   "skill": 190,
+   "producto": 10020,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     5
+    ],
+    [
+     7079,
+     3
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 235,
+   "objetoReceta": 254683,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Stormcloth Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12069,
+   "skill": 190,
+   "producto": 10042,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     5
+    ],
+    [
+     7077,
+     2
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 235,
+   "objetoReceta": false,
+   "costeInstructor": 4500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Cindercloth Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12070,
+   "skill": 190,
+   "producto": 10021,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     6
+    ],
+    [
+     8153,
+     6
+    ],
+    [
+     10286,
+     2
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 235,
+   "objetoReceta": false,
+   "costeInstructor": 4500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dreamweave Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12071,
+   "skill": 190,
+   "producto": 10023,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     5
+    ],
+    [
+     10285,
+     5
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 235,
+   "objetoReceta": false,
+   "costeInstructor": 5400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Shadoweave Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12072,
+   "skill": 190,
+   "producto": 10024,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     3
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 235,
+   "objetoReceta": false,
+   "costeInstructor": 6000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Black Mageweave Headband",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12073,
+   "skill": 190,
+   "producto": 10026,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     3
+    ],
+    [
+     8343,
+     2
+    ],
+    [
+     4304,
+     2
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 235,
+   "objetoReceta": false,
+   "costeInstructor": 5400,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Black Mageweave Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12074,
+   "skill": 190,
+   "producto": 10027,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     3
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 235,
+   "objetoReceta": false,
+   "costeInstructor": 6000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Black Mageweave Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12075,
+   "skill": 190,
+   "producto": 10054,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     2
+    ],
+    [
+     4342,
+     2
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 205,
+   "objetoReceta": 10314,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Lavender Mageweave Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 27658,
+   "skill": 190,
+   "producto": 22246,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     4
+    ],
+    [
+     11137,
+     4
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 235,
+   "objetoReceta": 22307,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchanted Mageweave Pouch",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257443,
+   "skill": 190,
+   "producto": 254035,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     4
+    ],
+    [
+     8343,
+     2
+    ],
+    [
+     249430,
+     1
+    ],
+    [
+     249409,
+     1
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 215,
+   "objetoReceta": 254036,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mageweave Reagent Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257444,
+   "skill": 190,
+   "producto": 254037,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     28
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     6
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     3577,
+     12
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 195,
+   "objetoReceta": 254038,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gilded Cord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257445,
+   "skill": 190,
+   "producto": 254039,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     28
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     6
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     7079,
+     12
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 195,
+   "objetoReceta": 254040,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Frothing Cord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257446,
+   "skill": 190,
+   "producto": 254041,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     28
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     6
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     7077,
+     12
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 195,
+   "objetoReceta": 254042,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Fiery Cord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257447,
+   "skill": 190,
+   "producto": 254043,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     28
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     6
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     7971,
+     12
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 195,
+   "objetoReceta": 254044,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Black Cord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257448,
+   "skill": 190,
+   "producto": 254045,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     28
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     6
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     13926,
+     12
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 195,
+   "objetoReceta": 254046,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Golden Cord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257449,
+   "skill": 190,
+   "producto": 254047,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     28
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     6
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     11178,
+     12
+    ]
+   ],
+   "amarillo": 195,
+   "gris": 195,
+   "objetoReceta": 254048,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Radiant Cord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12076,
+   "skill": 195,
+   "producto": 10028,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     5
+    ],
+    [
+     10285,
+     4
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 240,
+   "objetoReceta": false,
+   "costeInstructor": 5850,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Shadoweave Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12077,
+   "skill": 195,
+   "producto": 10053,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     3
+    ],
+    [
+     2325,
+     1
+    ],
+    [
+     8343,
+     1
+    ],
+    [
+     2324,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 210,
+   "objetoReceta": false,
+   "costeInstructor": 4500,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Simple Black Dress",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12078,
+   "skill": 195,
+   "producto": 10029,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     4
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     8343,
+     3
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 240,
+   "objetoReceta": 10315,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Red Mageweave Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12079,
+   "skill": 195,
+   "producto": 10051,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     5
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 240,
+   "objetoReceta": false,
+   "costeInstructor": 5850,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Red Mageweave Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12080,
+   "skill": 195,
+   "producto": 10055,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     3
+    ],
+    [
+     10290,
+     1
+    ],
+    [
+     8343,
+     1
+    ]
+   ],
+   "amarillo": 200,
+   "gris": 210,
+   "objetoReceta": 10317,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Pink Mageweave Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257450,
+   "skill": 195,
+   "producto": 254049,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     16
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     3577,
+     8
+    ],
+    [
+     11175,
+     2
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 240,
+   "objetoReceta": 254050,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Nethergeld Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257451,
+   "skill": 195,
+   "producto": 254051,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     16
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     7079,
+     8
+    ],
+    [
+     11175,
+     2
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 240,
+   "objetoReceta": 254052,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Netherfroth Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257452,
+   "skill": 195,
+   "producto": 254053,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     16
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     7077,
+     8
+    ],
+    [
+     11175,
+     2
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 240,
+   "objetoReceta": 254054,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Netherflame Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257453,
+   "skill": 195,
+   "producto": 254055,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     16
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     7971,
+     8
+    ],
+    [
+     11175,
+     2
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 240,
+   "objetoReceta": 254056,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Netherpearl Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257454,
+   "skill": 195,
+   "producto": 254057,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     16
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     13926,
+     8
+    ],
+    [
+     11175,
+     2
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 240,
+   "objetoReceta": 254058,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Nethershine Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257455,
+   "skill": 195,
+   "producto": 254059,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     16
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     3
+    ],
+    [
+     11178,
+     8
+    ],
+    [
+     11175,
+     2
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 240,
+   "objetoReceta": 254060,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Netherlight Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12081,
+   "skill": 200,
+   "producto": 10030,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     3
+    ],
+    [
+     4589,
+     6
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 245,
+   "objetoReceta": 10318,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Admiral's Hat",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12082,
+   "skill": 200,
+   "producto": 10031,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     6
+    ],
+    [
+     10285,
+     6
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     4304,
+     2
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 245,
+   "objetoReceta": false,
+   "costeInstructor": 6300,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Shadoweave Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12083,
+   "skill": 200,
+   "producto": 10032,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     4
+    ],
+    [
+     7079,
+     4
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 245,
+   "objetoReceta": 254684,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Stormcloth Headband",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12084,
+   "skill": 200,
+   "producto": 10033,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     4
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 245,
+   "objetoReceta": 10320,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Red Mageweave Headband",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12085,
+   "skill": 200,
+   "producto": 10034,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     4
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 205,
+   "gris": 215,
+   "objetoReceta": 10321,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Tuxedo Shirt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12086,
+   "skill": 200,
+   "producto": 10025,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     2
+    ],
+    [
+     10285,
+     8
+    ],
+    [
+     8343,
+     2
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 245,
+   "objetoReceta": 10463,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Shadoweave Mask",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12087,
+   "skill": 200,
+   "producto": 10038,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     5
+    ],
+    [
+     7079,
+     6
+    ],
+    [
+     8343,
+     3
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 245,
+   "objetoReceta": 254685,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Stormcloth Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12088,
+   "skill": 200,
+   "producto": 10044,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     5
+    ],
+    [
+     7077,
+     1
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     4304,
+     2
+    ]
+   ],
+   "amarillo": 215,
+   "gris": 245,
+   "objetoReceta": false,
+   "costeInstructor": 6750,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Cindercloth Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12090,
+   "skill": 205,
+   "producto": 10039,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     6
+    ],
+    [
+     7079,
+     6
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     4304,
+     2
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 250,
+   "objetoReceta": 254686,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Stormcloth Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 12092,
+   "skill": 205,
+   "producto": 10041,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     8
+    ],
+    [
+     8153,
+     4
+    ],
+    [
+     10286,
+     2
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     6037,
+     1
+    ],
+    [
+     1529,
+     1
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 250,
+   "objetoReceta": false,
+   "costeInstructor": 6750,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Dreamweave Circlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18401,
+   "skill": 205,
+   "producto": 14048,
+   "cantidad": 1,
+   "mats": [
+    [
+     14047,
+     5
+    ]
+   ],
+   "amarillo": 210,
+   "gris": 215,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bolt of Runecloth",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257456,
+   "skill": 205,
+   "producto": 254061,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     18
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     249430,
+     6
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     3577,
+     10
+    ],
+    [
+     11175,
+     4
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 250,
+   "objetoReceta": 254062,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Nethergeld Cuffs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257457,
+   "skill": 205,
+   "producto": 254063,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     18
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     249430,
+     6
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     7079,
+     10
+    ],
+    [
+     11175,
+     4
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 250,
+   "objetoReceta": 254064,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Netherfroth Cuffs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257458,
+   "skill": 205,
+   "producto": 254065,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     18
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     249430,
+     6
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     7077,
+     10
+    ],
+    [
+     11175,
+     4
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 250,
+   "objetoReceta": 254066,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Netherflame Cuffs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257459,
+   "skill": 205,
+   "producto": 254067,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     18
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     249430,
+     6
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     7971,
+     10
+    ],
+    [
+     11175,
+     4
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 250,
+   "objetoReceta": 254068,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Netherpearl Cuffs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257460,
+   "skill": 205,
+   "producto": 254069,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     18
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     249430,
+     6
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     13926,
+     10
+    ],
+    [
+     11175,
+     4
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 250,
+   "objetoReceta": 254070,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Nethershine Cuffs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257461,
+   "skill": 205,
+   "producto": 254071,
+   "cantidad": 1,
+   "mats": [
+    [
+     4339,
+     18
+    ],
+    [
+     8343,
+     3
+    ],
+    [
+     249430,
+     6
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     11178,
+     10
+    ],
+    [
+     11175,
+     4
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 250,
+   "objetoReceta": 254072,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Netherlight Cuffs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18402,
+   "skill": 210,
+   "producto": 13856,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     3
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 255,
+   "objetoReceta": false,
+   "costeInstructor": 10000,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runecloth Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18403,
+   "skill": 210,
+   "producto": 13869,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     7079,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 255,
+   "objetoReceta": 14466,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Frostweave Tunic",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18404,
+   "skill": 210,
+   "producto": 13868,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     7079,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 225,
+   "gris": 255,
+   "objetoReceta": 14467,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Frostweave Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18405,
+   "skill": 215,
+   "producto": 14046,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     8170,
+     2
+    ],
+    [
+     14341,
+     1
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     2
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 14468,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runecloth Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18406,
+   "skill": 215,
+   "producto": 13858,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     14227,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 14469,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Runecloth Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18407,
+   "skill": 215,
+   "producto": 13857,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     14227,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 14470,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runecloth Tunic",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18408,
+   "skill": 215,
+   "producto": 14042,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     7077,
+     3
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 14471,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Cindercloth Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18411,
+   "skill": 215,
+   "producto": 13870,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     3
+    ],
+    [
+     7080,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 14474,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Frostweave Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26085,
+   "skill": 215,
+   "producto": 21340,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     8170,
+     4
+    ],
+    [
+     7972,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 21358,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Soul Pouch",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257462,
+   "skill": 215,
+   "producto": 254073,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     9210,
+     1
+    ],
+    [
+     14227,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 254074,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ghostweave Cord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257463,
+   "skill": 215,
+   "producto": 254075,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     7076,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 254076,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthenweave Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257464,
+   "skill": 215,
+   "producto": 254077,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     7076,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 254078,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthenweave Cord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257465,
+   "skill": 215,
+   "producto": 254079,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     8170,
+     2
+    ],
+    [
+     14341,
+     1
+    ],
+    [
+     249431,
+     1
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 254080,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Runecloth Reagent Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257466,
+   "skill": 215,
+   "producto": 254081,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     8
+    ],
+    [
+     249409,
+     5
+    ],
+    [
+     3577,
+     12
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 254082,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Gilded Waistcord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257467,
+   "skill": 215,
+   "producto": 254083,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     8
+    ],
+    [
+     249409,
+     5
+    ],
+    [
+     7079,
+     12
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 254084,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Frothing Waistcord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257468,
+   "skill": 215,
+   "producto": 254085,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     8
+    ],
+    [
+     249409,
+     5
+    ],
+    [
+     7077,
+     12
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 254086,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Fiery Waistcord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257469,
+   "skill": 215,
+   "producto": 254087,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     8
+    ],
+    [
+     249409,
+     5
+    ],
+    [
+     7971,
+     12
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 254088,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Black Waistcord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257470,
+   "skill": 215,
+   "producto": 254089,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     8
+    ],
+    [
+     249409,
+     5
+    ],
+    [
+     13926,
+     12
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 254090,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Golden Waistcord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257471,
+   "skill": 215,
+   "producto": 254091,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     8
+    ],
+    [
+     249409,
+     5
+    ],
+    [
+     11178,
+     12
+    ]
+   ],
+   "amarillo": 230,
+   "gris": 260,
+   "objetoReceta": 254092,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Radiant Waistcord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18409,
+   "skill": 220,
+   "producto": 13860,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     14227,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 270,
+   "objetoReceta": 14472,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Runecloth Cloak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18410,
+   "skill": 220,
+   "producto": 14143,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     3
+    ],
+    [
+     9210,
+     2
+    ],
+    [
+     14227,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 235,
+   "gris": 265,
+   "objetoReceta": 14473,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ghostweave Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18412,
+   "skill": 225,
+   "producto": 14043,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     7077,
+     3
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 270,
+   "objetoReceta": 14476,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Cindercloth Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18413,
+   "skill": 225,
+   "producto": 14142,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     9210,
+     2
+    ],
+    [
+     14227,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 270,
+   "objetoReceta": 14477,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ghostweave Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18414,
+   "skill": 225,
+   "producto": 14100,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     3577,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 270,
+   "objetoReceta": 14478,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Brightcloth Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18415,
+   "skill": 225,
+   "producto": 14101,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     3577,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 270,
+   "objetoReceta": 14479,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Brightcloth Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18416,
+   "skill": 225,
+   "producto": 14141,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     9210,
+     4
+    ],
+    [
+     14227,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 270,
+   "objetoReceta": 14480,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ghostweave Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257472,
+   "skill": 225,
+   "producto": 254093,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     7076,
+     2
+    ],
+    [
+     8170,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 270,
+   "objetoReceta": 254094,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthenweave Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18417,
+   "skill": 230,
+   "producto": 13863,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     8170,
+     4
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 275,
+   "objetoReceta": 14481,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Runecloth Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18418,
+   "skill": 230,
+   "producto": 14044,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     7078,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 275,
+   "objetoReceta": 14482,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Cindercloth Cloak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18419,
+   "skill": 230,
+   "producto": 14107,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     14256,
+     4
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 275,
+   "objetoReceta": 14483,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Felcloth Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18420,
+   "skill": 230,
+   "producto": 14103,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     3577,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 275,
+   "objetoReceta": 14484,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Brightcloth Cloak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18421,
+   "skill": 230,
+   "producto": 14132,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     11176,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 275,
+   "objetoReceta": 14485,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Wizardweave Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18560,
+   "skill": 230,
+   "producto": 14342,
+   "cantidad": 1,
+   "mats": [
+    [
+     14256,
+     2
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 300,
+   "objetoReceta": 14526,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mooncloth",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 27659,
+   "skill": 230,
+   "producto": 22248,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     16203,
+     2
+    ],
+    [
+     14341,
+     2
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 275,
+   "objetoReceta": 22308,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Enchanted Runecloth Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 27724,
+   "skill": 230,
+   "producto": 22251,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     8831,
+     10
+    ],
+    [
+     11040,
+     8
+    ],
+    [
+     14341,
+     2
+    ]
+   ],
+   "amarillo": 245,
+   "gris": 275,
+   "objetoReceta": 22310,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cenarion Herb Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18423,
+   "skill": 235,
+   "producto": 13864,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     14227,
+     2
+    ],
+    [
+     8170,
+     4
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 280,
+   "objetoReceta": 14488,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Runecloth Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18424,
+   "skill": 235,
+   "producto": 13871,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     7080,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 280,
+   "objetoReceta": 14489,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Frostweave Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18434,
+   "skill": 235,
+   "producto": 14045,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     7078,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 280,
+   "objetoReceta": 14490,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Cindercloth Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257473,
+   "skill": 235,
+   "producto": 254095,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     3577,
+     4
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 240,
+   "objetoReceta": 254096,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gilded Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257474,
+   "skill": 235,
+   "producto": 254097,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     7079,
+     4
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 240,
+   "objetoReceta": 254098,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Frothing Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257475,
+   "skill": 235,
+   "producto": 254099,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     7077,
+     4
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 240,
+   "objetoReceta": 254100,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Fiery Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257476,
+   "skill": 235,
+   "producto": 254101,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     7971,
+     4
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 240,
+   "objetoReceta": 254102,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Black Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257477,
+   "skill": 235,
+   "producto": 254103,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     13926,
+     4
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 240,
+   "objetoReceta": 254104,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Golden Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257478,
+   "skill": 235,
+   "producto": 254105,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     4
+    ],
+    [
+     249409,
+     4
+    ],
+    [
+     11178,
+     4
+    ]
+   ],
+   "amarillo": 240,
+   "gris": 240,
+   "objetoReceta": 254106,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Radiant Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257479,
+   "skill": 235,
+   "producto": 254107,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     10
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     10
+    ],
+    [
+     249409,
+     6
+    ],
+    [
+     3577,
+     14
+    ],
+    [
+     249427,
+     4
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 280,
+   "objetoReceta": 254108,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Gilded Sandals",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257480,
+   "skill": 235,
+   "producto": 254109,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     10
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     10
+    ],
+    [
+     249409,
+     6
+    ],
+    [
+     7079,
+     14
+    ],
+    [
+     249427,
+     4
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 280,
+   "objetoReceta": 254110,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Frothing Sandals",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257481,
+   "skill": 235,
+   "producto": 254111,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     10
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     10
+    ],
+    [
+     249409,
+     6
+    ],
+    [
+     7077,
+     14
+    ],
+    [
+     249427,
+     4
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 280,
+   "objetoReceta": 254112,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Fiery Sandals",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257482,
+   "skill": 235,
+   "producto": 254113,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     10
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     10
+    ],
+    [
+     249409,
+     6
+    ],
+    [
+     7971,
+     14
+    ],
+    [
+     249427,
+     4
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 280,
+   "objetoReceta": 254114,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Black Sandals",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257483,
+   "skill": 235,
+   "producto": 254115,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     10
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     10
+    ],
+    [
+     249409,
+     6
+    ],
+    [
+     13926,
+     14
+    ],
+    [
+     249427,
+     4
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 280,
+   "objetoReceta": 254116,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Golden Sandals",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257484,
+   "skill": 235,
+   "producto": 254117,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     10
+    ],
+    [
+     8343,
+     4
+    ],
+    [
+     249430,
+     10
+    ],
+    [
+     249409,
+     6
+    ],
+    [
+     11178,
+     14
+    ],
+    [
+     249427,
+     4
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 280,
+   "objetoReceta": 254118,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Radiant Sandals",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18437,
+   "skill": 240,
+   "producto": 14108,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     14256,
+     4
+    ],
+    [
+     8170,
+     4
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 285,
+   "objetoReceta": 14492,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Felcloth Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18438,
+   "skill": 240,
+   "producto": 13865,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     14227,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 285,
+   "objetoReceta": 14491,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runecloth Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257485,
+   "skill": 240,
+   "producto": 254119,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     7076,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 255,
+   "gris": 285,
+   "objetoReceta": 254120,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthenweave Mantle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18436,
+   "skill": 245,
+   "producto": 14136,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     10
+    ],
+    [
+     14256,
+     12
+    ],
+    [
+     12808,
+     4
+    ],
+    [
+     7080,
+     4
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 290,
+   "objetoReceta": 14493,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Robe of Winter Night",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18439,
+   "skill": 245,
+   "producto": 14104,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     3577,
+     4
+    ],
+    [
+     14227,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 290,
+   "objetoReceta": 14494,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Brightcloth Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18440,
+   "skill": 245,
+   "producto": 14137,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     14342,
+     4
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 300,
+   "objetoReceta": 14497,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mooncloth Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18441,
+   "skill": 245,
+   "producto": 14144,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     9210,
+     4
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 290,
+   "objetoReceta": 14495,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ghostweave Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18442,
+   "skill": 245,
+   "producto": 14111,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     14256,
+     4
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 290,
+   "objetoReceta": 14496,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Felcloth Hood",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257488,
+   "skill": 245,
+   "producto": 254125,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     7076,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 290,
+   "objetoReceta": 254126,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthenweave Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18444,
+   "skill": 250,
+   "producto": 13866,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     14227,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 295,
+   "objetoReceta": 14498,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runecloth Headband",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26403,
+   "skill": 250,
+   "producto": 21154,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     4625,
+     2
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 250,
+   "objetoReceta": 21722,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Festival Dress",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26407,
+   "skill": 250,
+   "producto": 21542,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     4625,
+     2
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 220,
+   "gris": 250,
+   "objetoReceta": 21723,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Festival Suit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 44950,
+   "skill": 250,
+   "producto": 34087,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     2997,
+     1
+    ],
+    [
+     2605,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 255,
+   "objetoReceta": 34261,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Green Winter Clothes",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 44958,
+   "skill": 250,
+   "producto": 34085,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     2997,
+     1
+    ],
+    [
+     2604,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 255,
+   "objetoReceta": 34319,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Red Winter Clothes",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257486,
+   "skill": 250,
+   "producto": 254121,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     7076,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 295,
+   "objetoReceta": 254122,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthenweave Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257487,
+   "skill": 250,
+   "producto": 254123,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     14227,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 295,
+   "objetoReceta": 254124,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Runecloth Cuffs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257489,
+   "skill": 250,
+   "producto": 254127,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     9210,
+     3
+    ],
+    [
+     14227,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 295,
+   "objetoReceta": 254128,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ghostweave Mantle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18445,
+   "skill": 255,
+   "producto": 14155,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     14342,
+     1
+    ],
+    [
+     14341,
+     1
+    ],
+    [
+     249431,
+     10
+    ],
+    [
+     249430,
+     2
+    ],
+    [
+     249409,
+     4
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 300,
+   "objetoReceta": 14499,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mooncloth Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18446,
+   "skill": 255,
+   "producto": 14128,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     11176,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 300,
+   "objetoReceta": 14500,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Wizardweave Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23662,
+   "skill": 255,
+   "producto": 19047,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     7076,
+     3
+    ],
+    [
+     12803,
+     3
+    ],
+    [
+     14227,
+     2
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 300,
+   "objetoReceta": 19215,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Wisdom of the Timbermaw",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23664,
+   "skill": 255,
+   "producto": 19056,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     12810,
+     4
+    ],
+    [
+     13926,
+     2
+    ],
+    [
+     12809,
+     2
+    ],
+    [
+     14227,
+     2
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 300,
+   "objetoReceta": 19216,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Argent Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 27660,
+   "skill": 255,
+   "producto": 22249,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     14344,
+     4
+    ],
+    [
+     12810,
+     4
+    ],
+    [
+     14227,
+     4
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 300,
+   "objetoReceta": 22309,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Big Bag of Enchantment",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 27725,
+   "skill": 255,
+   "producto": 22252,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     13468,
+     1
+    ],
+    [
+     14227,
+     4
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 300,
+   "objetoReceta": 22312,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Satchel of Cenarius",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257490,
+   "skill": 255,
+   "producto": 254129,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     9210,
+     2
+    ],
+    [
+     14227,
+     1
+    ],
+    [
+     8170,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 265,
+   "gris": 295,
+   "objetoReceta": 254130,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ghostweave Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257491,
+   "skill": 255,
+   "producto": 254131,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     7076,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 300,
+   "objetoReceta": 254132,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthenweave Cuffs",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257492,
+   "skill": 255,
+   "producto": 254133,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     14342,
+     1
+    ],
+    [
+     14341,
+     1
+    ],
+    [
+     249431,
+     10
+    ],
+    [
+     249430,
+     1
+    ],
+    [
+     249409,
+     1
+    ]
+   ],
+   "amarillo": 270,
+   "gris": 300,
+   "objetoReceta": 254134,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mooncloth Reagent Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18449,
+   "skill": 260,
+   "producto": 13867,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     7
+    ],
+    [
+     14227,
+     2
+    ],
+    [
+     8170,
+     4
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 305,
+   "objetoReceta": 14504,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runecloth Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18450,
+   "skill": 260,
+   "producto": 14130,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     11176,
+     4
+    ],
+    [
+     7910,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 305,
+   "objetoReceta": 14505,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Wizardweave Turban",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18451,
+   "skill": 260,
+   "producto": 14106,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     14256,
+     8
+    ],
+    [
+     12662,
+     4
+    ],
+    [
+     14341,
+     2
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 305,
+   "objetoReceta": 14506,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Felcloth Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257493,
+   "skill": 260,
+   "producto": 254135,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     9210,
+     3
+    ],
+    [
+     14227,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 305,
+   "objetoReceta": 254136,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Ghostweave Hood",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257494,
+   "skill": 260,
+   "producto": 254137,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     7076,
+     3
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 275,
+   "gris": 305,
+   "objetoReceta": 254138,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Earthenweave Crown",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18453,
+   "skill": 265,
+   "producto": 14112,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     7
+    ],
+    [
+     14256,
+     6
+    ],
+    [
+     12662,
+     4
+    ],
+    [
+     8170,
+     4
+    ],
+    [
+     14341,
+     2
+    ]
+   ],
+   "amarillo": 280,
+   "gris": 310,
+   "objetoReceta": 14508,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Felcloth Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18447,
+   "skill": 270,
+   "producto": 14138,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     14342,
+     4
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 315,
+   "objetoReceta": 14501,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mooncloth Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18422,
+   "skill": 275,
+   "producto": 14134,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     7078,
+     4
+    ],
+    [
+     7077,
+     4
+    ],
+    [
+     7068,
+     4
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 250,
+   "gris": 280,
+   "objetoReceta": 14486,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloak of Fire",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18448,
+   "skill": 275,
+   "producto": 14139,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     14342,
+     5
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 320,
+   "objetoReceta": 14507,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mooncloth Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22902,
+   "skill": 275,
+   "producto": 18486,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     14342,
+     4
+    ],
+    [
+     13926,
+     2
+    ],
+    [
+     14341,
+     2
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 320,
+   "objetoReceta": 18487,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mooncloth Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18452,
+   "skill": 280,
+   "producto": 14140,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     14342,
+     6
+    ],
+    [
+     12800,
+     1
+    ],
+    [
+     12810,
+     2
+    ],
+    [
+     14341,
+     2
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 325,
+   "objetoReceta": 14509,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mooncloth Circlet",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22867,
+   "skill": 280,
+   "producto": 18407,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     12
+    ],
+    [
+     14256,
+     20
+    ],
+    [
+     12662,
+     6
+    ],
+    [
+     12808,
+     8
+    ],
+    [
+     14341,
+     2
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 325,
+   "objetoReceta": 18415,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Felcloth Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22868,
+   "skill": 280,
+   "producto": 18408,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     12
+    ],
+    [
+     7078,
+     10
+    ],
+    [
+     7910,
+     2
+    ],
+    [
+     14341,
+     2
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 325,
+   "objetoReceta": 18416,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Inferno Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22869,
+   "skill": 280,
+   "producto": 18409,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     12
+    ],
+    [
+     14342,
+     6
+    ],
+    [
+     13926,
+     2
+    ],
+    [
+     14341,
+     2
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 325,
+   "objetoReceta": 18417,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mooncloth Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22870,
+   "skill": 280,
+   "producto": 18413,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     12
+    ],
+    [
+     12809,
+     4
+    ],
+    [
+     12360,
+     1
+    ],
+    [
+     14341,
+     2
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 325,
+   "objetoReceta": 18418,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloak of Warding",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 19435,
+   "skill": 285,
+   "producto": 15802,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     14342,
+     4
+    ],
+    [
+     7971,
+     2
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 315,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Mooncloth Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22813,
+   "skill": 285,
+   "producto": 18258,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     2
+    ],
+    [
+     8170,
+     4
+    ],
+    [
+     18240,
+     1
+    ],
+    [
+     14341,
+     1
+    ]
+   ],
+   "amarillo": 285,
+   "gris": 295,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gordok Ogre Suit",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24901,
+   "skill": 285,
+   "producto": 20538,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     20520,
+     8
+    ],
+    [
+     14256,
+     6
+    ],
+    [
+     14227,
+     2
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 330,
+   "objetoReceta": 20546,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runed Stygian Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24902,
+   "skill": 285,
+   "producto": 20539,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     2
+    ],
+    [
+     20520,
+     6
+    ],
+    [
+     14256,
+     2
+    ],
+    [
+     12810,
+     2
+    ],
+    [
+     14227,
+     2
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 330,
+   "objetoReceta": 20548,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runed Stygian Belt",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24903,
+   "skill": 285,
+   "producto": 20537,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     20520,
+     6
+    ],
+    [
+     14256,
+     4
+    ],
+    [
+     12810,
+     2
+    ],
+    [
+     14227,
+     2
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 330,
+   "objetoReceta": 20547,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Runed Stygian Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26086,
+   "skill": 285,
+   "producto": 21341,
+   "cantidad": 1,
+   "mats": [
+    [
+     14256,
+     12
+    ],
+    [
+     12810,
+     6
+    ],
+    [
+     20520,
+     2
+    ],
+    [
+     14227,
+     4
+    ]
+   ],
+   "amarillo": 260,
+   "gris": 290,
+   "objetoReceta": 21369,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Felcloth Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1297120,
+   "skill": 285,
+   "producto": 275604,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     14343,
+     1
+    ],
+    [
+     7082,
+     3
+    ],
+    [
+     14341,
+     6
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 295,
+   "objetoReceta": 275580,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Venomspew Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1297123,
+   "skill": 285,
+   "producto": 275607,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     14343,
+     1
+    ],
+    [
+     7080,
+     3
+    ],
+    [
+     14341,
+     6
+    ]
+   ],
+   "amarillo": 290,
+   "gris": 295,
+   "objetoReceta": 275583,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Swarmtender's Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23663,
+   "skill": 290,
+   "producto": 19050,
+   "cantidad": 1,
+   "mats": [
+    [
+     14342,
+     5
+    ],
+    [
+     7076,
+     5
+    ],
+    [
+     12803,
+     5
+    ],
+    [
+     14227,
+     2
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 334,
+   "objetoReceta": 19218,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mantle of the Timbermaw",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23665,
+   "skill": 290,
+   "producto": 19059,
+   "cantidad": 1,
+   "mats": [
+    [
+     14342,
+     5
+    ],
+    [
+     12809,
+     2
+    ],
+    [
+     14227,
+     2
+    ]
+   ],
+   "amarillo": 305,
+   "gris": 335,
+   "objetoReceta": 19217,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Argent Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1297121,
+   "skill": 290,
+   "producto": 275605,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     14343,
+     1
+    ],
+    [
+     7082,
+     3
+    ],
+    [
+     14341,
+     6
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 300,
+   "objetoReceta": 275581,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Venomspew Cord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1297124,
+   "skill": 290,
+   "producto": 275608,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     6
+    ],
+    [
+     14343,
+     1
+    ],
+    [
+     7080,
+     3
+    ],
+    [
+     14341,
+     6
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 300,
+   "objetoReceta": 275584,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Swarmtender's Cord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18454,
+   "skill": 295,
+   "producto": 14146,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     10
+    ],
+    [
+     14342,
+     8
+    ],
+    [
+     9210,
+     8
+    ],
+    [
+     13926,
+     4
+    ],
+    [
+     12364,
+     4
+    ],
+    [
+     12810,
+     6
+    ],
+    [
+     14341,
+     2
+    ],
+    [
+     249431,
+     10
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 340,
+   "objetoReceta": 14511,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Gloves of Spell Mastery",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18456,
+   "skill": 295,
+   "producto": 14154,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     12
+    ],
+    [
+     14342,
+     8
+    ],
+    [
+     12811,
+     2
+    ],
+    [
+     13926,
+     2
+    ],
+    [
+     9210,
+     8
+    ],
+    [
+     14341,
+     2
+    ],
+    [
+     249431,
+     10
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 340,
+   "objetoReceta": 14512,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Truefaith Vestments",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18457,
+   "skill": 295,
+   "producto": 14152,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     12
+    ],
+    [
+     7078,
+     8
+    ],
+    [
+     7082,
+     8
+    ],
+    [
+     7076,
+     8
+    ],
+    [
+     7080,
+     8
+    ],
+    [
+     14341,
+     2
+    ],
+    [
+     249431,
+     10
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 340,
+   "objetoReceta": 14513,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Robe of the Archmage",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18458,
+   "skill": 295,
+   "producto": 14153,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     12
+    ],
+    [
+     12662,
+     20
+    ],
+    [
+     14256,
+     40
+    ],
+    [
+     7078,
+     8
+    ],
+    [
+     12808,
+     8
+    ],
+    [
+     14341,
+     2
+    ],
+    [
+     249431,
+     10
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 340,
+   "objetoReceta": 14514,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Robe of the Void",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22866,
+   "skill": 295,
+   "producto": 18405,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     16
+    ],
+    [
+     9210,
+     8
+    ],
+    [
+     14342,
+     8
+    ],
+    [
+     7080,
+     10
+    ],
+    [
+     7078,
+     10
+    ],
+    [
+     14344,
+     4
+    ],
+    [
+     14341,
+     6
+    ],
+    [
+     249431,
+     10
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 340,
+   "objetoReceta": 18414,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Belt of the Archmage",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1297122,
+   "skill": 295,
+   "producto": 275606,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     14343,
+     1
+    ],
+    [
+     7082,
+     3
+    ],
+    [
+     14341,
+     6
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 300,
+   "objetoReceta": 275582,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Venomspew Footpads",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1297125,
+   "skill": 295,
+   "producto": 275609,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     5
+    ],
+    [
+     14343,
+     1
+    ],
+    [
+     7080,
+     3
+    ],
+    [
+     14341,
+     6
+    ]
+   ],
+   "amarillo": 295,
+   "gris": 300,
+   "objetoReceta": 275585,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Swarmtender's Footpads",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 18455,
+   "skill": 300,
+   "producto": 14156,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     14342,
+     12
+    ],
+    [
+     14344,
+     2
+    ],
+    [
+     249429,
+     5
+    ],
+    [
+     249428,
+     5
+    ],
+    [
+     249431,
+     8
+    ],
+    [
+     14341,
+     2
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": 14510,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bottomless Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20848,
+   "skill": 300,
+   "producto": 16980,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     12
+    ],
+    [
+     17010,
+     4
+    ],
+    [
+     17011,
+     4
+    ],
+    [
+     12810,
+     6
+    ],
+    [
+     14341,
+     2
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": 17017,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Flarecore Mantle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 20849,
+   "skill": 300,
+   "producto": 16979,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     17010,
+     6
+    ],
+    [
+     7078,
+     4
+    ],
+    [
+     12810,
+     2
+    ],
+    [
+     14341,
+     2
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": 17018,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Flarecore Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 22759,
+   "skill": 300,
+   "producto": 18263,
+   "cantidad": 1,
+   "mats": [
+    [
+     14342,
+     6
+    ],
+    [
+     17010,
+     8
+    ],
+    [
+     7078,
+     2
+    ],
+    [
+     12810,
+     6
+    ],
+    [
+     14341,
+     4
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 350,
+   "objetoReceta": 18265,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Flarecore Wraps",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23666,
+   "skill": 300,
+   "producto": 19156,
+   "cantidad": 1,
+   "mats": [
+    [
+     14342,
+     10
+    ],
+    [
+     17010,
+     2
+    ],
+    [
+     17011,
+     3
+    ],
+    [
+     7078,
+     6
+    ],
+    [
+     14227,
+     4
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": 19219,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Flarecore Robe",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 23667,
+   "skill": 300,
+   "producto": 19165,
+   "cantidad": 1,
+   "mats": [
+    [
+     14342,
+     8
+    ],
+    [
+     17010,
+     5
+    ],
+    [
+     17011,
+     3
+    ],
+    [
+     7078,
+     10
+    ],
+    [
+     14227,
+     4
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": 19220,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Flarecore Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24091,
+   "skill": 300,
+   "producto": 19682,
+   "cantidad": 1,
+   "mats": [
+    [
+     14342,
+     3
+    ],
+    [
+     19726,
+     5
+    ],
+    [
+     12804,
+     4
+    ],
+    [
+     14048,
+     4
+    ],
+    [
+     14227,
+     2
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": 19764,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bloodvine Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24092,
+   "skill": 300,
+   "producto": 19683,
+   "cantidad": 1,
+   "mats": [
+    [
+     14342,
+     4
+    ],
+    [
+     19726,
+     4
+    ],
+    [
+     12804,
+     4
+    ],
+    [
+     14048,
+     4
+    ],
+    [
+     14227,
+     2
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": 19765,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bloodvine Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 24093,
+   "skill": 300,
+   "producto": 19684,
+   "cantidad": 1,
+   "mats": [
+    [
+     14342,
+     3
+    ],
+    [
+     19726,
+     3
+    ],
+    [
+     12810,
+     4
+    ],
+    [
+     14048,
+     4
+    ],
+    [
+     14227,
+     4
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": 19766,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Bloodvine Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 26087,
+   "skill": 300,
+   "producto": 21342,
+   "cantidad": 1,
+   "mats": [
+    [
+     14256,
+     20
+    ],
+    [
+     17012,
+     16
+    ],
+    [
+     19726,
+     8
+    ],
+    [
+     7078,
+     4
+    ],
+    [
+     14227,
+     4
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": 21371,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Core Felcloth Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 28205,
+   "skill": 300,
+   "producto": 22654,
+   "cantidad": 1,
+   "mats": [
+    [
+     22682,
+     5
+    ],
+    [
+     14048,
+     4
+    ],
+    [
+     7080,
+     4
+    ],
+    [
+     14227,
+     4
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Glacial Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 28207,
+   "skill": 300,
+   "producto": 22652,
+   "cantidad": 1,
+   "mats": [
+    [
+     22682,
+     7
+    ],
+    [
+     14048,
+     8
+    ],
+    [
+     7080,
+     6
+    ],
+    [
+     14227,
+     8
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Glacial Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 28208,
+   "skill": 300,
+   "producto": 22658,
+   "cantidad": 1,
+   "mats": [
+    [
+     22682,
+     5
+    ],
+    [
+     14048,
+     4
+    ],
+    [
+     7080,
+     2
+    ],
+    [
+     14227,
+     4
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Glacial Cloak",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 28209,
+   "skill": 300,
+   "producto": 22655,
+   "cantidad": 1,
+   "mats": [
+    [
+     22682,
+     4
+    ],
+    [
+     14048,
+     2
+    ],
+    [
+     7080,
+     2
+    ],
+    [
+     14227,
+     4
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": false,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Glacial Wrists",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 28210,
+   "skill": 300,
+   "producto": 22660,
+   "cantidad": 1,
+   "mats": [
+    [
+     19726,
+     1
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     12803,
+     4
+    ],
+    [
+     14227,
+     4
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": 22683,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Gaea's Embrace",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 28480,
+   "skill": 300,
+   "producto": 22756,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     19726,
+     2
+    ],
+    [
+     12803,
+     2
+    ],
+    [
+     14227,
+     2
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": 22774,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sylvan Vest",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 28481,
+   "skill": 300,
+   "producto": 22757,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     4
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     12803,
+     2
+    ],
+    [
+     14227,
+     2
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": 22773,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sylvan Crown",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 28482,
+   "skill": 300,
+   "producto": 22758,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     2
+    ],
+    [
+     12803,
+     4
+    ],
+    [
+     14227,
+     2
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": 22772,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Sylvan Shoulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1257495,
+   "skill": 300,
+   "producto": 254139,
+   "cantidad": 1,
+   "mats": [
+    [
+     14048,
+     8
+    ],
+    [
+     14342,
+     12
+    ],
+    [
+     14344,
+     2
+    ],
+    [
+     249427,
+     5
+    ],
+    [
+     14341,
+     2
+    ],
+    [
+     249428,
+     5
+    ],
+    [
+     249429,
+     5
+    ]
+   ],
+   "amarillo": 315,
+   "gris": 345,
+   "objetoReceta": 254140,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Bottomless Reagent Bag",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1263080,
+   "skill": 300,
+   "producto": 279959,
+   "cantidad": 1,
+   "mats": [
+    [
+     273131,
+     1
+    ],
+    [
+     14048,
+     4
+    ],
+    [
+     4470,
+     4
+    ]
+   ],
+   "amarillo": 300,
+   "gris": 300,
+   "objetoReceta": 273124,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": false,
+   "nombreEn": "Loom",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292941,
+   "skill": 300,
+   "producto": 273904,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     5
+    ],
+    [
+     14342,
+     3
+    ],
+    [
+     14048,
+     22
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273972,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Manaflare Pants",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292942,
+   "skill": 300,
+   "producto": 273905,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     14048,
+     16
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273973,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Manaflare Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292943,
+   "skill": 300,
+   "producto": 273906,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     14048,
+     16
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273974,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Manaflare Mantle",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292944,
+   "skill": 300,
+   "producto": 273907,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     14048,
+     16
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273975,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Manaflare Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292957,
+   "skill": 300,
+   "producto": 273920,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     5
+    ],
+    [
+     14342,
+     3
+    ],
+    [
+     14048,
+     22
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273988,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pants of Conviction",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292958,
+   "skill": 300,
+   "producto": 273921,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     14048,
+     16
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273989,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Gloves of Conviction",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292959,
+   "skill": 300,
+   "producto": 273922,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     14048,
+     16
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273990,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mantle of Conviction",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292960,
+   "skill": 300,
+   "producto": 273923,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     14048,
+     16
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273991,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Treads of Conviction",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292961,
+   "skill": 300,
+   "producto": 273924,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     5
+    ],
+    [
+     14342,
+     3
+    ],
+    [
+     14048,
+     22
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273992,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Leggings of Conviction",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292962,
+   "skill": 300,
+   "producto": 273925,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     14048,
+     16
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273993,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Handguards of Conviction",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292963,
+   "skill": 300,
+   "producto": 273926,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     14048,
+     16
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273994,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Pauldrons of Conviction",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292964,
+   "skill": 300,
+   "producto": 273927,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     14048,
+     16
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 273995,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Boots of Conviction",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292977,
+   "skill": 300,
+   "producto": 273940,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     5
+    ],
+    [
+     14342,
+     3
+    ],
+    [
+     14048,
+     22
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274008,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Demonheart Leggings",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292978,
+   "skill": 300,
+   "producto": 273941,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     14048,
+     16
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274009,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Demonheart Gloves",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292979,
+   "skill": 300,
+   "producto": 273942,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     14048,
+     16
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274010,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Demonheart Spaulders",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1292980,
+   "skill": 300,
+   "producto": 273943,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     14048,
+     16
+    ],
+    [
+     14341,
+     8
+    ]
+   ],
+   "amarillo": 320,
+   "gris": 330,
+   "objetoReceta": 274011,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Demonheart Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306540,
+   "skill": 300,
+   "producto": 279266,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     3
+    ],
+    [
+     14342,
+     3
+    ],
+    [
+     14048,
+     9
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279315,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Robes of Fiery Devastation",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306541,
+   "skill": 300,
+   "producto": 279267,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     2
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     14048,
+     7
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279316,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Mana-infused Cord",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306542,
+   "skill": 300,
+   "producto": 279268,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     2
+    ],
+    [
+     14342,
+     2
+    ],
+    [
+     14048,
+     7
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279317,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Rime-encrusted Boots",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306543,
+   "skill": 300,
+   "producto": 279269,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     1
+    ],
+    [
+     14342,
+     1
+    ],
+    [
+     14048,
+     5
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279318,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Fel Cape",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306544,
+   "skill": 300,
+   "producto": 279270,
+   "cantidad": 1,
+   "mats": [
+    [
+     274030,
+     1
+    ],
+    [
+     14342,
+     1
+    ],
+    [
+     14048,
+     5
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279319,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Cloak of Earth and Sky",
+   "transmutacion": false
+  },
+  {
+   "hechizo": 1306545,
+   "skill": 300,
+   "producto": 279271,
+   "cantidad": 1,
+   "mats": [
+    [
+     14256,
+     8
+    ],
+    [
+     14048,
+     6
+    ]
+   ],
+   "amarillo": 310,
+   "gris": 325,
+   "objetoReceta": 279320,
+   "costeInstructor": false,
+   "costeVendedor": false,
+   "seLiga": true,
+   "nombreEn": "Felblood Soul Bag",
+   "transmutacion": false
+  }
+ ],
+ "vendedor": {
+  "2320": 10,
+  "2321": 100,
+  "2324": 25,
+  "2325": 1000,
+  "2604": 50,
+  "2605": 100,
+  "4291": 500,
+  "4340": 350,
+  "4341": 500,
+  "4342": 2500,
+  "4470": 38,
+  "6260": 50,
+  "6261": 1000,
+  "8343": 2000,
+  "10290": 2500,
+  "14341": 5000
+ }
+}

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { fiabilidad } from './calculos';
 import { idioma, locale, nombreObjeto as nombreEn, tr } from './i18n';
+import { nombreServicio } from './servicios';
 import type { Calidad, Objeto, Resumen } from './tipos';
 
 export const COLOR_CALIDAD: Record<Calidad, string> = {
@@ -81,7 +82,7 @@ export function enlaceWowhead(id: number): string {
 }
 
 export function nombreObjeto(id: number, o?: Objeto): string {
-  return nombreEn(o) || tr('Objeto #{id}', { id });
+  return nombreEn(o) || nombreServicio(id) || tr('Objeto #{id}', { id });
 }
 
 export function NombreObjeto({ id, objeto }: { id: number; objeto?: Objeto }) {

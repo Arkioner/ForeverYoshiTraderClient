@@ -11,14 +11,14 @@ import { planSubida } from './subir';
 import { candidatasSubida, esDeInstructor } from './subirDatos';
 import type { Objeto } from './tipos';
 import AvisoRango from './AvisoRango';
-import { proximoRango } from './rangos';
+import { proximoRango, rangoSinInstructor } from './rangos';
 
 export interface PropsSubir {
   recetas: Receta[];
   nivel: number;
   /** tope actual de habilidad del personaje; null = desconocido */
   maximo: number | null;
-  /** línea de habilidad de la profesión (171 alquimia, 165 peletería, 185 cocina) */
+  /** línea de habilidad de la profesión (171 alquimia, 165 peletería, 185 cocina, 129 primeros auxilios, 164 herrería, 197 sastrería, 202 ingeniería, 333 encantamiento, 186 minería, 182 herboristería, 393 desuello, 356 pesca) */
   linea: number;
   /** nivel del personaje; null = desconocido */
   nivelPj: number | null;
@@ -105,7 +105,7 @@ export default function PanelSubir(p: PropsSubir) {
         <span>{p.actualizar}</span>
       </div>
       <AvisoRango linea={p.linea} profesion={p.profesion} nivel={p.nivel} maximo={p.maximo} nivelPj={p.nivelPj} objetivo={objetivo} />
-      {p.maximo !== null && objetivo > p.maximo && !proximoRango(p.linea, p.maximo) && (
+      {p.maximo !== null && objetivo > p.maximo && !proximoRango(p.linea, p.maximo) && !rangoSinInstructor(p.linea, p.maximo) && (
         <p className="ambar">{tr('Tu tope actual es {n}: para pasar de ahí tendrás que aprender el siguiente rango de la profesión.', { n: p.maximo })}</p>
       )}
       {plan.atasco !== null && (
