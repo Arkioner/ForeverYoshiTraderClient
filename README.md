@@ -122,12 +122,16 @@ Todo corre en el PC con Docker (`local/LEEME.md`): **`arrancar.bat`** hace `git 
 ```
 npm ci
 npm run dev       # desarrollo
+npm test          # pruebas unitarias (Vitest)
 npm run build     # comprueba tipos y genera dist/
 npm run preview   # sirve dist/ en local
 ```
 
-## Publicación
+## Calidad
 
-Cada push a `main` ejecuta `.github/workflows/pages.yml`, que compila y publica `dist/` en GitHub Pages
-(en Settings > Pages, origen: GitHub Actions). La web solo usa la clave publicable de Supabase (`src/config.ts`).
+Pruebas unitarias con Vitest en `src/tests/` (lógica pura, sin red ni React: precios, libro de ofertas, balance, horas, traducciones...); se lanzan con `npm test` (`npm run test:watch` para ir viéndolas mientras se programa). El workflow `.github/workflows/ci.yml` ejecuta tests y build en cada PR y en cada push a `main` cuando cambia el código de la web.
+La web solo usa la clave publicable de Supabase (`src/config.ts`).
+
+## Nube
+
 - Caché de Blizzard en Supabase (solo fotos crudas, recoger + archivo + cron): `nube/`, se rehace con `nube/montar_cache.sh`; el Docker del PC se alimenta de ella.
