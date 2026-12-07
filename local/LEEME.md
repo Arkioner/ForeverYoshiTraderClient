@@ -238,7 +238,14 @@ docker exec fyt-db pg_restore -U supabase_admin -d postgres --no-owner --data-on
 
 No lo he probado; ensáyalo una vez con datos que no te importen. No copies a mano la carpeta del volumen de Docker con la base en marcha
 (la copia saldría incoherente). Los volúmenes están dentro del disco virtual de WSL2 de Docker Desktop.
-Programa la copia (Programador de tareas de Windows) a diario si quieres tener algo en lo que apoyarte.
+### Copia diaria automática
+`.\programar_copia_diaria.ps1` (una sola vez; `-Probar` la lanza además ahora) crea la tarea de Windows
+"ForeverYoshiTrader copia diaria": cada noche a las 03:30 (`-Hora` para cambiarlo) ejecuta, sin abrir ventanas
+(`copia_diaria_oculta.vbs`), `copia_de_seguridad.ps1 -Diaria`, que deja la copia en `local\respaldo\diaria\`,
+conserva las 7 últimas (`-Conservar`) y apunta cada intento en `respaldo\diaria\copias.log`. Las copias a mano de
+`respaldo\` no se borran nunca. Si el PC estaba apagado a esa hora, se hace al encenderlo. Necesita Docker Desktop en
+marcha (si no, falla y lo apunta en el log). Quitarla: `Unregister-ScheduledTask -TaskName "ForeverYoshiTrader copia diaria" -Confirm:$false`.
+Las copias están en el mismo disco que la base: copia de vez en cuando alguna a otro disco o a la nube.
 
 ## 9. Limitaciones
 
