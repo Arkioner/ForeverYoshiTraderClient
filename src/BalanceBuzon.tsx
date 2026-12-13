@@ -6,6 +6,7 @@ import { DetalleMovil, SelectorOrden, TarjetaMovil, ThOrden, ordenarPor, useEsMo
 import { T, nombreObjeto as nombreIdioma, tr, trx } from './i18n';
 import Barras from './Barras';
 import TablaGanancia from './TablaGanancia';
+import TablaOperaciones from './TablaOperaciones';
 import { coincideObjeto } from './buscarObjeto';
 import Quesito, { type Porcion } from './Quesito';
 import { salidas } from './existencias';
@@ -268,6 +269,7 @@ export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }:
           )}
 
           <TablaGanancia buzon={buzon} datos={datos} ahora={ahora} periodo={periodo} pj={pjs.length > 1 && pj ? pj : null} buscar={buscar} />
+          <TablaOperaciones buzon={buzon} datos={datos} ahora={ahora} periodo={periodo} pj={pjs.length > 1 && pj ? pj : null} buscar={buscar} />
         </>
       )}
     </section>

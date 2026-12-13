@@ -3,6 +3,7 @@ import FormVigilar from './FormVigilar';
 import Fabricarlo from './Fabricarlo';
 import PrecioObjetivoCard from './PrecioObjetivoCard';
 import ParaQue from './ParaQue';
+import OperacionesObjeto from './OperacionesObjeto';
 import { useDatosCtx, useSesion } from './contexto';
 import { arbitraje, capacidadCompra, capacidadVentaDia, correoUnidad, edadMs, oroDia, precioMaximoCompra, precioVentaMedio, tasaVenta, ventasDia, fiabilidad, type Arbitraje } from './calculos';
 import { cargarHistorial, cargarInventario, cargarPerfil } from './datos';
@@ -125,6 +126,8 @@ export default function PaginaObjeto({ id }: { id: number }) {
           {!hist && !error && <p className="muted">{tr('Calculando si está caro o barato...')}</p>}
         </div>
       </div>
+
+      <OperacionesObjeto id={id} filas={filas} />
 
       <div className="casas">
         {CASA_IDS.map((c) => {

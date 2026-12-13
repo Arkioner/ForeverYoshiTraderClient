@@ -75,6 +75,8 @@ export interface EntradaGanancia {
   precioActual: (item: number) => PrecioActual | null;
   /** ¿se apila el objeto? null si no se sabe */
   apilable?: (item: number) => boolean | null;
+  /** ignora las compras propias del objeto al decidir su coste (receta o botín); las compras de materiales sí cuentan */
+  sinCompraPropia?: boolean;
 }
 
 /** Hasta aquí (subida a la nube) las ventas llegaban con n = 1 aunque fueran más: addon anterior a 0.10.22 */
@@ -142,7 +144,7 @@ export function gananciaPorObjeto(e: EntradaGanancia): { filas: FilaGanancia[]; 
     // solo dudosa si no queda ninguna venta fiable: entonces se enseña lo dudoso, marcado y fuera del total
     r.cantidadDudosa = r.unidades === 0 && r.ventasDudosas > 0;
     if (r.cantidadDudosa) { r.unidades = r.ventasDudosas; r.ingresado = r.ingresadoDudoso; }
-    const comprado = precioCompra(r.item, r.clave);
+    const comprado = e.sinCompraPropia ? null : precioCompra(r.item, r.clave);
     if (comprado !== null) {
       r.origen = 'comprado'; r.costeUnidad = comprado;
     } else {
