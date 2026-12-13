@@ -106,7 +106,7 @@ La web y el addon están en español e inglés.
   - Escaneos de subasta: total, detallado y de Auctionator.
   - Buzón: ventas (con su cantidad desde 0.10.22; las antiguas guardadas con 1 se corrigen al releer el correo, y si no, la web las aparta de la ganancia por objeto: se calcula con las ventas fiables y, si no hay ninguna, el objeto sale en la lista con ⚠ y "?" pero fuera del total), compras, caducadas y canceladas.
   - Ventas y compras a vendedores.
-  - La cantidad de cada venta es la que da el correo (addon 0.10.22 o posterior). La nube ya no la deduce del depósito, salvo en correos anteriores al 30-11-2026: el depósito también depende de la duración y una unidad a muchas horas salía como 3 (`supabase/reparar_cantidad_inferida.sql`).
+  - La cantidad de cada venta es la que da el correo (addon 0.10.22 o posterior). La nube ya no la deduce del depósito, salvo en correos anteriores al 30-11-2026: el depósito también depende de la duración y una unidad a muchas horas salía como 3 (`supabase/reparar_cantidad_inferida.sql`; `herramientas/cantidades_del_addon.py` genera el SQL que pone en la base la cantidad real de cada venta según el historial del addon).
   - Existencias: bolsas, banco y correo.
   - Recetas aprendidas y nivel de profesión de cada personaje (con su nivel de personaje).
   - Datos de objetos nuevos de Forever.
