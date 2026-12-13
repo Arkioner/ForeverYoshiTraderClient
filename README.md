@@ -3,7 +3,7 @@
 Herramientas para ganar oro en las subastas de WoW Forever, en dos casas: **113 Horda** (comisión 5 %) y
 **116 Aguasnegras / goblin** (comisión 15 %). Son tres piezas que trabajan juntas:
 
-- **La web** (este repositorio): análisis, planes de fabricación, órdenes y resultados. Está en GitHub Pages, detrás de login.
+- **La web** (este repositorio): análisis, planes de fabricación, órdenes y resultados. Se sirve desde tu PC con Docker (`http://localhost:4173/ForeverYoshiTraderClient/`), detrás de login. Tras actualizar el repo en el PC: `docker compose up -d --build web` en `local/`.
 - **La nube** (Supabase): recoge cada hora las subastas de Blizzard y guarda lo que sube el addon. Ver `docs/datos.md`.
 - **El addon ForeverYoshiTrader** y el **script del PC** (`descargar.ps1`): ejecutan en el juego lo que planeas en la web y suben lo que ves en el juego.
 
@@ -103,6 +103,11 @@ La web y el addon están en español e inglés.
   - Datos de objetos nuevos de Forever.
 - **Aviso de rango de profesión** en el chat (una vez por personaje y rango): "ya puedes aprender Peletería Artesano (tope 300)…" con instructor y coordenadas; si falta nivel, avisa una vez y otra al llegar a él. El addon aprende la posición real del instructor al abrir su ventana y la prefiere a la calculada. Datos en `Rangos.lua`, generado con `herramientas/rangos_lua.mjs`.
 - **Cooldowns de profesión:** transmutaciones de Alquimia (arcanita y demás), salero de Peletería y tela lunar, de cada personaje. Aviso en el chat (y en el centro de la pantalla, desactivable en Ajustes) cuando están listos, resumen al entrar y lista en el tooltip del botón del minimapa.
+- **Precio objetivo para vender** (0.10.2x): panel por casa con precio rápido, equilibrado y paciente, con las mismas fórmulas que la web; aprende de tus propias subastas publicadas.
+- **Coste de lo que tienes** (0.10.31, `Costes.lua`): coste medio de las existencias (compras en subasta por el buzón, compras a vendedores, sesiones de farmeo, fabricado = coste de materiales; sin dato, precio de mercado) y precio de equilibrio por casa (Horda y goblin, con fianza, comisión y correo). Se ve en la descripción del objeto (desactivable), en Inventario y en el panel de precio objetivo.
+- **Farmeo automático** (0.10.31, `Farmeo.lua`): las sesiones se abren solas al recolectar o saquear fuera de mazmorras y se cierran tras N minutos sin botín (5 por defecto; se descartan las de menos de 3 botines o 2 minutos). El tiempo se valora con el ajuste "oro por hora" (2 g por defecto desde 0.10.32; al cambiarlo se recalculan las sesiones guardadas) y se reparte por valor de mercado. Pestaña "Farmeo" en Oportunidades: oro por hora de cada material y zona, y si compensa comprar o farmear.
+- **Encantamientos como servicios** (0.10.33): los que no dan objeto salen con su nombre y el coste de materiales, sin venta, y cuentan en Subir. No se escanean ni se suben a la nube.
+- **Menús desplegables** en los selectores (clic derecho sigue pasando al siguiente).
 - Ajustes en una ventana del juego, sin comandos.
 - Registro de diagnóstico.
 
