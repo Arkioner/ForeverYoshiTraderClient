@@ -35,6 +35,7 @@ La web y el addon están en español e inglés.
   - Qué compensa fabricar.
   - Cada material se compra donde sale más barato: vendedor, Horda o Aguasnegras, con el correo incluido.
   - Los precios se calculan recorriendo el libro de ofertas real y llevan un precio máximo de compra.
+  - Cada receta lleva una frase en lenguaje llano: qué materiales comprar, a qué precio y dónde, qué fabricar, dónde venderlo y el beneficio neto (y margen) por unidad.
   - Cuenta tus existencias, las recetas aprendidas por cada personaje y la cadena de fabricación (intermedios). Todo sale del juego: no se marca nada a mano.
   - Tiene un plan fijado por pasos: comprar, fabricar y vender.
   - El modo "Dar salida a lo que tengo" te dice qué hacer con lo que ya tienes (solo las existencias detectadas por el addon).

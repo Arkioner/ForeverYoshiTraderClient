@@ -7,7 +7,7 @@ import { Precio, duracion, num } from './formato';
 import { comparar, tr, trx } from './i18n';
 import { CASAS } from './tipos';
 import { IDS_ALQUIMIA, calcularSalida, type FilaFabricar, type Reparto, type StockSalida } from './salida';
-import { EnlaceObjeto, FormulaReceta, MaterialPlan, type EstadoCarga } from './PantallaFabricar';
+import { EnlaceObjeto, FormulaReceta, ResumenReceta, MaterialPlan, type EstadoCarga } from './PantallaFabricar';
 
 const DIAS = [1, 2, 3, 7];
 
@@ -289,6 +289,7 @@ function FilaFab({ f, opcion, datos, nombre }: { f: FilaFabricar; opcion: Plan['
   return (
     <div className="receta-plan">
       <FormulaReceta receta={f.receta} opcion={opcion} objetos={datos.objetos} />
+      <ResumenReceta receta={f.receta} opcion={opcion} objetos={datos.objetos} />
       <p>
         {trx(f.crafts === 1 ? 'Repite {n} vez → obtienes {u} pociones.' : 'Repite {n} veces → obtienes {u} pociones.', { n: <b>{num(f.crafts)}</b>, u: <b>{num(f.unidades)}</b> })}
         <span className="muted"> {tr('Alquimia')} {f.receta.skill}{f.receta.transmutacion ? tr(' · Transmutación (1 al día)') : ''}.</span>

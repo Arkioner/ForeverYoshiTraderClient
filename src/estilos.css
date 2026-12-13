@@ -173,6 +173,7 @@ details.terminadas summary { cursor: pointer; margin-bottom: 8px; font-weight: 6
 .receta-plan p { margin: 4px 0; }
 .formula { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 4px 0 8px; }
 .formula .op { color: var(--suave); font-weight: 700; }
+.resumen-receta { margin: 0 0 10px; line-height: 1.5; overflow-wrap: anywhere; }
 .formula .term { display: inline-flex; align-items: center; gap: 4px; }
 a.enlace-objeto { text-decoration: none; }
 a.enlace-objeto:hover { text-decoration: underline; }
