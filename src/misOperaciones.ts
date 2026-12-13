@@ -1,5 +1,5 @@
 import { filasDelPeriodo, referenciasDeposito, depositoDe, type Periodo } from './balance';
-import { CORTE_CANTIDAD_VENTA } from './gananciaObjeto';
+import { CORTE_CANTIDAD_VENTA, type RecetaCoste } from './gananciaObjeto';
 import type { Buzon, CasaId } from './tipos';
 
 /** Unidades y cobre de un grupo de operaciones. */
@@ -7,6 +7,19 @@ export interface UdDinero { unidades: number; dinero: number }
 const vacio = (): UdDinero => ({ unidades: 0, dinero: 0 });
 
 export interface UltimaOp { t: string; precioUd: number }
+
+/** Una fabricación que se comió unidades de un material: el producto salió de la receta, no de compras. */
+export interface UsoFabricar {
+  /** objeto fabricado */
+  producto: number;
+  nombre: string;
+  /** unidades del producto fabricadas (vendidas por encima de lo comprado) */
+  fabricadas: number;
+  /** unidades de este material que consumió */
+  usadas: number;
+  /** beneficio consolidado del producto (null si no se puede valorar) */
+  beneficio: number | null;
+}
 
 export interface OperacionesObjeto {
   item: number;
@@ -61,8 +74,16 @@ export interface OperacionesObjeto {
   /** beneficio / (coste de lo vendido + depósitos), null sin inversión */
   margen: number | null;
   // --- sin vender (estimación) ---
-  /** compradas − vendidas en todo el historial (si > 0) */
+  /** compradas − vendidas − usadas en fabricar, en todo el historial (si > 0) */
   sinVenderUd: number;
+  /** compradas − vendidas en todo el historial (si > 0), antes de descontar lo usado en fabricar */
+  sinVenderBrutoUd: number;
+  /** de lo comprado y no vendido, lo que se fue en fabricar productos ya vendidos */
+  usadasFabricarUd: number;
+  /** lo que consumieron las fabricaciones de más allá de lo que compraste (venía de botín u otras fuentes) */
+  usadasFabricarSinCompraUd: number;
+  /** fabricaciones que usaron este material (unidades sin recortar a lo comprado) */
+  fabricaciones: UsoFabricar[];
   /** sinVender × coste medio */
   costeInmovilizado: number;
   /** hay ventas dudosas en el historial: lo sin vender puede estar sobrestimado */
@@ -78,6 +99,8 @@ export interface OpcionesOperaciones {
   apilable?: (item: number) => boolean | null;
   /** coste por unidad de lo vendido por encima de lo comprado (material si se fabrica, 0 si botín); null = desconocido */
   costeSinCompra?: (item: number) => number | null;
+  /** receta con la que se fabricó un objeto vendido por encima de lo comprado; null si no se fabrica */
+  recetaSinCompra?: (item: number) => RecetaCoste | null;
 }
 
 const clave = (nombre: string) => nombre.trim().toLowerCase();
@@ -108,6 +131,39 @@ export const TIPOS_OPERACION = new Set<Buzon['tipo']>(['vendida', 'comprada', 'v
  * recorta lo que se enseña como compradas, vendidas y beneficio.
  * Beneficio consolidado = solo unidades ya vendidas: ingresado neto − coste medio de tus compras × unidades vendidas − depósitos perdidos.
  */
+/**
+ * Consumo de materiales por fabricaciones ya vendidas. Para cada objeto con unidades vendidas (solo cantidades fiables)
+ * por encima de las compradas, se supone fabricado con su receta: consumo = exceso × n / cantidad de la receta.
+ * Un nivel de cadena más: lo que otras fabricaciones consumieron de un material y no compraste se trata como fabricado.
+ */
+function consumoFabricaciones(hist: Map<number, Acc>, receta: (item: number) => RecetaCoste | null): { consumo: Map<number, number>; usos: Map<number, UsoFabricar[]> } {
+  let consumo = new Map<number, number>();
+  let usos = new Map<number, UsoFabricar[]>();
+  for (let ronda = 0; ronda < 3; ronda++) {
+    const nConsumo = new Map<number, number>();
+    const nUsos = new Map<number, UsoFabricar[]>();
+    for (const item of new Set([...hist.keys(), ...consumo.keys()])) {
+      const a = hist.get(item);
+      const ventas = a ? a.vendidas.unidades + a.vv.unidades : 0;
+      const compras = a ? a.compradas.unidades + a.vc.unidades : 0;
+      const exceso = ventas + (consumo.get(item) ?? 0) - compras;
+      if (exceso <= 1e-9) continue;
+      const rc = receta(item);
+      if (!rc || rc.cantidad <= 0) continue;
+      for (const [mat, n] of rc.mats) {
+        const usadas = (exceso * n) / rc.cantidad;
+        nConsumo.set(mat, (nConsumo.get(mat) ?? 0) + usadas);
+        const l = nUsos.get(mat) ?? nUsos.set(mat, []).get(mat)!;
+        l.push({ producto: item, nombre: a?.nombre ?? '', fabricadas: exceso, usadas, beneficio: null });
+      }
+    }
+    const igual = nConsumo.size === consumo.size && [...nConsumo].every(([k, v]) => Math.abs((consumo.get(k) ?? -1) - v) < 1e-9);
+    consumo = nConsumo; usos = nUsos;
+    if (igual) break;
+  }
+  return { consumo, usos };
+}
+
 export function operacionesPorObjeto(buzon: Buzon[], o: OpcionesOperaciones): OperacionesObjeto[] {
   const { delPj, filas } = filasDelPeriodo(buzon, o.ahoraMs, o.periodo ?? 'todo', o.pj ?? null);
   const estimar = referenciasDeposito(delPj);
@@ -170,6 +226,7 @@ export function operacionesPorObjeto(buzon: Buzon[], o: OpcionesOperaciones): Op
 
   const hist = acumular(delPj);
   const per = o.periodo && o.periodo !== 'todo' ? acumular(filas) : hist;
+  const { consumo, usos } = o.recetaSinCompra ? consumoFabricaciones(hist, o.recetaSinCompra) : { consumo: new Map<number, number>(), usos: new Map<number, UsoFabricar[]>() };
   const out: OperacionesObjeto[] = [];
   for (const [item, p] of per) {
     const h = hist.get(item) ?? p;
@@ -190,7 +247,10 @@ export function operacionesPorObjeto(buzon: Buzon[], o: OpcionesOperaciones): Op
     const beneficio = valoradas > 0 || p.depositos > 0 ? ingresadoValorado - invertido : null;
 
     const vendidasHist = h.vendidas.unidades + h.vv.unidades;
-    const sinVenderUd = Math.max(comprasHistUd - vendidasHist, 0);
+    const sinVenderBrutoUd = Math.max(comprasHistUd - vendidasHist, 0);
+    const consumido = consumo.get(item) ?? 0;
+    const usadasFabricarUd = Math.min(consumido, sinVenderBrutoUd);
+    const sinVenderUd = sinVenderBrutoUd - usadasFabricarUd;
 
     out.push({
       item, nombre: p.nombre,
@@ -211,11 +271,16 @@ export function operacionesPorObjeto(buzon: Buzon[], o: OpcionesOperaciones): Op
       perdidas: p.perdidas, depositosPerdidos: p.depositos, sinDeposito: p.sinDeposito,
       costeMedio, unidadesVendidas, unidadesConCompra, unidadesExceso, unidadesSinCoste,
       costeVendido, beneficio, margen: beneficio !== null && invertido > 0 ? beneficio / invertido : null,
-      sinVenderUd, costeInmovilizado: costeMedio === null ? 0 : sinVenderUd * costeMedio,
+      sinVenderUd, sinVenderBrutoUd, usadasFabricarUd, usadasFabricarSinCompraUd: Math.max(consumido - usadasFabricarUd, 0),
+      fabricaciones: (usos.get(item) ?? []).map((u) => ({ ...u })),
+      costeInmovilizado: costeMedio === null ? 0 : sinVenderUd * costeMedio,
       sinVenderIncierto: h.dudosas > 0,
       ultimaOperacion: p.ultima,
     });
   }
+  // beneficio de cada producto fabricado, para explicarlo en la tarjeta del material
+  const beneficioDe = new Map(out.map((f) => [f.item, f.beneficio]));
+  for (const f of out) for (const u of f.fabricaciones) { u.beneficio = beneficioDe.get(u.producto) ?? null; if (!u.nombre) u.nombre = out.find((x) => x.item === u.producto)?.nombre ?? ''; }
   return out;
 }
 
