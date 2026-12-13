@@ -25,6 +25,7 @@ import Transmutaciones from './Transmutaciones';
 import Estrella from './Estrella';
 import { DetalleMovil, TarjetaMovil, ThOrden, useEsMovil, useOrden } from './movil';
 import { T, tr, trx } from './i18n';
+import { partesResumenReceta, textoResumenReceta } from './resumenReceta';
 
 const nombreOrigen = (o: OrigenMat) => (o === 'vendedor' ? tr('Vendedor') : CASAS[o].nombre);
 const FOTO_VIEJA_MS = 70 * 60000;
@@ -691,6 +692,19 @@ export function FormulaReceta({ receta, opcion, objetos }: { receta: Receta; opc
   );
 }
 
+/** Frase en lenguaje llano: qué comprar y dónde, qué fabricar, dónde venderlo y el beneficio neto. */
+export function ResumenReceta({ receta, opcion, objetos }: { receta: Receta; opcion: OpcionVenta; objetos: Map<number, Objeto> }) {
+  return (
+    <p className="resumen-receta" aria-label={textoResumenReceta(receta, opcion, (id) => nombreObjeto(id, objetos.get(id)))}>
+      {partesResumenReceta(receta, opcion).map((p, i) => {
+        if (typeof p === 'string') return <Fragment key={i}>{p}</Fragment>;
+        if ('objeto' in p) return <EnlaceObjeto key={i} id={p.objeto} objeto={objetos.get(p.objeto)} />;
+        return <Precio key={i} v={p.precio} />;
+      })}
+    </p>
+  );
+}
+
 function Detalle({ f, nombre, datos }: { f: FilaTabla; nombre: (id: number) => string; datos: ReturnType<typeof useDatosCtx>['datos'] }) {
   const o = f.opcion;
   const u = f.unidades || o.unidades;
@@ -707,6 +721,7 @@ function Detalle({ f, nombre, datos }: { f: FilaTabla; nombre: (id: number) => s
   return (
     <div>
       <FormulaReceta receta={f.receta} opcion={o} objetos={datos.objetos} />
+      <ResumenReceta receta={f.receta} opcion={o} objetos={datos.objetos} />
       <p className="muted">
         {tr(f.receta.cantidad > 1 ? 'Para {u} unidades ({c} fabricaciones de {q} unidades).' : 'Para {u} unidades ({c} fabricaciones de {q} unidad).', { u: num(u), c: num(Math.ceil(u / f.receta.cantidad)), q: f.receta.cantidad })}
         {' '}{tr('Tope por mercado: {a}/día (25 % de las ventas). Tope por materiales: {b}.', { a: num(o.maxDia), b: Number.isFinite(o.topeMat) ? num(o.topeMat) : tr('sin límite') })}
@@ -904,6 +919,7 @@ function PlanVista({ plan, datos, nombre, existencias, conExistencias, estadoLib
           return (
             <div className="receta-plan" key={f.receta.hechizo}>
               <FormulaReceta receta={f.receta} opcion={o} objetos={datos.objetos} />
+              <ResumenReceta receta={f.receta} opcion={o} objetos={datos.objetos} />
               <p>
                 {trx(crafts === 1 ? 'Repite {n} vez → obtienes {u} pociones.' : 'Repite {n} veces → obtienes {u} pociones.', { n: <b>{num(crafts)}</b>, u: <b>{num(f.unidades)}</b> })}
                 <span className="muted"> {nombreProfesion(profesionDe(f.receta))} {f.receta.skill}{f.receta.transmutacion ? tr(' · Transmutación (1 al día)') : ''}.</span>
