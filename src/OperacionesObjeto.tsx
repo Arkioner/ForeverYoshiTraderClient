@@ -1,9 +1,10 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useDatosCtx, useSesion } from './contexto';
 import { supabase } from './datos';
-import { costesSinCompra } from './costeSinCompra';
+import { fuentesSinCompra, objetosRelacionados, recetasFabricacion } from './costeSinCompra';
 import { gananciaVenderAhora, operacionesPorObjeto, ultimasOperaciones, type OperacionesObjeto as Ops } from './misOperaciones';
-import { Precio, horaMadrid, num, pct } from './formato';
+import { NombreObjeto, Precio, horaMadrid, nombreObjeto, num, pct } from './formato';
+import type { OrigenPrecioMat } from './gananciaObjeto';
 import { CASAS, CASA_IDS, type Buzon, type CasaId, type Resumen, type TipoBuzon } from './tipos';
 import { T, tr, trx } from './i18n';
 
@@ -12,6 +13,12 @@ const NOMBRE_TIPO: Partial<Record<TipoBuzon, string>> = {
   caducada: T('Caducada'), cancelada: T('Cancelada'),
 };
 const COMPRAS = new Set<TipoBuzon>(['comprada', 'vendedor_compra']);
+
+/** objetos por consulta y tope de objetos relacionados (un material muy usado en recetas tiene cientos de productos) */
+const LOTE = 40;
+const MAX_RELACIONADOS = 400;
+
+const textoOrigen = (o: OrigenPrecioMat | null) => (o === 'compra' ? tr('tu compra media:') : o === 'vendedor' ? tr('vendedor:') : tr('mercado:'));
 
 const comilla = (s: string) => `"${s.replace(/[\\"]/g, '\\$&')}"`;
 
@@ -30,22 +37,37 @@ export default function OperacionesObjeto({ id, filas }: { id: number; filas: Pa
     setBuzon(undefined);
     if (!uid) return;
     let vivo = true;
-    // consulta propia filtrada por objeto (por id, y por nombre para las filas sin id): historial completo, sin el límite de la carga general
-    const filtro = [`item.eq.${id}`, ...(nombres.length ? [`nombre.in.(${nombres.map(comilla).join(',')})`] : [])].join(',');
-    void supabase.from('buzon').select('*').or(filtro).order('t', { ascending: false }).limit(5000).then((r) => {
+    // Consultas propias por objeto (por id, y por nombre para las filas sin id): historial completo, sin el límite de la carga general.
+    // Además de este objeto, los materiales de las recetas que lo producen y los productos de las recetas que lo usan (con
+    // sus materiales): hacen falta para valorar lo fabricado a tus precios de compra y para saber qué material se gastó fabricando.
+    const ids = objetosRelacionados(id).slice(0, MAX_RELACIONADOS);
+    const lotes: number[][] = [];
+    for (let i = 0; i < ids.length; i += LOTE) lotes.push(ids.slice(i, i + LOTE));
+    void Promise.all(lotes.map((lote) => {
+      const nom = lote.flatMap((i) => { const o = datos.objetos.get(i); return [o?.nombre, o?.nombre_en]; }).filter((n): n is string => !!n);
+      const filtro = [`item.in.(${lote.join(',')})`, ...(nom.length ? [`nombre.in.(${[...new Set(nom)].map(comilla).join(',')})`] : [])].join(',');
+      return supabase.from('buzon').select('*').or(filtro).order('t', { ascending: false }).limit(5000);
+    })).then((rs) => {
       if (!vivo) return;
-      setBuzon(r.error ? null : ((r.data ?? []) as Buzon[]));
+      if (rs.some((r) => r.error)) { setBuzon(null); return; }
+      const vistas = new Set<number>();
+      setBuzon(rs.flatMap((r) => (r.data ?? []) as Buzon[]).filter((f) => !vistas.has(f.id) && !!vistas.add(f.id)));
     });
     return () => { vivo = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, uid, claveNombres]);
 
+  const fuente = useMemo(() => (buzon ? fuentesSinCompra(buzon, datos, ahora, null) : null), [buzon, datos, ahora]);
   const ops = useMemo<Ops | null>(() => {
-    if (!buzon) return null;
-    const costeSinCompra = costesSinCompra(buzon, datos, ahora, null);
-    return operacionesPorObjeto(buzon, { ahoraMs: ahora, periodo: 'todo', pj: null, costeSinCompra, apilable: (i) => datos.objetos.get(i)?.apilable ?? null }).find((o) => o.item === id) ?? null;
-  }, [buzon, datos, ahora, id]);
-  const recientes = useMemo(() => (buzon ? ultimasOperaciones(buzon.filter((f) => f.item === id || f.item === null), 20) : []), [buzon, id]);
+    if (!buzon || !fuente) return null;
+    const costeSinCompra = (i: number) => { const f = fuente(i); return f && f.costeUnidad !== null && f.origen !== 'desconocido' ? f.costeUnidad : null; };
+    return operacionesPorObjeto(buzon, { ahoraMs: ahora, periodo: 'todo', pj: null, costeSinCompra, recetaSinCompra: recetasFabricacion(fuente), apilable: (i) => datos.objetos.get(i)?.apilable ?? null }).find((o) => o.item === id) ?? null;
+  }, [buzon, fuente, datos, ahora, id]);
+  const recientes = useMemo(() => {
+    const suyos = new Set(nombres.map((n) => n.trim().toLowerCase()));
+    return buzon ? ultimasOperaciones(buzon.filter((f) => f.item === id || (f.item === null && suyos.has(f.nombre.trim().toLowerCase()))), 20) : [];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [buzon, id, claveNombres]);
 
   if (!uid || buzon === null) return null;
   if (buzon === undefined) return <div className="tarjeta"><h3>{tr('Tus operaciones con este objeto')}</h3><div className="cargando">{tr('Cargando...')}</div></div>;
@@ -56,6 +78,8 @@ export default function OperacionesObjeto({ id, filas }: { id: number; filas: Pa
   const comprasUd = ops.compradasUd + ops.vendedorCompradasUd;
   const fecha = (t: string) => horaMadrid.format(new Date(t));
   const ben = ops.beneficio;
+  const fu = fuente?.(id) ?? null;
+  const receta = fu && fu.origen !== 'botin' && fu.materiales ? fu : null;
   const fiable = !ops.cantidadDudosa;
   return (
     <div className="tarjeta operaciones-objeto">
@@ -71,10 +95,21 @@ export default function OperacionesObjeto({ id, filas }: { id: number; filas: Pa
           <p>{trx('Beneficio ya consolidado: {b}{m}.', { b: <b className={ben >= 0 ? 'pos' : 'neg'}>{ben >= 0 ? '+' : ''}<Precio v={ben} /></b>, m: ops.margen === null ? '' : ` (${ops.margen >= 0 ? '+' : ''}${pct(ops.margen)})` })}</p>
         )}
         {ops.unidadesSinCoste > 0 && <p className="muted">{tr('{n} de lo vendido no lo compraste y no se conoce su coste: no cuentan en el beneficio.', { n: num(ops.unidadesSinCoste) })}</p>}
-        {ops.unidadesExceso > 0 && ops.unidadesSinCoste === 0 && <p className="muted">{tr('{n} de lo vendido no lo compraste (fabricado o botín): se valoran por el coste de fabricarlo o a 0.', { n: num(ops.unidadesExceso) })}</p>}
+        {ops.unidadesExceso > 0 && (receta
+          ? <p className="muted">{trx('No lo compraste: lo fabricaste. Cada fabricación da {c} y lleva {mats}.', { c: num(receta.cantidadReceta ?? 1), mats: <>{receta.materiales!.map((m, i) => <Fragment key={m.id}>{i > 0 && ', '}{m.n} × <NombreObjeto id={m.id} objeto={datos.objetos.get(m.id)} /> ({m.precio === null ? tr('sin precio') : <>{textoOrigen(m.origen)} <Precio v={Math.round(m.precio)} /></>})</Fragment>)}</> })}
+            {ops.unidadesSinCoste > 0 ? ` ${tr('Falta el precio de algún material: no cuenta en el beneficio.')}` : ''}</p>
+          : ops.unidadesSinCoste === 0 && <p className="muted">{tr('{n} de lo vendido no lo compraste (fabricado o botín): se valoran por el coste de fabricarlo o a 0.', { n: num(ops.unidadesExceso) })}</p>)}
+        {ops.fabricaciones.map((u) => (
+          <p key={u.producto}>{trx('{n} se fueron en fabricar {producto}{ben}.', {
+            n: <b>{num(Math.round(u.usadas * 100) / 100)}</b>,
+            producto: <a href={`#objeto/${u.producto}`}>{nombreObjeto(u.producto, datos.objetos.get(u.producto))}</a>,
+            ben: u.beneficio === null ? '' : <> ({tr('vendidas con beneficio')} <b className={u.beneficio >= 0 ? 'pos' : 'neg'}>{u.beneficio >= 0 ? '+' : ''}<Precio v={Math.round(u.beneficio)} /></b>)</>,
+          })}</p>
+        ))}
+        {ops.usadasFabricarSinCompraUd > 0 && <p className="muted">{tr('Las fabricaciones gastaron {n} más de las que compraste: venían de otra fuente.', { n: num(Math.round(ops.usadasFabricarSinCompraUd * 100) / 100) })}</p>}
         {ops.sinVenderUd > 0 && (
-          <p>{trx('Te quedan ~{n} sin vender, que te costaron {coste}.', { n: <b>{num(ops.sinVenderUd)}</b>, coste: <Precio v={Math.round(ops.costeInmovilizado)} /> })}
-            <span className="muted"> {tr('(según tus compras: puede que ya los hayas gastado, por ejemplo fabricando)')}{ops.sinVenderIncierto ? ` ${tr('Hay ventas antiguas sin cantidad fiable: puede que queden menos.')}` : ''}</span></p>
+          <p>{trx('Te quedan ~{n} sin vender, que te costaron {coste}.', { n: <b>{num(Math.round(ops.sinVenderUd * 100) / 100)}</b>, coste: <Precio v={Math.round(ops.costeInmovilizado)} /> })}
+            <span className="muted"> {ops.fabricaciones.length > 0 ? tr('(según tus compras, ya sin lo gastado en fabricar; puede que hayas gastado más)') : tr('(según tus compras: puede que ya los hayas gastado, por ejemplo fabricando)')}{ops.sinVenderIncierto ? ` ${tr('Hay ventas antiguas sin cantidad fiable: puede que queden menos.')}` : ''}</span></p>
         )}
         {ops.perdidas > 0 && <p className="muted">{trx('Subastas caducadas o canceladas: {n}, depósitos perdidos {d}.', { n: num(ops.perdidas), d: <Precio v={ops.depositosPerdidos} /> })}{ops.sinDeposito > 0 ? ` ${tr('({n} sin depósito conocido)', { n: ops.sinDeposito })}` : ''}</p>}
         {comprasUd === 0 && ops.unidadesVendidas === 0 && ops.perdidas === 0 && <p className="muted">{tr('Aún no has comprado ni vendido este objeto.')}</p>}
