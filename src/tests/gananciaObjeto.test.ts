@@ -118,4 +118,14 @@ describe('gananciaPorObjeto', () => {
     expect(gananciaPorObjeto(entrada(buz, { periodo: 'todo' })).filas).toHaveLength(3);
     expect(gananciaPorObjeto(entrada(buz, { pj: 'Otro-Sv', periodo: 'todo' })).filas.map((f) => f.nombre)).toEqual(['C']);
   });
+  it('sinCompraPropia ignora las compras del objeto y usa receta o botín', () => {
+    const buz = [
+      buzon({ tipo: 'comprada', nombre: 'Elixir', item: 5, n: 1, dinero: 9999 }),
+      buzon({ tipo: 'vendida', nombre: 'Elixir', item: 5, n: 2, dinero: 1000 }),
+    ];
+    const rec = { recetas: (id: number) => (id === 5 ? [{ cantidad: 1, mats: [[10, 2] as [number, number]], transmutacion: false }] : []), precioActual: () => ({ precio: 30, origen: 'mercado' as const }) };
+    expect(gananciaPorObjeto(entrada(buz, rec)).filas[0]).toMatchObject({ origen: 'comprado', costeUnidad: 9999 });
+    expect(gananciaPorObjeto(entrada(buz, { ...rec, sinCompraPropia: true })).filas[0]).toMatchObject({ origen: 'fabricado', costeUnidad: 60 });
+    expect(gananciaPorObjeto(entrada(buz, { sinCompraPropia: true })).filas[0]).toMatchObject({ origen: 'botin', costeUnidad: 0 });
+  });
 });

@@ -25,6 +25,7 @@ La web y el addon están en español e inglés.
   - Avisos de competencia.
   - Libro de ofertas en directo.
   - **Precio objetivo para vender**, por casa: en vez de "el más barato −1c", tres precios basados en a qué precio se ha vendido de verdad cada hora en las últimas 48 h (precio medio de venta por hora, cuartiles): rápido (el menor entre el hueco del libro de ofertas para ~2 h y el precio típico), equilibrado (precio típico, mediana) y paciente (cuartil alto), nunca por encima del mayor precio vendido en las últimas 12 h. Sin historial suficiente (menos de 6 horas con ventas) solo mira el libro y lo avisa. Para cada uno: en qué % de las horas el mercado pagó ese precio o más, unidades por delante, probabilidad aproximada de vender en las 24 h de la subasta (la menor entre la del historial y la del libro), extra por unidad frente al −1c y neto esperado tras comisión y fianza estimada (~20 % del precio de vendedor). Marca el recomendado, avisa si el −1c ya es lo correcto (libro sin huecos) o si el libro tiene más de 70 minutos, y permite indicar cuántas unidades vas a vender. Fórmulas en `src/precioObjetivo.ts`, idénticas a las del addon.
+  - **Tus operaciones con este objeto** (tras el veredicto, solo con sesión): lo que has comprado y vendido de él, sacado del buzón que sube el addon (consulta propia filtrada por objeto, sin el límite de la carga general). Frase resumen (comprado a X de media, vendido a Y, neto), beneficio ya consolidado y margen, lo que te queda sin vender y su coste, compras y ventas por casa y a vendedor, comisiones, depósitos perdidos, última compra y venta, comparación con el precio mínimo actual de cada casa (cuánto ganarías o perderías por unidad tras comisión) y lista plegable de las últimas 20 operaciones. Sin operaciones: "Aún no has comprado ni vendido este objeto". Cálculo en `src/misOperaciones.ts`.
   - Coste de fabricarlo con recetas de todas las profesiones.
   - Frase automática "para qué se compra", calculada con las recetas y las ventas.
 - **Precios al minuto** desde el libro de ofertas actual, y **fuentes de datos** por casa en la cabecera.
@@ -67,6 +68,12 @@ La web y el addon están en español e inglés.
   - el coste por unidad sale de tus compras del objeto (media ponderada de todo el historial); si no lo compraste y se fabrica (cualquiera de las 12 profesiones), del coste de los materiales (a tu precio de compra, o al más barato del mercado o del vendedor ahora); si no, es botín con coste 0;
   - se suman los depósitos perdidos del objeto; el botín no tiene inversión (∞) y va después de los demás; si a un material no se le conoce precio, el objeto queda sin coste y no cuenta en el total;
   - el origen del coste explica en su tooltip de dónde sale cada precio (tu compra, mercado ahora, vendedor); orden por columnas, resumen con invertido, ganancia y rendimiento total, y tarjetas en móvil.
+- **Mis operaciones por objeto** (debajo de la ganancia por objeto, mismo periodo, personaje y buscador): cruza compras y ventas de cada objeto, todo a partir del buzón, sin introducir nada a mano. Columnas ordenables (y tarjetas en móvil): compradas, compra media, vendidas, venta media neta, beneficio consolidado, margen, sin vender, coste inmovilizado y última operación, con fila de totales; clic en la fila abre la página del objeto.
+  - Beneficio consolidado: solo de unidades ya vendidas (subasta y vendedor) = ingresado neto - coste medio ponderado de tus compras (todo el historial, subasta y vendedor) x unidades vendidas - depósitos perdidos. Margen = beneficio / (coste de lo vendido + depósitos).
+  - Si vendiste más de lo que compraste, el exceso se valora como fabricado (materiales) o botín (0), igual que la ganancia por objeto; si no se puede valorar, queda fuera del beneficio y se marca con "?".
+  - Sin vender = compradas - vendidas en todo el historial (estimación: puede que lo hayas gastado fabricando), y su coste inmovilizado a tu coste medio.
+  - Las ventas antiguas de 1 unidad de objetos en montones (addon anterior a 0.10.22) se apartan como en la ganancia por objeto (`*`, `?`, aviso y fuera de los totales).
+  - Diferencia con "Ganancia por objeto": esa valora también lo fabricado o de botín y solo mira las ventas del periodo; esta parte de tus compras reales.
 - Tandas de fabricación: lo previsto frente a lo real; se crean al fijar un plan y las operaciones se asignan solas.
 - Ocultar personajes.
 - Buscador de objetos (nombre en español o inglés, sin tildes) que filtra la tabla por objeto y la de ganancia por objeto, con sus totales.
@@ -99,6 +106,7 @@ La web y el addon están en español e inglés.
   - Escaneos de subasta: total, detallado y de Auctionator.
   - Buzón: ventas (con su cantidad desde 0.10.22; las antiguas guardadas con 1 se corrigen al releer el correo, y si no, la web las aparta de la ganancia por objeto: se calcula con las ventas fiables y, si no hay ninguna, el objeto sale en la lista con ⚠ y "?" pero fuera del total), compras, caducadas y canceladas.
   - Ventas y compras a vendedores.
+  - La cantidad de cada venta es la que da el correo (addon 0.10.22 o posterior). La nube ya no la deduce del depósito, salvo en correos anteriores al 30-11-2026: el depósito también depende de la duración y una unidad a muchas horas salía como 3 (`supabase/reparar_cantidad_inferida.sql`).
   - Existencias: bolsas, banco y correo.
   - Recetas aprendidas y nivel de profesión de cada personaje (con su nivel de personaje).
   - Datos de objetos nuevos de Forever.

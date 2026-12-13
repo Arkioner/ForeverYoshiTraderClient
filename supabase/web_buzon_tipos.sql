@@ -43,7 +43,7 @@ begin
     if new.precio is not null then
       new.dinero := greatest(new.precio + coalesce(new.deposito, 0) - coalesce(new.comision, 0), 0);
     end if;
-    if new.casa = 113 and new.n = 1 and v > 0 and new.deposito > 0 then
+    if new.casa = 113 and new.n = 1 and v > 0 and new.deposito > 0 and new.t < timestamptz '2026-11-30 15:30:00+00' then
       k := new.deposito / (0.2 * v);
       if k >= 1.5 and abs(k - round(k)) <= greatest(0.02 * k, 0.26) then new.n := round(k); end if;
     end if;

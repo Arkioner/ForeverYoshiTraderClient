@@ -417,3 +417,10 @@ tr.fila-oculta td { opacity: 0.5; }
 .tabla-precio-hora th, .tabla-precio-hora td { padding: 2px 4px; text-align: right; white-space: nowrap; }
 .tabla-precio-hora th:first-child, .tabla-precio-hora td:first-child { text-align: left; }
 .tabla-precio-hora th { font-weight: 400; color: #9aa1ad; border-bottom: 1px solid #2a2f3a; }
+
+.operaciones-objeto .resumen-operaciones p { margin: 0 0 6px; }
+.operaciones-objeto .comparacion-mercado { margin: 8px 0 12px; }
+.operaciones-objeto .comparacion-mercado p { margin: 2px 0; }
+.operaciones-objeto dl.metricas dt.sub { padding-left: 14px; font-size: 12.5px; }
+.operaciones-objeto details { margin-top: 12px; }
+tr.fila-total td { border-top: 2px solid var(--borde); }
