@@ -81,7 +81,7 @@ export default function VaivenTab() {
     { k: 'ahora', titulo: T('Ahora'), valor: (x: Vaiven) => x.precioAhora, desc: false },
     { k: 'momento', titulo: T('Momento'), valor: (x: Vaiven) => RANGO_MOMENTO[x.momento] * 1000 + x.posicion, desc: false },
     { k: 'bajo', titulo: T('Precio bajo'), valor: (x: Vaiven) => x.bajo, desc: false },
-    { k: 'alto', titulo: T('Precio alto'), valor: (x: Vaiven) => x.alto },
+    { k: 'alto', titulo: T('Venta en días altos'), valor: (x: Vaiven) => x.venta_alta },
     { k: 'ciclos', titulo: T('Ciclos'), valor: (x: Vaiven) => x.ciclos },
     { k: 'ventas', titulo: T('Ventas/día'), valor: (x: Vaiven) => x.vend_dia },
   ], 'beneficio');
@@ -96,12 +96,12 @@ export default function VaivenTab() {
     ahora: tr('Precio mínimo en venta ahora o, si no hay dato reciente, el último precio barato diario.'),
     momento: tr('Dónde está el precio de ahora entre el bajo y el alto: en el cuarto inferior toca comprar, en el superior vender.'),
     bajo: tr('Precio bajo habitual: percentil 20 del precio barato diario.'),
-    alto: tr('Precio alto habitual: percentil 80 del precio barato diario.'),
+    alto: tr('Precio medio real al que se vendió en los días en que el precio estaba arriba.'),
     ciclos: tr('Veces que el precio ha pasado del cuarto inferior al superior del recorrido.'),
     ventas: tr('Unidades vendidas por día de media.'),
-    neto: tr('Lo que te queda por unidad comprando al precio bajo y vendiendo al alto, tras la comisión de la casa.'),
+    neto: tr('Lo que te queda por unidad comprando al precio bajo y vendiendo al precio al que se vendió de verdad en los días altos, tras la comisión de la casa.'),
     margen: tr('Neto dividido entre el precio bajo.'),
-    benef: tr('Neto por unidad × unidades sugeridas (el 25 % de lo que se vende en 3 días).'),
+    benef: tr('Neto por unidad × unidades sugeridas (el 25 % de lo que se vende en un día alto).'),
   };
   const cambia = <A,>(f: (v: A) => void) => (v: A) => { f(v); setPagina(0); };
 
@@ -153,7 +153,7 @@ export default function VaivenTab() {
                     { etiqueta: tr('Casa'), valor: CASAS[x.casa].nombre },
                     { etiqueta: tr('Ahora'), valor: <Precio v={x.precioAhora} /> },
                     { etiqueta: tr('Precio bajo'), valor: <Precio v={Math.round(x.bajo)} /> },
-                    { etiqueta: tr('Precio alto'), valor: <Precio v={Math.round(x.alto)} /> },
+                    { etiqueta: tr('Venta en días altos'), valor: <Precio v={Math.round(x.venta_alta)} /> },
                     { etiqueta: tr('Ciclos'), valor: num(x.ciclos) },
                     { etiqueta: tr('Ventas/día'), valor: num(x.vend_dia, 1) },
                     { etiqueta: tr('Neto/u'), valor: <Precio v={Math.round(x.neto)} /> },
@@ -174,7 +174,7 @@ export default function VaivenTab() {
                     <ThOrden o={orden} k="ahora" title={tip.ahora}>{tr('Ahora')}</ThOrden>
                     <ThOrden o={orden} k="momento" className="izq" title={tip.momento}>{tr('Momento')}</ThOrden>
                     <ThOrden o={orden} k="bajo" title={tip.bajo}>{tr('Precio bajo')}</ThOrden>
-                    <ThOrden o={orden} k="alto" title={tip.alto}>{tr('Precio alto')}</ThOrden>
+                    <ThOrden o={orden} k="alto" title={tip.alto}>{tr('Venta en días altos')}</ThOrden>
                     <ThOrden o={orden} k="ciclos" title={tip.ciclos}>{tr('Ciclos')}</ThOrden>
                     <ThOrden o={orden} k="ventas" title={tip.ventas}>{tr('Ventas/día')}</ThOrden>
                     <ThOrden o={orden} k="neto" title={tip.neto}>{tr('Neto/u')}</ThOrden>
@@ -192,7 +192,7 @@ export default function VaivenTab() {
                       <td><Precio v={x.precioAhora} /></td>
                       <td className="izq">{momento(x)}</td>
                       <td><Precio v={Math.round(x.bajo)} /></td>
-                      <td><Precio v={Math.round(x.alto)} /></td>
+                      <td><Precio v={Math.round(x.venta_alta)} /></td>
                       <td>{num(x.ciclos)}</td>
                       <td>{num(x.vend_dia, 1)}</td>
                       <td><Precio v={Math.round(x.neto)} /></td>

@@ -9,9 +9,9 @@ export interface Vaiven extends ReboteFila {
   /** (ahora − bajo) / (alto − bajo); puede ser negativo (por debajo del precio bajo) o > 1 */
   posicion: number;
   momento: MomentoVaiven;
-  /** por unidad: alto × (1 − comisión) − bajo */
+  /** por unidad: venta_alta × (1 − comisión) − bajo */
   neto: number;
-  /** por unidad: alto × (1 − comisión) − precioAhora */
+  /** por unidad: venta_alta × (1 − comisión) − precioAhora */
   netoAhora: number;
   margen: number;
   unidades: number;
@@ -29,17 +29,18 @@ export function calcularVaiven(filas: ReboteFila[], precioActual: (casa: CasaId,
   for (const f of filas) {
     const actual = precioActual(f.casa, f.item);
     const precioAhora = actual !== undefined && actual > 0 ? actual : f.ultimo_pmin;
-    const neto = f.alto * (1 - CASAS[f.casa].comision) - f.bajo;
+    const cobro = f.venta_alta * (1 - CASAS[f.casa].comision);
+    const neto = cobro - f.bajo;
     if (!(neto > 0)) continue;
     const posicion = f.alto > f.bajo ? (precioAhora - f.bajo) / (f.alto - f.bajo) : 0;
-    const unidades = Math.max(1, Math.floor(f.vend_dia * 0.25 * 3));
+    const unidades = Math.max(1, Math.floor(f.vend_alta * 0.25));
     out.push({
       ...f,
       precioAhora,
       posicion,
       momento: momentoDe(posicion),
       neto,
-      netoAhora: f.alto * (1 - CASAS[f.casa].comision) - precioAhora,
+      netoAhora: cobro - precioAhora,
       margen: f.bajo > 0 ? neto / f.bajo : 0,
       unidades,
       beneficio: neto * unidades,
