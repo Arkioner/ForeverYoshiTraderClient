@@ -23,13 +23,15 @@ function ChispaSerie({ serie, bajo, alto }: { serie: number[]; bajo: number; alt
   const W = 90;
   const H = 24;
   const PAD = 3;
-  const vals = serie.filter((v) => v > 0);
+  // un pico suelto muy por encima del precio alto aplastaría el dibujo: se recorta
+  const tope = alto * 1.6;
+  const vals = serie.filter((v) => v > 0).map((v) => Math.min(v, tope));
   if (vals.length < 2) return <span className="chispa" aria-hidden="true" />;
   const min = Math.min(...vals, bajo);
   const max = Math.max(...vals, alto);
   const py = (y: number) => (max > min ? PAD + (1 - (y - min) / (max - min)) * (H - 2 * PAD) : H / 2);
   const px = (i: number) => PAD + (i / (serie.length - 1)) * (W - 2 * PAD);
-  const puntos = serie.map((v, i) => (v > 0 ? `${px(i).toFixed(1)},${py(v).toFixed(1)}` : null)).filter(Boolean).join(' ');
+  const puntos = serie.map((v, i) => (v > 0 ? `${px(i).toFixed(1)},${py(Math.min(v, tope)).toFixed(1)}` : null)).filter(Boolean).join(' ');
   const titulo = tr('Precio barato diario: bajo {bajo}, alto {alto}', { bajo: precioTexto(bajo), alto: precioTexto(alto) });
   return (
     <span className="chispa" title={titulo} style={{ width: W, height: H }}>

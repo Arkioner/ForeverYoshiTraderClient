@@ -42,7 +42,7 @@ Solo se guarda una fila cuando algo cambia: si falta una hora, el estado de la a
 `horas` nulo = foto sin comparar (no cuenta movimientos).
 
 ### RPC `web_rebotes(p_dias int default 21, p_min_dias int default 7)`
-Objetos cuyo precio baja y vuelve a subir dentro de una misma casa. Filas `casa, item, dias (días con dato), ciclos, bajo, alto, venta_media, vend_dia, venta_alta, vend_alta, ultimo_pmin, ultimo_dia, serie` (precios en cobre; `serie` = precio barato diario (media del p25 de las ofertas) en orden cronológico). `bajo` y `alto` son los percentiles 20 y 80 de ese precio barato diario; un ciclo es pasar del cuarto inferior al superior de ese recorrido. `venta_alta` y `vend_alta` = precio medio real y unidades por día de lo vendido en los días "arriba". Solo salen objetos con ≥ 2 ciclos, `alto ≥ bajo × 1,25` y `venta_alta` × (1 − comisión) > `bajo`. SQL en `supabase/web_rebotes.sql`; la web lo usa en Oportunidades → Vaivén (`src/vaiven.ts`).
+Objetos cuyo precio baja y vuelve a subir dentro de una misma casa. Filas `casa, item, dias (días con dato), ciclos, bajo, alto, venta_media, vend_dia, venta_alta, vend_alta, ultimo_pmin, ultimo_dia, serie` (precios en cobre; `serie` = precio barato diario (media del p25 de las ofertas) en orden cronológico). `bajo` y `alto` son los percentiles 20 y 80 de ese precio barato diario; un ciclo es pasar del cuarto inferior al superior de ese recorrido. `venta_alta` y `vend_alta` = precio medio real y unidades por día de lo vendido en los días "arriba" (el precio, limitado a `alto`). Solo salen objetos con ≥ 2 ciclos, `alto ≥ bajo × 1,25` y `venta_alta` × (1 − comisión) > `bajo`. SQL en `supabase/web_rebotes.sql`; la web lo usa en Oportunidades → Vaivén (`src/vaiven.ts`).
 
 El SQL está en `supabase/`.
 

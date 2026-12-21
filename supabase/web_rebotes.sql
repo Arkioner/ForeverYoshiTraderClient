@@ -42,32 +42,32 @@ as $$
     from d group by 1, 2
     having count(*) >= greatest(p_min_dias, 4) and sum(d.vend) * 2 >= count(*)
   ), e as (
-    select d.casa, d.item, d.fecha, d.pmin, d.oro, d.vend,
+    select d.casa, d.item, d.fecha, d.pmin, d.oro, d.vend, s.dias, s.bajo, s.alto, s.oro as oro_t, s.vend as vend_t,
            case when d.pmin <= s.bajo + (s.alto - s.bajo) * 0.25 then 'B'
                 when d.pmin >= s.bajo + (s.alto - s.bajo) * 0.75 then 'A' end as estado
     from d join s using (casa, item)
     where s.alto >= s.bajo * 1.25
-  ), c as (
-    select casa, item, count(*) filter (where estado = 'A' and previo = 'B')::int as ciclos
-    from (select casa, item, estado, lag(estado) over (partition by casa, item order by fecha) as previo
-          from e where estado is not null) z
-    group by 1, 2
-  ), a as (
-    select casa, item, sum(oro) filter (where estado = 'A') as oro_a, sum(vend) filter (where estado = 'A') as vend_a,
-           count(*) filter (where estado = 'A') as dias_a
+  ), g as (
+    -- una fila por casa y objeto; los ciclos se cuentan como apariciones de "BA" en la cadena de estados por fecha
+    select casa, item, min(dias) as dias, min(bajo) as bajo, min(alto) as alto, min(oro_t) as oro_t, min(vend_t) as vend_t,
+           coalesce(string_agg(estado, '' order by fecha) filter (where estado is not null), '') as estados,
+           sum(oro) filter (where estado = 'A') as oro_a, sum(vend) filter (where estado = 'A') as vend_a,
+           count(*) filter (where estado = 'A') as dias_a,
+           array_agg(pmin order by fecha) as serie, max(fecha) as ultimo_dia
     from e group by 1, 2
-  ), u as (
-    select casa, item, array_agg(pmin order by fecha) as serie, max(fecha) as ultimo_dia,
-           (array_agg(pmin order by fecha desc))[1] as ultimo_pmin
-    from e group by 1, 2
+  ), f as (
+    select g.*, ((length(estados) - length(replace(estados, 'BA', ''))) / 2)::int as ciclos,
+           -- la venta en días altos se limita al precio alto: una venta suelta carísima no debe inflar el beneficio
+           least(oro_a / nullif(vend_a, 0), alto) as venta_a,
+           case when casa = 113 then 0.95 else 0.85 end as cobro
+    from g
   )
-  select s.casa, s.item, s.dias, c.ciclos, round(s.bajo)::int, round(s.alto)::int,
-         round(s.oro / s.vend)::int, (s.vend::real / s.dias),
-         round(a.oro_a / a.vend_a)::int, (a.vend_a::real / a.dias_a), u.ultimo_pmin, u.ultimo_dia, u.serie
-  from s join c using (casa, item) join u using (casa, item) join a using (casa, item)
-  where c.ciclos >= 2 and a.vend_a > 0
-    and (a.oro_a / a.vend_a) * (case when s.casa = 113 then 0.95 else 0.85 end) > s.bajo
-  order by ((a.oro_a / a.vend_a) * (case when s.casa = 113 then 0.95 else 0.85 end) - s.bajo) * (a.vend_a::float / a.dias_a) desc
+  select f.casa, f.item, f.dias, f.ciclos, round(f.bajo)::int, round(f.alto)::int,
+         least(round(f.oro_t / f.vend_t), 2000000000)::int, (f.vend_t::real / f.dias),
+         round(f.venta_a)::int, (f.vend_a::real / f.dias_a), f.serie[array_upper(f.serie, 1)], f.ultimo_dia, f.serie
+  from f
+  where f.ciclos >= 2 and f.vend_a > 0 and f.venta_a * f.cobro > f.bajo
+  order by (f.venta_a * f.cobro - f.bajo) * (f.vend_a::float / f.dias_a) * (f.ciclos - 1) desc
   limit 2000;
 $$;
 revoke all on function public.web_rebotes(integer, integer) from public, anon;
