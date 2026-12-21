@@ -9,6 +9,7 @@ import FabricarTodas from './FabricarTodas';
 import { DetalleMovil, TarjetaMovil, ThOrden, useEsMovil, useOrden } from './movil';
 import { T, tr } from './i18n';
 import { FotosLibro } from './PantallaFabricar';
+import VaivenTab from './OportunidadesVaiven';
 import { useLibro } from './useLibro';
 import { arbitrajesConLibro, ventasConLibro, type ArbitrajeReal, type VentaVendedorReal } from './oportunidadesLibro';
 
@@ -392,7 +393,7 @@ function ComprarAlVendedor() {
   );
 }
 
-const SUBS = [['casas', T('Entre casas')], ['vender', T('Vender al vendedor')], ['comprar', T('Comprar al vendedor')], ['fabricar', T('Fabricar (todas las profesiones)')]] as const;
+const SUBS = [['casas', T('Entre casas')], ['vender', T('Vender al vendedor')], ['comprar', T('Comprar al vendedor')], ['fabricar', T('Fabricar (todas las profesiones)')], ['vaiven', T('Vaivén')]] as const;
 
 export default function Oportunidades() {
   const [sub, setSub] = useState<(typeof SUBS)[number][0]>('casas');
@@ -408,6 +409,7 @@ export default function Oportunidades() {
       {sub === 'vender' && <VenderAlVendedor />}
       {sub === 'comprar' && <ComprarAlVendedor />}
       {sub === 'fabricar' && <FabricarTodas />}
+      {sub === 'vaiven' && <VaivenTab />}
     </section>
   );
 }

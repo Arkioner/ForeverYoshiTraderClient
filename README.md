@@ -51,6 +51,7 @@ La web y el addon están en español e inglés.
 - Compra sugerida, gangas y arbitraje Horda ↔ Aguasnegras, con unidades al 25 % prudente de las ventas.
 - Comprar al vendedor y revender: solo objetos que el addon ha visto al abrir un vendedor en el juego, más los materiales de las recetas.
 - Fabricar con todas las profesiones.
+- Vaivén: objetos cuyo precio baja y vuelve a subir de forma repetida dentro de la misma casa, para comprar abajo y vender arriba. Precio bajo y alto = percentiles 20 y 80 del precio barato diario (media del cuartil barato de las ofertas, para que una oferta suelta a precio raro no cuente) de 21 días; un ciclo es pasar del cuarto inferior al superior de ese recorrido (mínimo 2 ciclos y alto ≥ bajo × 1,25). Muestra la evolución, si ahora toca comprar, esperar o vender, y el neto tras la comisión de la casa, calculado con el precio al que se vendió de verdad en los días altos (no con el precio anunciado, y como mucho el precio alto); solo salen objetos que en días altos se vendieron por encima del precio bajo más la comisión. Filtros por casa, ventas/día, margen y solo los que están para comprar; botón para dejar una orden de compra al precio bajo.
 
 ### Órdenes (web → juego)
 - Órdenes de compra y venta con salvaguardas: precio máximo, cantidad y aviso de dato viejo.

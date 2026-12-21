@@ -129,6 +129,25 @@ export interface HistorialFila {
   profundidad: number;
 }
 
+/** Fila de `web_rebotes`: objeto cuyo precio baja y vuelve a subir en una casa (precios en cobre). */
+export interface ReboteFila {
+  casa: CasaId;
+  item: number;
+  dias: number;
+  ciclos: number;
+  bajo: number;
+  alto: number;
+  venta_media: number;
+  vend_dia: number;
+  /** precio medio real de lo vendido en los días en que el precio estaba arriba */
+  venta_alta: number;
+  /** unidades vendidas por día en esos días */
+  vend_alta: number;
+  ultimo_pmin: number;
+  ultimo_dia: string;
+  serie: number[];
+}
+
 export type Lado = 'comprar' | 'vender';
 export type EstadoOrden = 'activa' | 'hecha' | 'cancelada';
 
