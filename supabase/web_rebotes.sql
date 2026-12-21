@@ -1,10 +1,12 @@
 -- Objetos cuyo precio baja y vuelve a subir (vaivén): para comprar abajo y vender arriba en la misma casa.
 -- Serie diaria por casa y objeto: días compactados (public.dia) más los días recientes aún por horas (public.hora).
---   pmin  = precio mínimo de oferta del día (a lo que se pudo comprar)
+--   pmin  = precio barato del día: media diaria del cuartil barato de las ofertas (p25). No se usa el mínimo
+--           absoluto porque una sola oferta suelta a precio raro lo movía y salían ciclos falsos.
 --   venta = precio medio al que se vendió ese día (oro / unidades vendidas)
 -- bajo / alto = percentiles 20 y 80 del pmin diario. Un día está "abajo" si pmin cae en el cuarto inferior del
 -- recorrido bajo..alto y "arriba" si cae en el cuarto superior. Un ciclo = pasar de abajo a arriba.
--- Solo salen objetos con al menos p_min_dias días de datos, 2 ciclos, alto >= bajo × 1,25 y alguna venta.
+-- Solo salen objetos con al menos p_min_dias días de datos, 2 ciclos, alto >= bajo × 1,25 y al menos
+-- una venta cada dos días.
 -- Idempotente.
 create or replace function public.web_rebotes(p_dias integer default 21, p_min_dias integer default 7)
 returns table(casa smallint, item integer, dias integer, ciclos integer, bajo integer, alto integer,
@@ -14,13 +16,13 @@ as $$
   with lim as (
     select (now() at time zone 'Europe/Madrid')::date as hoy, least(greatest(p_dias, 5), 120) as n
   ), d as (
-    select x.casa, x.item, x.fecha, min(x.pmin) as pmin, sum(x.oro) as oro, sum(x.vend) as vend
+    select x.casa, x.item, x.fecha, round(avg(x.pmin))::int as pmin, sum(x.oro) as oro, sum(x.vend) as vend
     from (
-      select d.casa, d.item, d.fecha, d.precio_min as pmin, coalesce(d.oro, 0) as oro, coalesce(d.vend, 0) as vend
+      select d.casa, d.item, d.fecha, d.p25_media as pmin, coalesce(d.oro, 0) as oro, coalesce(d.vend, 0) as vend
       from public.dia d, lim
       where d.casa in (113, 116) and d.fecha > lim.hoy - lim.n
       union all
-      select h.casa, h.item, (h.t at time zone 'Europe/Madrid')::date, h.precio_min, coalesce(h.oro, 0), coalesce(h.vend, 0)
+      select h.casa, h.item, (h.t at time zone 'Europe/Madrid')::date, h.p25, coalesce(h.oro, 0), coalesce(h.vend, 0)
       from public.hora h, lim
       where h.casa in (113, 116) and h.t > now() - make_interval(days => lim.n)
         and not exists (select 1 from public.dia d2 where d2.casa = h.casa and d2.tipo = h.tipo and d2.item = h.item
@@ -34,7 +36,7 @@ as $$
            percentile_cont(0.8) within group (order by d.pmin) as alto,
            sum(d.oro) as oro, sum(d.vend) as vend
     from d group by 1, 2
-    having count(*) >= greatest(p_min_dias, 4) and sum(d.vend) > 0
+    having count(*) >= greatest(p_min_dias, 4) and sum(d.vend) * 2 >= count(*)
   ), e as (
     select d.casa, d.item, d.fecha, d.pmin,
            case when d.pmin <= s.bajo + (s.alto - s.bajo) * 0.25 then 'B'
@@ -55,7 +57,7 @@ as $$
          round(s.oro / s.vend)::int, (s.vend::real / s.dias), u.ultimo_pmin, u.ultimo_dia, u.serie
   from s join c using (casa, item) join u using (casa, item)
   where c.ciclos >= 2
-  order by c.ciclos desc, (s.alto / nullif(s.bajo, 0)) desc
+  order by c.ciclos * least(s.alto / nullif(s.bajo, 0), 3) * ln(2 + s.vend::float / s.dias) desc
   limit 2000;
 $$;
 revoke all on function public.web_rebotes(integer, integer) from public, anon;

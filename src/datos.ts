@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 import { SUPABASE_KEY, SUPABASE_URL } from './config';
 import { parsearLibro, unirLibros, type Libro } from './libro';
 import type { FilaInventario } from './existencias';
-import type { CasaId, EstadoFila, FuenteFila, HistorialFila, Objeto, Perfil, PrecioJuego, Resumen, VendedorItem } from './tipos';
+import type { CasaId, EstadoFila, FuenteFila, HistorialFila, Objeto, Perfil, PrecioJuego, ReboteFila, Resumen, VendedorItem } from './tipos';
 
 /** Hash con el que se cargó la página (antes de que supabase-js lo procese): puede traer la sesión del enlace mágico. */
 export const HASH_INICIAL = window.location.hash;
@@ -275,6 +275,13 @@ export async function cargarHistorial(item: number, dias = 30): Promise<Historia
   const r = await pedir(() => supabase.rpc('web_historial', { p_item: item, p_dias: dias }));
   if (r.error) throw new Error(`web_historial: ${r.error.message}`);
   return (r.data ?? []) as HistorialFila[];
+}
+
+/** Objetos cuyo precio baja y vuelve a subir de forma repetida dentro de una casa (RPC `web_rebotes`). */
+export async function cargarRebotes(dias = 21): Promise<ReboteFila[]> {
+  const r = await pedir(() => supabase.rpc('web_rebotes', { p_dias: dias }));
+  if (r.error) throw new Error(`web_rebotes: ${r.error.message}`);
+  return ((r.data ?? []) as ReboteFila[]).map((f) => ({ ...f, serie: (f.serie ?? []).map(Number) }));
 }
 
 /** Perfil acumulado de ventas por hora y día de la semana (lo que ya no está en el historial por horas). */
