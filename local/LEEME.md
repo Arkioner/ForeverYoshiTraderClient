@@ -271,6 +271,7 @@ Las copias están en el mismo disco que la base: copia de vez en cuando alguna a
 | no llega el enlace | `docker compose logs auth` (error SMTP), y espera 5 s entre intentos |
 | 401 al llamar a `/rest/v1` | la web usa una `SUPABASE_KEY` que no es la `ANON_KEY` de este `.env` |
 | `recoger` o el cron no bajan datos (modo `directo`) | credenciales de Blizzard (sección 7) y `cron.job_run_details` |
+| Una casa muestra "última foto hace N días" pero el addon recibe datos | `select fuente, errores, ultimo_error, error_en from fyt.ingesta;`. Una fuente (por ejemplo `113i`) puede fallar en cada pasada mientras las demás entran; `ingerir` responde 200 igualmente y el cron no lo ve. Caso de 2026-12-16: `integer out of range` por una oferta a más de 214.748 de oro por unidad; desde entonces `fyt.procesar_foto` deja esos precios como "sin precio". Tras arreglar la causa, `.\ingerir_todo.ps1` importa lo atrasado desde el archivo. |
 | `fyt-ingerir` no procesa nada (modo `cache`) | `select * from fyt.ingesta;` (último error), `.\ingerir_todo.ps1`, `docker compose logs functions archivo-pc`; mira que `CACHE_URL`/`CACHE_CLAVE` o `ARCHIVO_CARPETA` estén rellenos y que `CLAVE_CRON` exista en Vault (`clave_cron`) |
 | cambias `index.ts` de una función y no se nota | `docker compose restart functions` (el runtime guarda el módulo en caché) |
 
