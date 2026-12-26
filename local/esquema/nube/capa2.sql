@@ -47,8 +47,12 @@ begin
   create temp table nueva on commit drop as
   select (a->>'id')::bigint id, (a->'item'->>'id')::int item,
          coalesce((a->>'quantity')::int, 1) q,
-         case when p_tipo = 'c' then (a->>'unit_price')::bigint
-              else (a->>'buyout')::bigint / greatest(coalesce((a->>'quantity')::int, 1), 1) end pu,
+         -- precio por unidad; por encima del tope de un integer (214.748 de oro) se trata como "sin precio": las columnas
+         -- de precio de public.hora son integer y una sola oferta a precio absurdo hacía fallar la foto entera, y con
+         -- ella todas las siguientes de esa fuente (2026-12-16 en 113i, 2026-12-20 en 116i)
+         (select case when z.v <= 2147483647 then z.v end
+          from (select case when p_tipo = 'c' then (a->>'unit_price')::bigint
+                            else (a->>'buyout')::bigint / greatest(coalesce((a->>'quantity')::int, 1), 1) end v) z) pu,
          coalesce(array_position(array['SHORT','MEDIUM','LONG','VERY_LONG'], a->>'time_left') - 1, 2)::smallint banda,
          (a->'item'->>'id') || case when p_tipo = 'i' and (a->'item' ? 'bonus_lists' or a->'item' ? 'modifiers')
            then '|' || coalesce((select string_agg(x, ',' order by x::int) from jsonb_array_elements_text(a->'item'->'bonus_lists') x), '')
