@@ -15,6 +15,7 @@ La web y el addon están en español e inglés.
 - **Tablas ordenables:** en escritorio, clicando la cabecera de una columna se ordena la tabla (1.º clic: números de mayor a menor, texto de A a Z; 2.º clic invierte; flecha ▲/▼ en la activa; accesible con teclado). Al abrir la pantalla siempre vuelve al orden por defecto: no se recuerda la elección. En móvil, el selector "Ordenar por" comparte ese mismo estado.
 
 ### Mercado y precios
+- **Aviso de fuente parada:** bajo la cabecera sale un aviso rojo cuando alguna fuente de la API (cada casa, por separado apilables y objetos sueltos) lleva más de 3 horas sin foto nueva, con cuánto lleva cada una. Distingue entre que no entre nada (PC o Docker apagados) y que una sola fuente esté atascada mientras el resto parece al día.
 - **Inicio:** resumen del día, la mejor poción para hoy ordenada por beneficio total, favoritos y minigráficos de 24 h.
 - **Mercado:** todos los objetos de las dos casas, con precio mínimo, p25, mediana, unidades en venta y ventas al día. En móvil se ve como tarjetas.
 - **Página de cada objeto:**

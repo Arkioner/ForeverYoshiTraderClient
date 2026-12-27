@@ -253,6 +253,32 @@ export function estadoDatos(
   return { fotos, historicoH: (ahora - desde) / 3600000 };
 }
 
+/** A partir de cuánto retraso una fuente de la API (una foto por hora) se da por parada. */
+export const FUENTE_PARADA_MS = 3 * 3600000;
+
+export interface FuenteParada { casa: CasaId; tipo: 'c' | 'i'; ms: number }
+
+/**
+ * Fuentes de la API (casa + apilables / objetos sueltos) cuya última foto tiene más de 3 h, de más a menos retraso.
+ * `todas` = no entra ninguna (lo normal entonces es que el PC o Docker hayan estado apagados); si solo fallan
+ * algunas, esa fuente está atascada aunque el resto de la web parezca al día.
+ */
+export function fuentesParadas(
+  estado: { casa: CasaId; tipo: 'c' | 'i'; ultima_foto: string }[],
+  ahora: number,
+): { paradas: FuenteParada[]; todas: boolean } {
+  const paradas: FuenteParada[] = [];
+  let validas = 0;
+  for (const e of estado) {
+    const t = new Date(e.ultima_foto).getTime();
+    if (!Number.isFinite(t)) continue;
+    validas++;
+    if (ahora - t > FUENTE_PARADA_MS) paradas.push({ casa: e.casa, tipo: e.tipo, ms: ahora - t });
+  }
+  paradas.sort((x, y) => y.ms - x.ms);
+  return { paradas, todas: validas > 0 && paradas.length === validas };
+}
+
 /** Todas las oportunidades de arbitraje entre las dos casas (sin filtrar). */
 export function arbitrajesEntreCasas(porCasa: Map<number, Map<number, Resumen>>, objetos: Map<number, Objeto>): Arbitraje[] {
   const out: Arbitraje[] = [];

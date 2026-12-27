@@ -4,7 +4,7 @@ import { useSesion } from './contexto';
 import { CASAS } from './tipos';
 import { Precio, duracion, fechaLarga, nombreObjeto, num } from './formato';
 import SelectorIdioma from './SelectorIdioma';
-import { alertasQueSaltan, claseEdad, estadoDatos } from './calculos';
+import { alertasQueSaltan, claseEdad, estadoDatos, fuentesParadas } from './calculos';
 import { T, tr, trx } from './i18n';
 import { ThOrden, useOrden } from './movil';
 
@@ -168,6 +168,33 @@ function CasaFuentes({ id, ms, datos, ahora }: { id: number; ms: number; datos: 
   );
 }
 
+/** Aviso rojo bajo la cabecera cuando alguna fuente de la API lleva más de 3 h sin entrar. */
+function AvisoFuentes({ datos, ahora }: { datos: Datos; ahora: number }) {
+  const { paradas, todas } = fuentesParadas(datos.estado, ahora);
+  if (!paradas.length) return null;
+  return (
+    <div className="aviso-fuentes" role="alert">
+      <b>{todas ? tr('No están entrando datos de la API de Blizzard.') : tr('Hay datos de la API de Blizzard que no están entrando.')}</b>
+      <ul>
+        {paradas.map((f) => (
+          <li key={`${f.casa}${f.tipo}`}>
+            {tr('{casa}, {tipo}: última foto hace {t}', {
+              casa: CASAS[f.casa].nombre,
+              tipo: f.tipo === 'c' ? tr('apilables (materiales, consumibles)') : tr('objetos sueltos (equipo, recetas)'),
+              t: duracion(f.ms),
+            })}
+          </li>
+        ))}
+      </ul>
+      <span>
+        {todas
+          ? tr('Si el PC o Docker han estado apagados, se pone al día solo en unos minutos. Si sigue así, hay que revisarlo.')
+          : tr('Los precios y ventas de esos objetos son viejos aunque el resto esté al día. Esa fuente está atascada y hay que revisarla.')}
+      </span>
+    </div>
+  );
+}
+
 export default function Cabecera({ admin, pagina, datos, ahora, cargando, onRecargar }: Props) {
   const { sesion, salir } = useSesion();
   const { fotos, historicoH } = estadoDatos(datos?.estado ?? [], ahora);
@@ -212,6 +239,7 @@ export default function Cabecera({ admin, pagina, datos, ahora, cargando, onReca
           <span className="solo-ancho">{cargando ? tr('Cargando...') : tr('Recargar')}</span><span className="solo-estrecho" aria-hidden="true">{cargando ? '…' : '↻'}</span>
         </button>
       </div>
+      {datos && <AvisoFuentes datos={datos} ahora={ahora} />}
     </header>
   );
 }
