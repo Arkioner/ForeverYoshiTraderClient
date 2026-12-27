@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   alertasQueSaltan, arbitraje, arbitrajesEntreCasas, capacidadCompra, capacidadVentaDia, claseEdad, coincideNombre, comprasAlVendedor,
-  correoUnidad, edadMs, estadoDatos, estadoVigilado, fiabilidad, filtrarArbitrajes, normalizar, oroComprometido, oroDia,
+  correoUnidad, edadMs, estadoDatos, estadoVigilado, fuentesParadas, fiabilidad, filtrarArbitrajes, normalizar, oroComprometido, oroDia,
   ordenEstaActiva, precioMaximoCompra, precioVentaMedio, resumenOrdenes, tasaVenta, ventasAlVendedor, ventasDia, type OrdenMinima,
 } from '../calculos';
 import type { Vigilado } from '../tipos';
@@ -335,5 +335,31 @@ describe('órdenes', () => {
     expect(r.imposibles).toBe(1);
     expect(r.caducanPronto).toBe(1);
     expect(r.comprometido).toBe(2000);
+  });
+});
+
+describe('fuentesParadas', () => {
+  const t = (h: number) => new Date(AHORA - h * 3600000).toISOString();
+  it('nada parado si todas las fotos tienen menos de 3 h', () => {
+    const r = fuentesParadas([{ casa: 113, tipo: 'c', ultima_foto: t(1) }, { casa: 116, tipo: 'i', ultima_foto: t(2.9) }], AHORA);
+    expect(r).toEqual({ paradas: [], todas: false });
+  });
+  it('una fuente atascada sale aunque las demás estén al día, la más vieja primero', () => {
+    const r = fuentesParadas([
+      { casa: 113, tipo: 'c', ultima_foto: t(1) }, { casa: 113, tipo: 'i', ultima_foto: t(264) },
+      { casa: 116, tipo: 'c', ultima_foto: t(1) }, { casa: 116, tipo: 'i', ultima_foto: t(150) },
+    ], AHORA);
+    expect(r.todas).toBe(false);
+    expect(r.paradas.map((f) => `${f.casa}${f.tipo}`)).toEqual(['113i', '116i']);
+    expect(r.paradas[0].ms).toBe(264 * 3600000);
+  });
+  it('todas paradas', () => {
+    const r = fuentesParadas([{ casa: 113, tipo: 'c', ultima_foto: t(5) }, { casa: 116, tipo: 'c', ultima_foto: t(4) }], AHORA);
+    expect(r.todas).toBe(true);
+    expect(r.paradas).toHaveLength(2);
+  });
+  it('sin estado o con fechas rotas no avisa', () => {
+    expect(fuentesParadas([], AHORA)).toEqual({ paradas: [], todas: false });
+    expect(fuentesParadas([{ casa: 113, tipo: 'c', ultima_foto: 'x' }], AHORA)).toEqual({ paradas: [], todas: false });
   });
 });
