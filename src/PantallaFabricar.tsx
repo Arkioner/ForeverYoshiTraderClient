@@ -9,6 +9,7 @@ import { agruparExistencias, antiguedadExistencias, conLoQueTienes, productosTer
 import { crearFijado, guardarFijado, leerFijado, progresoFijado, restaurarFilas, type PlanFijado, type ProgresoMaterial } from './planFijado';
 import PanelSalida from './PantallaSalida';
 import { elegirPersonaje, personajesDeLinea, resumirSabidas, sabidasDePj, tengoReceta, type Sabidas } from './sabidas';
+import { nombrePj } from './personajes';
 import PanelSubir from './PanelSubir';
 import { esServicio } from './servicios';
 import AvisoRango from './AvisoRango';
@@ -198,7 +199,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
   const maximo = pjSel?.maximo ?? null;
   const vistaClave = `${profesion}|${pjSel?.pj ?? ''}`;
   const vista: 'subir' | 'beneficio' = vistaSel?.clave === vistaClave ? vistaSel.v : nivel < (maximo ?? 300) ? 'subir' : 'beneficio';
-  const nombrePj = (pj: string) => (listaPj.filter((x) => x.pj.split('-')[0] === pj.split('-')[0]).length > 1 ? pj : pj.split('-')[0] || pj);
+  const textoDePj = (pj: string) => (listaPj.filter((x) => nombrePj(x.pj) === nombrePj(pj)).length > 1 ? pj : nombrePj(pj));
   // Recetas aprendidas: las del personaje elegido; si no hay personaje o no tiene recetas de esta profesión leídas, el supuesto de siempre.
   const hechizosProf = useMemo(() => new Set(recetasProf.map((r) => r.hechizo)), [recetasProf]);
   const sabidas = useMemo<Sabidas>(
@@ -336,7 +337,7 @@ export default function Fabricar({ activo }: { activo: boolean }) {
         {listaPj.length > 0 && (
           <label>{tr('Personaje')}
             <select value={pjSel?.pj ?? ''} onChange={(e) => cambiarPj(e.target.value)}>
-              {listaPj.map((x) => <option key={x.pj} value={x.pj}>{nombrePj(x.pj)} ({x.nivel}/{x.maximo ?? '?'})</option>)}
+              {listaPj.map((x) => <option key={x.pj} value={x.pj}>{textoDePj(x.pj)} ({x.nivel}/{x.maximo ?? '?'})</option>)}
             </select>
           </label>
         )}
@@ -364,9 +365,9 @@ export default function Fabricar({ activo }: { activo: boolean }) {
       )}
       <p className={sabidas.hechizos.size > 0 ? 'muted' : 'ambar'}>
         {sabidas.hechizos.size > 0
-          ? tr('Recetas aprendidas leídas del juego: {n} (de {pjs}, hace {t})', { n: num(sabidas.hechizos.size), pjs: pjSel ? nombrePj(pjSel.pj) : sabidas.personajes.join(', '), t: duracion(ahora - (sabidas.ultima ?? ahora)) })
+          ? tr('Recetas aprendidas leídas del juego: {n} (de {pjs}, hace {t})', { n: num(sabidas.hechizos.size), pjs: pjSel ? textoDePj(pjSel.pj) : sabidas.personajes.join(', '), t: duracion(ahora - (sabidas.ultima ?? ahora)) })
           : pjSel
-          ? tr('Aún no he leído las recetas de {prof} de {pj}: doy por sabidas las de instructor. Con el addon, abre la ventana de la profesión con ese personaje una vez y se corrige solo.', { prof: nombreProfesion(profesion).toLowerCase(), pj: nombrePj(pjSel.pj) })
+          ? tr('Aún no he leído las recetas de {prof} de {pj}: doy por sabidas las de instructor. Con el addon, abre la ventana de la profesión con ese personaje una vez y se corrige solo.', { prof: nombreProfesion(profesion).toLowerCase(), pj: textoDePj(pjSel.pj) })
           : tr('Aún no sé qué recetas tienes aprendidas: doy por sabidas las de instructor. Con el addon, abre la ventana de la profesión en el juego una vez y se corrige solo.')}
       </p>
 

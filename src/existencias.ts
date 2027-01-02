@@ -3,6 +3,7 @@ import type { Mercado, Receta } from './fabricar';
 import { minimoLibro, precioVentaPrudente } from './libro';
 import { CASAS, CASA_IDS, type CasaId, type Resumen } from './tipos';
 import { tr } from './i18n';
+import { nombrePj } from './personajes';
 
 export type Sitio = 'bolsas' | 'banco' | 'correo';
 
@@ -57,7 +58,6 @@ export function antiguedadExistencias(filas: FilaInventario[], ahora: number): {
 }
 
 const nombreSitio = (s: Sitio) => (s === 'bolsas' ? tr('bolsas') : s === 'banco' ? tr('banco') : tr('correo'));
-const nombrePj = (pj: string) => pj.split('-')[0] || pj;
 
 /** "Alatacita: bolsas 30, banco 10 · Otro: banco 5" */
 export function textoDetalle(det: DetalleExistencia[]): string {

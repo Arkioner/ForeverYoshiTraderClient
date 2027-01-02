@@ -13,6 +13,7 @@ import { salidas } from './existencias';
 import { ultimosDias } from './resultados';
 import { balancePorDia, calcularBalance, desgloseDia, personajes, valorarGratis, type CatGasto, type CatIngreso, type FilaBalance, type Periodo } from './balance';
 import type { Buzon } from './tipos';
+import { textoPj } from './personajes';
 
 interface Col {
   k: string;
@@ -166,7 +167,7 @@ export default function BalanceBuzon({ buzon, datos, ahora, error, onRecargar }:
               <label>{tr('Personaje')}
                 <select value={pj} onChange={(e) => setPj(e.target.value)}>
                   <option value="">{tr('Todos')}</option>
-                  {pjs.map((p) => <option key={p} value={p}>{p}</option>)}
+                  {pjs.map((p) => <option key={p} value={p}>{textoPj(p)}</option>)}
                 </select>
               </label>
             )}
