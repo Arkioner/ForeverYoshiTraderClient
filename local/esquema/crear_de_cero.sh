@@ -54,6 +54,7 @@ ORDEN=(
   "P /supabase/web_recetas_sabidas.sql"
   "P /supabase/web_lector.sql"                    # después de todas las tablas de usuario
   "P /supabase/web_habilidad.sql"                 # necesita es_lector()
+  "P /supabase/web_nombre_apellido.sql"           # claves "Nombre Apellido-Reino" en buzon, inventario, receta_sabida y habilidad
   "P /supabase/semana_y_perfil.sql"
   "P /supabase/perfil_precio.sql"
   "P /supabase/web_historial_dia.sql"             # create index concurrently: psql sin transacción

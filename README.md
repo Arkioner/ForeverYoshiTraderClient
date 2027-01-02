@@ -78,6 +78,7 @@ La web y el addon están en español e inglés.
   - Diferencia con "Ganancia por objeto": esa valora también lo fabricado o de botín y solo mira las ventas del periodo; esta parte de tus compras reales.
 - Tandas de fabricación: lo previsto frente a lo real; se crean al fijar un plan y las operaciones se asignan solas.
 - Ocultar personajes.
+- Cada personaje se distingue por nombre y apellido, también si dos se llaman igual.
 - Buscador de objetos (nombre en español o inglés, sin tildes) que filtra la tabla por objeto y la de ganancia por objeto, con sus totales.
 - Ganancia por objeto: casilla "Ocultar" en cada fila (se recuerda en el navegador; los ocultos no cuentan en el total) y "Mostrar ocultos" encima de la tabla para recuperarlos.
 - Balance diario en quesitos (hora de Madrid), con selector de día (hoy por defecto, 14 días atrás, últimos 7 o 30 días):
@@ -119,6 +120,7 @@ La web y el addon están en español e inglés.
 - **Farmeo automático** (0.10.31, `Farmeo.lua`): las sesiones se abren solas al recolectar o saquear fuera de mazmorras y se cierran tras N minutos sin botín (5 por defecto; se descartan las de menos de 3 botines o 2 minutos). El tiempo se valora con el ajuste "oro por hora" (2 g por defecto desde 0.10.32; al cambiarlo se recalculan las sesiones guardadas) y se reparte por valor de mercado. Pestaña "Farmeo" en Oportunidades: oro por hora de cada material y zona, y si compensa comprar o farmear.
 - **Encantamientos como servicios** (0.10.33): los que no dan objeto salen con su nombre y el coste de materiales, sin venta, y cuentan en Subir. No se escanean ni se suben a la nube.
 - **Existencias de todos tus personajes con AltStable** (0.10.34): lo que tienes entre todos tus personajes (bolsas, banco, correo y subastas activas) se lee de AltStable y su inventario (AltStableWarband). Si no está, de las fotos de existencias del propio Trader; y si sigue instalado DataStore, de él. Solo cuentan tus personajes, no los de amigos sincronizados.
+- **Personajes con nombre y apellido** (0.10.36): dos personajes con el mismo nombre y distinto apellido se tratan como dos (recetas, niveles, cooldowns, existencias, balance y operaciones). Se muestra solo el nombre, y con apellido si se repite. Lo ya guardado pasa solo a la clave nueva; en la nube, con `supabase/web_nombre_apellido.sql`.
 - **Menús desplegables** en los selectores (clic derecho sigue pasando al siguiente).
 - Ajustes en una ventana del juego, sin comandos.
 - Registro de diagnóstico.

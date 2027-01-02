@@ -1,4 +1,5 @@
 import type { Receta } from './fabricar';
+import { mismoPj, nombrePj } from './personajes';
 
 /** Resumen de las recetas aprendidas leídas del juego (filas de `receta_sabida`). */
 export interface Sabidas {
@@ -14,7 +15,7 @@ export function resumirSabidas(filas: { pj: string; hechizo: number; t: string }
   let ultima: number | null = null;
   for (const f of filas) {
     hechizos.add(f.hechizo);
-    pjs.add(f.pj.split('-')[0] || f.pj);
+    pjs.add(nombrePj(f.pj));
     const t = new Date(f.t).getTime();
     if (Number.isFinite(t) && (ultima === null || t > ultima)) ultima = t;
   }
@@ -32,7 +33,7 @@ export function tengoReceta(r: Receta, sabidas: Set<number> | null): boolean {
 
 /** Un personaje con la línea de habilidad pedida. */
 export interface PjProfesion {
-  /** "Nombre-Reino" tal cual lo guarda el addon */
+  /** "Nombre Apellido-Reino" tal cual lo guarda el addon */
   pj: string;
   nivel: number;
   /** tope actual de habilidad; null = desconocido */
@@ -56,7 +57,7 @@ export function personajesDeLinea(filas: { pj: string; linea: number; nivel: num
 
 /** El personaje guardado si sigue en la lista; si no, el de mayor nivel (la lista ya viene ordenada). */
 export function elegirPersonaje(lista: PjProfesion[], guardado: string): PjProfesion | null {
-  return lista.find((p) => p.pj === guardado) ?? lista[0] ?? null;
+  return lista.find((p) => p.pj === guardado) ?? lista.find((p) => guardado !== '' && mismoPj(p.pj, guardado)) ?? lista[0] ?? null;
 }
 
 /**

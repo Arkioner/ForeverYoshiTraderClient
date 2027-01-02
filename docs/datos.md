@@ -52,7 +52,7 @@ Trigger `buzon_quitar_n1` (`supabase/web_buzon_cantidad.sql`): hasta el addon 0.
 
 | columna | qué es |
 |---|---|
-| usuario, pj | dueño (uuid) y personaje `Nombre-Reino` |
+| usuario, pj | dueño (uuid) y personaje `Nombre Apellido-Reino` (reino vacío en Forever: `Ana Uno-`). Hasta el addon 0.10.35 era `Nombre-Reino`; `supabase/web_nombre_apellido.sql` pasa las filas antiguas a la clave nueva cuando llegan con apellido |
 | t | momento aproximado del correo (el juego solo dice cuántos días le quedan) |
 | tipo | `vendida`, `comprada`, `caducada`, `cancelada` |
 | nombre, item | nombre del objeto en el correo; id solo si el correo traía adjunto (caducadas/canceladas), si no null |

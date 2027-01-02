@@ -7,6 +7,7 @@ import { NombreObjeto, Precio, horaMadrid, nombreObjeto, num, pct } from './form
 import type { OrigenPrecioMat } from './gananciaObjeto';
 import { CASAS, CASA_IDS, type Buzon, type CasaId, type Resumen, type TipoBuzon } from './tipos';
 import { T, tr, trx } from './i18n';
+import { textoPj } from './personajes';
 
 const NOMBRE_TIPO: Partial<Record<TipoBuzon, string>> = {
   vendida: T('Venta'), comprada: T('Compra'), vendedor_venta: T('Venta al vendedor'), vendedor_compra: T('Compra al vendedor'),
@@ -154,7 +155,7 @@ export default function OperacionesObjeto({ id, filas }: { id: number; filas: Pa
                     <tr key={f.id}>
                       <td className="izq">{fecha(f.t)}</td>
                       <td className="izq">{tr(NOMBRE_TIPO[f.tipo] ?? f.tipo)}</td>
-                      <td className="izq">{f.pj}</td>
+                      <td className="izq">{textoPj(f.pj)}</td>
                       <td className="izq">{f.casa ? CASAS[f.casa].nombre : '-'}</td>
                       <td>{num(f.n)}</td>
                       <td>{!perdida && f.n > 0 ? <Precio v={Math.round(f.dinero / f.n)} /> : '-'}</td>
