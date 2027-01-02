@@ -32,12 +32,16 @@ revoke all on function public.buzon_pj_apellido() from public, anon, authenticat
 drop trigger if exists buzon_pj_apellido on public.buzon;
 create trigger buzon_pj_apellido before insert on public.buzon for each row execute function public.buzon_pj_apellido();
 
--- Existencias, recetas y habilidades: son fotos enteras por personaje; la primera con apellido retira la corta.
+-- Existencias, recetas y habilidades: son fotos enteras por personaje; la de apellido retira la corta.
 create or replace function public.quitar_pj_corto() returns trigger
 language plpgsql security definer set search_path to 'public' as $$
 begin
   execute format('delete from public.%I x using (select distinct usuario, public.pj_corto(pj) corto from nuevas where pj <> public.pj_corto(pj)) n
                   where x.usuario = n.usuario and x.pj = n.corto', tg_table_name);
+  -- y una corta que llega tarde (fichero de un addon anterior) no se suma a la que ya tiene apellido
+  execute format('delete from public.%I x using (select distinct usuario, pj from nuevas where pj = public.pj_corto(pj)) n
+                  where x.usuario = n.usuario and x.pj = n.pj and exists (select 1 from public.%I y
+                    where y.usuario = n.usuario and y.pj <> n.pj and public.pj_corto(y.pj) = n.pj)', tg_table_name, tg_table_name);
   return null;
 end $$;
 revoke all on function public.quitar_pj_corto() from public, anon, authenticated;
